@@ -66,7 +66,7 @@ Uno scenario alla volta: ogni `prepara.sh NN P` azzera i dischi dedicati e prepa
 > [!warning] Non leggere il kit prima di risolvere
 > Per preparare la Pulizia, `prepara.sh` ricostruisce la macchina come la lasciano i problemi risolti: chi lo legge vede le soluzioni. Aprilo solo a lezione finita, per confrontarlo con ciò che hai fatto tu.
 >
-> `verifica.sh` è meno pericoloso, ma dice esattamente cosa controlla, e quindi cosa serve. Quando una verifica fallisce, basta il suo messaggio: parti da lì.
+> `verifica.sh` è meno pericoloso: un controllo fallito dice quale effetto manca e cosa c'è adesso sulla macchina, non quale opzione o valore lo darebbe. Quando una verifica fallisce, basta il suo messaggio: parti da lì. Con `--dettagli` stampa anche i valori attesi e i nomi delle impostazioni: usalo solo dopo averli cercati da te.
 
 ## Il kit e la sicurezza
 

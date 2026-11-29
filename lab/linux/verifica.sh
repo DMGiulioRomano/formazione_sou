@@ -25,6 +25,10 @@ LEZIONI=(01 02 03 04 05 06 07 08 09 10 11)
 GUID_LINUX=0FC63DAF-8483-4772-8E79-3D69D8477DE4
 PASSATE=0
 FALLITE=0
+# M16: un controllo fallito dice quale effetto manca e cosa c'è adesso. Il valore atteso e
+# il nome dell'impostazione li mostra solo --dettagli, per chi li ha già cercati da sé.
+DETTAGLI=0
+NASCOSTI=0
 export LC_ALL=C
 
 # ---- Strumenti di prova ----------------------------------------------------------
@@ -47,8 +51,18 @@ vero() {
 
 # uguale DESCRIZIONE ATTESO OTTENUTO
 uguale() {
-    if [[ $2 == "$3" ]]; then passa "$1"; else boccia "$1" "atteso:   $2" "ottenuto: ${3:-(niente)}"; fi
+    if [[ $2 == "$3" ]]; then
+        passa "$1"
+    elif ((DETTAGLI)) || [[ -z $2 ]]; then
+        boccia "$1" "atteso:   ${2:-(niente)}" "ottenuto: ${3:-(niente)}"
+    else
+        NASCOSTI=1
+        boccia "$1" "ottenuto: ${3:-(niente)}"
+    fi
 }
+
+# tra_parentesi TESTO: « (TESTO)» con --dettagli, altrimenti niente.
+tra_parentesi() { if ((DETTAGLI)); then printf ' (%s)' "$*"; fi; }
 
 atteso() { sed -n "s/^$1=//p" "$STATO/atteso" 2>/dev/null | head -1; }
 
@@ -189,7 +203,7 @@ p_01_1() {
     local n c p
     n=$(disco "$(atteso NUOVO)")
     c=$(disco "$(atteso COLLEGA)")
-    echo "  disco del database: $n ($(seriale_di "$n")), disco del collega: $c"
+    if ((DETTAGLI)); then echo "  disco del database: $n ($(seriale_di "$n")), disco del collega: $c"; fi
     uguale "il disco del database ha una tabella GPT" gpt "$(jt "$n" .partitiontable.label)"
     uguale "con una sola partizione" 1 "$(jt "$n" '.partitiontable.partitions | length')"
     p=$(jpart "$n" 1)
@@ -614,10 +628,10 @@ p_03_4() {
     uguale "in /etc/fstab c'è una sola riga per /srv/progetti" 1 "$(conta "$righe")"
     campi_fstab "$(head -1 <<<"$righe")"
     vero "la riga cerca il filesystem per UUID (ora: ${F1:-niente})" per_uuid "$F1" "$u"
-    vero "senza file di dispositivo (nodev) e senza setuid (nosuid)" ha_opzioni "$F4" nodev nosuid
+    vero "i file di dispositivo e i programmi che prendono i poteri del proprietario non hanno effetto lì sopra$(tra_parentesi nodev, nosuid)" ha_opzioni "$F4" nodev nosuid
     vero "findmnt --verify la trova corretta" verifica_riga "$(head -1 <<<"$righe")"
     montato_da "/srv/progetti è montato adesso da quel filesystem" "$t" "$dev"
-    vero "con nodev e nosuid già attivi" ha_opzioni "$(opzioni_attive "$t")" nodev nosuid
+    vero "e le due protezioni valgono già sul montaggio di adesso" ha_opzioni "$(opzioni_attive "$t")" nodev nosuid
     vero "systemd ha riletto /etc/fstab" systemd_aggiornato
     vero "e l'unità di /srv/progetti nasce da /etc/fstab" dalla_fstab "$(unita "$t" mount)"
     if [[ $(sorgente_di "$t") != "$dev" ]]; then
@@ -833,10 +847,10 @@ salvato_su_disco() {
 p_07_1() {
     local s m
     s=$(valore_journald Storage)
-    vero "la configurazione salva il journal su disco (Storage=${s:-auto, il predefinito})" salvato_su_disco
+    vero "la configurazione salva il journal su disco$(tra_parentesi "Storage=${s:-auto, il predefinito}")" salvato_su_disco
     m=$(valore_journald SystemMaxUse)
     # M4: «al massimo» vuol dire fino a 200 MiB, scritto come lo capisce journald.
-    vero "e gli dà al massimo 200 MiB, in una forma che journald capisce (SystemMaxUse=${m:-non impostato})" fino_a_200 "$(byte_journald "$m")"
+    vero "e gli dà al massimo 200 MiB, in una forma che journald capisce$(tra_parentesi "SystemMaxUse=${m:-non impostato}")" fino_a_200 "$(byte_journald "$m")"
     vero "journald sta già scrivendo in /var/log/journal" journal_su_disco
     vero "e ha annunciato il limite nuovo all'ultimo avvio del servizio (ora: $(limite_annunciato))" annunciato_fino_a_200 "$(limite_annunciato)"
 }
@@ -1025,7 +1039,7 @@ p_08_4() {
     uguale "GRUB sceglie ancora la voce salvata (GRUB_DEFAULT)" "$(valore_di "$AVVIO/grub" GRUB_DEFAULT)" "$(valore_di /etc/default/grub GRUB_DEFAULT)"
     vero "il kernel nuovo è ancora installato" test -f "/boot/vmlinuz-$finto" -a -f "/boot/initramfs-$finto.img"
     vero "e ha ancora la sua voce nel menu" test -f "$VOCI/$(atteso VOCE_FINTA).conf"
-    uguale "un prossimo aggiornamento non cambierà il predefinito (UPDATEDEFAULT)" no "$(valore_di /etc/sysconfig/kernel UPDATEDEFAULT)"
+    uguale "un prossimo aggiornamento non cambierà il predefinito$(tra_parentesi UPDATEDEFAULT)" no "$(valore_di /etc/sysconfig/kernel UPDATEDEFAULT)"
 }
 
 p_08_pulizia() {
@@ -1039,7 +1053,7 @@ p_08_pulizia() {
     vero "né /etc/default/grub" test -z "$(ha_parola "$(riga_grub)" "$THP" && echo si)"
     uguale "il menu aspetta di nuovo come prima" "$(valore_di "$AVVIO/grub" GRUB_TIMEOUT)" "$(valore_di /etc/default/grub GRUB_TIMEOUT)"
     vero "e grub.cfg è stato rigenerato" attesa_menu "$(valore_di "$AVVIO/grub" GRUB_TIMEOUT)"
-    uguale "i kernel nuovi tornano predefiniti (UPDATEDEFAULT)" "$(valore_di "$AVVIO/kernel" UPDATEDEFAULT)" "$(valore_di /etc/sysconfig/kernel UPDATEDEFAULT)"
+    uguale "i kernel nuovi tornano predefiniti$(tra_parentesi UPDATEDEFAULT)" "$(valore_di "$AVVIO/kernel" UPDATEDEFAULT)" "$(valore_di /etc/sysconfig/kernel UPDATEDEFAULT)"
     recente=$(find /lib/modules -mindepth 1 -maxdepth 1 -printf '%f\n' | sort -V | tail -1)
     uguale "il predefinito è il kernel più recente installato" "/boot/vmlinuz-$recente" "$(grubby --default-kernel 2>/dev/null)"
 }
@@ -1159,8 +1173,8 @@ p_09_2() {
     vero "c'è un ritocco locale (drop-in)" test -n "$(proprieta "$CROND" DropInPaths)"
     uguale "e nessuno sta in /run, che si svuota al riavvio" "" "$(tr ' ' '\n' <<<"$(proprieta "$CROND" DropInPaths)" | grep '^/run/' | paste -sd' ' -)"
     uguale "systemd ha riletto i file" no "$(proprieta "$CROND" NeedDaemonReload)"
-    uguale "priorità per crond e i suoi lavori (Nice)" 10 "$(proprieta "$CROND" Nice)"
-    uguale "limite di memoria per crond e i suoi lavori (MemoryMax)" 1073741824 "$(proprieta "$CROND" MemoryMax)"
+    uguale "priorità per crond e i suoi lavori$(tra_parentesi Nice)" 10 "$(proprieta "$CROND" Nice)"
+    uguale "limite di memoria per crond e i suoi lavori$(tra_parentesi MemoryMax)" 1073741824 "$(proprieta "$CROND" MemoryMax)"
     uguale "crond è attivo" active "$(systemctl is-active "$CROND")"
     pid=$(proprieta "$CROND" MainPID)
     uguale "il crond che gira adesso ha nice 10 (lo erediteranno i lavori)" 10 "$(ps -o ni= -p "$pid" 2>/dev/null | tr -d ' ')"
@@ -1267,8 +1281,8 @@ p_09_3() {
     uguale "anche fra quattro mesi, con l'ora legale o senza" "$(partenze_attese "$quattro")" "$(partenze_del_timer "$quattro")"
     uguale "e fra otto mesi" "$(partenze_attese "$otto")" "$(partenze_del_timer "$otto")"
     uguale "nessuna partenza legata all'avvio o al tempo trascorso" "" "$(proprieta "$TIMER" TimersMonotonic)"
-    uguale "recupera la partenza persa a macchina spenta (Persistent)" yes "$(proprieta "$TIMER" Persistent)"
-    uguale "parte in un momento a caso entro 15 minuti (RandomizedDelaySec)" 15min "$(proprieta "$TIMER" RandomizedDelayUSec)"
+    uguale "recupera la partenza persa a macchina spenta$(tra_parentesi Persistent)" yes "$(proprieta "$TIMER" Persistent)"
+    uguale "parte in un momento a caso entro 15 minuti$(tra_parentesi RandomizedDelaySec)" 15min "$(proprieta "$TIMER" RandomizedDelayUSec)"
     straordinario
 }
 
@@ -1311,8 +1325,8 @@ p_09_4() {
         # M22: aspettare la rete prima di partire, come fa NetworkManager-wait-online, va bene uguale.
         passa "aspetta la rete configurata prima di partire (ExecStartPre: $(attesa_attiva))"
     else
-        vero "chiede la rete configurata (Wants o Requires network-online.target)" vuole_la_rete
-        vero "e parte dopo che c'è (After)" fra "$(proprieta "$SINCRO" After)" network-online.target
+        vero "chiede la rete configurata$(tra_parentesi Wants o Requires network-online.target)" vuole_la_rete
+        vero "e parte dopo che c'è$(tra_parentesi After)" fra "$(proprieta "$SINCRO" After)" network-online.target
     fi
     uguale "l'attesa della rete di NetworkManager è come prima" "$(atteso ATTESA_RETE)" "$(systemctl is-enabled NetworkManager-wait-online.service 2>/dev/null)"
 }
@@ -1496,7 +1510,7 @@ p_10_2() {
     uguale "file e cartelle del sito hanno un tipo SELinux che Apache può leggere" "" "${tipi[*]}"
     d=/srv/web/sito/nuova/cartella/pagina.html
     vero "la politica lo dà anche ai file che arriveranno ($d: $(tipo_previsto "$d"))" leggibile "$(tipo_previsto "$d")"
-    uguale "le etichette sono quelle della politica: restorecon non cambierebbe niente" "" "$(restorecon -R -n -v /srv/web 2>/dev/null)"
+    uguale "le etichette sono quelle della politica$(tra_parentesi restorecon -n non cambierebbe niente)" "" "$(restorecon -R -n -v /srv/web 2>/dev/null)"
     uguale "niente di scrivibile da tutti" "" "$(find /srv/web/sito -perm -o+w 2>/dev/null | paste -sd' ' -)"
     uguale "niente di proprietà di apache, né scrivibile dal suo gruppo" "" "$(find /srv/web/sito \( -user apache -o -group apache -perm -g+w \) 2>/dev/null | paste -sd' ' -)"
 }
@@ -1519,7 +1533,7 @@ p_10_3() {
     vero "e sulla 8081" in_ascolto 8081
     uguale "il sito sulla 80 risponde" 200 "$(codice_http http://127.0.0.1/)"
     vero "la console sulla 8081 risponde con la sua pagina" pagina_giusta http://127.0.0.1:8081/ "$(awk '{ print $1; exit }' "$STATO/l10/p3.manifest")"
-    vero "per la politica di SELinux la 8081 è una porta da server web (semanage port)" porta_web 8081
+    vero "per la politica di SELinux la 8081 è una porta da server web$(tra_parentesi semanage port)" porta_web 8081
     uguale "firewalld è attivo" active "$(systemctl is-active firewalld)"
     uguale "e parte all'avvio" enabled "$(systemctl is-enabled firewalld 2>/dev/null)"
     vero "configurazione attiva e permanente coincidono" firewall_coerente
@@ -1553,8 +1567,8 @@ p_10_4() {
     apache_confinato
     uguale "il backend è attivo" active "$(systemctl is-active lab-backend.service)"
     vero "/api/listino.json risponde attraverso Apache, con il listino" pagina_giusta http://127.0.0.1/api/listino.json "$(atteso SHA_LISTINO)"
-    uguale "Apache non può collegarsi a porte qualsiasi (httpd_can_network_connect, adesso e permanente)" "off off" "$(booleano httpd_can_network_connect)"
-    uguale "né ai database (httpd_can_network_connect_db)" "off off" "$(booleano httpd_can_network_connect_db)"
+    uguale "Apache non può collegarsi a porte qualsiasi, né adesso né dopo un riavvio$(tra_parentesi httpd_can_network_connect)" "off off" "$(booleano httpd_can_network_connect)"
+    uguale "né ai database$(tra_parentesi httpd_can_network_connect_db)" "off off" "$(booleano httpd_can_network_connect_db)"
     uguale "nessun booleano di Apache cambiato solo fino al riavvio" "" "$(booleani_provvisori)"
 }
 
@@ -1578,7 +1592,7 @@ p_10_pulizia() {
     else
         boccia "la configurazione permanente del firewall è com'era prima della lezione" "$(diff "$STATO/l10/ppulizia.zone" <(zone_firewall --permanent) | grep '^[<>]' | head -8)"
     fi
-    uguale "SELinux: regole delle etichette, porte e altre personalizzazioni come prima (semanage export)" "" \
+    uguale "SELinux: regole delle etichette, porte e altre personalizzazioni come prima$(tra_parentesi semanage export)" "" \
         "$(diff <(grep -v '^boolean ' "$WEB/selinux/export") <(semanage export 2>/dev/null | grep -v '^boolean ') | grep '^[<>]' | paste -sd' ' -)"
     uguale "i booleani di Apache come prima, adesso e in modo permanente" "" "$(booleani_cambiati)"
     # G13: «sempre enforcing» vuol dire anche dopo il riavvio, come nella 10 2-4 e nella 11 1
@@ -1702,7 +1716,7 @@ p_11_1() {
     enforcing
     apache_confinato
     uguale "tutte le pagine rispondono 200, con il loro contenuto" "" "$(pagine_sito)"
-    uguale "le etichette sono quelle della politica: restorecon non cambierebbe niente" "" "$(restorecon -R -n -v /srv/web 2>/dev/null)"
+    uguale "le etichette sono quelle della politica$(tra_parentesi restorecon -n non cambierebbe niente)" "" "$(restorecon -R -n -v /srv/web 2>/dev/null)"
     vero "e la regola di /srv/web è ancora nella politica" leggibile "$(tipo_previsto /srv/web/sito/nuova-pagina.html)"
     uguale "firewalld parte a ogni avvio" enabled "$(systemctl is-enabled firewalld 2>/dev/null)"
     vero "firewall: configurazione attiva e permanente coincidono" firewall_coerente
@@ -1730,7 +1744,7 @@ p_11_pulizia() {
     else
         boccia "la configurazione permanente del firewall è com'era prima del progetto" "$(diff "$STATO/l11/ppulizia.zone" <(zone_firewall --permanent) | grep '^[<>]' | head -8)"
     fi
-    uguale "SELinux: regole delle etichette, porte e altre personalizzazioni come prima (semanage export)" "" \
+    uguale "SELinux: regole delle etichette, porte e altre personalizzazioni come prima$(tra_parentesi semanage export)" "" \
         "$(diff <(grep -v '^boolean ' "$WEB/selinux/export") <(semanage export 2>/dev/null | grep -v '^boolean ') | grep '^[<>]' | paste -sd' ' -)"
     # G13: «sempre enforcing» vuol dire anche dopo il riavvio, come nella 10 2-4 e nella 11 1
     enforcing
@@ -1833,8 +1847,11 @@ serve_comandi lsblk findmnt blkid sfdisk losetup jq e2fsck debugfs tune2fs dumpe
 [[ -s $BERSAGLI ]] || { echo "Manca l'inventario: lancia prima sudo ./prepara.sh dischi" >&2; exit 2; }
 
 if [[ ${1:-} == stato ]]; then stato; exit 0; fi
+argomenti=()
+for a; do if [[ $a == --dettagli ]]; then DETTAGLI=1; else argomenti+=("$a"); fi; done
+set -- "${argomenti[@]}"
 n=${1:-}
-[[ -n $n ]] || { echo "Uso: sudo $0 NN [P] | NN pulizia | stato" >&2; exit 2; }
+[[ -n $n ]] || { echo "Uso: sudo $0 NN [P] [--dettagli] | NN pulizia | stato" >&2; exit 2; }
 
 ricollega_loop
 for b in $(bersagli_registrati); do
@@ -1857,4 +1874,5 @@ fi
 printf '\n== Lezione %s, problema %s ==\n' "$n" "$pr"
 "p_${n}_$pr"
 printf '\nPassate: %d   Non passate: %d\n' "$PASSATE" "$FALLITE"
+if ((NASCOSTI)); then echo "I valori attesi non li ho stampati. Se li hai già cercati da te: sudo $0 $n $pr --dettagli"; fi
 if ((FALLITE == 0)); then registra "$n" "$pr" passa; exit 0; else registra "$n" "$pr" boccia; exit 1; fi
