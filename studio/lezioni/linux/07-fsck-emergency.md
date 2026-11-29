@@ -130,10 +130,10 @@ Criteri di accettazione: `sudo ./verifica.sh 07 3` esce con 0.
 **Verifica.** `sudo ./verifica.sh 07 3`
 
 > [!question]- Indizio 1
-> Lancia lo stesso controllo del collega e leggi il messaggio fino all'ultima riga. Cosa ti chiede di fare, prima di forzare?
+> Rileggi le fasi in [[journaling|Journaling]]: dove stanno le ultime modifiche se il checkpoint non è arrivato? E cosa succede loro se il log si cancella?
 
 > [!question]- Indizio 2
-> Rileggi le fasi in [[journaling|Journaling]]: dove stanno le ultime modifiche se il checkpoint non è arrivato? E cosa succede loro se il log si cancella?
+> Lancia lo stesso controllo del collega e leggi il messaggio fino all'ultima riga. Cosa ti chiede di fare, prima di forzare?
 
 > [!question]- Indizio 3
 > Dopo aver fatto ciò che il messaggio chiede, il controllo si può ripetere senza toccare niente: cerca in `man xfs_repair` l'opzione che si limita a guardare.

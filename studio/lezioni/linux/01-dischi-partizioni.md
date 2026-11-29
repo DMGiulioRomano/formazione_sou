@@ -109,7 +109,7 @@ Criteri di accettazione: `sudo ./verifica.sh 01 1` esce con 0. Il correttore gua
 > **Lo scenario.** Nell'industria, nei laboratori e negli ospedali girano macchine di vent'anni fa che nessuno può aggiornare. Il disco che gli consegni deve parlare la loro lingua.
 > - **MBR** (*Master Boot Record*, registro principale di avvio): il primo settore del disco nei PC IBM dal 1983 (PC DOS 2.0). Contiene il codice di avvio e una tabella con quattro posti.
 > - **Primaria, estesa, logica**: per superare i quattro posti, una primaria diventa **estesa**, un contenitore in cui si mettono partizioni **logiche** a catena.
-> - **Tipo** MBR: un solo byte esadecimale, per esempio `83` (Linux), `82` (Linux swap), `8e` (Linux LVM).
+> - **Tipo** MBR: un solo byte esadecimale che dice al sistema che cosa c'è nella partizione. Gli strumenti di partizionamento ne conoscono l'elenco e lo sanno stampare.
 > - **Flag di avvio** (partizione **attiva**): il segno che dice al vecchio codice di avvio da quale partizione partire.
 >
 > **Perché conta.** Un apparato che non trova ciò che si aspetta non dà errori chiari: semplicemente non parte, magari in un reparto dove serve.

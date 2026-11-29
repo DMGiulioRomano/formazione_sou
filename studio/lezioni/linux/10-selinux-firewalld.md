@@ -85,10 +85,10 @@ Criteri di accettazione:
 > La 3306: dove sta, nella configurazione attiva o in quella permanente? Cosa le succederebbe se firewalld ripartisse?
 
 > [!question]- Indizio 3
-> In `man firewall-cmd` cerca *permanent* e *reload*: cosa fa ciascuno alla configurazione attiva?
+> In `man firewall-cmd` cerca *runtime-to-permanent*: cosa salverebbe, se lo lanciassi adesso?
 
 > [!question]- Indizio 4
-> Nella stessa pagina cerca *runtime-to-permanent*: cosa salverebbe, se lo lanciassi adesso?
+> Quale delle due configurazioni rilegge firewalld quando riparte? Nella stessa pagina, quali opzioni scrivono in quella, e quali la fanno rileggere senza fermare il servizio?
 
 **Dopo.** Dove scrive firewalld la configurazione permanente (`/etc/firewalld/zones/`)? Perché si preferisce `--add-service=http` a `--add-port=80/tcp`? Cosa c'è sotto, nel kernel (`nft list ruleset`)? Che differenza c'è fra rifiutare (*reject*) e scartare (*drop*) un pacchetto, e cosa vede chi prova a collegarsi?
 
@@ -135,7 +135,7 @@ Criteri di accettazione:
 > In `man semanage-fcontext`, gli esempi in fondo: come si scrive una regola che vale per una cartella e per tutto ciò che contiene? La regola cambia i file che ci sono già, o serve qualcuno che la applichi?
 
 > [!question]- Indizio 5
-> Le modalità: `man setenforce` per adesso, `/etc/selinux/config` per i prossimi avvii.
+> La modalità ha due lati, come il firewall della 10 1: adesso e ai prossimi avvii. `sestatus` li mostra tutti e due: da dove legge il secondo?
 
 **Dopo.** Perché un sito in `/srv/www` non avrebbe avuto bisogno di nessuna regola? Cerca `srv` in `semanage fcontext -l`. Che differenza c'è fra `chcon` e una regola con `restorecon`? Cosa fa `touch /.autorelabel`? Perché passare da *disabled* a enforcing è più delicato che da permissive? Cosa dicono `sealert -a /var/log/audit/audit.log` e `audit2why` sui divieti di prima? Cosa vuol dire `s0` alla fine dell'etichetta?
 
@@ -149,7 +149,7 @@ Criteri di accettazione:
 > **Lo scenario.** Spostare un servizio standard su una porta non standard è un classico: SELinux sa su quali porte può ascoltare ogni servizio, e se la porta nuova non è fra quelle il servizio non parte.
 > - **Dominio** (*domain*): il tipo di un processo. Apache gira nel dominio `httpd_t`.
 > - **Tipo di porta** (*port type*): anche le porte hanno un tipo, e la politica dice in quali tipi di porta può ascoltare ogni dominio.
-> - **Rete di provenienza** (*source*): firewalld può decidere non solo in base alla porta, ma anche in base a chi si collega.
+> - **Rete di gestione** (*management network*): la rete da cui lavorano i sistemisti e il monitoraggio, separata da quella degli utenti. Ciò che serve solo a lei non va aperto a tutti.
 >
 > **Perché conta.** Un errore nella configurazione di una console secondaria ha spento anche il sito principale: Apache o parte con tutte le sue porte, o non parte.
 

@@ -99,7 +99,7 @@ Criteri di accettazione: `sudo ./verifica.sh 05 1` esce con 0, `sudo vgs vgdati`
 
 > [!info] Il contesto
 > **Lo scenario.** Lo spazio finisce sempre prima del previsto. Con LVM si aggiunge a caldo, senza fermare chi lo usa.
-> - **Estendere** (*extend*): dare a un LV extent liberi del suo VG, o dare a un VG un PV nuovo.
+> - **Extent** (*estensione*): l'unità in cui LVM conta lo spazio. Un VG è una riserva di extent, presi dai suoi PV; un LV ne usa quanti gliene servono, ovunque stiano.
 >
 > **Perché conta.** Se il volume cresce e il filesystem no, `df` non cambia e il ticket si riapre domani. È lo stesso errore della lezione 02, con un livello in più.
 
@@ -113,10 +113,10 @@ Criteri di accettazione: `sudo ./verifica.sh 05 2` esce con 0, `df -h /srv/db` m
 > Quanto spazio libero ha `vgdati`? Quanto te ne serve?
 
 > [!question]- Indizio 2
-> Come entra un disco nuovo in un VG che esiste già? Il comando ha il prefisso del VG.
+> Come entra un disco nuovo in un VG che esiste già? `man lvm` elenca i comandi di ogni livello: quale livello cambia?
 
 > [!question]- Indizio 3
-> Dopo aver allargato il LV, cosa dice `df -h /srv/db`? LVM sa fare anche il secondo passo: cerca *resizefs* in `man lvextend`.
+> Dopo aver allargato il LV, cosa dice `df -h /srv/db`? Quale livello non sa ancora di essere cresciuto, e chi lo avvisava nella lezione 02? Poi rileggi il `man` del comando con cui hai allargato il LV: può pensarci lui?
 
 **Dopo.** Prova a ridurre `lvdb` di 100 MiB: cosa dice LVM, e perché? Cosa avrebbe detto con un ext4? Cos'è il *thin provisioning*, e perché è comodo e pericoloso insieme?
 

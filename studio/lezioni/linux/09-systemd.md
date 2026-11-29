@@ -91,7 +91,7 @@ Criteri di accettazione:
 
 > [!info] Il contesto
 > **Lo scenario.** Un servizio del sistema va adattato alla macchina: più memoria, meno priorità, un'attesa in più. Il file del pacchetto lo riscrive il prossimo aggiornamento.
-> - **Drop-in** (inglese, «che si lascia cadere dentro»): un frammento in una cartella `NOME.service.d/` che aggiunge o cambia impostazioni di un'unità senza toccarne il file.
+> - **Drop-in** (inglese, «che si lascia cadere dentro»): un frammento che aggiunge o cambia impostazioni di un'unità senza toccarne il file.
 > - **nice** (inglese, «gentile»): la priorità di CPU di un processo, da -20 a 19. Più è alto, più il processo cede il posto agli altri ([[nice-renice|nice e renice]]).
 > - **cgroup** (*control group*, «gruppo di controllo»): il gruppo di processi con cui il kernel conta e limita le risorse ([[namespaces-cgroups|Namespaces e cgroups]]). Ogni servizio ha il suo, e i processi figli ci restano dentro.
 > - **`rpm -V`** (*verify*, «verifica»): confronta i file installati con quelli del pacchetto e segnala quelli cambiati.
@@ -118,10 +118,10 @@ Criteri di accettazione:
 > In `man systemd.unit` cerca *drop-in*: dove vanno quei file? Se due impostano la stessa cosa, chi vince?
 
 > [!question]- Indizio 3
-> La priorità sta in `man systemd.exec`, la memoria in `man systemd.resource-control`. `systemctl show crond -p Nice,MemoryMax` dice cosa ha capito systemd.
+> La priorità sta in `man systemd.exec`, la memoria in `man systemd.resource-control`. Poi chiedi a `systemctl show crond` che cosa ha capito systemd: con `-p` scegli le proprietà che hai trovato.
 
 > [!question]- Indizio 4
-> `systemctl show crond -p Nice` dice una cosa, `ps -o ni= -p` sul PID di crond un'altra? Quale delle due vale per i lavori che partono adesso, e perché?
+> La priorità che `systemctl show` attribuisce a crond e quella che `ps -o ni= -p` mostra sul suo PID coincidono? Se no, quale delle due vale per i lavori che partono adesso, e perché?
 
 **Dopo.** Cosa fa `systemctl edit crond`, e dove scrive? E `systemctl set-property crond MemoryMax=1G`? Riavviando crond, che fine fanno i lavori in corso? Guarda `KillMode` in `systemctl cat crond`. Cosa succede a un lavoro che supera il limite di memoria, e dove lo vedi (`memory.events` nel cgroup di crond, `journalctl -k`)? Che differenza c'è fra `MemoryMax` e `MemoryHigh`?
 
@@ -207,7 +207,7 @@ Criteri di accettazione:
 > In `man systemd.unit`: cosa fa `Wants=` da solo, e cosa fa `After=` da solo?
 
 > [!question]- Indizio 4
-> Hai scritto il drop-in, ma `systemctl show lab-sincro -p ExecStartPre` mostra ancora l'attesa? In `man systemd.service` cerca cosa succede quando si assegna una stringa vuota a un'impostazione che è una lista.
+> Hai scritto il drop-in, ma `systemctl cat lab-sincro` e `systemctl show lab-sincro` mostrano ancora l'attesa? Un drop-in sostituisce un'impostazione o le si aggiunge? In `man systemd.unit` e `man systemd.service` leggi cosa succede alle impostazioni che si possono ripetere.
 
 **Dopo.** Correggi nell'appunto [[systemd|systemd]] la frase su `network.target`, con le tue parole. Perché `multi-user.target` aspettava lab-sincro, se nessuno gli aveva scritto `After=`? Cerca *Default Dependencies* in `man systemd.target`. Cosa risponde `systemctl is-system-running` durante l'avvio? Chi fa sì che `network-online.target` voglia dire qualcosa (`systemctl cat NetworkManager-wait-online`)? Quando un servizio *non* dovrebbe aspettare la rete configurata?
 

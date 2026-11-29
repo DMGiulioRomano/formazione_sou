@@ -66,7 +66,7 @@ Criteri di accettazione: `sudo ./verifica.sh 06 1` esce con 0, `sudo lvs vgapp` 
 
 > [!info] Il contesto
 > **Lo scenario.** Tornare indietro con uno snapshot richiede minuti; ripristinare un backup può richiedere ore. È il motivo per cui lo snapshot si fa.
-> - **Merge** (inglese, «fondere»): riversare lo snapshot nella sua origine, che torna com'era. Lo snapshot poi sparisce.
+> - **Ritorno indietro** (*rollback*): rimettere un volume com'era in un momento salvato. Fatto il ritorno, lo snapshot non serve più.
 > - **Aperto** (*open*): un dispositivo che qualcuno sta usando, per esempio perché è montato.
 >
 > **Perché conta.** Un ritorno indietro che resta in sospeso è peggio di nessuno: tutti credono di essere tornati alla versione buona e ci lavorano sopra.
@@ -117,7 +117,7 @@ Non riavviare finché `vgdati` non è intero: `/srv/db` è fra i montaggi dell'a
 > Dove tiene LVM le copie dei metadati? Guarda in `/etc/lvm/` il file di `vgdati`: cosa c'è scritto del PV che manca?
 
 > [!question]- Indizio 3
-> Un PV si può ricreare con un UUID scelto da te: cerca *uuid* e *restorefile* in `man pvcreate`. Poi i metadati del VG si rimettono a posto con un comando che inizia con `vgcfg`.
+> Il PV va rifatto com'era, non nuovo: cosa lo identificava, nel file che hai letto? Cerca in `man pvcreate` come dargli di nuovo quell'identità. Per i metadati del VG, `man lvm` elenca anche i comandi che lavorano sulle copie salvate.
 
 **Dopo.** Cosa avrebbe fatto l'opzione che toglie i PV mancanti? Che differenza c'è fra `backup` e `archive`? Perché il comando del collega ha cancellato solo 8 byte, e cosa sarebbe successo se avesse azzerato tutto il primo MiB?
 

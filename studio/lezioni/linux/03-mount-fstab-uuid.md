@@ -127,13 +127,13 @@ Criteri di accettazione: `sudo ./verifica.sh 03 3` esce con 0, `findmnt --verify
 **Verifica.** `sudo ./verifica.sh 03 3`
 
 > [!question]- Indizio 1
-> Fra le opzioni in `man fstab`, quale dice di non considerare un errore la mancanza del dispositivo?
+> Cosa ha capito systemd di `/etc/fstab`? Guarda `systemctl show local-fs.target -p Wants -p Requires`: il disco di backup è fra ciò che l'avvio richiede o fra ciò che vuole soltanto? Riguardalo dopo ogni modifica, quando systemd ha riletto la configurazione.
 
 > [!question]- Indizio 2
 > Le opzioni che riguardano solo systemd hanno un prefisso comune: lo trovi in `man systemd.mount`, sezione FSTAB. Quale parla dell'attesa per il dispositivo?
 
 > [!question]- Indizio 3
-> Cosa ne ha capito systemd? Dopo avergli fatto rileggere la configurazione, guarda `systemctl show local-fs.target -p Wants -p Requires`.
+> Fra le opzioni in `man fstab`, quale riguarda proprio un dispositivo che può mancare?
 
 **Dopo.** A VM spenta stacca il disco di backup, poi riavvia. Trova la sua porta SATA con `VBoxManage showvminfo lab-rocky | grep SATA` e il seriale del ticket, poi staccalo con `VBoxManage storageattach lab-rocky --storagectl SATA --port N --medium none`. Quanto ci mette, e cosa dice `systemctl --failed`? Poi rimettilo. Cosa farebbe `x-systemd.automount`? Perché per i filesystem di rete si usa `_netdev`?
 
@@ -146,7 +146,7 @@ Criteri di accettazione: `sudo ./verifica.sh 03 3` esce con 0, `findmnt --verify
 > [!info] Il contesto
 > **Lo scenario.** Un gruppo di lavoro condivide una cartella. Con i permessi di base ognuno crea file con il proprio gruppo, e chi può scrivere nella cartella può anche cancellare il lavoro degli altri.
 > - **Proprietario, gruppo, altri** (*user*, *group*, *others*): le tre classi dei permessi Unix, ognuna con lettura, scrittura ed esecuzione (*rwx*).
-> - **setgid** (*set group ID*, imposta l'identificativo di gruppo): su una cartella, fa sì che i file nuovi prendano il gruppo della cartella invece di quello di chi li crea.
+> - **Gruppo proprietario** di un file: quello che il file riceve quando nasce. Di base è il gruppo principale di chi lo crea, non quello della cartella in cui nasce.
 > - **File di dispositivo** e **setuid** (*set user ID*): un file che dà accesso diretto a un disco, e un programma che gira con i poteri del suo proprietario. Su un volume di dati non servono e sono un rischio.
 >
 > **Perché conta.** Con permessi sbagliati sulla cartella condivisa succede una di due cose: nessuno riesce a lavorare, oppure un errore di uno cancella il lavoro di tutti. E il lavoro di un collega va controllato sulla cartella che si usa davvero.
