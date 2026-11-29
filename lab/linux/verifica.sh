@@ -29,13 +29,25 @@ FALLITE=0
 # il nome dell'impostazione li mostra solo --dettagli, per chi li ha già cercati da sé.
 DETTAGLI=0
 NASCOSTI=0
+# M17: nell'11 1 i controlli, uno per uno, sarebbero l'elenco dei guasti. Senza --dettagli
+# si riassumono per area, con il punto da cui partire.
+RIASSUNTO=0
+SEZ_NOME=
+SEZ_DOVE=
+SEZ_NO=0
+SEZ_TOT=0
 export LC_ALL=C
 
 # ---- Strumenti di prova ----------------------------------------------------------
 
-passa() { PASSATE=$((PASSATE + 1)); printf '  ok    %s\n' "$1"; }
+passa() {
+    PASSATE=$((PASSATE + 1))
+    if ((RIASSUNTO)); then SEZ_TOT=$((SEZ_TOT + 1)); return 0; fi
+    printf '  ok    %s\n' "$1"
+}
 boccia() {
     FALLITE=$((FALLITE + 1))
+    if ((RIASSUNTO)); then SEZ_TOT=$((SEZ_TOT + 1)) SEZ_NO=$((SEZ_NO + 1)) NASCOSTI=1; return 0; fi
     printf '  NO    %s\n' "$1"
     shift
     local r
@@ -1610,7 +1622,26 @@ cambiati_dopo_avvio() {
     find /etc/fstab /etc/default/grub /boot/loader/entries /etc/systemd/system /etc/firewalld/zones /etc/selinux/config \
         -newermt "@$btime" -print 2>/dev/null | paste -sd' ' -
 }
-sezione() { printf '\n  — %s\n' "$1"; }
+# sezione NOME [DA DOVE PARTIRE]: apre un'area di controlli; nel riassunto chiude la precedente.
+sezione() {
+    chiudi_sezione
+    SEZ_NOME=$1 SEZ_DOVE=${2:-} SEZ_NO=0 SEZ_TOT=0
+    if ((!RIASSUNTO)); then printf '\n  — %s\n' "$1"; fi
+}
+chiudi_sezione() {
+    if ((!RIASSUNTO)) || [[ -z $SEZ_NOME ]]; then return 0; fi
+    if ((SEZ_NO)); then
+        if ((SEZ_NO == 1)); then
+            printf '  NO    %s: 1 controllo su %d non passa\n' "$SEZ_NOME" "$SEZ_TOT"
+        else
+            printf '  NO    %s: %d controlli su %d non passano\n' "$SEZ_NOME" "$SEZ_NO" "$SEZ_TOT"
+        fi
+        if [[ -n $SEZ_DOVE ]]; then printf '        parti da: %s\n' "$SEZ_DOVE"; fi
+    else
+        printf '  ok    %s (%d controlli)\n' "$SEZ_NOME" "$SEZ_TOT"
+    fi
+    SEZ_NOME=
+}
 falliti() { systemctl list-units --failed --plain --no-legend 2>/dev/null | awk '{ print $1 }' | paste -sd' ' -; }
 # Le righe di /etc/fstab che non trovano il loro dispositivo.
 righe_orfane() {
@@ -1676,20 +1707,24 @@ p_11_1() {
     finto=$(atteso KERNEL_FINTO)
     z=$(atteso ZONA)
     d2=$(parte "$(disco D2)" 1)
+    if ((!DETTAGLI)); then RIASSUNTO=1; fi
 
-    sezione "L'avvio"
+    sezione "Il riavvio finale" "sudo systemctl reboot, poi rilancia il correttore senza toccare niente"
     vero "la macchina è stata riavviata dopo la preparazione" riavviato
     uguale "e dopo l'ultimo avvio non è cambiata la configurazione (se sì, riavvia e rilancia)" "" "$(cambiati_dopo_avvio)"
+
+    sezione "L'avvio" "il verbale del ticket, il menu di GRUB e journalctl --list-boots"
     uguale "gira con il kernel di prima" "$buono" "$(uname -r)"
     uguale "che è il predefinito per GRUB" "$(atteso VOCE_BUONA)" "$(voce_predefinita)"
     uguale "e per grubby" "/boot/vmlinuz-$buono" "$(grubby --default-kernel 2>/dev/null)"
     vero "i file del kernel rotto non ci sono più" test ! -e "/boot/vmlinuz-$finto" -a ! -e "/boot/initramfs-$finto.img"
     vero "e nemmeno la sua voce nel menu" test ! -e "$VOCI/$(atteso VOCE_FINTA).conf"
     vero "questo avvio non è passato né da emergency né da rescue" avvio_senza_soccorso
-    uguale "l'avvio è arrivato in fondo (systemctl is-system-running)" running "$(systemctl is-system-running 2>/dev/null)"
+    # Su una macchina lenta l'avvio può non essere finito quando SSH risponde: si aspetta.
+    uguale "l'avvio è arrivato in fondo (systemctl is-system-running)" running "$(timeout 300 systemctl is-system-running --wait 2>/dev/null)"
     uguale "nessuna unità fallita" "" "$(falliti)"
 
-    sezione "I dischi"
+    sezione "I dischi" "lsblk -f, findmnt --verify e /etc/fstab"
     montato_da_fstab /srv/dati vgdati dati
     montato_da_fstab /srv/web vgdati web
     montato_da_fstab_part /srv/log "$d2"
@@ -1699,12 +1734,12 @@ p_11_1() {
     vero "il volume dei dati è ancora ingrandito" test "$(lv_campo vgdati/dati lv_size)" -ge "$(atteso LV_DATI)"
     vero "e /srv/dati ne usa tutto lo spazio ($(($(dim_fs /srv/dati) / MIB)) MiB su $(($(lv_campo vgdati/dati lv_size) / MIB)))" fs_riempie_lv
 
-    sezione "La swap"
+    sezione "La swap" "swapon --show e /etc/fstab"
     mib=$(swap_sui_bersagli)
     vero "almeno 512 MiB di swap attiva da un disco dedicato (adesso: $mib MiB)" test "$mib" -ge 512
     vero "e ognuna è scritta in /etc/fstab, quindi torna a ogni avvio" swap_da_fstab
 
-    sezione "I servizi"
+    sezione "I servizi" "systemctl --failed, systemctl status dei servizi del ticket, journalctl --list-boots"
     uguale "lab-app non è più mascherata" loaded "$(proprieta "$APP" LoadState)"
     uguale "parte a ogni avvio" enabled "$(systemctl is-enabled "$APP" 2>/dev/null)"
     uguale "è attiva" active "$(systemctl is-active "$APP")"
@@ -1712,7 +1747,7 @@ p_11_1() {
     vero "il journal si salva su disco" journal_su_disco
     vero "e conserva l'avvio prima di questo" avvio_precedente_salvato
 
-    sezione "Il sito"
+    sezione "Il sito" "curl da questa macchina, getenforce, ausearch -m avc, firewall-cmd --list-all"
     enforcing
     apache_confinato
     uguale "tutte le pagine rispondono 200, con il loro contenuto" "" "$(pagine_sito)"
@@ -1728,6 +1763,8 @@ p_11_1() {
         sonda_non_parte
     fi
     sonda_chiudi
+    chiudi_sezione
+    RIASSUNTO=0
 }
 
 p_11_pulizia() {
@@ -1874,5 +1911,5 @@ fi
 printf '\n== Lezione %s, problema %s ==\n' "$n" "$pr"
 "p_${n}_$pr"
 printf '\nPassate: %d   Non passate: %d\n' "$PASSATE" "$FALLITE"
-if ((NASCOSTI)); then echo "I valori attesi non li ho stampati. Se li hai già cercati da te: sudo $0 $n $pr --dettagli"; fi
+if ((NASCOSTI)); then echo "Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo $0 $n $pr --dettagli"; fi
 if ((FALLITE == 0)); then registra "$n" "$pr" passa; exit 0; else registra "$n" "$pr" boccia; exit 1; fi
