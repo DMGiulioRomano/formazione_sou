@@ -19,7 +19,7 @@ File di lavoro, da togliere nel lotto 9. Tiene il conto dei findings della revie
 - [x] db8e600 ba210ae G1 — 01 4: il correttore faceva scrivere lo script dello studente su `/etc/hostname`, da root. Collaudato
 - [x] 598d9b0 M23 — `pulisci_fstab` toglieva righe dell'utente su un punto del kit. Fatta la proposta: rifiuto con 3 se una riga altrui monta su un punto del kit; via le righe orfane. Collaudato
 - [x] 598d9b0 M9 — `pulisci_fstab` toglieva righe `LABEL=` dell'utente uguali a meno delle maiuscole. Collaudato
-- [?] G9, punto 2 — SELinux: togliere solo le differenze nei nomi che le lezioni usano, invece di `semanage import` di tutta la fotografia. Con i punti 1 e 3 il danno resta solo dentro le lezioni 10-11, e con una copia. Da decidere se farlo
+- [-] G9, punto 2 — SELinux: togliere solo le differenze nei nomi che le lezioni usano, invece di `semanage import` di tutta la fotografia. Non si fa: le regole, le porte e i moduli che una soluzione aggiunge li sceglie lo studente (un'espressione delle etichette diversa, un'altra porta), e un ripristino per nomi li lascerebbe lì a falsare i problemi dopo, che è ciò che `azzera` deve evitare. Con i punti 1 e 3 l'import tocca solo le lezioni 10-11 e lascia una copia di ciò che toglie
 - [x] 8372bdf b27e9ca M10 — `azzera` si fidava dei suoi file di stato. `kernel-finto` dal diff; `utenti-kit`, `file-kit`, `fstab-kit`, loop e `sysctl.d` dalla proposta. Collaudato
 
 ## Lotto 2: falsi positivi delle lezioni 01-04
@@ -246,7 +246,7 @@ Stesso banco del lotto 1. Dopo il riavvio i dischi hanno cambiato nome: il siste
 | — | `prepara 11 pulizia` con `ricorda_per_la_pulizia` | — | rc=0; `SWAP_SISTEMA=/dev/dm-1`, la swap di D3 esclusa |
 
 **Osservazioni.**
-- Nella 11 P la variante «solo dischi» toglie il VG e le etichette dei PV prima di cancellare i dischi. All'inizio della partizione di D1 non resta nessuna firma, ma gli XFS dei volumi `vgdati-dati` e `vgdati-web` restano più avanti, dentro la vecchia area del PV, e il correttore non li guarda. È un caso vicino a G6, ma non quello della review: per ora non lo correggo.
+- Nella 11 P la variante «solo dischi» toglie il VG e le etichette dei PV prima di cancellare i dischi. All'inizio della partizione di D1 non resta nessuna firma, ma gli XFS dei volumi `vgdati-dati` e `vgdati-web` restano più avanti, dentro la vecchia area del PV, e il correttore non li guarda. È un caso vicino a G6, ma non quello della review: Deciso dopo il lotto 5: non si corregge. Rifatto lo stesso VG, `lvcreate` cancella la firma rimasta («Wiping xfs signature», provato sul banco), quindi il filesystem non ricompare come nel caso delle partizioni. E chiederlo boccerebbe la procedura standard (`lvremove`, `vgremove`, `pvremove`) con una firma che `wipefs` e `blkid` senza `-O` non mostrano: sarebbe un requisito nascosto, come quello di G8.
 - Le prove nuove della 01 4 sulla swap attiva e sul disco montato senza tabella non distinguono da sole una soluzione che controlla le firme: lo dice la riga di G3.
 
 ### Collaudo lotto 3 — fatto sul banco, 26/11
