@@ -64,7 +64,7 @@ File di lavoro, da togliere nel lotto 9. Tiene il conto dei findings della revie
 - [x] 5ad3ae2 M13 — un `groupdel` che falliva lasciava `azzera` a metà con il codice 8. Ora `azzera` dice di chi è gruppo principale, va fino in fondo, lascia il gruppo segnato del kit ed esce con 1. Collaudato
 - [x] 271e955 M14 — `ticket` scriveva da root seguendo un link simbolico della palestra. Il file si toglie e si ricrea con `noclobber` (`in_palestra`, anche per l'elenco delle pagine). `prepara` rifiuta una cartella di lezione che è un link. Collaudato
 - [x] e4304ea M15 — 05 2 e 02 2: il ticket diceva 92% e «pieno per metà», il banco misura 6% e 8%. Prima proposta della review: titoli che dicono ciò che si vede («/srv/db non basterà», «quasi vuoto»). Misurato sul banco
-- [~] ef07242 M17 — 11 1: fatte due parti su tre. Il correttore rifiuta, con «riavvia e rilancia», fstab, GRUB, le voci di avvio, le unità, le zone di firewalld e `/etc/selinux/config` più recenti dell'avvio di adesso, e vuole `firewalld` abilitato. I messaggi per area vanno nel lotto 6 con M16, che tocca gli stessi messaggi. Collaudate le due funzioni, non l'11 1 intera
+- [x] ef07242, 729d2c3 M17 — 11 1: i messaggi erano l'elenco degli otto guasti, e il riavvio finale non era verificato. Il correttore rifiuta, con «riavvia e rilancia», fstab, GRUB, le voci di avvio, le unità, le zone di firewalld e `/etc/selinux/config` più recenti dell'avvio di adesso, e vuole `firewalld` abilitato (ef07242). Senza `--dettagli` riassume i controlli per area, ognuna con il punto da cui partire, e aspetta la fine dell'avvio prima di guardarlo (729d2c3, lotto 6). Collaudato sull'11 1 intera nel lotto 6
 - [x] 1c9bf30 M18 — 10 4: il backend non ripartiva dopo il riavvio che il ticket chiede. Proposta della review: `[Install]` e `enable --now`; `azzera` toglie già il link. Collaudato con un riavvio
 - [x] 682edd1 M20 — `azzera` non riportava `/etc/sysctl.conf`. La fotografia ne prende una copia, anche dopo; `azzera` toglie le righe di `vm.swappiness` nate dopo. Collaudato
 - [x] a8b68b9 M25 — `azzera` non riportava `use_devicesfile = 0`. `riporta_lvm` rimette il commento e il file dei dispositivi, da `system.devices-unused.*` o dalla fotografia; la 05 4 dice la causa vera. Collaudato
@@ -73,9 +73,13 @@ File di lavoro, da togliere nel lotto 9. Tiene il conto dei findings della revie
 
 ## Lotto 6: riquadri, indizi e messaggi che danno la soluzione
 
-- [ ] M24 — riquadri «Il contesto» e indizi che danno la soluzione (Appendice B5)
-- [ ] M16 — i messaggi del correttore danno la soluzione (T8)
-- [ ] M17, terza parte — 11 1: messaggi per area («l'avvio», «i montaggi», «il sito»), con il comando da cui partire; poi collaudo dell'11 1 intera
+- [x] a36e42a M24 — riquadri «Il contesto» e indizi che davano la soluzione. L'Appendice B5 non è pubblicata (supera il limite di GitHub): ho riscritto i punti che il finding elenca uno per uno.
+  - Riquadri: 01 2 (i codici dei tipi), 03 4 (setgid diventa «gruppo proprietario», cioè il problema), 05 2 (*extend* diventa *extent*), 06 2 (*merge* diventa «ritorno indietro», come propone la review), 09 2 (la cartella del drop-in), 10 3 (*source* diventa «rete di gestione»).
+  - Indizi: 05 2 n. 2 e 3, 06 3 n. 3, 09 2 n. 3 e 4, 09 4 n. 4, 10 1 n. 3 e 4, 10 2 n. 5. Dicono dove guardare, non l'opzione.
+  - Ordine: 03 3 (l'indizio su `nofail` passa per ultimo), 07 3 (il journaling prima del messaggio), 10 1 (l'avvertenza su *runtime-to-permanent* prima delle opzioni).
+  - Non fatti: i «7 dubbi» di B5, che il finding non elenca
+- [x] b422599 M16 — i messaggi del correttore davano la soluzione. Un controllo fallito mostra ciò che c'è adesso, non il valore atteso; i nomi delle impostazioni nelle descrizioni (`nodev`, `Storage=`, `UPDATEDEFAULT`, `Persistent`, `Nice`, `semanage port`, i booleani della 10 4…) e il nome del disco nella 01 1 escono solo con `--dettagli`. Alla fine il correttore dice che c'è `--dettagli`; il percorso (L00:69) lo spiega. Collaudato
+- [x] 729d2c3 M17, terza parte — vedi M17 nel lotto 5. Collaudato
 
 ## Lotto 7: affermazioni false e dubbie delle lezioni
 
@@ -350,3 +354,22 @@ Stesso banco. Le soluzioni giuste e ingenue stanno in `/root/banco/soluzioni` o 
 - M7 cambia solo il testo, M15 il testo e i titoli: non c'è niente da collaudare nel correttore.
 - M17 non l'ho collaudato sull'11 1 intera: servirebbe una soluzione completa dalla console di emergenza. Lo rifaccio nel lotto 6, quando cambiano anche i messaggi.
 - Il correttore di prima (b9d4b57) non l'ho rilanciato: queste prove toccano `prepara`, e la review riporta già i suoi esiti.
+
+### Collaudo lotto 6 — fatto sul banco, 29/11
+
+Stesso banco. La soluzione dell'11 1 (`sol111.sh`, applicata prima del riavvio finale) sta in `/root/banco/soluzioni`, fuori dal repo.
+
+| ID | Prova | Kit del ramo |
+|---|---|---|
+| M16 | `prepara 03 4`, correttore senza `--dettagli` | rc=1, nessun «atteso:», nessun `nodev`/`nosuid`; in fondo il rimando a `--dettagli` |
+| M16 | lo stesso con `--dettagli`, anche come primo argomento | rc=1, i due «atteso:» e «(nodev, nosuid)» |
+| M16 | regressione: 07 1 (`200M`), 10 1 (servizio), 09 3, 02 3 (`growpart`), giuste | 4/4, 17/17, 20/20, 10/10, rc=0 |
+| M16 | 07 1 con `200MiB` | rc=1, «in una forma che journald capisce», senza `SystemMaxUse=` |
+| M17 | `prepara 11 1`, correttore subito | rc=1, sei righe per area, «Il riavvio finale: 2 controlli su 2 non passano» |
+| M17 | 11 1 giusta, riavvio | 58/58, **rc=0**, sei righe «ok» |
+| M17 | 11 1 giusta ma firewalld disabilitato e acceso a mano dopo il riavvio | 57/58, **rc=1**, «Il sito: 1 controllo su 14 non passa»; con `--dettagli` «firewalld parte a ogni avvio» |
+| M17 | poi firewalld riabilitato e `touch /etc/fstab` | **rc=1**, «Il riavvio finale: 1 controllo su 2 non passa» |
+
+**Osservazioni.**
+- Al primo giro la giusta ha preso 57/58: SSH risponde prima che l'avvio finisca, e `is-system-running` diceva `starting` (finito dopo 115 s, sul banco emulato). Il controllo ora usa `is-system-running --wait`, con 5 minuti al massimo, e la prova dopo è passata.
+- M24 cambia solo il testo delle lezioni: non c'è niente da collaudare.
