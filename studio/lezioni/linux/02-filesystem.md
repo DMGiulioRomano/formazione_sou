@@ -140,7 +140,7 @@ Criteri di accettazione: `sudo ./verifica.sh 02 3` esce con 0.
 > - **Offline**: con il filesystem smontato. È l'unico modo in cui ext4 si lascia ridurre.
 > - **Copia di sicurezza** (*backup*): prima di un'operazione che può perdere dati, una copia da cui ripartire.
 >
-> **Perché conta.** Se riduci il contenitore prima del contenuto, la coda del filesystem resta fuori e i file che ci stavano sono persi. E non tutti i filesystem si possono restringere: con qualcuno l'unica strada è copiare, ricreare e rimettere.
+> **Perché conta.** Se riduci il contenitore prima del contenuto, la coda del filesystem resta fuori e i file che ci stavano sono persi. E non tutti i filesystem si possono restringere quanto serve: con qualcuno l'unica strada è copiare, ricreare e rimettere.
 
 **Compito.** Esegui `palestra/l02/ticket-4.txt`: la partizione 1 scende a 600 MiB esatti e la 2 a 500 MiB esatti, ognuna con lo stesso primo settore e lo stesso PARTUUID. Ogni filesystem riempie la sua partizione al MiB e mantiene tipo ed etichetta, e nessun dato si perde. Alla fine entrambi sono montati dov'erano, e resta un tratto libero contiguo di almeno 400 MiB.
 
@@ -155,7 +155,7 @@ Criteri di accettazione: `sudo ./verifica.sh 02 4` esce con 0.
 > Lo strumento che ridimensiona ext4 si rifiuta finché il filesystem non è stato controllato da poco. Cosa chiede di fare prima? Leggi il suo messaggio fino in fondo.
 
 > [!question]- Indizio 3
-> Prova a chiedere al programma che fa crescere XFS una dimensione più piccola di quella di adesso: cosa risponde? Se ridurre non si può, quali passi ti servono per conservare i dati?
+> Prova a chiedere al programma che fa crescere XFS la dimensione che ti serve: cosa risponde, e cosa ti dice la parola fra parentesi quadre? Se così non si può, quali passi ti servono per conservare i dati?
 
 > [!question]- Indizio 4
 > Una partizione si può accorciare senza cancellarla e senza spostarne l'inizio. Gli strumenti che hai usato nella lezione 01 come lo chiamano?
