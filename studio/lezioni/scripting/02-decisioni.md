@@ -19,7 +19,7 @@ Uno script che non decide è solo una lista di comandi. In shell ogni decisione 
 |---|---|---|
 | 0 | Previsioni — i test che sembrano giusti | ✅ |
 | 1 | `utente-esiste.sh` — una domanda con risposta sì o no | ✅ |
-| 2 | `soglia-disco.sh` — l'allarme del disco pieno | ⏳ |
+| 2 | `soglia-disco.sh` — l'allarme del disco pieno | ✅ |
 | 3 | `estrai.sh` — scegliere in base al nome | — |
 
 ---
@@ -247,9 +247,9 @@ Errori e cosa me li ha fatti capire:
 > **D13.** `/etc/passwd` è l'unica fonte degli utenti? Cosa risponde lo script per un collega con account LDAP?
 > **R.** No: `nsswitch.conf` dice di chiedere prima a SSSD (`sss`), poi ai file. Lo script legge solo il file, quindi esce con 1, «non esiste»: un falso negativo, non un errore. Per l'uso reale, `getent passwd`, che per «non trovato» esce con 2. ❓ → spiegato.
 
-### Problema 2 — `soglia-disco.sh` (in corso)
+### Problema 2 — `soglia-disco.sh`
 
-Verifica superata (14/14). Restano le 6 osservazioni di shellcheck e le domande «Dopo».
+Verifica superata (14/14), poi pulito con shellcheck e corretto per le soglie con lo zero davanti.
 
 Scomposizione: prima i controlli sugli argomenti (soglia mancante, non numerica, avviso ≥ critico), poi la ricerca del mount nei dati, l'estrazione della percentuale e il confronto.
 
@@ -278,6 +278,18 @@ Errori e cosa me li ha fatti capire:
 
 > **D15.** Dopo `x=`, `x` è set, null o unset? Cosa stampano `"${x-vuota}"` e `"${x:-vuota}"`?
 > **R.** Set e null; la prima stampa la stringa vuota, la seconda `vuota`: senza `:` si controlla solo unset, con `:` anche null. ✅
+
+Shellcheck e difetti fuori dalle prove:
+
+- Cinque SC2034 (nomi di `read` mai usati) e un SC2162 (`read` senza `-r`). Togliere l'ultimo nome non si può: `read` dà il resto della riga all'ultimo nome, e `percentuale` diventerebbe `42% /var`. Usati `_` come segnaposto (pagina wiki di SC2034). Visto con `read a b <<< "uno due tre quattro"`.
+- `-r`: senza, la barra rovesciata fa da escape e sparisce; a fine riga unisce la riga dopo. Provato con `C:\nuova\cartella`.
+- Soglia `08`: dentro `[[ ]]` `-lt` valuta in aritmetica, dove lo zero davanti è ottale, e `08` dà errore (`010` varrebbe 8). Scelto di accettarla come 8. Primo tentativo `[10#]$AVVISO`: le quadre del manuale indicano una parte facoltativa, non vanno scritte. Mettere `10#` nell'assegnazione avrebbe fatto fallire la regex della riga 7. Risolto passando a `[ ]`, che legge in decimale, con le variabili fra virgolette (D4).
+
+> **D16.** Cosa fa lo script con `/var/log`, e con un mount con uno spazio nel nome?
+> **R.** `grep` trova la riga, perché il modello è fra virgolette; `read` divide il nome in due parole, ma il mount è l'ultima colonna e finisce tutto nell'ultimo nome. Uno spazio in una colonna precedente farebbe slittare tutto di uno. ✅ (con un esperimento)
+
+> **D17.** Perché `df -P` e non `df -h`?
+> **R.** `-h` (*human-readable*) è per le persone; `-P` (POSIX) promette un formato per i programmi: una riga sola per file system, colonne nell'ordine fissato, percentuale come `%d%%`. Nessun a capo dopo nomi lunghi. ✅ (letta la specifica, sezione *STDOUT*)
 
 ## Sintesi
 
