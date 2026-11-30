@@ -172,7 +172,7 @@ Criteri di accettazione: `sudo ./verifica.sh 02 4` esce con 0.
 > **Lo scenario.** La dismissione è l'ultimo passo di ogni servizio: si toglie ciò che sta sopra prima di ciò che sta sotto, e si lascia scritto cosa si è cancellato.
 > - **Dismettere** (*decommission*): ritirare dal servizio.
 >
-> **Perché conta.** Un filesystem ancora montato su un disco senza firme è un fantasma: il kernel ci scrive, ma al prossimo avvio non c'è più niente.
+> **Perché conta.** Un disco non si cancella sotto un filesystem montato: chi lo sta usando continua a scriverci, e certi filesystem, smontandosi, riscrivono le loro strutture e fanno tornare la firma appena tolta.
 
 **Compito.** `sudo ./prepara.sh 02 pulizia`, poi esegui `palestra/l02/ticket-pulizia.txt`: niente di montato dai dischi dedicati, nessun servizio `lab-occupa-*` attivo, nessuna firma. Il disco di sistema non si tocca.
 

@@ -196,7 +196,7 @@ Criteri di accettazione: `sudo ./verifica.sh 05 4` esce con 0, `sudo vgs vgvecch
 > [!info] Il contesto
 > **Lo scenario.** Si smonta in ordine inverso a come si è costruito: chi usa il filesystem, il montaggio, il LV, il VG, il PV, poi l'elenco dei dischi che LVM cerca.
 >
-> **Perché conta.** Un PV cancellato ma rimasto nel file dei dispositivi lascia avvisi a ogni comando LVM. E un VG tolto con i volumi ancora attivi lascia il kernel a usare dischi che non esistono più.
+> **Perché conta.** Un PV cancellato ma rimasto nel file dei dispositivi fa avvisare LVM a ogni elenco dei PV. E dei volumi lasciati accesi tengono occupati i dischi: se se ne cancellano le firme a forza, nel device-mapper restano volumi che puntano a dischi ormai vuoti.
 
 **Compito.** `sudo ./prepara.sh 05 pulizia`, poi esegui `palestra/l05/ticket-pulizia.txt`:
 

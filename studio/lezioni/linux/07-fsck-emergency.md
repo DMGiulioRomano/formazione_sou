@@ -42,7 +42,7 @@ sudo ./prepara.sh 07        # problema 1; poi sudo ./prepara.sh 07 2, e così vi
 > - **Persistente**: scritto su disco, in `/var`, e conservato da un avvio all'altro.
 > - **Rotazione**: quando i file dei log superano il limite, journald cancella i più vecchi.
 >
-> **Perché conta.** Un journal su disco senza limite riempie `/var`, e con `/var` piena si fermano altri servizi. Va scelto il tetto insieme alla persistenza.
+> **Perché conta.** Su disco il journal ha un tetto predefinito, una parte del filesystem che lo ospita: su una `/var` piccola e condivisa può essere troppo, e con `/var` piena si fermano altri servizi. Va scelto il tetto insieme alla persistenza.
 
 **Compito.** Esegui `palestra/l07/ticket-1.txt`:
 
@@ -62,6 +62,9 @@ Criteri di accettazione: `sudo ./verifica.sh 07 1` esce con 0. Dopo il prossimo 
 
 > [!question]- Indizio 3
 > Hai cambiato la configurazione: il journald che gira l'ha letta? Da quando è attivo, secondo `systemctl status systemd-journald`?
+
+> [!question]- Indizio 4
+> Riavviato journald, in `/var/log/journal` c'è qualcosa di nuovo? Se no, dove stanno ancora i log raccolti finora, e chi li sposta? Cerca *flush* in `man journalctl`.
 
 **Dopo.** Che fine fanno i log che erano solo in memoria quando passi al disco? Cerca *flush* in `man journalctl`. Come leggi l'avvio precedente, e come gli errori di quell'avvio soltanto? Su Rocky gira anche rsyslog, che scrive `/var/log/messages`: a cosa serve ancora? Cosa fanno `SystemKeepFree` e `MaxRetentionSec`?
 
@@ -95,7 +98,7 @@ Criteri di accettazione: `sudo ./verifica.sh 07 2` esce con 0, e `ls /srv/archiv
 > Rileggi [[integrita-fsck|Integrità del filesystem e fsck]]: quale programma controlla un ext4, e in che stato deve essere il filesystem quando lo lanci?
 
 > [!question]- Indizio 2
-> Prova il controllo così com'è e leggi la prima riga della risposta. Poi chiedi chi usa il filesystem: `fuser -vm /srv/archivio`.
+> Prova il controllo così com'è e leggi la risposta fino in fondo: quale riga dice perché si ferma? Poi chiedi chi usa il filesystem: `fuser -vm /srv/archivio`.
 
 > [!question]- Indizio 3
 > Il controllo è finito: cosa c'è in `/srv/archivio/lost+found`? Cosa sono quei nomi, e cosa dice la prima riga di ciascun file?
@@ -109,7 +112,7 @@ Criteri di accettazione: `sudo ./verifica.sh 07 2` esce con 0, e `ls /srv/archiv
 
 ## Problema 3 — Il disco tornato dal guasto
 
-**Situazione.** Durante l'indicizzazione la macchina si è spenta di colpo. Il collega di turno ha smontato `/srv/indici` e lanciato il controllo del filesystem: si è fermato con un errore e gli ha suggerito un'opzione per forzarlo. Non l'ha usata, e ti passa il ticket.
+**Situazione.** Durante l'indicizzazione il disco ha avuto un guasto, e il kernel ha fermato di colpo il filesystem, come in uno spegnimento brusco. Il collega di turno ha smontato `/srv/indici` e lanciato il controllo del filesystem: si è fermato con un errore e gli ha suggerito un'opzione per forzarlo. Non l'ha usata, e ti passa il ticket.
 
 > [!info] Il contesto
 > **Lo scenario.** Dopo uno spegnimento brusco, un filesystem con journal non è rotto: ha del lavoro in sospeso. Le ultime modifiche ai metadati sono scritte nel log ma non ancora al loro posto.
@@ -169,7 +172,7 @@ Criteri di accettazione: dopo il riavvio finale `sudo ./verifica.sh 07 4` esce c
 > Prima di scrivere la password, leggi lo schermo: cosa ha aspettato systemd, e per quanto tempo?
 
 > [!question]- Indizio 2
-> Dentro la modalità di emergenza: `journalctl -xb -p err`. Quale unità è fallita per prima, e quali sono cadute per colpa sua?
+> Dentro la modalità di emergenza: `journalctl -xb`, cercando *Timed out* e *Dependency failed*. Cosa ha aspettato systemd senza trovarlo, e cosa non è partito per colpa sua? Perché `systemctl --failed` può non elencare niente?
 
 > [!question]- Indizio 3
 > Confronta ciò che `/etc/fstab` cerca con ciò che il disco dice di sé: `blkid`.

@@ -130,7 +130,7 @@ Non riavviare finché `vgdati` non è intero: `/srv/db` è fra i montaggi dell'a
 > [!info] Il contesto
 > **Lo scenario.** Uno snapshot dipende dalla sua origine: si toglie prima lui.
 >
-> **Perché conta.** Togliere l'origine con lo snapshot ancora attivo, o cancellare i dischi con i volumi accesi, lascia il device-mapper a lavorare su dischi che non hanno più niente.
+> **Perché conta.** Cancellare a forza le firme dei dischi con i volumi ancora accesi lascia il device-mapper a lavorare su dischi che non hanno più niente.
 
 **Compito.** `sudo ./prepara.sh 06 pulizia`, poi esegui `palestra/l06/ticket-pulizia.txt`:
 

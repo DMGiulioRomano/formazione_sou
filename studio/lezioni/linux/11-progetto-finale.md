@@ -72,13 +72,13 @@ Criteri di accettazione, dopo il riavvio finale:
 > La macchina si ferma subito dopo GRUB: cosa dicono le ultime righe sulla console? Ti ricordano la [[08-avvio-grub|lezione 08]]?
 
 > [!question]- Indizio 3
-> La console chiede la password di manutenzione. Prima di cambiare qualcosa: chi è fallito (`systemctl --failed`), e perché (`journalctl -xb`, cercando *Timed out* e *Dependency failed*)?
+> La console chiede la password di manutenzione. Prima di cambiare qualcosa: cosa ha aspettato l'avvio senza trovarlo, e cosa non è partito per colpa sua (`journalctl -xb`, cercando *Timed out* e *Dependency failed*)? `systemctl --failed` qui può non elencare niente.
 
 > [!question]- Indizio 4
 > Un'unità aspetta un dispositivo che non arriva. Cosa cerca, esattamente, e cosa c'è davvero sui dischi? Confronta `/etc/fstab` con `lsblk -f`.
 
 > [!question]- Indizio 5
-> La macchina è su, ma `systemctl is-system-running` non dice `running`? Rileggi il verbale: cosa c'era sul disco dei log prima che il collega lo formattasse, e chi lo cerca ancora?
+> La macchina è su, ma l'avvio ci mette un minuto e mezzo in più? `systemd-analyze blame` e `journalctl -b`, cercando *Timed out*. Poi rileggi il verbale: cosa c'era sul disco dei log prima che il collega lo formattasse, e chi lo cerca ancora?
 
 > [!question]- Indizio 6
 > lab-app non parte nemmeno a mano? Leggi bene cosa risponde `systemctl status lab-app` nella riga *Loaded*.

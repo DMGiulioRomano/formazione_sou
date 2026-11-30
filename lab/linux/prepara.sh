@@ -2254,8 +2254,9 @@ l07_p3() {
 TICKET 5531 — Il disco tornato dal guasto
 Da: gruppo ricerca
 
-Stanotte, durante l'indicizzazione, la macchina si è spenta di colpo. Al riavvio il
-collega di turno ha smontato /srv/indici (disco con $(come_riconoscerlo "$d")) e ha
+Stanotte, durante l'indicizzazione, il disco ha avuto un guasto e il kernel ha fermato
+di colpo il filesystem, come in uno spegnimento brusco. Il collega di turno ha smontato
+/srv/indici (disco con $(come_riconoscerlo "$d")) e ha
 lanciato il controllo del filesystem, che si è fermato con un errore e gli ha suggerito
 un'opzione per forzarlo. Non l'ha usata e ci ha passato il ticket. Serve:
 
