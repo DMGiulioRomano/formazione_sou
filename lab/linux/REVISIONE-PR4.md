@@ -85,42 +85,41 @@ File di lavoro, da togliere nel lotto 9. Tiene il conto dei findings della revie
 
 §4.1, le false:
 
-- [ ] F1 — L09:90, 103, 126; ticket 09 2: `MemoryMax` su crond limita «tutto ciò che lancia cron» (è M21)
-- [ ] F28 — L08:20, 94, 111; L11:22: il menu di GRUB «compare» all'avvio (DP-1)
-- [ ] F2 — L11:81 (Indizio 5): con la swap orfana `is-system-running` non dice `running`
-- [ ] F3 — L07:172, L11:75 (Indizio 3): dopo un timeout di dispositivo «chi è fallito» si vede con `systemctl --failed`
-- [ ] F4 — L02:175: il filesystem «fantasma» su un disco senza firme
-- [ ] F5 — L05:199: un VG tolto con i volumi attivi «lascia il kernel a usare dischi che non esistono più»
-- [ ] F6 — L04:148: la riga di swap orfana «lascia un'unità fallita a ogni riavvio»
-- [ ] F7 — L07:64 (Indizio 3): basta riavviare journald (vedi m21)
-- [ ] F8 — L10:239: «`semanage export` le elenca tutte»
-- [ ] F9 — L06:131, L05:199: togliere l'origine o il VG con i volumi attivi lascia il device-mapper su dischi vuoti
-- [ ] F10 — L11:132: il VG «ricompare sulla prossima macchina che lo monta»
-- [ ] F11 — L07:112, ticket 07 3: il log di XFS ancora sporco dopo il riavvio
-- [ ] F12 — L03:173 (Indizio 3): la risposta è in `man chmod`, SETUID AND SETGID BITS
-- [ ] F13 — L09:141: l'ora convertita a mano «è giusta metà dell'anno»
-- [ ] F14 — L02:90, 95: il numero di inode di un ext4 si decide una volta sola (vedi m30)
-- [ ] F15 — L05:87: la dimensione degli extent «si decide una volta sola»
-- [ ] F16 — L09:139: l'unità transitoria «sparisce quando ha finito»
-- [ ] F17 — L09:49: ogni unità è «descritta da un file»
-- [ ] F18 — L07:45: un journal su disco senza limite riempie `/var`
-- [ ] F19 — L01:143: PARTUUID è il GUID di una partizione GPT
-- [ ] F20 — L03:178: in fondo ai permessi si vede una `t` (è m32)
-- [ ] F21 — L04:32, ticket 04 1: «La macchina non ha swap» (è m28)
-- [ ] F22 — L05:17, 188: il VG di sistema si chiama `rl` (è m33)
-- [ ] F23 — L03:113: «le due dipendenze di systemd»
-- [ ] F24 — L02:127, 158: `man 5 xfs` cita `xfs_growfs`; `man xfs_growfs` parla di riduzione
-- [ ] F25 — L08 (avvertenza), L00: la fotografia «di solito nella lezione 07» (è m37, legata a G9)
-- [ ] F26 — appunto `journaling.md`:10: il journal memorizza dati e metadati. L'appunto è dello studente: la review lo segnala soltanto
-- [ ] F27 — appunto `integrita-fsck.md`:24: il controllo all'avvio solo se il campo vale 1. L'appunto è dello studente: la review lo segnala soltanto
+- [x] 0ac8152 F1/M21 — 09 2: `MemoryMax` su crond non arriva ai lavori degli utenti, che `pam_systemd` mette in uno scope di sessione. Prima proposta della review: ticket e lezione chiedono il limite per crond e i lavori di root (ciò che il correttore guarda), il nice resta per tutti; il cgroup «tiene dentro i figli, a meno che qualcuno li sposti», e il «Dopo» fa scoprire dove finiscono i lavori di un utente
+- [x] 3157f10 F28/DP-1 — il menu di GRUB «compare»: dopo un avvio riuscito è nascosto (`menu_auto_hide`, `timeout_style=hidden`, un secondo). Le lezioni 08 e 11 dicono di premere Esc. La 08 3 chiedeva il menu «visibile 10 secondi», che `GRUB_TIMEOUT=10` da solo non dà: il correttore ora vuole anche il menu non nascosto (`menu_auto_hide` tolto, o `grub.cfg` senza il frammento), con un indizio nuovo; la fotografia ha già il grubenv, `azzera` riporta `menu_auto_hide` e la pulizia 08 lo controlla. Collaudato sulle funzioni (vedi sotto)
+- [x] 6428b32 F2 — L11:81: la swap orfana non toglie `running`, allunga l'avvio di 90 s: l'indizio parte da lì
+- [x] 6428b32 F3 — L07 (07 4, Indizio 2), L11:75: dopo un timeout di dispositivo nessuna unità resta `failed`. Gli indizi cercano *Timed out* e *Dependency failed* e chiedono perché `--failed` può essere vuoto
+- [x] 6428b32 F4 — L02:175: il «fantasma» diventa ciò che succede davvero (chi usa il filesystem ci scrive ancora, e allo smontaggio la firma può tornare)
+- [x] 6428b32 F5, F9 — L05:199, L06:133: restano volumi orfani solo se si cancellano le firme a forza con i volumi accesi
+- [x] 6428b32 F6 — L04:148: nessuna unità fallita, 90 s in più a ogni avvio
+- [x] 6428b32 F7 — L07 (07 1): un Indizio 4 nuovo porta a *flush* in `man journalctl` (è anche m21)
+- [x] 6b747d8 F8 — L10:239: `semanage export` non elenca tutto; i moduli li mostra `semodule`
+- [x] 6b747d8 F10 — L11:132: il VG ricompare sulla prossima macchina che lo cerca, se il disco entra nel file dei dispositivi
+- [x] 6428b32 F11 — L07 e ticket 07 3: niente riavvio nella storia; il disco ha avuto un guasto e il kernel ha fermato il filesystem, come fa il kit
+- [x] 6b747d8 F12 — L03 (03 4, Indizio 3): `man chmod` per i nomi dei bit, poi una prova su una cartella
+- [x] 6b747d8 F13 — L09:142: l'ora sbagliata per mesi, non per un giorno
+- [x] 6b747d8 F14 — L02 (02 2, Indizio 3 e «Dopo»): ext4 fissa il rapporto, non il numero; il «Dopo» chiede quanti inode avrebbe aggiunto la crescita (è anche m30)
+- [x] 6b747d8 F15 — L05:87: gli extent si scelgono con il VG e si cambiano solo a certe condizioni (`man vgchange`)
+- [x] 6b747d8 F16 — L09:140: l'unità transitoria resta se fallisce
+- [x] 6b747d8 F17 — L09:49: dispositivi e scope non hanno un file
+- [x] 6428b32 F18 — L07:45: il journal su disco ha un tetto predefinito, che su una `/var` piccola può essere troppo
+- [x] 6b747d8 F19 — L01:143: PARTUUID anche in MBR
+- [x] 6b747d8 F20 — L03, 03 4 «Dopo»: `s`/`S` e `t`/`T` (è anche m32)
+- [x] 6b747d8 F21 — L04:32 e ticket 04 1: «La swap installata con il sistema non è bastata» (è anche m28)
+- [x] 6b747d8 F22 — L05:17, 188: `rl` o `rlm` (è anche m33)
+- [x] 6b747d8 F23 — L03:113: «le due dipendenze più usate»
+- [x] 6b747d8, c9aa0c1 F24 — L02:127, 158: `man -k xfs` per i programmi; per ridurre, una prova. Sul banco `xfs_growfs` del 9.9 riduce un poco, in via sperimentale (1000 blocchi sì, metà no, con «[EXPERIMENTAL] try to shrink unused space»): l'indizio chiede la dimensione che serve, e il riquadro dice «non si possono restringere quanto serve»
+- [x] 94a5da4, 6b747d8 F25 — L08 (avvertenza): con G9 la fotografia si fa davvero al primo `prepara` delle lezioni 07, 08, 10 o 11, come già diceva L00; l'avvertenza della 08 ora lo dice uguale (è anche m37)
+- [-] F26 — appunto `journaling.md`:10: l'appunto è dello studente, e la review lo segnala soltanto. Lo riporto nel resoconto, senza toccarlo
+- [-] F27 — appunto `integrita-fsck.md`:24: come F26; la lezione 07 lo fa già scoprire
 
 §4.2, le dubbie:
 
-- [ ] Q1 — L05:199: un PV rimasto nel file dei dispositivi «lascia avvisi a ogni comando LVM» (DP-4)
-- [ ] Q2 — L07:98: «leggi la prima riga della risposta» di e2fsck (DP-9)
-- [ ] Q3 — L08:157, ticket 08 4 e 11 1: «Macchina → Ripristina» (è m47)
-- [ ] Q4 — L00:151: l'EX200 «oggi è basato su RHEL 10» (non verificabile)
-- [ ] Q5 — altre 9 di formulazione (D6-D15, D19, Appendice B6)
+- [x] 6428b32 Q1 — L05:199: l'avviso viene da `pvs`, una riga per disco: «fa avvisare LVM a ogni elenco dei PV»
+- [x] 6428b32 Q2 — L07 (07 2, Indizio 2): «leggi la risposta fino in fondo: quale riga dice perché si ferma?»
+- [x] 6b747d8 Q3 — L08 e ticket 08 4 e 11 1: «Macchina → Reset (Host+R)» (è anche m47)
+- [-] Q4 — L00:151, l'EX200 «basato su RHEL 10»: non verificabile da qui (sezione 5 della review). Resta com'è
+- [~] 6b747d8 Q5 — le 9 di formulazione: l'Appendice B6 non è pubblicata. Fatte le tre che la review nomina e che ho ritrovato: «non rallenta» (L04:10), growpart sull'«ultima» partizione (L02, 02 3), l'origine di *thundering herd* (L09). Non ritrovate senza B6: gli indizi che funzionano solo con alcuni strumenti e il `sudo` mancante
 
 ## Lotto 8a: minori m1-m27
 
@@ -144,7 +143,7 @@ File di lavoro, da togliere nel lotto 9. Tiene il conto dei findings della revie
 - [ ] m18 — 02 2: lo spazio per 50.000 messaggi non è controllato
 - [ ] m19 — 05 3: il disco tolto resta nel file dei dispositivi
 - [ ] m20 — 06 2: il merge in sospeso
-- [ ] m21 — 07 1: nessun indizio porta a `journalctl --flush`
+- [x] 6428b32 m21 — 07 1: nessun indizio porta a `journalctl --flush` — fatto con F7, lotto 7
 - [ ] m22 — 07 2: dopo `errors=remount-ro` `findmnt` dice ancora `rw`
 - [ ] m23 — 07 4: l'indizio 2 mostra solo il dispositivo
 - [-] m24 — spostato fra i gravi: è G11 (lotto 3)
@@ -154,16 +153,16 @@ File di lavoro, da togliere nel lotto 9. Tiene il conto dei findings della revie
 
 ## Lotto 8b: minori m28-m53 e stile
 
-- [ ] m28 — 04 1: «La macchina non ha swap» (vedi F21)
+- [x] 6b747d8 m28 — 04 1: «La macchina non ha swap» (vedi F21) — fatto con F21, lotto 7
 - [ ] m29 — 01 P: «i due dischi dedicati», ma sono tre
-- [ ] m30 — 02 2 «Dopo»: la partizione si potrebbe ingrandire (vedi F14)
+- [x] 6b747d8 m30 — 02 2 «Dopo»: la partizione si potrebbe ingrandire (vedi F14) — fatto con F14, lotto 7
 - [ ] m31 — 02 4: messaggi in MiB fuorvianti
-- [ ] m32 — 03 4 «Dopo»: `t` minuscola contro `T` (vedi F20)
-- [ ] m33 — 05: il VG di sistema è `rlm`, non `rl` (vedi F22)
+- [x] 6b747d8 m32 — 03 4 «Dopo»: `t` minuscola contro `T` (vedi F20) — fatto con F20, lotto 7
+- [x] 6b747d8 m33 — 05: il VG di sistema è `rlm`, non `rl` (vedi F22) — fatto con F22, lotto 7
 - [ ] m34 — pulizia 05 «Dopo»: `/etc/lvm/archive` mostra i comandi del kit
 - [ ] m35 — 06 1-2: montare lo snapshot `ro,nouuid` scrive comunque nel COW
 - [ ] m36 — 08 2: la voce «0-rescue» non è la modalità di soccorso
-- [ ] m37 — 08, avvertenza: la fotografia si fa al primo `prepara` (vedi F25)
+- [x] 6b747d8 m37 — 08, avvertenza: la fotografia si fa al primo `prepara` (vedi F25) — fatto con F25, lotto 7
 - [ ] m38 — L00: `git` non è fra i pacchetti
 - [ ] m39 — link ambigui fra `linux/11-progetto-finale.md` e `scripting/11-progetto-…`
 - [ ] m40 — `CLAUDE.md`: Apache, firewall e SELinux sono dalla 10, non dalla 09
@@ -173,7 +172,7 @@ File di lavoro, da togliere nel lotto 9. Tiene il conto dei findings della revie
 - [ ] m44 — utente orfano dopo uno spegnimento brusco
 - [ ] m45 — `riporta_sysctl` forza `vm.swappiness` in memoria
 - [ ] m46 — messaggio dopo `azzera`: «Il problema preparato ora è «- -»»
-- [ ] m47 — «Macchina → Ripristina»: la voce è «Reset» (vedi Q3)
+- [x] 6b747d8 m47 — «Macchina → Ripristina»: la voce è «Reset» (vedi Q3) — fatto con Q3, lotto 7
 - [ ] m48 — lanciato da un link simbolico, il kit non trova `lib/`
 - [ ] m49 — 02 3: il correttore vuole anche il nome della partizione
 - [ ] m50 — 09 P: l'unità fallita annunciata non c'è
@@ -373,3 +372,20 @@ Stesso banco. La soluzione dell'11 1 (`sol111.sh`, applicata prima del riavvio f
 **Osservazioni.**
 - Al primo giro la giusta ha preso 57/58: SSH risponde prima che l'avvio finisca, e `is-system-running` diceva `starting` (finito dopo 115 s, sul banco emulato). Il controllo ora usa `is-system-running --wait`, con 5 minuti al massimo, e la prova dopo è passata.
 - M24 cambia solo il testo delle lezioni: non c'è niente da collaudare.
+
+### Collaudo lotto 7 — fatto sul banco, 30/11
+
+Quasi tutto il lotto cambia il testo delle lezioni e dei ticket. Il correttore cambia solo per DP-1.
+
+| ID | Prova | Kit del ramo |
+|---|---|---|
+| DP-1 | `menu_nascosto` sul banco (console seriale, niente frammento in `grub.cfg`) | «visibile» |
+| DP-1 | `menu_nascosto` con `menu_auto_hide=1` e il frammento di `12_menu_auto_hide` | «nascosto» |
+| DP-1 | `prepara 08 3`, correttore subito | la riga nuova «ok», 1/9, rc=1 come prima |
+| DP-1 | `prepara 08 pulizia`, poi `menu_auto_hide=1` e il frammento in `grub.cfg` | NO «dopo un avvio riuscito il menu si nasconde, o si vede, come prima», «ottenuto: nascosto»; tolti, «ok» |
+| DP-1 | `prepara 08 1`, `menu_auto_hide=1` (la fotografia non ce l'ha), `azzera` | rc=0, «il menu di GRUB torna a non nascondersi», tolto dal grubenv |
+| F24 | XFS da 600 MiB su un loop, `xfs_growfs -D` 1000 blocchi in meno, poi metà | il primo riesce; il secondo «[EXPERIMENTAL] try to shrink unused space», rc=1 |
+
+**Osservazioni.**
+- DP-1 non l'ho provato con il menu davvero nascosto: il banco usa la console seriale, dove `12_menu_auto_hide` non scrive niente. Le prove passano dai file che il correttore legge. Il caso opposto di `azzera` (la fotografia con `menu_auto_hide`, adesso senza) usa lo stesso codice, e non l'ho provato.
+- F24 è nato da una prova: la frase nuova che avevo scritto («se ridurre non si può») era falsa su questa versione, e l'ho corretta in c9aa0c1.
