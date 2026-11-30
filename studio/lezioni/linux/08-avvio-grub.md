@@ -19,7 +19,7 @@ sudo ./prepara.sh 08        # problema 1; poi sudo ./prepara.sh 08 2, e così vi
 > - **La password di root** (`sudo passwd -S root` deve dire `PS`): la modalità di soccorso la chiede.
 > - **La finestra della VM** aperta: il menu di GRUB passa da lì. Dopo un avvio riuscito Rocky lo nasconde e aspetta un secondo solo: per vederlo, premi più volte Esc appena la VM riparte.
 >
-> `prepara.sh` fotografa la configurazione di avvio la prima volta che lo lanci con questa versione del kit, di solito nella lezione 07 (in `/var/lib/lab-linux/base/avvio/`). Ogni `prepara.sh` successivo la riporta com'era, compreso il kernel finto del problema 4.
+> `prepara.sh` fotografa la configurazione di avvio la prima volta che lo lanci per una delle lezioni 07, 08, 10 o 11 con questa versione del kit, di solito nella 07 (in `/var/lib/lab-linux/base/avvio/`). Ogni `prepara.sh` successivo la riporta com'era, compreso il kernel finto del problema 4.
 
 ## La mappa
 
@@ -157,7 +157,7 @@ Criteri di accettazione: dopo il riavvio, `sudo ./verifica.sh 08 3` esce con 0, 
 > - **Kernel panic** («panico del kernel»): un errore da cui il kernel non sa riprendersi. Stampa il motivo e si ferma.
 > - **Initramfs** (*initial RAM filesystem*): il piccolo filesystem che il kernel usa per trovare il disco di sistema ([[initramfs|Initramfs]]). Se è rotto, il kernel non trova la radice.
 > - **Voce predefinita** (*default entry*): la voce che GRUB avvia se nessuno sceglie. La ricorda per nome in un piccolo file di variabili.
-> - **Ripristina** (*reset*): in VirtualBox, il pulsante di reset della macchina (menu Macchina).
+> - **Reset** (inglese, «rimettere a zero»): in VirtualBox, Macchina → Reset (Host+R), come premere il pulsante di riavvio di un PC.
 >
 > **Perché conta.** Scegliere il kernel buono dal menu salva la notte, ma non il riavvio successivo. E il prossimo aggiornamento rimette il kernel nuovo davanti a tutti.
 

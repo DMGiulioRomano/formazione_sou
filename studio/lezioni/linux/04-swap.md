@@ -7,7 +7,7 @@ aliases:
 ---
 # Linux 04 — Swap
 
-Quando la RAM finisce, un server senza swap non rallenta: perde un processo. Qui aggiungi swap su partizione e su file, senza fermare niente, e la togli quando qualcuno lo chiede, regolando quanto il kernel la usa. Gli appunti di partenza sono [[swap|Swap]] e [[pseudo-filesystem-sys-proc|Pseudo-filesystem /sys e /proc]].
+Quando la RAM finisce, un server senza swap non ha dove mettere le pagine che usa poco: prima rallenta, poi il kernel sceglie un processo e lo uccide. Qui aggiungi swap su partizione e su file, senza fermare niente, e la togli quando qualcuno lo chiede, regolando quanto il kernel la usa. Gli appunti di partenza sono [[swap|Swap]] e [[pseudo-filesystem-sys-proc|Pseudo-filesystem /sys e /proc]].
 
 ```sh
 cd formazione_sou/lab/linux
@@ -29,7 +29,7 @@ Le swap che il kit crea stanno sui dischi dedicati. Quella del sistema, se la tu
 
 ## Problema 1 — Il database ucciso di notte
 
-**Situazione.** Stanotte il database si è fermato, e nel log del kernel c'è «Out of memory: Killed process». La macchina non ha swap. Sul disco del database, dopo la sua partizione, c'è spazio libero.
+**Situazione.** Stanotte il database si è fermato, e nel log del kernel c'è «Out of memory: Killed process». La swap installata con il sistema non è bastata. Sul disco del database, dopo la sua partizione, c'è spazio libero.
 
 > [!info] Il contesto
 > **Lo scenario.** Quando la memoria finisce, il kernel sceglie un processo e lo uccide. Di solito è il più grande, cioè proprio quello che serve.

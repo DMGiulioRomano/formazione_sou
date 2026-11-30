@@ -14,7 +14,7 @@ cd formazione_sou/lab/linux
 sudo ./prepara.sh 05        # problema 1; poi sudo ./prepara.sh 05 2, e così via
 ```
 
-I VG del kit stanno solo sui dischi dedicati: `prepara.sh` li toglie con tutti i loro volumi, e toglie anche i dischi dedicati dal file dei dispositivi di LVM. Il VG di sistema (`rl`) non si tocca.
+I VG del kit stanno solo sui dischi dedicati: `prepara.sh` li toglie con tutti i loro volumi, e toglie anche i dischi dedicati dal file dei dispositivi di LVM. Il VG di sistema (`rl`, o `rlm` se all'installazione la macchina non aveva un nome) non si tocca.
 
 ## La mappa
 
@@ -84,7 +84,7 @@ Criteri di accettazione: `sudo ./verifica.sh 05 1` esce con 0, `sudo vgs vgdati`
 > Il secondo disco viene rifiutato? Leggi il messaggio. Cosa c'è sopra, e come lo togli dopo averlo guardato? Ricordi la pulizia della lezione 01.
 
 > [!question]- Indizio 3
-> La dimensione degli extent si decide una volta sola: quando? Cercala in `man vgcreate`.
+> La dimensione degli extent si sceglie quando nasce il VG: dove? Cercala in `man vgcreate`. Cambiarla dopo si può solo a certe condizioni: quali, secondo `man vgchange`?
 
 > [!question]- Indizio 4
 > Il tipo di partizione «Linux LVM»: come lo chiama lo strumento di partizionamento che preferisci?
@@ -185,7 +185,7 @@ Criteri di accettazione: `sudo ./verifica.sh 05 4` esce con 0, `sudo vgs vgvecch
 > [!question]- Indizio 3
 > Un VG visibile non è ancora attivo. Cosa dice `lvs` nella colonna Attr, e quale comando dei VG attiva i suoi volumi?
 
-**Dopo.** Cosa succederebbe se il disco arrivato avesse un VG con lo stesso nome di uno di questa macchina, per esempio `rl`? Perché il file dei dispositivi protegge le SAN? Riavvia la VM: `vgvecchio` si attiva da solo?
+**Dopo.** Cosa succederebbe se il disco arrivato avesse un VG con lo stesso nome di uno di questa macchina, per esempio quello del sistema? Perché il file dei dispositivi protegge le SAN? Riavvia la VM: `vgvecchio` si attiva da solo?
 
 ---
 

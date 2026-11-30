@@ -140,7 +140,7 @@ Criteri di accettazione: `sudo ./verifica.sh 01 2` esce con 0, e il kernel vede 
 > [!info] Il contesto
 > **Lo scenario.** In produzione le modifiche si fanno **a caldo** (*hot*, con il sistema acceso e in uso). Fermare un servizio richiede una **finestra di manutenzione**, cioè un orario concordato con chi lo usa.
 > - **Tabella sul disco e tabella del kernel**: la prima sta nei primi settori, la seconda è la copia che il kernel tiene in memoria e da cui nascono `sdc1`, `sdc2`. Possono essere diverse.
-> - **PARTUUID**: il GUID di una partizione GPT. Le applicazioni e i file di configurazione lo usano per ritrovarla qualunque nome abbia.
+> - **PARTUUID**: l'identificativo di una partizione. In GPT è il suo GUID; in MBR lo si ricava dall'identificativo del disco e dal numero della partizione. Le applicazioni e i file di configurazione lo usano per ritrovarla qualunque nome abbia.
 >
 > **Perché conta.** Se il kernel non conosce una partizione, per il sistema non esiste: non la puoi formattare né montare. Se per aggiungerla riscrivi tutta la tabella, cambi identità anche a ciò che c'era, e chi la cercava non la trova più.
 

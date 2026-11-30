@@ -1734,7 +1734,7 @@ Stanotte il database si è fermato. Nel log del kernel:
 
   Out of memory: Killed process 4242 (postgres) total-vm:2214820kB, anon-rss:1693004kB
 
-La macchina non ha swap. Sul disco con $(come_riconoscerlo "$d") c'è la partizione del
+La swap installata con il sistema non è bastata. Sul disco con $(come_riconoscerlo "$d") c'è la partizione del
 database, montata su /srv/db e in uso, e dopo di lei spazio libero.
 
 - Crea una partizione di swap da 512 MiB esatti subito dopo quella del database
@@ -2452,7 +2452,7 @@ e lo hanno reso il predefinito. Al riavvio la macchina non è più partita.
 
 Per riprodurre il riavvio di stanotte, con la console della VM aperta:
   sudo systemctl reboot
-(se la macchina si blocca, nel menu di VirtualBox: Macchina → Ripristina)
+(se la macchina si blocca, nel menu di VirtualBox: Macchina → Reset)
 
 Il fornitore indaga. Nel frattempo serve:
 - la macchina parte con il kernel di prima, $KERNEL_BUONO, anche ai
@@ -3217,7 +3217,7 @@ Il disco con $(come_riconoscerlo "$d3") è libero.
 
 Per riprodurre il riavvio di stanotte, con la console della VM aperta:
   sudo systemctl reboot
-(se la macchina si blocca, nel menu di VirtualBox: Macchina → Ripristina)
+(se la macchina si blocca, nel menu di VirtualBox: Macchina → Reset)
 
 Serve una macchina che riparte da sola, senza nessuno alla console:
 - il kernel di prima, $KERNEL_BUONO, è il predefinito; il kernel di

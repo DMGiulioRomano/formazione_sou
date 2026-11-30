@@ -87,12 +87,12 @@ Criteri di accettazione: `sudo ./verifica.sh 02 2` esce con 0.
 > `df` misura anche quell'altra cosa. Quale opzione lo dice, nella sua pagina di manuale?
 
 > [!question]- Indizio 3
-> Il numero di inode di un ext4 si decide una volta sola: quando? Si può cambiare dopo? Cerca «inode» nella pagina del programma che crea ext4. Esistono filesystem che decidono man mano?
+> Il numero di inode di un ext4 dipende da una scelta fatta quando nasce: quale? Si può cambiare dopo? Cerca «inode» nella pagina del programma che crea ext4. Esistono filesystem che decidono man mano?
 
 > [!question]- Indizio 4
 > Prima di ricreare il filesystem, i messaggi vanno messi al sicuro: dove, e con quale comando li copi conservando proprietari, permessi e date?
 
-**Dopo.** Quanti inode ha ora `/srv/posta`, e quanto spazio occupano le loro tabelle? Perché ingrandire la partizione non sarebbe bastato, nemmeno se si fosse potuto? Come cambieresti la sentinella della lezione 11 di scripting perché se ne accorga in tempo?
+**Dopo.** Quanti inode ha ora `/srv/posta`, e quanto spazio occupano le loro tabelle? Se si fosse potuta ingrandire la partizione, quanti inode avrebbe aggiunto il filesystem crescendo, e sarebbero bastati? Come cambieresti la sentinella della lezione 11 di scripting perché se ne accorga in tempo?
 
 ---
 
@@ -121,10 +121,10 @@ Criteri di accettazione: `sudo ./verifica.sh 02 3` esce con 0.
 > Gli strati sono tre: disco, partizione, filesystem. Misurali uno per uno, ciascuno con lo strumento che lo conosce. Quale è già cresciuto?
 
 > [!question]- Indizio 3
-> C'è uno strumento nato per le immagini cloud che allarga l'ultima partizione fino in fondo al disco. Il suo pacchetto ha un nome che ricorda la crescita: cercalo con `dnf search`.
+> C'è uno strumento nato per le immagini cloud che allarga una partizione in tutto lo spazio libero che la segue. Il suo pacchetto ha un nome che ricorda la crescita: cercalo con `dnf search`.
 
 > [!question]- Indizio 4
-> Ogni filesystem ha il suo programma per crescere. Per XFS, la pagina di manuale di `xfs` elenca i programmi `xfs_*`: quale fa al caso tuo, e vuole il filesystem montato o smontato?
+> Ogni filesystem ha il suo programma per crescere. I programmi di XFS si chiamano `xfs_*`, e `man -k xfs` li elenca con una riga ciascuno: quale fa al caso tuo, e vuole il filesystem montato o smontato?
 
 **Dopo.** Perché XFS cresce solo montato, mentre ext4 cresce anche smontato? Che fine ha fatto l'header di riserva della GPT? Prova a ingrandire davvero un disco della VM: a VM spenta, con `VBoxManage modifymedium --resize`.
 
@@ -155,7 +155,7 @@ Criteri di accettazione: `sudo ./verifica.sh 02 4` esce con 0.
 > Lo strumento che ridimensiona ext4 si rifiuta finché il filesystem non è stato controllato da poco. Cosa chiede di fare prima? Leggi il suo messaggio fino in fondo.
 
 > [!question]- Indizio 3
-> Cosa dice la pagina di manuale del programma che fa crescere XFS a proposito di ridurlo? Se non si può, quali passi ti servono per conservare i dati?
+> Prova a chiedere al programma che fa crescere XFS una dimensione più piccola di quella di adesso: cosa risponde? Se ridurre non si può, quali passi ti servono per conservare i dati?
 
 > [!question]- Indizio 4
 > Una partizione si può accorciare senza cancellarla e senza spostarne l'inizio. Gli strumenti che hai usato nella lezione 01 come lo chiamano?

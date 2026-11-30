@@ -129,7 +129,7 @@ Criteri di accettazione, dopo il riavvio finale:
 > **Lo scenario.** Dismettere una macchina che ha avuto un incidente è l'ultima occasione per controllare di aver capito tutto ciò che ci si era sopra.
 > - **Dismissione** (*decommissioning*): togliere un servizio da una macchina senza lasciare niente di attivo, di montato o di aperto.
 >
-> **Perché conta.** Un VG rimasto su un disco che torna in magazzino ricompare sulla prossima macchina che lo monta, con il suo nome e i suoi dati.
+> **Perché conta.** Un VG rimasto su un disco che torna in magazzino ricompare, con il suo nome e i suoi dati, sulla prossima macchina che lo cerca: su una Rocky 9 basta che qualcuno aggiunga il disco al file dei dispositivi.
 
 **Compito.** `sudo ./prepara.sh 11 pulizia`, poi esegui `palestra/l11/ticket-pulizia.txt`:
 

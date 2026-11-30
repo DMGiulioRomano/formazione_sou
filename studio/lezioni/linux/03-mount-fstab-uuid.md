@@ -110,7 +110,7 @@ Criteri di accettazione: `sudo ./verifica.sh 03 2` esce con 0, `findmnt --verify
 
 > [!info] Il contesto
 > **Lo scenario.** Dischi esterni, volumi iSCSI e di rete, dischi rimovibili: il sistema deve sapere che può farne a meno.
-> - **Requires** e **Wants** (inglese, «richiede» e «vuole»): le due dipendenze di systemd. Con la prima, se manca ciò che serve, fallisce anche chi lo richiede; con la seconda si prova, ma si va avanti.
+> - **Requires** e **Wants** (inglese, «richiede» e «vuole»): le due dipendenze più usate di systemd. Con la prima, se manca ciò che serve, fallisce anche chi lo richiede; con la seconda si prova, ma si va avanti.
 > - **local-fs.target** (*target*, «obiettivo»): il punto dell'avvio in cui i filesystem locali devono essere montati.
 > - **Timeout** (*time out*, «tempo scaduto»): quanto si aspetta prima di rinunciare. Per un disco, systemd aspetta 90 secondi.
 >
@@ -170,12 +170,12 @@ Criteri di accettazione: `sudo ./verifica.sh 03 4` esce con 0, `findmnt --verify
 > Prova come anna: `sudo runuser -u anna -- touch /srv/progetti/prova`. Cosa manca, fra i permessi del proprietario, del gruppo e degli altri?
 
 > [!question]- Indizio 3
-> Crea un file come anna e guarda a che gruppo appartiene. Quale bit speciale della cartella cambia questo comportamento? `man chmod`, sezione SETUID AND SETGID BITS.
+> Crea un file come anna e guarda a che gruppo appartiene. `man chmod` dà i nomi dei bit speciali: provali uno alla volta su una cartella di prova, e guarda a che gruppo appartiene un file nuovo creato lì dentro.
 
 > [!question]- Indizio 4
 > In `/tmp` tutti scrivono, ma nessuno cancella i file degli altri. Guarda `ls -ld /tmp`: cosa c'è di diverso dalle altre cartelle?
 
-**Dopo.** Cosa vogliono dire la `s` nella colonna del gruppo e la `t` in fondo, e cosa cambierebbe se fossero maiuscole? Perché luca legge il file di anna ma non lo può modificare, e come lo permetteresti con `umask` o con le ACL (`setfacl -d`)? Cosa impediscono in concreto le due opzioni di montaggio?
+**Dopo.** Cosa vogliono dire la `s` (o `S`) nella colonna del gruppo e la `t` (o `T`) in fondo, e perché a volte sono maiuscole? Perché luca legge il file di anna ma non lo può modificare, e come lo permetteresti con `umask` o con le ACL (`setfacl -d`)? Cosa impediscono in concreto le due opzioni di montaggio?
 
 ---
 

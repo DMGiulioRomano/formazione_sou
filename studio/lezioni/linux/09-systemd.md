@@ -46,7 +46,7 @@ sudo ./prepara.sh 09        # problema 1; poi sudo ./prepara.sh 09 2, e così vi
 
 > [!info] Il contesto
 > **Lo scenario.** Programmi lanciati «per adesso» con `nohup`, dentro `tmux` o da una sessione SSH rimasta aperta: diventano produzione senza che nessuno lo decida.
-> - **Unità** (*unit*): ogni cosa che systemd gestisce, descritta da un file. Il nome finisce con il tipo: `.service`, `.mount`, `.timer`, `.target`.
+> - **Unità** (*unit*): ogni cosa che systemd gestisce. Servizi, timer e montaggi sono descritti da un file; dispositivi e scope li crea systemd da sé. Il nome finisce con il tipo: `.service`, `.mount`, `.timer`, `.target`.
 > - **Servizio** (dal latino *servitium*, «servitù»): l'unità di un processo che systemd avvia, sorveglia e, se serve, fa ripartire.
 > - **Utente di servizio**: un utente senza password né shell di login, che esiste solo per far girare un programma con i permessi minimi.
 > - **Scope** («ambito»): l'unità in cui systemd mette i processi che non ha avviato lui, per esempio quelli di una sessione di login.
@@ -136,10 +136,10 @@ Criteri di accettazione:
 > **Lo scenario.** Lavori pianificati per un ufficio in un altro continente, su server che di solito tengono l'ora universale.
 > - **Timer** («temporizzatore»): l'unità che avvia un'altra unità a un'ora o dopo un tempo. È l'alternativa di systemd a cron.
 > - **UTC** (*Coordinated Universal Time*, tempo universale coordinato) e **fuso orario** (*time zone*): New York è indietro di 5 ore d'inverno e di 4 d'estate, per l'**ora legale** (*daylight saving time*).
-> - **Effetto gregge** (*thundering herd*, «mandria che tuona»): tante macchine che fanno la stessa cosa nello stesso secondo, contro lo stesso server.
-> - **Unità transitoria** (*transient unit*): creata al volo con un comando, vive in `/run` e sparisce quando ha finito.
+> - **Effetto gregge** (*thundering herd*, «mandria al galoppo», il rombo di una mandria che parte tutta insieme): il nome nasce per i processi che si svegliano tutti per lo stesso evento; qui sono tante macchine che fanno la stessa cosa nello stesso secondo, contro lo stesso server.
+> - **Unità transitoria** (*transient unit*): creata al volo con un comando, vive in `/run` e sparisce quando ha finito bene; se fallisce resta lì, finché qualcuno non la ripulisce.
 >
-> **Perché conta.** Un'ora convertita a mano in UTC è giusta metà dell'anno. Il giorno del cambio d'ora il report arriva con un'ora di ritardo, e nessuno capisce perché.
+> **Perché conta.** Un'ora convertita a mano in UTC è giusta solo in una parte dell'anno. Per New York l'ora legale va da marzo a novembre: per tutti quei mesi, o per tutti gli altri, il report arriva con un'ora di scarto, e nessuno capisce perché.
 
 **Compito.** `sudo ./prepara.sh 09 3`, poi esegui `palestra/l09/ticket-3.txt`:
 
