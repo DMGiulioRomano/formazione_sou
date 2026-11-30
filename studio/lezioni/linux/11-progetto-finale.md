@@ -19,7 +19,7 @@ sudo ./prepara.sh 11
 > [!warning] Prima di cominciare
 > - **Una fotografia della VM**, a VM spenta: `VBoxManage snapshot lab-rocky take prima-di-11`. Qui si guastano insieme l'avvio, i dischi e i servizi.
 > - **La password di root** (`sudo passwd -S root` deve dire `PS`): la macchina si fermerà in emergency mode.
-> - **La finestra della VM** aperta per tutto il tempo: il menu di GRUB e la console di emergenza compaiono lì.
+> - **La finestra della VM** aperta per tutto il tempo: il menu di GRUB e la console di emergenza passano da lì. Se il menu è nascosto, premi più volte Esc appena la VM riparte.
 > - **Gli strumenti della lezione 10** (Apache, firewalld, `semanage`) installati.
 > - **Un quaderno**: annota cosa vedi, cosa provi e cosa cambi, con l'ora. Ti serve per il resoconto.
 

@@ -17,7 +17,7 @@ sudo ./prepara.sh 08        # problema 1; poi sudo ./prepara.sh 08 2, e così vi
 > [!warning] Prima di cominciare
 > - **Una fotografia della VM**, a VM spenta: `VBoxManage snapshot lab-rocky take prima-di-08`. Qui si tocca l'avvio della macchina, non solo i dischi dedicati.
 > - **La password di root** (`sudo passwd -S root` deve dire `PS`): la modalità di soccorso la chiede.
-> - **La finestra della VM** aperta: il menu di GRUB compare lì, e resta solo pochi secondi.
+> - **La finestra della VM** aperta: il menu di GRUB passa da lì. Dopo un avvio riuscito Rocky lo nasconde e aspetta un secondo solo: per vederlo, premi più volte Esc appena la VM riparte.
 >
 > `prepara.sh` fotografa la configurazione di avvio la prima volta che lo lanci con questa versione del kit, di solito nella lezione 07 (in `/var/lib/lab-linux/base/avvio/`). Ogni `prepara.sh` successivo la riporta com'era, compreso il kernel finto del problema 4.
 
@@ -91,7 +91,7 @@ Criteri di accettazione: dopo l'avvio normale, `sudo ./verifica.sh 08 2` esce co
 **Verifica.** `sudo ./verifica.sh 08 2`
 
 > [!question]- Indizio 1
-> Il menu resta pochi secondi: appena compare, premi una freccia per fermarlo. Cosa dicono le righe in fondo allo schermo? Quale tasto modifica la voce evidenziata?
+> Se il menu non compare, premi più volte Esc appena la VM riparte. Appena lo vedi, premi una freccia per fermarlo. Cosa dicono le righe in fondo allo schermo? Quale tasto modifica la voce evidenziata?
 
 > [!question]- Indizio 2
 > Come si chiede a systemd un target diverso dalla riga del kernel? Cercalo in `man kernel-command-line` o in `man systemd`, sezione *KERNEL COMMAND LINE*. E in quale delle righe della voce va scritto?
@@ -140,6 +140,9 @@ Criteri di accettazione: dopo il riavvio, `sudo ./verifica.sh 08 3` esce con 0, 
 
 > [!question]- Indizio 4
 > Il tempo del menu non sta nelle voci. Dove sta, e chi lo trasforma nel file che GRUB legge davvero? Guarda le prime righe di `/boot/grub2/grub.cfg`.
+
+> [!question]- Indizio 5
+> Dopo il riavvio il menu non si vede, anche con il tempo giusto? In `/boot/grub2/grub.cfg` cerca chi cambia `timeout_style`: da quale variabile dipende, e dove sta quella variabile? `man grub2-editenv`.
 
 **Dopo.** Oltre alle voci, quali file ha cambiato lo strumento? Confronta con la fotografia in `/var/lib/lab-linux/base/avvio/`. Cosa fa l'opzione `--update-bls-cmdline` di `grub2-mkconfig`? Rileggi [[bootloader-grub|Bootloader e GRUB]]: le fasi stage 1, 1.5 e 2 descrivono GRUB 2? E la frase di [[mbr-gpt|MBR e GPT]] «un sistema BIOS tradizionale non può fare boot da GPT»: cosa serve a GRUB per farlo (cerca *BIOS boot partition*)?
 
@@ -198,7 +201,7 @@ Criteri di accettazione: `sudo ./verifica.sh 08 4` esce con 0, e `uname -r` stam
 
 - via i file e la voce del kernel di prova;
 - via `transparent_hugepage=never` da tutti i kernel e da ogni configurazione, anche per i kernel futuri;
-- il menu torna al tempo di prima, i kernel nuovi tornano predefiniti e il predefinito è il kernel più recente;
+- il menu torna al tempo di prima, e a nascondersi dopo un avvio riuscito se lo faceva prima; i kernel nuovi tornano predefiniti e il predefinito è il kernel più recente;
 - il disco dedicato restituito pulito, `/etc/fstab` com'era prima della lezione.
 
 Criteri di accettazione: `sudo ./verifica.sh 08 pulizia` esce con 0.

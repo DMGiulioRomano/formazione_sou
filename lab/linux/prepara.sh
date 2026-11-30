@@ -550,6 +550,18 @@ riporta_avvio() {
         echo "  la voce predefinita di GRUB torna $id"
         fai grub2-editenv - set "saved_entry=$id"
     fi
+    # Il menu che si nasconde dopo un avvio riuscito (menu_auto_hide, DP-1): come in fotografia.
+    attuale=$(grub2-editenv list | sed -n 's/^menu_auto_hide=//p')
+    id=$(sed -n 's/^menu_auto_hide=//p' "$AVVIO/grubenv")
+    if [[ $attuale != "$id" ]]; then
+        if [[ -n $id ]]; then
+            echo "  il menu di GRUB torna a nascondersi dopo un avvio riuscito"
+            fai grub2-editenv - set "menu_auto_hide=$id"
+        else
+            echo "  il menu di GRUB torna a non nascondersi"
+            fai grub2-editenv - unset menu_auto_hide
+        fi
+    fi
     return 0
 }
 
@@ -3492,7 +3504,8 @@ configurazione standard dei server:
   copia di prova, quindi si tolgono i suoi file in /boot e la sua voce nel menu;
 - il parametro transparent_hugepage=never sparisce da tutti i kernel e dalla
   configurazione, compresa quella per i kernel futuri;
-- il menu di GRUB torna ad aspettare ${attesa:-5} secondi;
+- il menu di GRUB torna ad aspettare ${attesa:-5} secondi, e a nascondersi dopo un avvio
+  riuscito se lo faceva prima;
 - i prossimi aggiornamenti del kernel tornano a renderlo il predefinito, e il
   predefinito adesso è il kernel più recente installato;
 - il disco dedicato con /srv/dati torna in magazzino: niente di montato, nessuna firma,

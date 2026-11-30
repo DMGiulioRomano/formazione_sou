@@ -969,6 +969,12 @@ opzioni_future() {
 }
 riga_grub() { printf '%s %s' "$(valore_di /etc/default/grub GRUB_CMDLINE_LINUX)" "$(valore_di /etc/default/grub GRUB_CMDLINE_LINUX_DEFAULT)"; }
 attesa_menu() { grep -Eq "^[[:space:]]*set timeout=$1[[:space:]]*\$" /boot/grub2/grub.cfg; }
+# menu_nascosto GRUBENV GRUB.CFG: dopo un avvio riuscito GRUB nasconde il menu (timeout_style
+# hidden, 1 secondo) se il frammento di 12_menu_auto_hide è in grub.cfg e il grubenv ha
+# menu_auto_hide. Sulle console seriali il frammento non c'è (DP-1).
+menu_nascosto() { grep -q '^menu_auto_hide=' "$1" 2>/dev/null && grep -q 'menu_auto_hide' "$2" 2>/dev/null; }
+menu_nascosto_ora() { menu_nascosto <(grub2-editenv list 2>/dev/null) /boot/grub2/grub.cfg; }
+menu_nascosto_prima() { menu_nascosto "$AVVIO/grubenv" "$AVVIO/grub.cfg"; }
 
 p_08_1() {
     uguale "il target predefinito è multi-user.target" multi-user.target "$(systemctl get-default)"
@@ -1035,6 +1041,7 @@ p_08_3() {
     vero "/etc/default/grub lo ha nella riga del kernel" ha_parola "$(riga_grub)" "$THP"
     uguale "/etc/default/grub fa aspettare il menu 10 secondi" 10 "$(valore_di /etc/default/grub GRUB_TIMEOUT)"
     vero "e /boot/grub2/grub.cfg è stato rigenerato con quel tempo" attesa_menu 10
+    vero "e il menu si vede anche dopo un avvio riuscito, invece di restare nascosto" test -z "$(menu_nascosto_ora && echo si)"
     vero "la macchina è stata riavviata dopo la preparazione" riavviato
     vero "e il kernel in esecuzione ha ricevuto il parametro" ha_parola "$(cat /proc/cmdline)" "$THP"
     vero "le transparent huge pages sono disattivate" grep -q '\[never\]' /sys/kernel/mm/transparent_hugepage/enabled
@@ -1065,6 +1072,7 @@ p_08_pulizia() {
     vero "né /etc/default/grub" test -z "$(ha_parola "$(riga_grub)" "$THP" && echo si)"
     uguale "il menu aspetta di nuovo come prima" "$(valore_di "$AVVIO/grub" GRUB_TIMEOUT)" "$(valore_di /etc/default/grub GRUB_TIMEOUT)"
     vero "e grub.cfg è stato rigenerato" attesa_menu "$(valore_di "$AVVIO/grub" GRUB_TIMEOUT)"
+    uguale "dopo un avvio riuscito il menu si nasconde, o si vede, come prima" "$(menu_nascosto_prima && echo nascosto || echo visibile)" "$(menu_nascosto_ora && echo nascosto || echo visibile)"
     uguale "i kernel nuovi tornano predefiniti$(tra_parentesi UPDATEDEFAULT)" "$(valore_di "$AVVIO/kernel" UPDATEDEFAULT)" "$(valore_di /etc/sysconfig/kernel UPDATEDEFAULT)"
     recente=$(find /lib/modules -mindepth 1 -maxdepth 1 -printf '%f\n' | sort -V | tail -1)
     uguale "il predefinito è il kernel più recente installato" "/boot/vmlinuz-$recente" "$(grubby --default-kernel 2>/dev/null)"
