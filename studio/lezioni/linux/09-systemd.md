@@ -87,20 +87,21 @@ Criteri di accettazione:
 
 ## Problema 2 — I lavori notturni rallentano il database
 
-**Situazione.** Di notte i lavori di cron si prendono CPU e memoria, e il database sulla stessa macchina rallenta. Tutto ciò che lancia cron deve girare con priorità bassa e, tutto insieme, con al massimo 1 GiB di memoria. Il file dell'unità che arriva con il pacchetto non si tocca.
+**Situazione.** Di notte i lavori di cron si prendono CPU e memoria, e il database sulla stessa macchina rallenta. Tutto ciò che lancia cron deve girare con priorità bassa; crond e i lavori che lancia come root, tutti insieme, con al massimo 1 GiB di memoria. Il file dell'unità che arriva con il pacchetto non si tocca.
 
 > [!info] Il contesto
 > **Lo scenario.** Un servizio del sistema va adattato alla macchina: più memoria, meno priorità, un'attesa in più. Il file del pacchetto lo riscrive il prossimo aggiornamento.
 > - **Drop-in** (inglese, «che si lascia cadere dentro»): un frammento che aggiunge o cambia impostazioni di un'unità senza toccarne il file.
 > - **nice** (inglese, «gentile»): la priorità di CPU di un processo, da -20 a 19. Più è alto, più il processo cede il posto agli altri ([[nice-renice|nice e renice]]).
-> - **cgroup** (*control group*, «gruppo di controllo»): il gruppo di processi con cui il kernel conta e limita le risorse ([[namespaces-cgroups|Namespaces e cgroups]]). Ogni servizio ha il suo, e i processi figli ci restano dentro.
+> - **cgroup** (*control group*, «gruppo di controllo»): il gruppo di processi con cui il kernel conta e limita le risorse ([[namespaces-cgroups|Namespaces e cgroups]]). Ogni servizio ha il suo, e i processi figli ci restano dentro, a meno che qualcuno li sposti.
 > - **`rpm -V`** (*verify*, «verifica»): confronta i file installati con quelli del pacchetto e segnala quelli cambiati.
 >
 > **Perché conta.** Un ritocco fatto nel file del pacchetto sparisce al primo aggiornamento, e nessuno ricorda di rifarlo.
 
 **Compito.** `sudo ./prepara.sh 09 2`, poi esegui `palestra/l09/ticket-2.txt`:
 
-- crond e i suoi lavori girano con nice 10 e, tutti insieme, con al massimo 1 GiB di memoria;
+- crond e i suoi lavori girano con nice 10;
+- crond e i lavori che lancia come root, tutti insieme, con al massimo 1 GiB di memoria;
 - il file dell'unità del pacchetto `cronie` non si tocca e non si copia;
 - vale per i lavori che partono da adesso, e dopo ogni riavvio.
 
@@ -123,7 +124,7 @@ Criteri di accettazione:
 > [!question]- Indizio 4
 > La priorità che `systemctl show` attribuisce a crond e quella che `ps -o ni= -p` mostra sul suo PID coincidono? Se no, quale delle due vale per i lavori che partono adesso, e perché?
 
-**Dopo.** Cosa fa `systemctl edit crond`, e dove scrive? E `systemctl set-property crond MemoryMax=1G`? Riavviando crond, che fine fanno i lavori in corso? Guarda `KillMode` in `systemctl cat crond`. Cosa succede a un lavoro che supera il limite di memoria, e dove lo vedi (`memory.events` nel cgroup di crond, `journalctl -k`)? Che differenza c'è fra `MemoryMax` e `MemoryHigh`?
+**Dopo.** Cosa fa `systemctl edit crond`, e dove scrive? E `systemctl set-property crond MemoryMax=1G`? Riavviando crond, che fine fanno i lavori in corso? Guarda `KillMode` in `systemctl cat crond`. Cosa succede a un lavoro che supera il limite di memoria, e dove lo vedi (`memory.events` nel cgroup di crond, `journalctl -k`)? Che differenza c'è fra `MemoryMax` e `MemoryHigh`? Un lavoro del crontab di un utente finisce nello stesso cgroup? Guarda `systemd-cgls` mentre ne gira uno, poi `/etc/pam.d/crond`: chi lo sposta, e perché il nice invece gli arriva lo stesso?
 
 ---
 

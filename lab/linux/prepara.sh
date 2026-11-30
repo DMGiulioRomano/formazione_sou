@@ -2613,7 +2613,8 @@ Di notte i lavori di cron (report, pulizie, copie) si prendono CPU e memoria, e 
 database sulla stessa macchina rallenta. Serve:
 
 - tutto ciò che lancia cron gira con priorità bassa: nice 10;
-- tutti insieme, i lavori di cron non usano più di 1 GiB di memoria;
+- tutti insieme, crond e i lavori che lancia come root (i crontab di sistema) non usano
+  più di 1 GiB di memoria; ai lavori degli utenti pensa il gruppo applicazioni;
 - il file dell'unità di crond che arriva con il pacchetto cronie non si tocca, e non se
   ne fa una copia al suo posto: gli aggiornamenti del pacchetto devono continuare ad
   arrivare;
