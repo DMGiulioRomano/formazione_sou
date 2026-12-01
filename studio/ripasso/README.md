@@ -38,9 +38,9 @@ La domanda nuova su un argomento cambia forma rispetto a quelle in «Forme usate
 ## Correzione
 
 - **Crocette:** giusta o sbagliata, con il perché della risposta giusta e di quella che ho scelto.
-- **Previsione e aperte:** se sbaglio, dimmi perché e dammi un indizio; riprovo una volta. Al secondo errore, o con «non so», spiega con il metodo delle lezioni (nome, riferimento, concetto, momento), in breve.
+- **Previsione e aperte:** se sbaglio, dimmi perché e dammi un indizio; riprovo. Se sbaglio ancora o dico «non so», un altro indizio, un po' più vicino, o una domanda più piccola: la risposta solo se la chiedo esplicitamente. Quando ci arrivo, spiega con il metodo delle lezioni (nome, riferimento, concetto, momento), in breve.
 
-Esiti: ✅ giusta al primo colpo, ◐ giusta al secondo tentativo o incompleta, ❌ sbagliata o «non so».
+Esiti: ✅ giusta al primo colpo, ◐ giusta dopo uno o più indizi, ❌ risposta chiesta o lasciata.
 
 ## Livelli e scadenze
 

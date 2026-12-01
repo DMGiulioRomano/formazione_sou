@@ -32,8 +32,9 @@ Chiedi prima di spiegare: non anticipare la risposta nella domanda.
 
 ### Se sbaglio o non so
 
-- Dimmi chiaramente che è sbagliato e perché, dammi un indizio e fammi riprovare una volta.
-- Al secondo errore, o se dico «non so», spiega la risposta.
+- Dimmi chiaramente che è sbagliato e perché, dammi un indizio e fammi riprovare.
+- Se sbaglio ancora o dico «non so», non dare la risposta: continua con un indizio alla volta, ciascuno un po' più vicino, o riduci la domanda a un caso più piccolo.
+- La risposta la dai solo se te la chiedo esplicitamente. Quando ci arrivo, spiegala come sempre.
 
 ### Spiegazioni
 
