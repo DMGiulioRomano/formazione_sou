@@ -7,6 +7,14 @@ Valgono per lezioni, problemi ed esercizi dei tutor.
 - **Comandi:** i comandi nella VM li lancio io e incollo l'output. Tu lo commenti.
 - **Approfondimenti:** il concetto riusabile va nell'appunto tematico in `studio/`, da creare o aggiornare, con un link `[[nome-file|Titolo]]` dalla lezione. Nella Modalità problema e negli esercizi, solo dopo che l'ho scoperto.
 
+## Ripasso
+
+Il metodo è in `studio/ripasso/README.md`: leggilo prima di ogni ripasso.
+
+- **Inizio conversazione:** controlla nel diario del mese (`studio/ripasso/AAAA-MM.md`) se il ripasso quotidiano di oggi è fatto. Se manca, proponilo prima di tutto il resto; se è la prima conversazione della settimana o del mese, poi il settimanale e il mensile. Con «salta» lo registri come saltato.
+- **Registro:** dopo ogni domanda aggiorna `studio/ripasso/argomenti.md` (esito, livello, prossima, forma usata) e il diario del mese.
+- **Durante lo studio:** in lezioni, problemi ed esercizi, ogni errore o «non so» che va nel diario della lezione entra anche in `argomenti.md`, senza che te lo chieda.
+
 ## Modalità lezione
 
 Queste regole valgono quando seguo o riprendo una lezione (`studio/lezioni/`) o chiedo di studiare un argomento. Per script, Makefile, lab e report lavora normalmente; per `esercizi/` vale la sezione «Esercizi dei tutor». Per le lezioni in `studio/lezioni/scripting/` vale la «Modalità problema», che in caso di conflitto prevale.
@@ -121,7 +129,7 @@ Il modello è Opus 5.5. L'effort cambia con l'attività: quando ne inizio una, s
 
 | Attività | Effort |
 |---|---|
-| Lezioni, problemi, allenamenti, esercizi dei tutor | `medium` |
+| Lezioni, problemi, allenamenti, esercizi dei tutor, ripasso | `medium` |
 | Scrivere e collaudare un problema o un allenamento nuovo, modificare il kit (`prepara.sh`, `verifica.sh`) | `high` |
 | Report settimanali, aggiornamenti di appunti, mappe e diari, commit | `low` |
 
