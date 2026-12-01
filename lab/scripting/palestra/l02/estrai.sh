@@ -3,25 +3,21 @@
 ARCHIVIO=$1
 CARTELLA=$2
 
-mkdir -p "$CARTELLA"
-
-if [ "$#" != 2 ]; then
-    exit 1
-fi
-
+[ "$#" != 2 ] && exit 1
+[ -e "$ARCHIVIO" ] || { echo "L'archivio non esiste" && exit 3; }
 if ! [[ $1 =~ .*\.(tar|gz|tgz) ]]; then
     echo "formato non supportato" && exit 2
 fi
 
-[ -e "$ARCHIVIO" ] || { echo "L'archivio non esiste" && exit 3; }
-
-NEW_AR="$CARTELLA/${ARCHIVIO##*/}"
-
-cp "$ARCHIVIO" "$NEW_AR"
+mkdir -p "$CARTELLA"
+BASE_AR="${ARCHIVIO##*/}"
+cp "$ARCHIVIO" "$CARTELLA/$BASE_AR"
 
 if [[ $ARCHIVIO =~ .*\.(gz|tgz) ]]; then
-    gzip -d "$NEW_AR"
+    gzip -d "$CARTELLA/$BASE_AR"
 fi
 
-tar -xvf "${ARCHIVIO%%\.*}.tar"
+if [[ $ARCHIVIO == *\.@(tar|tgz)* ]]; then
+    (cd "$CARTELLA" && tar -xvf "${BASE_AR%%\.*}.tar")
+fi
 
