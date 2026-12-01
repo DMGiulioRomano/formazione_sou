@@ -152,11 +152,11 @@ if [ grep -q root /etc/passwd ]; then echo trovato; fi
 
 **Compito.** `./estrai.sh ARCHIVIO CARTELLA` crea la cartella ed estrae lì dentro.
 
-| Nome | Azione |
-|---|---|
-| `.tar` | Estrae |
-| `.tar.gz`, `.tgz` | Estrae |
-| `.gz` | Decomprime nella cartella, togliendo `.gz`, e lascia l'originale al suo posto |
+| Nome              | Azione                                                                        |
+| ----------------- | ----------------------------------------------------------------------------- |
+| `.tar`            | Estrae                                                                        |
+| `.tar.gz`, `.tgz` | Estrae                                                                        |
+| `.gz`             | Decomprime nella cartella, togliendo `.gz`, e lascia l'originale al suo posto |
 
 Codici: 1 numero di argomenti sbagliato, 2 formato non supportato, 3 archivio inesistente.
 
@@ -292,6 +292,14 @@ Shellcheck e difetti fuori dalle prove:
 
 > **D17.** Perché `df -P` e non `df -h`?
 > **R.** `-h` (*human-readable*) è per le persone; `-P` (POSIX) promette un formato per i programmi: una riga sola per file system, colonne nell'ordine fissato, percentuale come `%d%%`. Nessun a capo dopo nomi lunghi. ✅ (letta la specifica, sezione *STDOUT*)
+
+### Problema 3 — `estrai.sh`
+
+Errori e cosa me li ha fatti capire:
+
+- `${ARCHIVIO%%\.*}.tar` su `dati/pacchetto.tar.gz`: pensavo desse il nome del file senza suffisso, invece la cartella `dati/` resta (`##*/` non c'era) e `%%` taglia dal primo punto. `tar` cercava quindi `dati/pacchetto.tar`, cioè l'originale e non la copia.
+- Di nuovo `%%` dopo aver aggiunto la cartella: `${BASE_AR%%\.*}.tar` con la cartella della verifica (`/tmp/tmp.XXXX/…`) dava `/tmp/tmp.tar`. Il primo punto può stare nel percorso, non solo nel nome. Indizio: il nome nel messaggio di errore di `tar`.
+- `if [ "$#" != 2 ] && exit 1` senza `then` e `fi`: «EOF non atteso» alla riga dopo l'ultima. `if` apre un comando composto, e bash legge come condizione tutte le righe che seguono, cercando `then` fino alla fine del file.
 
 ## Sintesi
 

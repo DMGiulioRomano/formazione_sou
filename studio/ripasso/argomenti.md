@@ -188,7 +188,7 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 ### Togliere prefisso e suffisso: `#`, `##`, `%`, `%%` (più corto e più lungo)
 - **Fonte:** [[02-decisioni]] P3
 - **Livello:** 0 · **Prossima:** 2026-12-08
-- **Esiti:** 2026-12-01 ◐ quotidiano
+- **Esiti:** 2026-12-01 ◐ quotidiano · 2026-12-01 ❌ lezione (`${ARCHIVIO%%\.*}` su `dati/pacchetto.tar.gz` letto come «basename senza suffisso»: la cartella resta, `%%` taglia dal primo punto) · 2026-12-01 ❌ lezione (di nuovo: `${BASE_AR%%\.*}` su un percorso con un punto in una cartella dava `/tmp/tmp.tar`)
 - **Forme usate:** previsione, `foto.2024.jpg` con i quattro operatori (2026-12-01)
 
 ### `gzip`: sostituisce il file, l'intestazione tiene nome e mtime
