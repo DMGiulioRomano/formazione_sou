@@ -46,7 +46,7 @@ Trattano i comandi di ogni giorno che le altre lezioni sfiorano appena, e stanno
 
 | # | Lezione | Comandi | Il caso pratico | Stato |
 |---|---|---|---|---|
-| 25 | [[25-processi-dal-vivo\|Processi dal vivo]] | `top`, `jobs` | Processore o disco? Posso chiudere il terminale? | — |
+| 25 | [[25-processi-dal-vivo\|Processi dal vivo]] | `top`, `jobs` | Processore o disco? Posso chiudere il terminale? | ⏳ |
 | 26 | [[26-memoria-dischi\|Memoria e dischi]] | `free`, `lsblk`, `du` | Il falso allarme, il disco da formattare, la `/var` piena | — |
 | 27 | [[27-rotte-ping\|Rotte e ping]] | `ip route`, `ping` | «Non va internet»: in quale punto si ferma | — |
 

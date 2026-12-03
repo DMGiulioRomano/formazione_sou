@@ -301,6 +301,19 @@ Errori e cosa me li ha fatti capire:
 - Di nuovo `%%` dopo aver aggiunto la cartella: `${BASE_AR%%\.*}.tar` con la cartella della verifica (`/tmp/tmp.XXXX/…`) dava `/tmp/tmp.tar`. Il primo punto può stare nel percorso, non solo nel nome. Indizio: il nome nel messaggio di errore di `tar`.
 - `if [ "$#" != 2 ] && exit 1` senza `then` e `fi`: «EOF non atteso» alla riga dopo l'ultima. `if` apre un comando composto, e bash legge come condizione tutte le righe che seguono, cercando `then` fino alla fine del file.
 
+Ripreso il 2026-12-03, verifica superata (12/12), ancora da chiudere:
+
+- `backup.2026-12-01.tar.gz`: `gzip` lascia `backup.2026-12-01.tar`, lo script cercava `backup.tar`. Capito con una tabella dei due nomi e la regola a parole: `.tar` resta, `.tar.gz` perde `.gz`, `.tgz` diventa `.tar`.
+- `tar … "BASE_AR"` senza `$`: cercava un file con quel nome.
+- `echo` dopo `tar`: lo script usciva con 0 anche con un archivio rotto, perché conta l'ultimo comando eseguito. Con `rotto.gz` usciva con 0 anche senza `echo`: `if` con la condizione falsa e senza `else`.
+- `[ $(gzip -d …) == 0 ]`, poi la stessa forma fra virgolette: `$( )` cattura il testo, vuoto sia quando `gzip` riesce sia quando fallisce. Il codice sta in `$?`.
+- `$? || { … }`: `$?` diventa `0`, e la shell prova a lanciarlo come comando. A sinistra di `||` va il comando di cui interessa il codice.
+
+> **D18.** Cosa succede se l'archivio è già nella cartella di destinazione?
+> **R.** `cp` copia il file su se stesso e fallisce, poi `gzip -d` cancella l'originale. ✅
+
+**Da riprendere:** decomprimere senza fare la copia (opzione da cercare in `man gzip`), cosa resta nella cartella dopo l'estrazione di un tar, poi le domande «Dopo».
+
 ## Sintesi
 
 Da scrivere a lezione finita, con le tue parole.

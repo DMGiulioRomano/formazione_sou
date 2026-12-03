@@ -19,7 +19,7 @@ Il problema 0 è un giro rapido dei comandi e si può fare subito. Gli altri chi
 
 | # | Problema | Stato |
 |---|---|---|
-| 0 | Giro rapido — previsioni su `jobs` e `top` | — |
+| 0 | Giro rapido — previsioni su `jobs` e `top` | ⏳ |
 | 1 | `perche-lenta.sh` — processore o disco? | — |
 | 2 | `chi-scalda.sh` — chi consuma adesso | — |
 | 3 | `conta-lavori.sh` — posso chiudere il terminale? | — |
@@ -226,6 +226,25 @@ fermi: 1
 ## Diario
 
 Domande numerate, risposte e correzioni di questa lezione.
+
+### Problema 0 — Giro rapido (2026-12-03, sospeso)
+
+> **D1.** Cosa stampano `sleep 300 &` e `sleep 400 &`?
+> **R.** Previsto: nulla. La shell scrive il numero del lavoro fra parentesi quadre e il PID. Il primo vale solo in quella shell, il secondo per tutta la macchina. ❌ corretta guardando l'output.
+
+> **D2.** Perché `bash -c jobs` non stampa niente?
+> **R.** È un'altra shell, con un elenco suo, vuoto. ✅
+
+> **D3.** Cosa aggiunge `jobs -l`?
+> **R.** Il PID. ✅
+
+> **D4.** Cosa fa Ctrl+Z al lavoro in primo piano?
+> **R.** Previsto: lo termina. Lo ferma: `jobs` dice «Fermato» e `ps` mostra `T`, *stopped by job control signal*. Il processo esiste ancora. ❌ corretta con `jobs -l`, `ps` e `man ps`.
+
+> **D5.** Perché `sleep 400`, ripreso con `bg`, risulta subito «Completato»?
+> **R.** Il tempo continua a scorrere anche da fermo: la scadenza era già passata. ✅
+
+**Da riprendere:** il significato di `+` e `-` (ipotesi «ultimo e penultimo», smentita in parte: il `+` era sul lavoro 2, lanciato prima del 3), poi `kill %N`, `exit` con un lavoro fermo e la seconda parte su `top`.
 
 ## Sintesi
 
