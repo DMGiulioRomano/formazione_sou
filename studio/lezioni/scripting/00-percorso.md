@@ -40,6 +40,16 @@ Le lezioni vanno fatte nell'ordine della prima colonna, non in quello dei numeri
 | 23 | 11 | [[11-progetto-finale\|Progetto finale]] | La tua sentinella | — |
 | 24 | 24 | [[24-progetto-finale-2\|Secondo progetto finale]] | Rilasci, provisioning, rotazione dei log | — |
 
+### Le lezioni extra
+
+Trattano i comandi di ogni giorno che le altre lezioni sfiorano appena, e stanno fuori dall'ordine. Ognuna inizia con un giro rapido (il problema 0), che si può fare in qualsiasi momento; gli altri problemi indicano in testa alla lezione cosa serve.
+
+| # | Lezione | Comandi | Il caso pratico | Stato |
+|---|---|---|---|---|
+| 25 | [[25-processi-dal-vivo\|Processi dal vivo]] | `top`, `jobs` | Processore o disco? Posso chiudere il terminale? | — |
+| 26 | [[26-memoria-dischi\|Memoria e dischi]] | `free`, `lsblk`, `du` | Il falso allarme, il disco da formattare, la `/var` piena | — |
+| 27 | [[27-rotte-ping\|Rotte e ping]] | `ip route`, `ping` | «Non va internet»: in quale punto si ferma | — |
+
 Accanto alle lezioni ci sono gli [[allenamenti|Allenamenti]]: ottanta esercizi brevi in otto aree, da fare come riscaldamento ogni giorno.
 
 ## Tre settimane
