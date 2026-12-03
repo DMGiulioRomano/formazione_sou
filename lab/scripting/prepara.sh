@@ -12,7 +12,7 @@ set -euo pipefail
 
 RADICE=$(cd "$(dirname "$0")" && pwd)
 PALESTRA=${PALESTRA:-$RADICE/palestra}
-LEZIONI=(01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 a1 a2 a3 a4 a5 a6 a7 a8)
+LEZIONI=(01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 a1 a2 a3 a4 a5 a6 a7 a8)
 
 # Giorni trascorsi dal 1970 per il giorno di riferimento dei dati di /etc/shadow.
 # È fisso, così i risultati attesi non cambiano col passare del tempo.
@@ -921,6 +921,296 @@ riga etc/motd Benvenuto  in lab
 riga etc/ssh/sshd_config.d/50-lab.conf PermitRootLogin no
 cartella srv/progetti 2775
 DATI
+}
+
+l25() {
+    # Due schermate per file, come le dà "top -b -n 2": quella che conta è l'ultima.
+    cat >dati/top-calma.txt <<'DATI'
+top - 09:12:01 up 41 days,  2:15,  3 users,  load average: 0.42, 0.95, 1.80
+Tasks: 143 total,   2 running, 141 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 96.0 us,  4.0 sy,  0.0 ni,  0.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem :   3688.8 total,    209.2 free,   1339.6 used,   2140.0 buff/cache
+MiB Swap:   2048.0 total,   2048.0 free,      0.0 used.   2149.1 avail Mem
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   8120 mario     20   0  108624  16560  11092 R  96.0   0.4   0:02.50 gzip
+      1 root      20   0  108624  16560  11092 S   0.0   0.4   1:02.50 systemd
+
+top - 09:12:04 up 41 days,  2:15,  3 users,  load average: 0.39, 0.94, 1.79
+Tasks: 142 total,   1 running, 141 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem :   3688.8 total,    209.2 free,   1339.6 used,   2140.0 buff/cache
+MiB Swap:   2048.0 total,   2048.0 free,      0.0 used.   2149.1 avail Mem
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+      1 root      20   0  108624  16560  11092 S   0.0   0.4   1:02.50 systemd
+DATI
+    cat >dati/top-calcolo.txt <<'DATI'
+top - 11:40:10 up 3 min,  1 user,  load average: 10.21, 6.40, 2.75
+Tasks: 160 total,  12 running, 148 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  2.0 us,  1.0 sy,  0.0 ni, 97.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem :   7688.8 total,   4209.2 free,   1339.6 used,   2140.0 buff/cache
+MiB Swap:   2048.0 total,   2048.0 free,      0.0 used.   6149.1 avail Mem
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   2201 anna      20   0  908624 116560  11092 R  99.0   1.5   1:12.50 python3
+
+top - 11:40:13 up 3 min,  1 user,  load average: 10.35, 6.49, 2.80
+Tasks: 160 total,  12 running, 148 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 93.1 us,  5.2 sy,  0.0 ni,  0.4 id,  0.3 wa,  0.5 hi,  0.5 si,  0.0 st
+MiB Mem :   7688.8 total,   4209.2 free,   1339.6 used,   2140.0 buff/cache
+MiB Swap:   2048.0 total,   2048.0 free,      0.0 used.   6149.1 avail Mem
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   2201 anna      20   0  908624 116560  11092 R  99.0   1.5   1:15.50 python3
+DATI
+    cat >dati/top-disco.txt <<'DATI'
+top - 03:05:10 up 12 days, 17 min,  0 users,  load average: 6.02, 5.80, 4.11
+Tasks: 151 total,   1 running, 150 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  1.0 us,  1.0 sy,  0.0 ni, 97.0 id,  1.0 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem :   3688.8 total,    109.2 free,   1339.6 used,   2240.0 buff/cache
+MiB Swap:   2048.0 total,   2048.0 free,      0.0 used.   2149.1 avail Mem
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   9001 root      20   0   12624   6560   1092 D   1.3   0.2   0:12.50 tar
+
+top - 03:05:13 up 12 days, 17 min,  0 users,  load average: 6.18, 5.84, 4.13
+Tasks: 151 total,   1 running, 150 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  2.1 us,  3.4 sy,  0.0 ni,  6.2 id, 87.3 wa,  0.5 hi,  0.5 si,  0.0 st
+MiB Mem :   3688.8 total,    109.2 free,   1339.6 used,   2240.0 buff/cache
+MiB Swap:   2048.0 total,   2048.0 free,      0.0 used.   2149.1 avail Mem
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   9001 root      20   0   12624   6560   1092 D   1.3   0.2   0:12.54 tar
+DATI
+}
+
+l26() {
+    cat >dati/free-cache.txt <<'DATI'
+               total        used        free      shared  buff/cache   available
+Mem:            7688        2105          96          41        5486        5240
+Swap:           2047           0        2047
+DATI
+    cat >dati/free-piena.txt <<'DATI'
+               total        used        free      shared  buff/cache   available
+Mem:            3688        3301         141          12         245         166
+Swap:           2047        1890         157
+DATI
+    cat >dati/free-vecchio.txt <<'DATI'
+             total       used       free     shared    buffers     cached
+Mem:          1877       1802         74          0        141       1355
+-/+ buffers/cache:        305       1571
+Swap:         2047          0       2047
+DATI
+    cat >dati/lsblk.txt <<'DATI'
+NAME="/dev/sda" TYPE="disk" SIZE="100G" FSTYPE="" MOUNTPOINT="" PKNAME=""
+NAME="/dev/sda1" TYPE="part" SIZE="1G" FSTYPE="xfs" MOUNTPOINT="/boot" PKNAME="/dev/sda"
+NAME="/dev/sda2" TYPE="part" SIZE="99G" FSTYPE="LVM2_member" MOUNTPOINT="" PKNAME="/dev/sda"
+NAME="/dev/mapper/rl-root" TYPE="lvm" SIZE="97G" FSTYPE="xfs" MOUNTPOINT="/" PKNAME="/dev/sda2"
+NAME="/dev/mapper/rl-swap" TYPE="lvm" SIZE="2G" FSTYPE="swap" MOUNTPOINT="[SWAP]" PKNAME="/dev/sda2"
+NAME="/dev/sdb" TYPE="disk" SIZE="500G" FSTYPE="" MOUNTPOINT="" PKNAME=""
+NAME="/dev/sdb1" TYPE="part" SIZE="500G" FSTYPE="" MOUNTPOINT="" PKNAME="/dev/sdb"
+NAME="/dev/sdc" TYPE="disk" SIZE="200G" FSTYPE="ext4" MOUNTPOINT="" PKNAME=""
+NAME="/dev/sdd" TYPE="disk" SIZE="50G" FSTYPE="" MOUNTPOINT="" PKNAME=""
+NAME="/dev/zram0" TYPE="disk" SIZE="1.8G" FSTYPE="" MOUNTPOINT="[SWAP]" PKNAME=""
+NAME="/dev/sr0" TYPE="rom" SIZE="1024M" FSTYPE="" MOUNTPOINT="" PKNAME=""
+DATI
+    # Una /var in miniatura: cartelle nascoste, nomi con spazi, un file sparso.
+    mkdir -p dati/var/log "dati/var/copie vecchie" dati/var/.cache dati/var/vuota
+    head -c 6000000 /dev/zero >dati/var/log/messages
+    head -c 2500000 /dev/zero >"dati/var/copie vecchie/sito.tar"
+    head -c 11000000 /dev/zero >dati/var/.cache/pacchetti.db
+    head -c 900000 /dev/zero >dati/var/nota.txt
+    truncate -s 2G dati/var/disco-vm.img
+}
+
+l27() {
+    mkdir -p dati/bin
+    cat >dati/rotte-portatile.txt <<'DATI'
+default via 192.168.1.1 dev wlp2s0 proto dhcp src 192.168.1.50 metric 600
+default via 10.20.0.1 dev enp0s31f6 proto dhcp src 10.20.0.44 metric 1024
+default via 10.20.0.254 dev enp0s31f6 proto static metric 90
+10.20.0.0/24 dev enp0s31f6 proto kernel scope link src 10.20.0.44 metric 100
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown
+192.168.1.0/24 dev wlp2s0 proto kernel scope link src 192.168.1.50 metric 600
+DATI
+    cat >dati/rotte-vpn.txt <<'DATI'
+default dev tun0 scope link
+default via 192.168.1.1 dev wlp2s0 proto dhcp src 192.168.1.50 metric 600
+192.168.1.0/24 dev wlp2s0 proto kernel scope link src 192.168.1.50 metric 600
+DATI
+    cat >dati/rotte-isolata.txt <<'DATI'
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.10 metric 101
+DATI
+    # Finto ping: stesse opzioni, stesso formato e stessi codici di quello di
+    # iputils, su poche macchine immaginarie. RETE sceglie il guasto da simulare.
+    cat >dati/bin/ping <<'DATI'
+#!/usr/bin/env bash
+export LC_ALL=C
+RETE=${RETE:-sana}
+quanti= attesa= scadenza= passo=1 zitto=0 host=
+uso() { echo "ping: usage error: Destination address required" >&2; exit 1; }
+intero() {
+    [[ $1 =~ ^[0-9]+$ && $1 -ge 1 ]] && return
+    echo "ping: invalid argument: '$1': out of range: 1 <= value <= 9223372036854775807" >&2
+    exit 1
+}
+while getopts ':c:W:w:i:s:t:I:qn46OD' o; do
+    case $o in
+        c) intero "$OPTARG"; quanti=$OPTARG ;;
+        W) attesa=$OPTARG ;;
+        w) intero "$OPTARG"; scadenza=$OPTARG ;;
+        i) passo=$OPTARG ;;
+        q) zitto=1 ;;
+        n | 4 | 6 | O | D | s | t | I) ;;
+        *) echo "ping: invalid option -- '$OPTARG'" >&2; exit 2 ;;
+    esac
+done
+shift $((OPTIND - 1))
+# Come il ping vero, accetta le opzioni anche dopo il nome.
+if (($# > 1)); then
+    h=$1
+    shift
+    set -- "$@" "$h"
+    if [[ $1 == -* ]]; then
+        opz=()
+        [[ -n $quanti ]] && opz+=(-c "$quanti")
+        [[ -n $attesa ]] && opz+=(-W "$attesa")
+        [[ -n $scadenza ]] && opz+=(-w "$scadenza")
+        ((zitto)) && opz+=(-q)
+        exec "$0" "${opz[@]}" -i "$passo" "$@"
+    fi
+fi
+host=${1:-}
+[[ -n $host ]] || uso
+
+# modo: ok = risponde sempre, muto = silenzio, irraggiungibile = errori,
+# a-tratti = una risposta persa ogni tre, disturbato = una su due con errori
+ip=$host modo=muto
+case $host in
+    127.* | localhost) ip=127.0.0.1 modo=ok ;;
+    web01) ip=198.51.100.11 modo=ok ;;
+    db01) ip=198.51.100.12 modo=a-tratti ;;
+    nas) ip=198.51.100.13 modo=muto ;;
+    vecchio) ip=198.51.100.14 modo=irraggiungibile ;;
+    ufficio) ip=198.51.100.15 modo=disturbato ;;
+    192.0.2.1) case $RETE in gateway-giu | gateway-muto) modo=muto ;; *) modo=ok ;; esac ;;
+    8.8.8.8 | 1.1.1.1 | 9.9.9.9) case $RETE in sana | gateway-muto | senza-dns | nome-muto) modo=ok ;; esac ;;
+    example.com | example.org)
+        case $RETE in
+            sana | gateway-muto) ip=203.0.113.80 modo=ok ;;
+            nome-muto) ip=203.0.113.80 modo=muto ;;
+            *) echo "ping: $host: Temporary failure in name resolution" >&2; exit 2 ;;
+        esac ;;
+    *[a-zA-Z]*) echo "ping: $host: Name or service not known" >&2; exit 2 ;;
+esac
+if [[ $RETE == senza-rotta && $ip != 127.* ]]; then
+    echo "ping: connect: Network is unreachable" >&2
+    exit 2
+fi
+
+echo "PING $host ($ip) 56(84) bytes of data."
+mandati=0 ricevuti=0 errori=0 inizio=$(date +%s%N)
+finito() {
+    local perse riga tempo
+    tempo=$((($(date +%s%N) - inizio) / 1000000))
+    perse=$(awk -v m="$mandati" -v r="$ricevuti" 'BEGIN { printf "%g", m ? (m - r) * 100 / m : 0 }')
+    riga="$mandati packets transmitted, $ricevuti received,"
+    ((errori)) && riga+=" +$errori errors,"
+    printf '\n--- %s ping statistics ---\n%s %s%% packet loss, time %dms\n' "$host" "$riga" "$perse" "$tempo"
+    if ((ricevuti)); then echo "rtt min/avg/max/mdev = 11.204/12.345/14.020/0.871 ms"; else echo; fi
+    if ((ricevuti == 0)) || { [[ -n $scadenza && -n $quanti ]] && ((ricevuti < quanti)); }; then exit 1; fi
+    exit 0
+}
+trap finito INT
+while :; do
+    ((mandati++))
+    esito=no
+    case $modo in
+        ok) esito=si ;;
+        a-tratti) ((mandati % 3 == 2)) || esito=si ;;
+        irraggiungibile) esito=errore ;;
+        disturbato) if ((mandati % 2)); then esito=si; else esito=errore; fi ;;
+    esac
+    if [[ $esito == si ]]; then
+        ((ricevuti++))
+        ((zitto)) || echo "64 bytes from $ip: icmp_seq=$mandati ttl=64 time=12.3 ms"
+    elif [[ $esito == errore ]]; then
+        ((errori++))
+        ((zitto)) || echo "From 198.51.100.1 icmp_seq=$mandati Destination Host Unreachable"
+    fi
+    if [[ -n $quanti ]] && ((mandati >= quanti)); then break; fi
+    if [[ -n $scadenza ]] && (($(date +%s%N) - inizio >= scadenza * 1000000000)); then break; fi
+    sleep "$passo"
+done
+# Per l'ultimo pacchetto senza risposta il ping vero aspetta -W secondi, o dieci.
+if [[ $esito == no ]]; then
+    if [[ -n $scadenza ]]; then
+        resto=$((scadenza - ($(date +%s%N) - inizio) / 1000000000))
+        ((resto > 0)) && sleep "$resto"
+    else
+        sleep "${attesa:-10}"
+    fi
+fi
+finito
+DATI
+    # Finto ip: solo "ip route" e "ip route get", sulla rete simulata da RETE.
+    cat >dati/bin/ip <<'DATI'
+#!/usr/bin/env bash
+RETE=${RETE:-sana}
+json=0
+while [[ ${1:-} == -* ]]; do
+    case $1 in -j | -json) json=1 ;; esac
+    shift
+done
+case ${1:-} in
+    r | ro | rou | rout | route) shift ;;
+    *) echo "Questo ip finto conosce solo 'ip route'" >&2; exit 1 ;;
+esac
+case ${1:-show} in
+    g | get)
+        if [[ $RETE == senza-rotta ]]; then echo "RTNETLINK answers: Network is unreachable" >&2; exit 2; fi
+        if ((json)); then
+            echo "[{\"dst\":\"$2\",\"gateway\":\"192.0.2.1\",\"dev\":\"enp0s3\",\"prefsrc\":\"192.0.2.50\",\"flags\":[],\"uid\":1000,\"cache\":[]}]"
+        else
+            printf '%s via 192.0.2.1 dev enp0s3 src 192.0.2.50 uid 1000 \n    cache \n' "$2"
+        fi
+        exit 0 ;;
+    s | sh | show | l | ls | list) ;;
+    *) echo "Command \"$1\" is unknown, try \"ip route help\"." >&2; exit 255 ;;
+esac
+d='default via 192.0.2.1 dev enp0s3 proto dhcp src 192.0.2.50 metric 100 '
+l='192.0.2.0/24 dev enp0s3 proto kernel scope link src 192.0.2.50 metric 100 '
+jd='{"dst":"default","gateway":"192.0.2.1","dev":"enp0s3","protocol":"dhcp","prefsrc":"192.0.2.50","metric":100,"flags":[]}'
+jl='{"dst":"192.0.2.0/24","dev":"enp0s3","protocol":"kernel","scope":"link","prefsrc":"192.0.2.50","metric":100,"flags":[]}'
+solo=0
+[[ " $* " == *" default "* ]] && solo=1
+[[ $RETE == senza-rotta ]] && d= jd=
+((solo)) && l= jl=
+if ((json)); then
+    [[ -n $jd && -n $jl ]] && jd+=,
+    echo "[$jd$jl]"
+else
+    [[ -n $d ]] && echo "$d"
+    [[ -n $l ]] && echo "$l"
+fi
+exit 0
+DATI
+    # Finto getent: per gli host risponde secondo RETE, per il resto usa quello vero.
+    cat >dati/bin/getent <<'DATI'
+#!/usr/bin/env bash
+case ${1:-} in
+    hosts | ahosts | ahostsv4)
+        case ${2:-}:${RETE:-sana} in
+            example.com:sana | example.com:gateway-muto | example.com:nome-muto | \
+                example.org:sana | example.org:gateway-muto | example.org:nome-muto)
+                echo "203.0.113.80    $2" ;;
+            *) exit 2 ;;
+        esac ;;
+    *) exec /usr/bin/getent "$@" ;;
+esac
+DATI
+    chmod +x dati/bin/*
 }
 
 # Allenamenti: le aree a1-a8 non hanno dati propri, salvo qualche file d'esempio.
