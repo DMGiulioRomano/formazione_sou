@@ -52,6 +52,24 @@ aliases:
 
 **Sinossi:** la riga di una pagina di manuale che riassume la sintassi di un comando → [[leggere-man|Leggere la sintassi di man]].
 
+**Interfaccia di rete:** il nome con cui il kernel presenta una scheda di rete; in `enp0s9`, Ethernet, bus PCI 0, slot 9 → [[01-un-cavo|Networking 01]], [[ip-addr|Leggere ip addr]].
+
+**MAC (Media Access Control):** l'indirizzo di una scheda sul cavo, sei byte; i primi tre (OUI) indicano il produttore → [[01-un-cavo|Networking 01]].
+
+**Portante (carrier):** il segnale che una scheda sente quando all'altro capo del cavo c'è qualcosa di acceso; `LOWER_UP` se c'è, `NO-CARRIER` se manca → [[01-un-cavo|Networking 01]].
+
+**Switch:** apparato che inoltra ogni trama solo verso la porta del destinatario, imparando dai MAC di provenienza → [[01-un-cavo|Networking 01]].
+
+**Trama (frame):** il pacchetto come viaggia sul cavo, con in testa i MAC di destinazione e di provenienza → [[01-un-cavo|Networking 01]].
+
+**Broadcast:** trama destinata a tutte le schede del cavo, MAC `ff:ff:ff:ff:ff:ff` → [[01-un-cavo|Networking 01]].
+
+**ARP (Address Resolution Protocol):** trova il MAC che corrisponde a un indirizzo IP sullo stesso cavo (RFC 826) → [[01-un-cavo|Networking 01]].
+
+**Tabella dei vicini (cache ARP):** gli IP e i MAC delle macchine sullo stesso cavo, con lo stato di ogni voce (`REACHABLE`, `STALE`, `FAILED`); si legge con `ip neigh` → [[01-un-cavo|Networking 01]].
+
+**Rete di gestione:** rete riservata all'amministrazione delle macchine, separata da quella di lavoro → [[01-un-cavo|Networking 01]].
+
 ---
 
 ↑ [[00-home|Home]]
