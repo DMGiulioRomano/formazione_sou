@@ -513,6 +513,16 @@ p_02_2() {
     read -r tot lib < <(stat -f -c '%c %d' /srv/posta 2>/dev/null || echo "0 0")
     vero "può contenere almeno 50.000 file (ora: $tot)" test "$tot" -ge 50000
     vero "con almeno 45.000 posti liberi (ora: $lib)" test "$lib" -ge 45000
+    # m18: i posti non bastano, serve anche lo spazio: 50.000 messaggi grandi come la media
+    # di quelli che ci sono, contando i blocchi che occupano davvero.
+    local quanti usati liberi
+    quanti=$(find /srv/posta -type f ! -path '*/lost+found/*' 2>/dev/null | wc -l)
+    usati=$(find /srv/posta -type f ! -path '*/lost+found/*' -printf '%b\n' 2>/dev/null | awk '{ s += $1 } END { print s * 512 }')
+    liberi=$(($(stat -f -c '%a * %S' /srv/posta 2>/dev/null || echo 0)))
+    if ((quanti > 0)); then
+        vero "e lo spazio per arrivare a 50.000 messaggi come questi ($((liberi / MIB)) MiB liberi, ne servono $(((50000 - quanti) * usati / quanti / MIB)))" \
+            test "$liberi" -ge $(((50000 - quanti) * usati / quanti))
+    fi
     vero "tutti i messaggi ci sono, identici, nello stesso posto" controlla_manifest /srv/posta "$STATO/l02/p2.manifest"
     vero "con i proprietari, i permessi e le date di prima" controlla_meta /srv/posta "$STATO/l02/p2.meta"
 }
