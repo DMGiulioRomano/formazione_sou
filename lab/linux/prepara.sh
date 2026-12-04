@@ -660,6 +660,7 @@ fotografa_servizi() {
     crond_locali >"$SERVIZI/crond.locali"
     if [[ -f $CROND_FORNITORE ]]; then cp -p "$CROND_FORNITORE" "$SERVIZI/crond.service"; fi
     systemctl is-active crond >"$SERVIZI/crond.attivo" 2>/dev/null || true
+    systemctl is-enabled crond >"$SERVIZI/crond.abilitato" 2>/dev/null || true
 }
 
 # Le connessioni attive di NetworkManager, una per riga: UUID, scheda e zona (vuota = la
@@ -762,13 +763,26 @@ riporta_crond() {
         fai rm -f -- "$f"
         cambiato=1
     done < <(crond_locali)
-    if [[ -f $SERVIZI/crond.service ]] && ! cmp -s "$CROND_FORNITORE" "$SERVIZI/crond.service"; then
+    # m11: il file è del pacchetto cronie. Se rpm lo trova intatto è quello del pacchetto,
+    # magari aggiornato dopo la fotografia, e resta; solo se è stato ritoccato torna com'era.
+    if [[ -f $SERVIZI/crond.service ]] && ! cmp -s "$CROND_FORNITORE" "$SERVIZI/crond.service" &&
+        { ! command -v rpm >/dev/null || rpm -Vf "$CROND_FORNITORE" 2>/dev/null | grep -q " $CROND_FORNITORE\$"; }; then
         echo "  $CROND_FORNITORE torna com'era"
         copia_di_sicurezza "$CROND_FORNITORE"
         fai cp -p "$SERVIZI/crond.service" "$CROND_FORNITORE"
         cambiato=1
     fi
     if ((cambiato)); then fai systemctl daemon-reload; fi
+    # m11: anche l'avvio automatico torna com'era (le fotografie vecchie non lo hanno).
+    local abilitato
+    abilitato=$(cat "$SERVIZI/crond.abilitato" 2>/dev/null || true)
+    if [[ $abilitato == enabled && $(systemctl is-enabled crond 2>/dev/null) != enabled ]]; then
+        echo "  crond torna a partire all'avvio"
+        fai systemctl enable -q crond
+    elif [[ $abilitato == disabled && $(systemctl is-enabled crond 2>/dev/null) == enabled ]]; then
+        echo "  crond non parte più all'avvio, come prima"
+        fai systemctl disable -q crond
+    fi
     if [[ $(cat "$SERVIZI/crond.attivo" 2>/dev/null) == active ]]; then
         if ((cambiato)) || [[ $(systemctl is-active crond) != active ]]; then riaccendi restart crond; fi
     fi
