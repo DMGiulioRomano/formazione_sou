@@ -435,6 +435,7 @@ fotografa_avvio() {
     mkdir -p "$f/voci"
     cp -p /etc/systemd/journald.conf "$f/journald.conf"
     ls "$DROPIN_JOURNAL" >"$f/journald.d" 2>/dev/null || : >"$f/journald.d"
+    if [[ -d /var/log/journal ]]; then echo si; else echo no; fi >"$f/journal-su-disco"
     systemctl get-default >"$f/target"
     cp -p /etc/default/grub "$f/grub"
     if [[ -f /etc/sysconfig/kernel ]]; then cp -p /etc/sysconfig/kernel "$f/kernel"; fi
@@ -462,6 +463,16 @@ riporta_journald() {
         echo "  /etc/systemd/journald.conf torna com'era"
         copia_di_sicurezza /etc/systemd/journald.conf
         fai cp -p "$AVVIO/journald.conf" /etc/systemd/journald.conf
+        cambiato=1
+    fi
+    # m9: con Storage=auto (il predefinito) il journal sta su disco se c'è /var/log/journal.
+    # Se prima della lezione non c'era, la si mette da parte e il journal torna in memoria.
+    if [[ $(cat "$AVVIO/journal-su-disco" 2>/dev/null) == no && -d /var/log/journal ]]; then
+        local via
+        via=$STATO/journal.prima-di-azzera.$(date +%Y%m%d-%H%M%S)
+        echo "  /var/log/journal non c'era prima della lezione: lo sposto in $via"
+        fai journalctl --relinquish-var || true
+        fai mv /var/log/journal "$via"
         cambiato=1
     fi
     if ((cambiato)); then fai systemctl restart systemd-journald; fi
