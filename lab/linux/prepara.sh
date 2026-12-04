@@ -3684,6 +3684,18 @@ EOF
     fai systemctl daemon-reload
     fai systemctl enable -q --now lab-app.service lab-report.timer
     fai systemctl restart crond
+    # m50: l'ultima esecuzione del report è fallita, e l'unità resta «failed», come dice la
+    # lezione. Il guasto sta in un drop-in temporaneo, tolto subito: lo stato resta.
+    if ((A_SECCO)); then
+        echo "+ faccio fallire una volta lab-report.service"
+    else
+        mkdir -p /run/systemd/system/lab-report.service.d
+        printf '[Service]\nExecStartPre=/bin/false\n' >/run/systemd/system/lab-report.service.d/lab-guasto.conf
+        systemctl daemon-reload
+        systemctl start lab-report.service 2>/dev/null || true
+        rm -rf /run/systemd/system/lab-report.service.d
+        systemctl daemon-reload
+    fi
     ticket <<EOF
 TICKET 5790 — Dismettere i servizi della casa
 Da: responsabile dell'infrastruttura
