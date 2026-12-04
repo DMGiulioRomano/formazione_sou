@@ -3757,6 +3757,34 @@ ricorda_per_la_pulizia() {
 
 # ---- Avvio ------------------------------------------------------------------------
 
+# requisiti FUNZ: i dischi e la password di root che FUNZ chiederà, cercati nel suo corpo e
+# in quello delle funzioni che chiama. Si controllano prima di azzera, così un prerequisito
+# che manca non lascia la macchina già azzerata a metà strada (m6).
+requisiti() {
+    # Non si scende in prepara (la parola compare nei ticket), azzera e negli altri problemi.
+    local -A visti=([prepara]=1 [requisiti]=1 [azzera]=1)
+    local da_vedere=("$1") f t servono="" root=0
+    while ((${#da_vedere[@]})); do
+        f=${da_vedere[0]} da_vedere=("${da_vedere[@]:1}")
+        [[ -z ${visti[$f]:-} ]] || continue
+        visti[$f]=1
+        local corpo
+        corpo=$(declare -f "$f" | tail -n +2)
+        servono+=" $(grep -oE 'bersaglio D[0-9]+' <<<"$corpo" | cut -d' ' -f2 | paste -sd' ' - || true)"
+        [[ $corpo != *serve_password_root* ]] || root=1
+        while read -r t; do
+            if [[ $t != l[0-9]*_p* ]] && declare -F "$t" >/dev/null; then da_vedere+=("$t"); fi
+        done < <(grep -oE '\b[a-z][a-z0-9_]*\b' <<<"$corpo" | sort -u)
+    done
+    for t in $(tr ' ' '\n' <<<"$servono" | sort -u); do
+        [[ -n $(percorso_bersaglio "$t") ]] || {
+            errore "Il bersaglio $t non è collegato (o la sua riga in $BERSAGLI non si legge): ricollegalo e rilancia. Non ho toccato niente."
+            exit 2
+        }
+    done
+    ((!root)) || serve_password_root
+}
+
 prepara() {
     LEZIONE=$1 PROBLEMA=${2:-1}
     declare -F "l${LEZIONE}_p$PROBLEMA" >/dev/null || {
@@ -3768,6 +3796,7 @@ prepara() {
         errore "$PALESTRA/l$LEZIONE è un link simbolico: toglilo e rilancia."
         exit 2
     fi
+    requisiti "l${LEZIONE}_p$PROBLEMA"
     local parti x
     parti=" $(parti_della_lezione "$LEZIONE") "
     if [[ $parti == *" avvio "* ]]; then fotografa_avvio; fi
