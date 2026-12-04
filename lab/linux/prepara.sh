@@ -428,16 +428,21 @@ DROPIN_JOURNAL=/etc/systemd/journald.conf.d
 fotografa_avvio() {
     [[ -d $AVVIO ]] && return 0
     ((A_SECCO)) && return 0
-    mkdir -p "$AVVIO/voci"
-    cp -p /etc/systemd/journald.conf "$AVVIO/journald.conf"
-    ls "$DROPIN_JOURNAL" >"$AVVIO/journald.d" 2>/dev/null || : >"$AVVIO/journald.d"
-    systemctl get-default >"$AVVIO/target"
-    cp -p /etc/default/grub "$AVVIO/grub"
-    if [[ -f /etc/sysconfig/kernel ]]; then cp -p /etc/sysconfig/kernel "$AVVIO/kernel"; fi
-    if [[ -f /etc/kernel/cmdline ]]; then cp -p /etc/kernel/cmdline "$AVVIO/cmdline"; fi
-    cp -p /boot/grub2/grub.cfg "$AVVIO/grub.cfg"
-    grub2-editenv list >"$AVVIO/grubenv"
-    cp -p "$VOCI"/*.conf "$AVVIO/voci/"
+    # Si scrive in una cartella a parte e la si sposta solo alla fine: una fotografia
+    # interrotta non resta a metà, e la prossima volta si rifà (m7).
+    local f=$AVVIO.nuova
+    rm -rf "$f"
+    mkdir -p "$f/voci"
+    cp -p /etc/systemd/journald.conf "$f/journald.conf"
+    ls "$DROPIN_JOURNAL" >"$f/journald.d" 2>/dev/null || : >"$f/journald.d"
+    systemctl get-default >"$f/target"
+    cp -p /etc/default/grub "$f/grub"
+    if [[ -f /etc/sysconfig/kernel ]]; then cp -p /etc/sysconfig/kernel "$f/kernel"; fi
+    if [[ -f /etc/kernel/cmdline ]]; then cp -p /etc/kernel/cmdline "$f/cmdline"; fi
+    cp -p /boot/grub2/grub.cfg "$f/grub.cfg"
+    grub2-editenv list >"$f/grubenv"
+    cp -p "$VOCI"/*.conf "$f/voci/"
+    mv "$f" "$AVVIO"
 }
 
 # Il journal: i file di journald.conf.d nati dopo la fotografia si tolgono, il file
@@ -504,12 +509,15 @@ riporta_avvio() {
         ((A_SECCO)) || rm -f "$FINTO"
     fi
     # Il target predefinito, e quello attivo se la lezione l'ha cambiato.
-    base_target=$(cat "$AVVIO/target")
-    if [[ $(systemctl get-default) != "$base_target" ]]; then
+    base_target=$(cat "$AVVIO/target" 2>/dev/null || true)
+    if [[ -z $base_target ]]; then
+        errore "  manca il target predefinito nella fotografia ($AVVIO/target): non lo riporto, controlla systemctl get-default"
+        AZZERA_INCOMPLETO=1
+    elif [[ $(systemctl get-default) != "$base_target" ]]; then
         echo "  il target predefinito torna $base_target"
         fai systemctl set-default -q "$base_target"
     fi
-    if [[ $base_target != graphical.target && $(systemctl is-active graphical.target) == active ]]; then
+    if [[ -n $base_target && $base_target != graphical.target && $(systemctl is-active graphical.target) == active ]]; then
         echo "  torno a $base_target: graphical.target è attivo"
         fai systemctl isolate "$base_target"
     fi
