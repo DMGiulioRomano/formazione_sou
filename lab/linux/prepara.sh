@@ -293,7 +293,11 @@ togli_utenti_del_kit() {
         [[ $tipo == utente ]] || continue
         getent passwd "$nome" >/dev/null || continue
         if utente_del_kit "$nome"; then
+            # m10: useradd crea la casella di posta anche senza home; userdel -f la lascia.
+            local posta
+            posta=$(find /var/spool/mail -maxdepth 1 -type f -name "$nome" -user "$nome" 2>/dev/null)
             echo "  tolgo l'utente $nome"; fai userdel -f "$nome"
+            if [[ -n $posta ]]; then fai rm -f -- "$posta"; fi
         else
             echo "  non tocco l'utente $nome: non ha la forma di un utente del kit"
         fi
