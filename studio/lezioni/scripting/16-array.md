@@ -198,4 +198,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[04-testo-come-dati|Lezione 04]] · ↑ [[00-percorso|Il percorso]] · → [[17-regex|Lezione 17]]
+← [[04-testo-come-dati|Lezione 04]] · ↑ [[scripting/00-percorso|Il percorso]] · → [[17-regex|Lezione 17]]

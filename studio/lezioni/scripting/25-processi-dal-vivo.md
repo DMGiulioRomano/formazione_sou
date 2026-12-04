@@ -252,4 +252,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-↑ [[00-percorso|Il percorso]] · → [[26-memoria-dischi|Lezione 26]]
+↑ [[scripting/00-percorso|Il percorso]] · → [[26-memoria-dischi|Lezione 26]]

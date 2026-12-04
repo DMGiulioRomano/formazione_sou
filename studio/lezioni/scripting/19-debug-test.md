@@ -201,4 +201,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[18-redirezioni|Lezione 18]] · ↑ [[00-percorso|Il percorso]] · → [[07-utenti-permessi|Lezione 07]]
+← [[18-redirezioni|Lezione 18]] · ↑ [[scripting/00-percorso|Il percorso]] · → [[07-utenti-permessi|Lezione 07]]

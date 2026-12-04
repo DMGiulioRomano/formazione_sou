@@ -282,4 +282,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-↑ [[00-home|Home]] · [[mappa-comandi|Comandi]] · [[00-percorso|Scripting — Il percorso]]
+↑ [[00-home|Home]] · [[mappa-comandi|Comandi]] · [[scripting/00-percorso|Scripting — Il percorso]]

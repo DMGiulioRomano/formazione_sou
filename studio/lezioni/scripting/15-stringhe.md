@@ -218,4 +218,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[03-cicli-e-nomi|Lezione 03]] · ↑ [[00-percorso|Il percorso]] · → [[12-processi-pipe-subshell|Lezione 12]]
+← [[03-cicli-e-nomi|Lezione 03]] · ↑ [[scripting/00-percorso|Il percorso]] · → [[12-processi-pipe-subshell|Lezione 12]]
