@@ -11,6 +11,7 @@ Repository personale di studio autonomo durante lo stage: sistemi operativi Linu
 | `studio/` | vault Obsidian con appunti e lezioni, si parte da `00-home.md` | io |
 | `lab/vm/` | script per creare e gestire le VM, con i profili per distribuzione | io |
 | `lab/scripting/` | kit delle lezioni di scripting: `prepara.sh`, `verifica.sh` | io |
+| `lab/networking/` | banco delle lezioni di networking: rete di gestione e cloni collegati, comandi `make rete-*`, i guasti delle lezioni in `guasti/` | io |
 
 `CLAUDE.md` contiene le regole per le sessioni con Claude Code, `TODO.md` le cose da fare.
 
@@ -41,7 +42,7 @@ Repository personale di studio autonomo durante lo stage: sistemi operativi Linu
 
 ### Makefile
 
-- Un target corrisponde a uno script, senza logica nel Makefile: ogni target lab chiama `$(SCRIPTS)/lab.sh <comando>`.
+- Un target corrisponde a uno script, senza logica nel Makefile: ogni target lab chiama `$(SCRIPTS)/lab.sh <comando>`, ogni target rete chiama `$(RETE)/rete.sh <comando>`.
 - `?=` ed `export` per le variabili sovrascrivibili, con `make VAR=valore`.
 - `make lab-test` esegue i controlli statici: `bash -n`, `shellcheck -x` e i comandi di sola lettura del dispatcher.
 
