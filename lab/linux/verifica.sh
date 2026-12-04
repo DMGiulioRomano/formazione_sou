@@ -94,6 +94,10 @@ settori() { echo $(($(byte_di "$1") / 512)); }
 sorgente_di() { findmnt -rn -o SOURCE,FSTYPE --mountpoint "$1" 2>/dev/null | awk '$2 != "autofs" { s = $1 } END { print s }'; }
 solo_automount() { [[ -z $(sorgente_di "$1") ]] && findmnt -rn -o FSTYPE --mountpoint "$1" 2>/dev/null | grep -qx autofs; }
 dim_fs() { findmnt -J -b -o SIZE "$1" 2>/dev/null | jq -r '.filesystems[0].size // 0'; }
+# m17: quanto disco occupa un XFS, log interno compreso (df e findmnt non contano il log).
+dim_xfs() { xfs_info "$1" 2>/dev/null | awk '$1 == "data" { for (i = 2; i <= NF; i++) { split($i, a, "="); v[a[1]] = a[2] }; print v["bsize"] * v["blocks"]; exit }'; }
+# Un XFS lascia inutilizzata la coda del disco più corta di un gruppo minimo: si tollera 1 MiB.
+riempie_al_mib() { (($1 <= $2 && $1 >= $2 - MIB)); }
 
 # montato_da DESCRIZIONE PUNTO DISPOSITIVO: PUNTO è montato da DISPOSITIVO, che deve esistere.
 montato_da() {
@@ -532,8 +536,8 @@ p_02_3() {
     s=$(sorgente_di /srv/app)
     uguale "/srv/app è montato dalla partizione 1" "$(parte "$d" 1)" "$s"
     uguale "con lo stesso XFS di prima" "xfs 4d5e6f70-8192-43a4-b5c6-d7e8f90a1b2c" "$(firma "$s" TYPE) $(firma "$s" UUID)"
-    local fs=$(($(dim_fs /srv/app))) part=$(($(campo "$p" size) * 512))
-    vero "il filesystem usa la partizione intera ($((fs / MIB)) MiB su $((part / MIB)))" test $((fs * 10)) -ge $((part * 8))
+    local fs=$(($(dim_xfs /srv/app))) part=$(($(campo "$p" size) * 512))
+    vero "il filesystem usa la partizione intera, al MiB ($((fs / MIB)) MiB su $((part / MIB)))" riempie_al_mib "$fs" "$part"
     vero "il servizio non si è mai fermato (stesso processo)" servizio_intatto app
     vero "i dati sono intatti" controlla_manifest /srv/app "$STATO/l02/p3.manifest"
 }
@@ -556,8 +560,8 @@ p_02_4() {
     bs=$(tune2fs -l "$s1" 2>/dev/null | sed -n 's/^Block size: *//p')
     fs=$((${b:-0} * ${bs:-0}))
     vero "l'ext4 sta nella partizione e la riempie, al MiB ($((fs / MIB)) MiB)" test "$fs" -le $((1228800 * 512)) -a "$fs" -ge $((1228800 * 512 - MIB))
-    fs=$(dim_fs /srv/indici)
-    vero "l'XFS riempie la sua partizione ($((fs / MIB)) MiB dichiarati su 500)" test $((fs * 10)) -ge $((1024000 * 512 * 8))
+    fs=$(($(dim_xfs /srv/indici)))
+    vero "l'XFS riempie la sua partizione, al MiB ($((fs / MIB)) MiB su 500)" riempie_al_mib "$fs" $((1024000 * 512))
     vero "i dati di /srv/log sono intatti" controlla_manifest /srv/log "$STATO/l02/p4-log.manifest"
     vero "i dati di /srv/indici sono intatti" controlla_manifest /srv/indici "$STATO/l02/p4-indici.manifest"
     local buco
