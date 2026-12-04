@@ -604,6 +604,16 @@ riporta_avvio() {
             fai grub2-editenv - unset menu_auto_hide
         fi
     fi
+    # m43: le variabili che la fotografia non ha (kernelopts scritto a mano, il next_entry
+    # vuoto lasciato da grub2-reboot) si tolgono. boot_success e boot_indeterminate le
+    # gestisce il sistema a ogni avvio, e restano.
+    local nome
+    while IFS='=' read -r nome _; do
+        case $nome in "" | saved_entry | menu_auto_hide | boot_success | boot_indeterminate) continue ;; esac
+        grep -q "^$nome=" "$AVVIO/grubenv" 2>/dev/null && continue
+        echo "  tolgo $nome da grubenv: non c'era nella fotografia"
+        fai grub2-editenv - unset "$nome"
+    done < <(grub2-editenv list 2>/dev/null)
     return 0
 }
 
