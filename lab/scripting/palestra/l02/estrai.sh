@@ -1,25 +1,23 @@
 #!/usr/bin/env bash
 
+set -o pipefail
+
 ARCHIVIO="$1"
 CARTELLA="$2"
 
 [ "$#" != 2 ] && exit 1
 [ -e "$ARCHIVIO" ] || { echo "L'archivio non esiste" && exit 3; }
-if ! [[ $1 =~ .*\.(tar|gz|tgz) ]]; then
+if ! [[ $1 =~ .*\.(tar|gz|tgz)$ ]]; then
     echo "formato non supportato" && exit 2
 fi
 
 mkdir -p "$CARTELLA"
-BASE_AR="${ARCHIVIO##*/}"
-cp "$ARCHIVIO" "$CARTELLA/$BASE_AR"
+NOME="${ARCHIVIO##*/}"
 
-if [[ $ARCHIVIO =~ .*\.(gz|tgz) ]]; then
-    gzip -d "$CARTELLA/$BASE_AR" || { echo "$0: gzip: L'estrazione non è andata a buon fine, verifica il file" && exit 4; }
-    BASE_AR=${BASE_AR/%.gz/}
-    BASE_AR=${BASE_AR/%.tgz/.tar}
+if [[ "$NOME" == *.tar ]]; then
+    tar -xvC "$CARTELLA" -f "$ARCHIVIO" || { echo "$0: tar: L'archivio non è andato a buon fine, verifica il file" && exit 5; }
+elif [[ $NOME == *.tar.gz || $NOME == *.tgz ]]; then
+    gzip -dc "$ARCHIVIO" | tar -xvC "$CARTELLA" -f - || { echo "$0: gzip o tar: estrazione fallita, verifica il file" && exit 5; }
+else
+    gzip -dc "$ARCHIVIO" > "$CARTELLA/${NOME%.gz}" || { echo "$0: gzip: L'estrazione non è andata a buon fine, verifica il file" && exit 4; }
 fi
-
-if [[ "$CARTELLA/$BASE_AR" == *\.tar ]]; then
-    (cd "$CARTELLA" && tar -xvf "$BASE_AR") || { echo "$0: tar: L'archivio non è andato a buon fine, verifica il file" && exit 5; }
-fi
-
