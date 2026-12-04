@@ -2944,8 +2944,9 @@ fotografa_zona() {
     ((A_SECCO)) && return 0
     atteso ZONA "$1"
     atteso ZONA_PREDEFINITA "$(firewall-cmd --get-default-zone)"
-    atteso SERVIZI "$(firewall-cmd --permanent --zone="$1" --list-services | tr ' ' '\n' | sort | paste -sd' ' -)"
-    atteso PORTE "$(firewall-cmd --permanent --zone="$1" --list-ports | tr ' ' '\n' | sort | paste -sd' ' -)"
+    # m14: ordinati come li ordina verifica.sh (LC_ALL=C), non con la lingua di chi lancia.
+    atteso SERVIZI "$(firewall-cmd --permanent --zone="$1" --list-services | tr ' ' '\n' | LC_ALL=C sort | paste -sd' ' -)"
+    atteso PORTE "$(firewall-cmd --permanent --zone="$1" --list-ports | tr ' ' '\n' | LC_ALL=C sort | paste -sd' ' -)"
     atteso OBIETTIVO "$(firewall-cmd --permanent --zone="$1" --get-target)"
     atteso REGOLE "$(regole_tranne_sito "$1" | sha256sum | cut -c1-16)"
     atteso SORGENTI "$(firewall-cmd --permanent --zone="$1" --list-sources)"
