@@ -123,32 +123,32 @@ File di lavoro, da togliere nel lotto 9. Tiene il conto dei findings della revie
 
 ## Lotto 8a: minori m1-m27
 
-- [ ] m1 — `--a-secco` cambia lo stato
-- [ ] m2 — `prepara.sh` senza argomenti esce con 1, L00 dice 2
-- [ ] m3 — `LAB_MODELLO` non documentato, aggira il controllo del modello
-- [ ] m4 — `dischi --rifai` con uno scenario in piedi
-- [ ] m5 — VG omonimo di quello di sistema su un bersaglio: messaggio sbagliato
-- [ ] m6 — i prerequisiti si controllano dopo `azzera`
-- [ ] m7 — senza `base/avvio/target` `azzera` esce 1
-- [ ] m8 — un loop su un file dentro un punto del kit blocca `azzera`
-- [ ] m9 — il journal resta persistente dopo la lezione 07
-- [ ] m10 — `userdel` senza `-r`
-- [ ] m11 — `riporta_crond` copia sopra un file del pacchetto
-- [ ] m12 — inventario `--loop`: immagini e loop restano
-- [ ] m13 — `ammesso` accetta `/dev/sr0`
-- [ ] m14 — `SERVIZI` e `PORTE` ordinati con due lingue diverse
-- [ ] m15 — le pulizie confrontano fstab con l'inventario
-- [ ] m16 — 03 3 con `x-systemd.automount`: messaggio illeggibile
-- [ ] m17 — 02 3 e 02 4: XFS controllati con il 20% di tolleranza
-- [ ] m18 — 02 2: lo spazio per 50.000 messaggi non è controllato
-- [ ] m19 — 05 3: il disco tolto resta nel file dei dispositivi
-- [ ] m20 — 06 2: il merge in sospeso
+- [x] 1e5bceb m1 — `--a-secco` cambia lo stato
+- [x] 1e5bceb m2 — `prepara.sh` senza argomenti esce con 1, L00 dice 2
+- [x] fd66734 m3 — `LAB_MODELLO` non documentato, aggira il controllo del modello: il modello è fisso, su un'altra macchina c'è `dischi --loop`
+- [x] fd66734 m4 — `dischi --rifai` con uno scenario in piedi
+- [x] df79a58 m5 — VG omonimo di quello di sistema su un bersaglio: la guardia segue i VG per UUID
+- [x] f65fef8 m6 — i prerequisiti si controllano dopo `azzera`: `requisiti` legge dal problema i dischi e la password di root che chiederà
+- [x] dd2ae8b m7 — senza `base/avvio/target` `azzera` esce 1: fotografia atomica, e un target mancante si segnala
+- [x] df7dfca m8 — un loop su un file dentro un punto del kit blocca `azzera`
+- [x] 6fed7aa m9 — il journal resta persistente dopo la lezione 07 (sulla 9.9 `/var/log/journal` è del pacchetto systemd: la correzione vale dove non c'era)
+- [x] 721d119 m10 — `userdel` senza `-r`: si toglie la casella di posta dell'utente
+- [x] 6cebec8 m11 — `riporta_crond` copia sopra un file del pacchetto; corretto dal collaudo in dd39e0d
+- [x] 5762d73 m12 — inventario `--loop`: immagini e loop restano
+- [x] 5a81f25 m13 — `ammesso` accetta `/dev/sr0`
+- [x] 03d6238 m14 — `SERVIZI` e `PORTE` ordinati con due lingue diverse
+- [x] 39a63a1 m15 — le pulizie confrontano fstab con l'inventario: ora con fstab dopo `azzera`, e tutti i ticket dicono «com'era prima della lezione»
+- [x] 8350bb9 m16 — 03 3 con `x-systemd.automount`: messaggio illeggibile
+- [x] bdd35be m17 — 02 3 e 02 4: XFS controllati con il 20% di tolleranza
+- [x] ef16a03 m18 — 02 2: lo spazio per 50.000 messaggi non è controllato
+- [x] 4ba532a m19 — 05 3: il disco tolto resta nel file dei dispositivi; ticket, Compito e «Dopo» in c495703
+- [x] 0bece00 m20 — 06 2: il merge in sospeso (criterio con `lvs -a`)
 - [x] 6428b32 m21 — 07 1: nessun indizio porta a `journalctl --flush` — fatto con F7, lotto 7
-- [ ] m22 — 07 2: dopo `errors=remount-ro` `findmnt` dice ancora `rw`
-- [ ] m23 — 07 4: l'indizio 2 mostra solo il dispositivo
+- [x] 644c6bc m22 — 07 2: dopo `errors=remount-ro` `findmnt` dice ancora `rw`; il criterio su `lost+found` usa `sudo` (940bc3c)
+- [~] 6579e30 m23 — 07 4: il criterio inutile diventa `findmnt --verify`; l'indizio 2 era già cambiato con F3. La riparazione da SSH prima del riavvio resta accettata: il correttore guarda lo stato finale, e il «Dopo» chiede di `systemctl default`
 - [-] m24 — spostato fra i gravi: è G11 (lotto 3)
 - [-] m25 — spostato fra i gravi: è G14 (lotto 3)
-- [ ] m26 — swap su file in un filesystem dei bersagli
+- [x] 170a6dc m26 — swap su file in un filesystem dei bersagli
 - [-] m27 — spostato fra i medi: è M29 (lotto 4)
 
 ## Lotto 8b: minori m28-m53 e stile
@@ -389,3 +389,47 @@ Quasi tutto il lotto cambia il testo delle lezioni e dei ticket. Il correttore c
 **Osservazioni.**
 - DP-1 non l'ho provato con il menu davvero nascosto: il banco usa la console seriale, dove `12_menu_auto_hide` non scrive niente. Le prove passano dai file che il correttore legge. Il caso opposto di `azzera` (la fotografia con `menu_auto_hide`, adesso senza) usa lo stesso codice, e non l'ho provato.
 - F24 è nato da una prova: la frase nuova che avevo scritto («se ridurre non si può») era falsa su questa versione, e l'ho corretta in c9aa0c1.
+
+### Collaudo lotto 8a — fatto sul banco, 04/12
+
+| ID | Prova | Kit del ramo | Kit di prima |
+|---|---|---|---|
+| m2 | `prepara.sh` senza argomenti; `-h` | rc=2; rc=0 | |
+| m1 | `prepara 01 1 --a-secco` | rc=0, `atteso` con lo stesso md5, niente `palestra/l01`, nessuno scenario | |
+| m4 | `prepara 01 1`, poi `dischi --rifai` | rc=2, «C'è ancora uno scenario preparato (01 1)» | |
+| m6 | riga di D3 illeggibile, `prepara 03 3` | rc=2, «Non ho toccato niente», resta preparato 01 1 | |
+| m6 | `passwd -l root`, `prepara 07 4` | rc=2, resta preparato 01 1 | |
+| m13 | `ammesso /dev/sr0` | rc=3, «non sta su un disco o un loop» | |
+| m5 | VG `rocky` (UUID diverso) su D1, `prepara 01 1` | rc=3, «c'è un VG che si chiama rocky come un altro VG» | rc=3, «usa /dev/sdb ma anche /dev/sda» |
+| m8 | 01 pulizia, loop su `/srv/archivio/immagine.img` montato su `/mnt/sopra`, `azzera` | rc=0, smonta e stacca il loop | |
+| m10 | `prepara 03 4`, `azzera` | caselle di anna, luca e marco tolte | |
+| m7 | `prepara 07 1`, tolto `base/avvio/target`, `azzera` | rc=1 con il messaggio; rimesso, rc=0 | |
+| m9 | macchina senza `/var/log/journal` simulata, `prepara 07 1`, journal su disco, `azzera` | `journal-su-disco: no`, la cartella va in `journal.prima-di-azzera.*`, rc=0 | |
+| m11 | `systemctl disable crond`, `azzera` | «crond torna a partire all'avvio», enabled | |
+| m11 | file del pacchetto ritoccato, `azzera` | «torna com'era», `rpm -V` senza S e 5 | |
+| m11 | fotografia diversa dal file intatto (aggiornamento simulato), `azzera` | il file del pacchetto resta | |
+| m12 | `dischi --rifai --loop`, poi `--rifai --seriali=…` | 3 loop; poi immagini tolte, 0 loop, bersagli come prima | |
+| m14 | `RH-Satellite-6 dhcpv6-client ssh` ordinati | `en_US.UTF-8` e `C` danno ordini diversi | |
+| m15 | riga mia in fstab, `prepara 03 pulizia`, pulizia giusta | rc=0, 24/24 | rc=1, NO «come al momento dell'inventario» |
+| m16 | 03 3 con `x-systemd.automount`, prima dell'accesso | NO «c'è solo l'automount di systemd» | NO «atteso: /dev/sdd1» |
+| m16 | dopo l'accesso | «ok montato» (resta il NO su local-fs.target) | NO sul montaggio |
+| m18 | 02 2 giusta (`-N 60000`) | rc=0 | rc=0 |
+| m18 | 02 2 ingenua (`-b 4096 -N 60000 -I 1024`) | **rc=1**, «147 MiB liberi, ne servono 179» | rc=0 |
+| m17 | 02 3 con `growpart` | rc=0, 2046 su 2046 | rc=0 |
+| m17 | 02 3, XFS 100 MiB più corto | **rc=1**, 1946 su 2046 | rc=0 |
+| m17 | 02 4 giusta | rc=0, 500 su 500 | rc=0 |
+| m17 | 02 4, XFS da 490 MiB | **rc=1**, 490 su 500 | rc=0 |
+| m19 | 05 3 senza `lvmdevices --deldev` | **rc=1**, NO «LVM non lo cerca più» | rc=0 |
+| m19 | 05 3 giusta | rc=0 | rc=0 |
+| m20 | 06 2 con `lvconvert --merge` sull'origine aperta | `lvs vgapp` non mostra lo snapshot, `lvs -a` mostra `[lvapp-prima]`; rc=1 | rc=1 |
+| m22 | 07 2 dopo «Remounting filesystem read-only» | NO «ci si scrive davvero» | «ok in lettura e scrittura» |
+| m22 | riparato e rimontato | «ok» | |
+| m26 | 04 pulizia: partizione da 512 MiB e file da 128 MiB | 640 MiB dai bersagli | 512 MiB |
+
+**Osservazioni.**
+- m11: il primo collaudo ha bocciato la mia correzione. Con `pipefail` il codice 1 di `rpm -V` spegneva la condizione e il file ritoccato restava; dopo il ripristino `rpm -V` segnala ancora la data (T), che non è un ritocco. Corretto in dd39e0d.
+- m22: la prima correzione leggeva il primo campo di FS-OPTIONS. Sulla 9.9, dopo «Remounting filesystem read-only», `findmnt` dice `rw` anche lì. Ora il correttore prova a scrivere un file e lo toglie.
+- m9: sulla 9.9 `/var/log/journal` è del pacchetto systemd, quindi il journal è già persistente prima della lezione. La correzione serve dove la cartella non c'era, come sulla macchina della review, e l'ho provata simulando quel caso.
+- m19: `pvremove` lascia il disco nel file dei dispositivi (provato), quindi il controllo nuovo chiede un passo in più. Ticket, Compito e «Dopo» lo dicono, senza dire come.
+- m3, m23 (criterio) e i ticket della m15 cambiano solo il testo. Non ho collaudato il caso di m8 con una swap su loop.
+- Le soluzioni ingenue nuove (`cresci-corto.sh`, `posta-pochi-blocchi.sh`, `riduci24.sh`, `svuota53.sh`) stanno sul banco, fuori dal repo.
