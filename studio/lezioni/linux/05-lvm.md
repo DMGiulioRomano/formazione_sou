@@ -133,7 +133,7 @@ Criteri di accettazione: `sudo ./verifica.sh 05 2` esce con 0, `df -h /srv/db` m
 >
 > **Perché conta.** L'ordine conta: prima si sposta, poi si toglie. Le opzioni che costringono LVM a togliere un disco ancora in uso tolgono anche i dati che ci stanno sopra.
 
-**Compito.** Esegui `palestra/l05/ticket-3.txt`: tutto ciò che sta sul disco guasto passa sul disco nuovo, a caldo. Poi il disco guasto esce da `vgdati` e perde l'etichetta LVM. `lvdb` non cambia dimensione e nessun dato si perde.
+**Compito.** Esegui `palestra/l05/ticket-3.txt`: tutto ciò che sta sul disco guasto passa sul disco nuovo, a caldo. Poi il disco guasto esce da `vgdati`, perde l'etichetta LVM e LVM non lo cerca più. `lvdb` non cambia dimensione e nessun dato si perde.
 
 Criteri di accettazione: `sudo ./verifica.sh 05 3` esce con 0, `sudo pvs` non mostra più il disco guasto.
 
@@ -148,7 +148,7 @@ Criteri di accettazione: `sudo ./verifica.sh 05 3` esce con 0, `sudo pvs` non mo
 > [!question]- Indizio 3
 > Un PV esce da un VG con un comando dei VG, e perde l'etichetta con uno dei PV. In che ordine, e cosa succede se li inverti?
 
-**Dopo.** Quanto ci ha messo lo spostamento, e cosa succede se lo interrompi a metà? Come fa LVM a spostare dati in uso, con il database che scrive? Il disco tolto è ancora nel file dei dispositivi?
+**Dopo.** Quanto ci ha messo lo spostamento, e cosa succede se lo interrompi a metà? Come fa LVM a spostare dati in uso, con il database che scrive? Dopo aver tolto l'etichetta, il disco era ancora nel file dei dispositivi? Cosa succederebbe domani, con un disco nuovo al suo posto, se ci restasse?
 
 ---
 
