@@ -154,35 +154,35 @@ File di lavoro, da togliere nel lotto 9. Tiene il conto dei findings della revie
 ## Lotto 8b: minori m28-m53 e stile
 
 - [x] 6b747d8 m28 — 04 1: «La macchina non ha swap» (vedi F21) — fatto con F21, lotto 7
-- [ ] m29 — 01 P: «i due dischi dedicati», ma sono tre
+- [x] 23cd9ce m29 — 01 P: «i due dischi dedicati», ma sono tre
 - [x] 6b747d8 m30 — 02 2 «Dopo»: la partizione si potrebbe ingrandire (vedi F14) — fatto con F14, lotto 7
-- [ ] m31 — 02 4: messaggi in MiB fuorvianti
+- [x] bdd35be m31 — 02 4: messaggi in MiB fuorvianti — già risolto con m17, lotto 8a: ora «500 MiB su 500»
 - [x] 6b747d8 m32 — 03 4 «Dopo»: `t` minuscola contro `T` (vedi F20) — fatto con F20, lotto 7
 - [x] 6b747d8 m33 — 05: il VG di sistema è `rlm`, non `rl` (vedi F22) — fatto con F22, lotto 7
-- [ ] m34 — pulizia 05 «Dopo»: `/etc/lvm/archive` mostra i comandi del kit
-- [ ] m35 — 06 1-2: montare lo snapshot `ro,nouuid` scrive comunque nel COW
-- [ ] m36 — 08 2: la voce «0-rescue» non è la modalità di soccorso
+- [x] b4e3e44 m34 — pulizia 05 «Dopo»: `/etc/lvm/archive` mostra i comandi del kit; restano gli archivi delle prove fatte prima della correzione
+- [x] 2414e19 m35 — 06 1-2: montare lo snapshot `ro,nouuid` scrive comunque nel COW
+- [x] 2414e19 m36 — 08 2: la voce «0-rescue» non è la modalità di soccorso
 - [x] 6b747d8 m37 — 08, avvertenza: la fotografia si fa al primo `prepara` (vedi F25) — fatto con F25, lotto 7
-- [ ] m38 — L00: `git` non è fra i pacchetti
-- [ ] m39 — link ambigui fra `linux/11-progetto-finale.md` e `scripting/11-progetto-…`
-- [ ] m40 — `CLAUDE.md`: Apache, firewall e SELinux sono dalla 10, non dalla 09
-- [ ] m41 — T5, T6, T7, T9: `findmnt --verify` controlla solo la riga del problema
-- [ ] m42 — L00:101: l'elenco degli utenti e gruppi di prova
-- [ ] m43 — grubenv fotografato tutto, riportato solo `saved_entry`
-- [ ] m44 — utente orfano dopo uno spegnimento brusco
-- [ ] m45 — `riporta_sysctl` forza `vm.swappiness` in memoria
-- [ ] m46 — messaggio dopo `azzera`: «Il problema preparato ora è «- -»»
+- [x] 65af2fa m38 — L00: `git` non è fra i pacchetti
+- [x] f6b18da m39 — link ambigui fra `linux/11-progetto-finale.md` e `scripting/11-progetto-…`
+- [x] 38d5eb9 m40 — `CLAUDE.md`: Apache, firewall e SELinux sono dalla 10, non dalla 09
+- [~] 079140d m41 — T5, T6, T7, T9: `findmnt --verify` controlla solo la riga del problema — fatti la riga intera di fstab, il riavvio vietato e i Compiti allineati ai ticket. Non fatte, senza B4, le «due frasi del percorso»
+- [x] 65af2fa m42 — L00:101: l'elenco degli utenti e gruppi di prova
+- [x] f2d5484 m43 — grubenv fotografato tutto, riportato solo `saved_entry`
+- [x] b2476f6 m44 — utente orfano dopo uno spegnimento brusco
+- [x] d96de08 m45 — `riporta_sysctl` forza `vm.swappiness` in memoria
+- [x] c596577 m46 — messaggio dopo `azzera`: «Il problema preparato ora è «- -»»
 - [x] 6b747d8 m47 — «Macchina → Ripristina»: la voce è «Reset» (vedi Q3) — fatto con Q3, lotto 7
-- [ ] m48 — lanciato da un link simbolico, il kit non trova `lib/`
-- [ ] m49 — 02 3: il correttore vuole anche il nome della partizione
-- [ ] m50 — 09 P: l'unità fallita annunciata non c'è
-- [ ] m51 — 11 1: appena riavviata, «l'avvio è arrivato in fondo» può dare NO
-- [ ] m52 — 11 1, il resoconto: mancano una lunghezza e una fonte per le ore della notte
-- [ ] m53 — 11 1, indizio 7: su una macchina permissive il sito si vede anche dopo il riavvio
-- [ ] s1 — i riquadri «Il contesto» delle pulizie hanno 2-3 righe e 0-1 termini
-- [ ] s2 — piè di pagina: «↑ ← →» contro «← ↑ →» dello scripting
-- [ ] s3 — tabella degli appunti, riga 8: parafrasi, non citazione
-- [ ] s4 — 11 «Il resoconto dell'incidente» senza criteri né «Dopo»
+- [x] 95cf7f6 m48 — lanciato da un link simbolico, il kit non trova `lib/`
+- [x] 956ace8 m49 — 02 3: il correttore vuole anche il nome della partizione
+- [x] 9439fe8 m50 — 09 P: l'unità fallita annunciata non c'è
+- [x] 1224247 m51 — 11 1: appena riavviata, «l'avvio è arrivato in fondo» può dare NO
+- [x] 8bb3797 m52 — 11 1, il resoconto: mancano una lunghezza e una fonte per le ore della notte
+- [x] 5a3db20 m53 — 11 1, indizio 7: su una macchina permissive il sito si vede anche dopo il riavvio
+- [x] 07141d4 s1 — i riquadri «Il contesto» delle pulizie hanno 2-3 righe e 0-1 termini
+- [x] b2893af s2 — piè di pagina: «↑ ← →» contro «← ↑ →» dello scripting
+- [x] 11fca1f s3 — tabella degli appunti, riga 8: parafrasi, non citazione
+- [x] 8bb3797 s4 — 11 «Il resoconto dell'incidente» senza criteri né «Dopo» — la mappa lo dice: un'attività da rileggere insieme, senza correttore né «Dopo»
 
 ## Lotto 9: rilettura finale
 
@@ -433,3 +433,30 @@ Quasi tutto il lotto cambia il testo delle lezioni e dei ticket. Il correttore c
 - m19: `pvremove` lascia il disco nel file dei dispositivi (provato), quindi il controllo nuovo chiede un passo in più. Ticket, Compito e «Dopo» lo dicono, senza dire come.
 - m3, m23 (criterio) e i ticket della m15 cambiano solo il testo. Non ho collaudato il caso di m8 con una swap su loop.
 - Le soluzioni ingenue nuove (`cresci-corto.sh`, `posta-pochi-blocchi.sh`, `riduci24.sh`, `svuota53.sh`) stanno sul banco, fuori dal repo.
+
+### Collaudo lotto 8b — fatto sul banco, 04/12
+
+| ID | Prova | Kit del ramo | Kit di prima |
+|---|---|---|---|
+| m34 | `prepara` di un problema della 05, poi `/etc/lvm/archive` | nessun archivio nuovo; il backup dice `vgcfgbackup -q vgdati` | |
+| m36 | `dracut-config-rescue` e `man dracut` | il pacchetto c'è, la pagina spiega la voce rescue | |
+| m41 | 03 1 giusta | rc=0, 12/12 | rc=0 |
+| m41 | 03 1 giusta, più una riga rotta estranea in fstab | **rc=1**, NO «findmnt --verify non trova errori in tutto /etc/fstab» | rc=0 |
+| m41 | 03 1 giusta, poi un riavvio | **rc=1**, NO «senza riavviare la macchina» | rc=0 |
+| m43 | `kernelopts` e `next_entry` aggiunti a grubenv, `azzera` | tolti, con il messaggio | |
+| m44 | `labapp` orfano col commento del kit, `prepara 09 1` | rc=3, il messaggio dice di toglierlo con `userdel` e rilanciare | |
+| m44 | `prepara 03 4`, `azzera` | normali | |
+| m45 | `/etc/sysctl.d/91-misto.conf` con swappiness 30, `azzera` | 30; senza il file, 60 | |
+| m46 | `azzera`, poi `verifica.sh 02 3` | rc=2, «Nessun problema preparato: lancia prima…» | |
+| m48 | `verifica.sh` lanciato da un link simbolico in `/root` | trova `lib/`, dà il messaggio di m46 | |
+| m50 | 09 pulizia senza azzerare l'unità fallita | rc=1, NO «systemd non conosce più lab-report.service (nemmeno come fallita)» | rc=1 |
+| m50 | 09 pulizia giusta | rc=0, 32/32 | rc=0 |
+| m53 | config `permissive`, `prepara 11 1`, `azzera` | «Scrivo SELINUX=enforcing…», config enforcing e getenforce Permissive; `azzera` torna alla fotografia | |
+
+**Osservazioni.**
+- Il kit di prima l'ho rilanciato solo per m41 e m50; per gli altri il difetto è quello descritto dalla review.
+- m41 è `[~]`: la parte (d) della review rimanda all'Appendice B4, che non è pubblicata.
+- m34: la correzione non tocca gli archivi lasciati dalle prove fatte prima di lei.
+- m50: la soluzione nuova del banco (`servizi-pulizia.sh`) sta fuori dal repo. Nella prima versione cancellava anche un drop-in dell'utente del banco: corretta, e il drop-in rimesso.
+- m53: `prepara 11 1` dura circa 3 minuti e mezzo sul banco.
+- m29, m35, m38-m40, m42, m49, m51, m52 e s1-s4 cambiano testi o controlli già provati in altri lotti: niente collaudo a parte.
