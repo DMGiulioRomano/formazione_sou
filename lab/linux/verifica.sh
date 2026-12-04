@@ -1959,6 +1959,10 @@ if ! declare -F "p_${n}_$pr" >/dev/null; then
     echo "Non c'è un problema $pr nella lezione $n." >&2
     exit 2
 fi
+if [[ $cl == - ]]; then
+    echo "Nessun problema preparato: lancia prima sudo ./prepara.sh $n $pr" >&2
+    exit 2
+fi
 if [[ $cl != "$n" || $cp != "$pr" ]]; then
     echo "Il problema preparato ora è «$cl $cp», non «$n $pr». Lancia prima: sudo ./prepara.sh $n $pr" >&2
     exit 2
