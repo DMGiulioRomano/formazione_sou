@@ -164,7 +164,7 @@ Criteri di accettazione: `sudo ./verifica.sh 07 3` esce con 0.
 - senza `nofail`: se il disco mancasse, la macchina se ne deve accorgere;
 - l'ultimo avvio è un riavvio pulito, che non passa dalla modalità di emergenza.
 
-Criteri di accettazione: dopo il riavvio finale `sudo ./verifica.sh 07 4` esce con 0, e `systemctl --failed --type=mount` non elenca niente.
+Criteri di accettazione: dopo il riavvio finale `sudo ./verifica.sh 07 4` esce con 0, e `findmnt --verify` esce con 0.
 
 **Verifica.** `sudo ./verifica.sh 07 4`
 

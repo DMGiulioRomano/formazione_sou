@@ -2382,7 +2382,7 @@ Serve:
 
 Criteri di accettazione:
   sudo ./verifica.sh 07 4                      esce con 0, dopo il riavvio finale
-  systemctl --failed --type=mount              non elenca niente
+  findmnt --verify                             esce con 0
 EOF
 }
 
