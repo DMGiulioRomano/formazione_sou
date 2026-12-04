@@ -3289,6 +3289,12 @@ l11_p1() {
     # 4. Il sito ripristinato da una copia in /root, con le etichette di là. Per vederlo
     #    funzionare, SELinux in permissive: solo fino al riavvio.
     fai chcon -R -t admin_home_t /srv/web/sito
+    # m53: salvato è enforcing, come vuole il ticket, anche su una macchina che prima del
+    # corso era permissive: così il riavvio fa sparire il sito. azzera la riporta com'era.
+    if [[ $(sed -n 's/^SELINUX=//p' /etc/selinux/config) != enforcing ]]; then
+        echo "Scrivo SELINUX=enforcing in /etc/selinux/config: azzera lo riporterà com'era."
+        fai sed -i -E 's/^SELINUX=.*/SELINUX=enforcing/' /etc/selinux/config
+    fi
     fai setenforce 0
     # 5. lab-app fermata, e che non riparta.
     fai systemctl stop lab-app.service
