@@ -12,7 +12,7 @@
 # Prima di guardare qualsiasi cosa controlla, con la stessa guardia di prepara.sh, che i
 # bersagli siano quelli dell'inventario: altrimenti si rifiuta con codice 3.
 # Le funzioni p_NN_P si chiamano per nome, quindi shellcheck le crede irraggiungibili.
-# shellcheck disable=SC2317
+# shellcheck disable=SC2317,SC2329
 set -u
 
 # m48: anche lanciato da un link simbolico, il kit cerca lib/ accanto al file vero.
