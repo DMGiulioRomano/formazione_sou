@@ -56,7 +56,7 @@ Criteri di accettazione: `sudo ./verifica.sh 06 1` esce con 0, `sudo lvs vgapp` 
 > [!question]- Indizio 3
 > Fra le opzioni di montaggio di XFS, in `man 5 xfs`, ce n'è una pensata proprio per quel caso.
 
-**Dopo.** Scrivi qualcosa in `/srv/app` e guarda la colonna Data% di `lvs`: perché sale? Cosa succede quando arriva al 100%? Come si allarga uno snapshot, e cosa fanno `snapshot_autoextend_threshold` e `snapshot_autoextend_percent` in `/etc/lvm/lvm.conf`? Con un ext4 il montaggio sarebbe fallito? Perché?
+**Dopo.** Subito dopo il montaggio, prima di scrivere qualsiasi cosa, quanto vale Data% di `lvapp-prima`? Chi ha scritto in uno snapshot montato in sola lettura? Cerca in `man 5 xfs` cosa fa `norecovery`. Poi scrivi qualcosa in `/srv/app` e guarda di nuovo Data%: perché sale? Cosa succede quando arriva al 100%? Come si allarga uno snapshot, e cosa fanno `snapshot_autoextend_threshold` e `snapshot_autoextend_percent` in `/etc/lvm/lvm.conf`? Con un ext4 il montaggio sarebbe fallito? Perché?
 
 ---
 
@@ -105,6 +105,8 @@ Criteri di accettazione: `sudo ./verifica.sh 06 2` esce con 0, `sudo lvs -a vgap
 **Compito.** Esegui `palestra/l06/ticket-3.txt`: `vgdati` torna com'era, con i suoi due PV, senza perdere niente; `lvdb` è attivo e `/srv/db` montato come da `/etc/fstab`.
 
 Criteri di accettazione: `sudo ./verifica.sh 06 3` esce con 0, `sudo vgs vgdati` non dà avvisi su dispositivi mancanti.
+
+Mentre lavori, LVM può avvisare «Couldn't find device with uuid …» anche quando il comando sta già usando il disco giusto: confronta quell'UUID con quello del PV che manca, prima di allarmarti.
 
 Non riavviare finché `vgdati` non è intero: `/srv/db` è fra i montaggi dell'avvio, e la macchina si fermerebbe in emergency mode a chiedere la password di root (passo 5 del [[00-percorso-linux|percorso]]).
 

@@ -82,7 +82,7 @@ Criteri di accettazione: `sudo ./verifica.sh 08 1` esce con 0, e `systemctl get-
 
 **Compito.** `sudo ./prepara.sh 08 2`, poi esegui `palestra/l08/ticket-2.txt`:
 
-- un solo avvio in modalità di soccorso, scelto a mano dal menu di GRUB, senza cambiare né il target predefinito né la configurazione;
+- un solo avvio in modalità di soccorso, scelto a mano dal menu di GRUB, senza cambiare né il target predefinito né la configurazione. Attento: la voce del menu con «rescue» nel nome non è la modalità di soccorso di systemd, ma un kernel di riserva con un initramfs generico (`man dracut`, cerca *rescue*);
 - in quell'avvio, il controllo completo e forzato del filesystem di `/srv/dati`;
 - poi la macchina riparte normale, con `/srv/dati` montato come da `/etc/fstab` e i dati intatti.
 
