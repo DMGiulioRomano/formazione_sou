@@ -2006,7 +2006,8 @@ Il disco con $(come_riconoscerlo "$a") fa parte di vgdati e va sostituito domani
 Prima va svuotato:
 
 - tutto ciò che sta su quel disco va spostato sul disco nuovo con $(come_riconoscerlo "$c");
-- poi il disco guasto esce da vgdati e perde la sua etichetta LVM;
+- poi il disco guasto esce da vgdati e perde la sua etichetta LVM, e LVM non lo cerca
+  più: domani al suo posto ci sarà un altro disco;
 - a caldo: lvdb non cambia dimensione, /srv/db resta montato e lab-occupa-db non si ferma;
 - nessun dato perso.
 

@@ -790,6 +790,7 @@ p_05_3() {
     uguale "vgdati sta sul disco rimasto e su quello nuovo" "$(elenco "$b" "$c")" "$(pv_del_vg vgdati)"
     uguale "lvdb non usa più il disco guasto" "$(elenco "$b" "$c")" "$(lv_dispositivi vgdati/lvdb)"
     vero "il disco guasto non ha più l'etichetta LVM" test -z "$(firma "$a" TYPE)"
+    vero "e LVM non lo cerca più (file dei dispositivi)" test -z "$(righe_dispositivi_di "$a")"
     uguale "lvdb ha la dimensione di prima" 2684354560 "$(lv_campo vgdati/lvdb lv_size)"
     montato_da "/srv/db è montato da lvdb" /srv/db "$(lv_campo vgdati/lvdb lv_dm_path)"
     vero "il servizio non si è mai fermato (stesso processo)" servizio_intatto db
