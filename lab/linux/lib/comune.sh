@@ -152,6 +152,9 @@ ammesso() {
     local dev=$1 disco nome tipo id riga vg pv vgu
     [[ -b $dev ]] || rifiuta "$dev non è un dispositivo a blocchi."
     serve_vm
+    # m13: un dispositivo senza un disco o un loop sotto (/dev/sr0, un device-mapper rotto)
+    # non porta a nessun bersaglio, e il ciclo qui sotto non lo controllerebbe affatto.
+    [[ -n $(disco_di "$dev") ]] || rifiuta "$dev non sta su un disco o un loop: non è un bersaglio."
     for disco in $(disco_di "$dev"); do
         nome=$(nome_bersaglio "$disco") || rifiuta "$dev sta su $disco, che non è fra i bersagli dell'inventario."
         read -r _ tipo id < <(awk -v n="$nome" '$1 == n' "$BERSAGLI")
