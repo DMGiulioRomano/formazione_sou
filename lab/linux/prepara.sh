@@ -1160,7 +1160,7 @@ partiziona() {
     fai udevadm settle
 }
 
-atteso() { echo "$1=$2" >>"$ATTESO"; }
+atteso() { ((A_SECCO)) || echo "$1=$2" >>"$ATTESO"; }
 
 occupa() {
     local nome=$1 dir=$2
@@ -3770,8 +3770,10 @@ prepara() {
     azzera
     # Da qui lo scenario può cambiare queste parti: il prossimo azzera le riporterà.
     if ((!A_SECCO)); then for x in $parti; do echo "$x" >>"$DA_RIPORTARE"; done; fi
-    mkdir -p "$PALESTRA/l$LEZIONE" "$PROVA"
-    chown "$(utente_vero)" "$PALESTRA" "$PALESTRA/l$LEZIONE" 2>/dev/null || true
+    if ((!A_SECCO)); then
+        mkdir -p "$PALESTRA/l$LEZIONE" "$PROVA"
+        chown "$(utente_vero)" "$PALESTRA" "$PALESTRA/l$LEZIONE" 2>/dev/null || true
+    fi
     ATTESO=$STATO/atteso
     ((A_SECCO)) || : >"$ATTESO"
     "l${LEZIONE}_p$PROBLEMA"
@@ -3789,7 +3791,7 @@ set -- "${ARGOMENTI[@]}"
 case ${1:-} in
     "" | -h | --help)
         sed -n '2,14p' "$0"
-        [[ -n ${1:-} ]]
+        [[ -n ${1:-} ]] || exit 2
         ;;
     dischi)
         serve_root
