@@ -89,13 +89,20 @@ firma() { blkid -p -o export "$1" 2>/dev/null | sed -n "s/^$2=//p"; }
 # Inizio e dimensione di una partizione come li vede il kernel.
 vista_kernel() { [[ -n $1 ]] && echo "$(cat "/sys/class/block/${1##*/}/start") $(cat "/sys/class/block/${1##*/}/size")"; }
 settori() { echo $(($(byte_di "$1") / 512)); }
-sorgente_di() { findmnt -J -n -o SOURCE "$1" 2>/dev/null | jq -r '.filesystems[0].source // empty'; }
+# m16: con x-systemd.automount sul punto c'è prima l'autofs di systemd («systemd-1») e, dopo il
+# primo accesso, il filesystem vero montato sopra: conta l'ultimo montaggio che non è autofs.
+sorgente_di() { findmnt -rn -o SOURCE,FSTYPE --mountpoint "$1" 2>/dev/null | awk '$2 != "autofs" { s = $1 } END { print s }'; }
+solo_automount() { [[ -z $(sorgente_di "$1") ]] && findmnt -rn -o FSTYPE --mountpoint "$1" 2>/dev/null | grep -qx autofs; }
 dim_fs() { findmnt -J -b -o SIZE "$1" 2>/dev/null | jq -r '.filesystems[0].size // 0'; }
 
 # montato_da DESCRIZIONE PUNTO DISPOSITIVO: PUNTO è montato da DISPOSITIVO, che deve esistere.
 montato_da() {
     if [[ -z $3 ]]; then
         boccia "$1" "il dispositivo che dovrebbe essere montato non c'è (filesystem o volume mancante, o non attivo)"
+        return
+    fi
+    if solo_automount "$2"; then
+        boccia "$1" "su $2 c'è solo l'automount di systemd (autofs, «systemd-1»): il filesystem non è montato adesso, si monterebbe al primo accesso"
         return
     fi
     uguale "$1" "$3" "$(sorgente_di "$2")"
