@@ -3838,6 +3838,24 @@ ricorda_per_la_pulizia() {
 
 # ---- Avvio ------------------------------------------------------------------------
 
+# m34: LVM annota in /etc/lvm/archive e /etc/lvm/backup il comando che ha cambiato un VG
+# («Created *after* executing 'lvcreate …'»), e i comandi del kit sono le soluzioni di altri
+# problemi. Gli archivi nati durante prepara si tolgono; le copie dei VG dei bersagli si
+# riscrivono con vgcfgbackup, che lascia la sua descrizione al posto di quella del kit.
+nascondi_comandi_lvm() { # SEGNO: il file creato all'inizio di prepara
+    ((A_SECCO)) && return 0
+    command -v vgs >/dev/null || return 0
+    find /etc/lvm/archive -maxdepth 1 -name '*.vg' -newer "$1" -delete 2>/dev/null || true
+    local vg pv d tutti
+    for vg in $(vgs --noheadings -o vg_name 2>/dev/null); do
+        tutti=1
+        for pv in $(pvs --noheadings -o pv_name -S "vg_name=$vg" 2>/dev/null); do
+            for d in $(disco_di "$pv"); do e_bersaglio "$d" || tutti=0; done
+        done
+        if ((tutti)); then vgcfgbackup -q "$vg" >/dev/null 2>&1 || true; fi
+    done
+}
+
 # requisiti FUNZ: i dischi e la password di root che FUNZ chiederà, cercati nel suo corpo e
 # in quello delle funzioni che chiama. Si controllano prima di azzera, così un prerequisito
 # che manca non lascia la macchina già azzerata a metà strada (m6).
@@ -3878,6 +3896,8 @@ prepara() {
         exit 2
     fi
     requisiti "l${LEZIONE}_p$PROBLEMA"
+    local segno=$STATO/inizio-prepara
+    ((A_SECCO)) || touch "$segno"
     local parti x
     parti=" $(parti_della_lezione "$LEZIONE") "
     if [[ $parti == *" avvio "* ]]; then fotografa_avvio; fi
@@ -3898,6 +3918,7 @@ prepara() {
         cp -p /etc/fstab "$STATO/l$LEZIONE/ppulizia.fstab"
     fi
     "l${LEZIONE}_p$PROBLEMA"
+    nascondi_comandi_lvm "$segno"
     ((A_SECCO)) || [[ $PROBLEMA != pulizia ]] || ricorda_per_la_pulizia
     ((A_SECCO)) || echo "$LEZIONE $PROBLEMA" >"$CORRENTE"
     echo "Pronto: lezione $LEZIONE, problema $PROBLEMA."
@@ -3922,7 +3943,9 @@ case ${1:-} in
         ;;
     azzera)
         serve_root
+        touch "$STATO/inizio-prepara" 2>/dev/null || true
         azzera
+        nascondi_comandi_lvm "$STATO/inizio-prepara"
         ((!AZZERA_INCOMPLETO)) || exit 1
         ;;
     stato)
