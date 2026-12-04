@@ -14,21 +14,22 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 | Schema | Volte | Dove |
 |---|---|---|
-| Assegnazione davanti al comando (`x=… cmd`) letta come assegnazione normale | 3 | 01 D4; 02 P2 (due volte) |
+| Assegnazione davanti al comando (`x=… cmd`) letta come assegnazione normale | 4 | 01 D4; 02 P2 (due volte); mensile 2026-12-04 |
 | Confronto lessicografico usato al posto di quello numerico | 2 | 02 P0; 02 P2 |
 | Caratteri speciali delle regex dimenticati (il punto, le ancore) | 3 | 02 P1 `m.rio`; 02 P2 `^` e `/va.` |
 | Due shell leggono la stessa riga (virgolette consumate da `ssh`) | 2 | 01 P2; 01 P3 |
-| Variabili o `$( )` senza virgolette che si spezzano o spariscono | 6 | 01 P2, P3; 02 P0, P1, P3; settimanale 2026-12-03 |
+| Variabili o `$( )` senza virgolette che si spezzano o spariscono | 7 | 01 P2, P3; 02 P0, P1, P3; settimanale 2026-12-03; mensile 2026-12-04 |
 | Zero iniziale letto come ottale | 2 | 02 P0; 02 P2 |
 | Subshell: `exit` e variabili che si perdono | 4 | 13 P2; 02 P2 (due volte); settimanale 2026-12-03 |
+| Lavoro fermato (Ctrl+Z) creduto terminato | 2 | 25 P0; quotidiano 2026-12-04 |
 
 ## Scripting
 
 ### Assegnazione davanti a un comando (`x=5 cmd`)
 - **Fonte:** [[01-primo-script]] D4; [[02-decisioni]] P2
-- **Livello:** 0 · **Prossima:** 2026-12-07
-- **Esiti:** 2026-11-12 ❌ lezione · 2026-11-30 ❌ lezione · 2026-11-30 ❌ lezione
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-11-12 ❌ lezione · 2026-11-30 ❌ lezione · 2026-11-30 ❌ lezione · 2026-12-04 ❌ mensile
+- **Forme usate:** crocette, `x=5; x=9 echo "$x"; echo "$x"` (2026-12-04)
 
 ### Dove finisce il nome di una variabile (`$nomeX`, `${nome}`)
 - **Fonte:** [[01-primo-script]] P0
@@ -50,9 +51,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### I permessi sono metadati dell'inode
 - **Fonte:** [[01-primo-script]] D27
-- **Livello:** 0 · **Prossima:** 2026-11-19
-- **Esiti:** 2026-11-12 ❌ lezione
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-11-12 ❌ lezione · 2026-12-04 ◐ quotidiano
+- **Forme usate:** previsione, `ln a b`, `chmod 600 a`, `mv a c`: permessi di `b` e `c` (2026-12-04)
 
 ### `"$@"` e `"$*"`: i confini fra argomenti
 - **Fonte:** [[01-primo-script]] P2, D21
@@ -68,9 +69,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### `df -h` e `df -H`: potenze di 1024 e di 1000
 - **Fonte:** [[01-primo-script]] P1
-- **Livello:** 0 · **Prossima:** 2026-11-19
-- **Esiti:** 2026-11-12 ❌ lezione
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-11-12 ❌ lezione · 2026-12-04 ◐ quotidiano
+- **Forme usate:** aperta, il disco da 500 GB che `df -h` mostra da 466G (2026-12-04)
 
 ### Variabili senza virgolette dentro `[ ]` (argomenti nulli, numero di argomenti di `test`)
 - **Fonte:** [[02-decisioni]] P0, D1-D4
@@ -104,9 +105,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Espansioni con valore predefinito e errore (`:-`, `:=`, `:?`) sui posizionali
 - **Fonte:** [[02-decisioni]] P1
-- **Livello:** 1 · **Prossima:** 2026-12-17
-- **Esiti:** 2026-11-26 ❌ lezione · 2026-11-26 ❌ lezione · 2026-12-03 ✅ settimanale
-- **Forme usate:** crocette, quale riga dà un valore predefinito a `$2` (2026-12-03)
+- **Livello:** 2 · **Prossima:** 2027-01-03
+- **Esiti:** 2026-11-26 ❌ lezione · 2026-11-26 ❌ lezione · 2026-12-03 ✅ settimanale · 2026-12-04 ✅ mensile
+- **Forme usate:** crocette, quale riga dà un valore predefinito a `$2` (2026-12-03); crocette, `${x-A}` e `${x:-B}` con `x` vuota (2026-12-04)
 
 ### Redirezioni: `2>&1` sposta il canale 2, non scrive su stderr
 - **Fonte:** [[02-decisioni]] P1
@@ -122,9 +123,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### `-z`, `-f`, `-r`: il nome o il file
 - **Fonte:** [[02-decisioni]] P1 D11
-- **Livello:** 0 · **Prossima:** 2026-12-03
-- **Esiti:** 2026-11-26 ❌ lezione
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-11-26 ❌ lezione · 2026-12-04 ◐ quotidiano
+- **Forme usate:** previsione, i tre test su `""`, `/etc`, `/etc/shadow` e `nonesiste` (2026-12-04)
 
 ### Le fonti degli utenti: `nsswitch.conf`, SSSD, `getent`
 - **Fonte:** [[02-decisioni]] P1 D13
@@ -140,15 +141,15 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Pipe e `$( )` girano in subshell: `exit` e variabili si perdono
 - **Fonte:** [[02-decisioni]] P2
-- **Livello:** 0 · **Prossima:** 2026-12-10
-- **Esiti:** 2026-11-27 ❌ lezione · 2026-11-27 ❌ lezione · 2026-12-03 ◐ settimanale
-- **Forme usate:** previsione, `printf | while` con un contatore e `exit 3` nel corpo, poi `echo` di contatore e `$?` (2026-12-03)
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-11-27 ❌ lezione · 2026-11-27 ❌ lezione · 2026-12-03 ◐ settimanale · 2026-12-04 ◐ quotidiano
+- **Forme usate:** previsione, `printf | while` con un contatore e `exit 3` nel corpo, poi `echo` di contatore e `$?` (2026-12-03); previsione, `(cd /etc && false) || ( echo "errore $?"; pwd; exit 5 )` (2026-12-04)
 
 ### `<` vuole un file, `<<<` un testo
 - **Fonte:** [[02-decisioni]] P2
-- **Livello:** 0 · **Prossima:** 2026-12-04
-- **Esiti:** 2026-11-27 ❌ lezione
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2026-12-18
+- **Esiti:** 2026-11-27 ❌ lezione · 2026-12-04 ✅ quotidiano
+- **Forme usate:** previsione, `wc -c` con `< /etc/hostname`, `<<< /etc/hostname` e `< "lab-rocky"` (2026-12-04)
 
 ### Il risultato su stdout, gli errori su stderr
 - **Fonte:** [[02-decisioni]] P2
@@ -158,9 +159,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Parametro, variabile, valore
 - **Fonte:** [[02-decisioni]] P2 D14
-- **Livello:** 0 · **Prossima:** 2026-12-04
-- **Esiti:** 2026-11-27 ◐ lezione
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-11-27 ◐ lezione · 2026-12-04 ◐ mensile
+- **Forme usate:** aperta, «`$1` è una variabile, gli do un valore con `1=ciao`», e cos'è `$?` (2026-12-04)
 
 ### `read`: l'ultimo nome prende il resto, `-r` e le barre rovesciate
 - **Fonte:** [[02-decisioni]] P2
@@ -170,9 +171,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Le parentesi quadre nella sinossi del manuale
 - **Fonte:** [[02-decisioni]] P2
-- **Livello:** 0 · **Prossima:** 2026-12-07
-- **Esiti:** 2026-11-30 ❌ lezione
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-11-30 ❌ lezione · 2026-12-04 ◐ mensile
+- **Forme usate:** aperta, `mkdir [OPTION]... DIRECTORY...` e `mkdir [a]` in una cartella vuota (2026-12-04)
 
 ### `df -P`: un formato per i programmi
 - **Fonte:** [[02-decisioni]] P2 D17
@@ -200,18 +201,108 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Cosa stampa la shell dopo `&`: numero del lavoro e PID
 - **Fonte:** [[25-processi-dal-vivo]] P0 D1
-- **Livello:** 0 · **Prossima:** 2026-12-10
-- **Esiti:** 2026-12-03 ❌ lezione
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-12-03 ❌ lezione · 2026-12-04 ◐ quotidiano
+- **Forme usate:** crocette, terminare `[2] 48213` da un altro terminale (2026-12-04)
 
 ### Ctrl+Z ferma, non termina (`T`, `SIGTSTP`, `SIGCONT`)
 - **Fonte:** [[25-processi-dal-vivo]] P0 D4
-- **Livello:** 0 · **Prossima:** 2026-12-10
-- **Esiti:** 2026-12-03 ❌ lezione
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-12-03 ❌ lezione · 2026-12-04 ❌ quotidiano
+- **Forme usate:** crocette, `gzip grande.log` fermato e ritrovato dopo dieci minuti (2026-12-04)
 
 ### Testo e codice di uscita: `$( )`, `$?`, il comando a sinistra di `||`
 - **Fonte:** [[02-decisioni]] P3
-- **Livello:** 0 · **Prossima:** 2026-12-10
-- **Esiti:** 2026-12-03 ❌ lezione (`[ "$(gzip -d …)" == 0 ]`) · 2026-12-03 ❌ lezione (`$? || { … }`)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2026-12-18
+- **Esiti:** 2026-12-03 ❌ lezione (`[ "$(gzip -d …)" == 0 ]`) · 2026-12-03 ❌ lezione (`$? || { … }`) · 2026-12-04 ✅ quotidiano
+- **Forme usate:** crocette, quale riga stampa `fallito` solo se `gzip` fallisce (2026-12-04)
+
+### Il codice di uscita di uno script: l'ultimo comando, `if` falso senza `else`
+- **Fonte:** [[02-decisioni]] P3
+- **Livello:** 1 · **Prossima:** 2026-12-18
+- **Esiti:** 2026-12-04 ✅ quotidiano
+- **Forme usate:** crocette, script con il solo `if [[ $f == *.tar ]]` lanciato su `note.txt` (2026-12-04)
+
+### *Pattern substitution* ancorata alla fine (`${n/%.gz/}`)
+- **Fonte:** [[02-decisioni]] P3
+- **Livello:** 1 · **Prossima:** 2026-12-18
+- **Esiti:** 2026-12-04 ✅ quotidiano
+- **Forme usate:** crocette, `log.gz.bak.gz` con `/%.gz/` (2026-12-04)
+
+### Parentesi tonde e graffe: `( … exit 4 )` e `{ … exit 4; }`
+- **Fonte:** [[02-decisioni]] P3
+- **Livello:** 1 · **Prossima:** 2026-12-18
+- **Esiti:** 2026-12-04 ✅ quotidiano
+- **Forme usate:** aperta, `estrai.sh` con le tonde al posto delle graffe, lanciato su `rotto.gz` (2026-12-04)
+
+### Un comando senza controllo: l'errore emerge più avanti, con il messaggio sbagliato
+- **Fonte:** [[02-decisioni]] P3
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-12-04 ◐ quotidiano
+- **Forme usate:** aperta, `cp` di `estrai.sh` con il disco che si riempie a metà (2026-12-04)
+
+### Solo cifre: glob su tutta la stringa, regex con le ancore
+- **Fonte:** [[02-decisioni]] P2; track extra 5
+- **Livello:** 1 · **Prossima:** 2026-12-18
+- **Esiti:** 2026-12-04 ✅ mensile
+- **Forme usate:** crocette, quale test riesce solo con sole cifre (2026-12-04)
+
+### `set -e` e i contesti in cui non interviene
+- **Fonte:** [[13-espansioni]] P2
+- **Livello:** 1 · **Prossima:** 2026-12-18
+- **Esiti:** 2026-12-04 ✅ mensile
+- **Forme usate:** crocette, `grep -q … && echo` con `set -e` (2026-12-04)
+
+### `find -mtime`: i giorni interi e `+N`
+- **Fonte:** track extra 4
+- **Livello:** 1 · **Prossima:** 2026-12-18
+- **Esiti:** 2026-12-04 ✅ mensile
+- **Forme usate:** crocette, file di 29 giorni e 20 ore con `-mtime +29` (2026-12-04)
+
+### `a && b || c` non è un `if`
+- **Fonte:** [[02-decisioni]] P0, D12
+- **Livello:** 1 · **Prossima:** 2026-12-18
+- **Esiti:** 2026-12-04 ✅ mensile
+- **Forme usate:** crocette, `[ -d /tmp ] && ls /nonesiste || echo` (2026-12-04)
+
+### Chiavi ssh: `authorized_keys`, `known_hosts`, `ssh-copy-id`
+- **Fonte:** [[laboratorio-chiave-ssh-github]]; resoconto W45
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-12-04 ◐ mensile
+- **Forme usate:** crocette, cosa fa `ssh-copy-id utente@server` (2026-12-04)
+
+### `read` e l'ultima riga senza a capo
+- **Fonte:** [[13-espansioni]] P2
+- **Livello:** 1 · **Prossima:** 2026-12-18
+- **Esiti:** 2026-12-04 ✅ mensile
+- **Forme usate:** previsione, `printf 'anna;10\nluca;20' | while IFS=';' read` (2026-12-04)
+
+### L'ordine delle espansioni: graffe prima dei parametri, tilde fra virgolette
+- **Fonte:** [[13-espansioni]] P0, P1, P3
+- **Livello:** 1 · **Prossima:** 2026-12-18
+- **Esiti:** 2026-12-04 ✅ mensile
+- **Forme usate:** previsione, `{1..3} {1..$n} "{1..3}"` e `~ "~"` (2026-12-04)
+
+### Divisione in parole: un nome con lo spazio passato a un comando
+- **Fonte:** [[01-primo-script]] P0, P3; [[02-decisioni]] P1
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-12-04 ◐ mensile
+- **Forme usate:** previsione, `touch $f` con `f="mio file.txt"`, poi `[ -f "$f" ]` e `ls | wc -l` (2026-12-04)
+
+### La pipe: un buffer fisso nel kernel, chi è veloce aspetta
+- **Fonte:** resoconto W45; [[12-processi-pipe-subshell]]
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-12-04 ◐ mensile
+- **Forme usate:** aperta, `produci | consuma` con 10 GB di dati e 2 GB di RAM (2026-12-04)
+
+### Page cache: scritto in RAM non vuol dire scritto su disco
+- **Fonte:** resoconto W48 (repo git nella VM riparato)
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-12-04 ◐ mensile
+- **Forme usate:** aperta, i file di `.git` vuoti dopo lo spegnimento forzato, e cosa fa `poweroff` (2026-12-04)
+
+### `printf %q`: scrivere argomenti che la shell rilegge uguali
+- **Fonte:** [[13-espansioni]] P3
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-12-04 ◐ mensile
+- **Forme usate:** aperta, `rm -r "/srv/dati vecchi"` annotato con `echo "$*"` e rilanciato dal registro (2026-12-04)
