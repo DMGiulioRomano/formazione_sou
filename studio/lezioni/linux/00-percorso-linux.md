@@ -25,7 +25,7 @@ Il percorso copre la parte di sistema dell'esame RHCSA (EX200): storage, avvio, 
 | 08 | [[08-avvio-grub\|Avvio e GRUB]] | Il target sbagliato, l'avvio di manutenzione, i parametri del fornitore, il kernel che non parte | 6 | — |
 | 09 | [[09-systemd\|systemd]] | L'applicazione lanciata a mano, i limiti dei lavori di cron, il report per New York, l'avvio lento | 6 | — |
 | 10 | [[10-selinux-firewalld\|SELinux e firewalld]] | Il sito che non si vede, SELinux in permissive, Apache che non riparte, il proxy che risponde 503 | 7 | — |
-| 11 | [[11-progetto-finale\|Progetto finale]] | La macchina che non torna su dopo la manutenzione notturna: otto guasti lungo la catena di avvio, e il resoconto dell'incidente | 8 | — |
+| 11 | [[11-progetto-finale-linux\|Progetto finale]] | La macchina che non torna su dopo la manutenzione notturna: otto guasti lungo la catena di avvio, e il resoconto dell'incidente | 8 | — |
 
 Si fanno nell'ordine dei numeri: ogni lezione usa ciò che hanno costruito le precedenti.
 
