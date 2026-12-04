@@ -86,6 +86,12 @@ inventario() {
         echo "Per rifarlo: sudo ./prepara.sh azzera, poi sudo ./prepara.sh dischi --rifai"
         return 0
     fi
+    # m4: con uno scenario in piedi l'inventario nuovo rinumererebbe i bersagli, e utenti e
+    # righe di fstab del kit finirebbero nella fotografia «di base».
+    if ((rifai)) && [[ -s $CORRENTE || -s $DA_RIPORTARE ]]; then
+        errore "C'è ancora uno scenario preparato ($(corrente || echo 'parti da riportare')): lancia prima sudo ./prepara.sh azzera."
+        exit 2
+    fi
     serve_vm
     mkdir -p "$STATO" "$IMMAGINI"
     chmod 700 "$STATO"
