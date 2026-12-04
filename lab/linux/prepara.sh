@@ -1069,7 +1069,31 @@ azzera() {
     done < <(awk 'NR > 1 { print $1 }' /proc/swaps)
 
     # Smontare, dal punto più profondo al più alto.
-    while read -r t; do
+    local da_smontare=() l f m
+    mapfile -t da_smontare < <(findmnt -rn -o TARGET,SOURCE | while read -r t s; do
+        s=${s%%[*}
+        [[ $s == /dev/* ]] || continue
+        for d in "${dischi[@]}"; do antenati "$s" | grep -qx -- "$d" && { echo "$t"; break; }; done
+    done | awk '{ print length($0), $0 }' | sort -rn | cut -d' ' -f2-)
+    # m8: un loop su un file dentro uno di questi punti lo tiene occupato, e fuser lo
+    # mostra solo come «kernel mount». Si smonta quello che sta sul loop e lo si stacca.
+    while read -r l f; do
+        for t in "${da_smontare[@]}"; do
+            [[ $f == "$t"/* ]] || continue
+            while read -r m; do
+                echo "  smonto $m (sta su $l, un loop sul file $f)"
+                fai umount "$m" || true
+            done < <(findmnt -rn -o TARGET -S "$l" | awk '{ print length($0), $0 }' | sort -rn | cut -d' ' -f2-)
+            if awk -v l="$l" '$1 == l { e = 1 } END { exit !e }' /proc/swaps; then
+                echo "  tolgo la swap $l (un loop sul file $f)"
+                fai swapoff "$l" || true
+            fi
+            echo "  stacco $l, un loop sul file $f"
+            fai losetup -d "$l" || true
+            break
+        done
+    done < <(losetup -nO NAME,BACK-FILE 2>/dev/null)
+    for t in "${da_smontare[@]}"; do
         echo "  smonto $t"
         if ! fai umount "$t"; then
             errore "Non riesco a smontare $t: qualcuno lo sta usando (una tua shell dentro la cartella?)."
@@ -1077,11 +1101,7 @@ azzera() {
             rm -f "$ids"
             exit 1
         fi
-    done < <(findmnt -rn -o TARGET,SOURCE | while read -r t s; do
-        s=${s%%[*}
-        [[ $s == /dev/* ]] || continue
-        for d in "${dischi[@]}"; do antenati "$s" | grep -qx -- "$d" && { echo "$t"; break; }; done
-    done | awk '{ print length($0), $0 }' | sort -rn | cut -d' ' -f2-)
+    done
 
     # M12: un automount (x-systemd.automount) resta come autofs anche senza la riga di fstab,
     # e la preparazione dopo monterebbe sopra di lui. Si ferma dopo aver smontato il disco.
