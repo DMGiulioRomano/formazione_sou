@@ -2300,7 +2300,7 @@ Il servizio si può fermare per il tempo necessario: sudo systemctl stop lab-occ
 
 Criteri di accettazione:
   sudo ./verifica.sh 07 2          esce con 0
-  ls /srv/archivio/lost+found      non mostra niente
+  sudo ls /srv/archivio/lost+found non mostra niente
 EOF
 }
 

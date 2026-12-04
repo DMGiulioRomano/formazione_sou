@@ -158,6 +158,9 @@ stabile() {
 
 ha_opzione() { tr ',' '\n' <<<"$1" | grep -qxF -- "$2"; }
 opzioni_attive() { findmnt -n -o OPTIONS "$1" 2>/dev/null; }
+# m22: con errors=remount-ro il kernel mette in sola lettura il superblocco, non il montaggio:
+# OPTIONS (e mount) dicono ancora rw. Lo stato vero è il primo campo delle opzioni del filesystem.
+scrivibile() { [[ $(findmnt -n -o VFS-OPTIONS "$1" 2>/dev/null | cut -d, -f1) == rw && $(findmnt -n -o FS-OPTIONS "$1" 2>/dev/null | cut -d, -f1) == rw ]]; }
 # findmnt non legge da una pipe: la riga va in un file temporaneo.
 verifica_riga() {
     local f rc
@@ -917,7 +920,7 @@ p_07_2() {
     local p f=/srv/archivio/fatture
     p=$(parte "$(disco D1)" 1)
     montato_da_fstab_part /srv/archivio "$p"
-    vero "in lettura e scrittura" test -n "$(opzioni_attive /srv/archivio)" -a "$(opzioni_attive /srv/archivio | cut -d, -f1)" = rw
+    vero "in lettura e scrittura, anche per il kernel (findmnt -o FS-OPTIONS)" scrivibile /srv/archivio
     uguale "il filesystem risulta pulito" clean "$(ext4_campo "$p" 'Filesystem state')"
     uguale "e senza errori registrati" "" "$(ext4_campo "$p" 'FS Error count')"
     vero "il controllo completo è stato fatto dopo il danno" controllato_dopo "$p" "$(atteso T_DANNO)"

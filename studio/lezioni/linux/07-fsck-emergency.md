@@ -90,7 +90,7 @@ Criteri di accettazione: `sudo ./verifica.sh 07 1` esce con 0. Dopo il prossimo 
 - la cartella `fatture` com'era: di root, gruppo `amministrazione`, permessi 2770;
 - contratti e verbali intatti. Il servizio `lab-occupa-archivio` si può fermare.
 
-Criteri di accettazione: `sudo ./verifica.sh 07 2` esce con 0, e `ls /srv/archivio/lost+found` non mostra niente.
+Criteri di accettazione: `sudo ./verifica.sh 07 2` esce con 0, e `sudo ls /srv/archivio/lost+found` non mostra niente.
 
 **Verifica.** `sudo ./verifica.sh 07 2`
 
