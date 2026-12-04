@@ -204,8 +204,8 @@ Le lezioni rimandano agli appunti di `studio/01-hardware-boot`, `02-init-servizi
 | [[strumenti-partizionamento\|Strumenti di partizionamento]] | `fdisk` è «progettato per funzionare con MBR» | 01 |
 | [[swap\|Swap]] | La *swappiness* è una «soglia di attivazione» | 04 |
 | [[bootloader-grub\|Bootloader e GRUB]] | Le fasi stage 1, 1.5 e 2 descrivono GRUB 2 | 08 |
-| [[systemd\|systemd]] | `network.target` è il punto in cui il computer ottiene l'indirizzo IP | 09 |
-| [[integrita-fsck\|Integrità e fsck]] | La sesta colonna di fstab vale allo stesso modo per ogni filesystem | 03, 07 |
+| [[systemd\|systemd]] | `network.target` è il punto «dove attiva la rete internet e il computer ottiene l'indirizzo IP» | 09 |
+| [[integrita-fsck\|Integrità e fsck]] | Nella sesta colonna di fstab, «se ha valore 1 c'è check abilitato all'avvio», qualunque sia il filesystem | 03, 07 |
 
 ## Le fonti
 
