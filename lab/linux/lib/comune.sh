@@ -149,7 +149,7 @@ ricollega_loop() {
 
 # ammesso DEV: il kit può toccare DEV? Lo stato si rilegge ogni volta, niente cache.
 ammesso() {
-    local dev=$1 disco nome tipo id riga vg pv
+    local dev=$1 disco nome tipo id riga vg pv vgu
     [[ -b $dev ]] || rifiuta "$dev non è un dispositivo a blocchi."
     serve_vm
     for disco in $(disco_di "$dev"); do
@@ -172,11 +172,15 @@ ammesso() {
                 rifiuta "$disco porta a $t (montato da $s), che non è un punto del kit: è in uso dal sistema o da te."
             fi
         done < <(findmnt -rn -o TARGET,SOURCE)
-        # Un VG che usa questo disco deve stare tutto sui bersagli.
+        # Un VG che usa questo disco deve stare tutto sui bersagli. Si segue per UUID: due VG
+        # possono avere lo stesso nome, per esempio quello del sistema (m5).
         if command -v pvs >/dev/null; then
-            while read -r pv vg; do
-                [[ -n $vg ]] || continue
+            while read -r pv vg vgu; do
+                [[ -n $vgu ]] || continue
                 antenati "$pv" | grep -qx -- "$disco" || continue
+                if (($(vgs --devicesfile "" --noheadings -o vg_uuid -S "vg_name=$vg" 2>/dev/null | wc -l) > 1)); then
+                    rifiuta "su $disco c'è un VG che si chiama $vg come un altro VG di questa macchina: LVM (e l'avvio) li confondono. Rinominalo a mano, indicandolo per UUID ($vgu)."
+                fi
                 # Un PV mancante può stare su un disco che il kit non vede: si accetta solo
                 # quello che uno scenario ha cancellato apposta (M11).
                 local u nome_pv
@@ -184,15 +188,15 @@ ammesso() {
                     [[ $nome_pv == /dev/* ]] && continue
                     grep -qsx -- "$u" "$PV_TOLTI" ||
                         rifiuta "il VG $vg usa $disco ma gli manca il PV $u, che potrebbe stare su un disco che non è un bersaglio: ricollegalo, o togli il VG a mano."
-                done < <(pvs --devicesfile "" --noheadings -o pv_uuid,pv_name -S "vg_name=$vg" 2>/dev/null)
+                done < <(pvs --devicesfile "" --noheadings -o pv_uuid,pv_name -S "vg_uuid=$vgu" 2>/dev/null)
                 local altro
-                for altro in $(pvs --devicesfile "" --noheadings -o pv_name -S "vg_name=$vg" 2>/dev/null); do
+                for altro in $(pvs --devicesfile "" --noheadings -o pv_name -S "vg_uuid=$vgu" 2>/dev/null); do
                     local da
                     for da in $(disco_di "$altro"); do
                         e_bersaglio "$da" || rifiuta "il VG $vg usa $disco ma anche $da, che non è un bersaglio."
                     done
                 done
-            done < <(pvs --devicesfile "" --noheadings -o pv_name,vg_name 2>/dev/null)
+            done < <(pvs --devicesfile "" --noheadings -o pv_name,vg_name,vg_uuid 2>/dev/null)
         fi
     done
     return 0
