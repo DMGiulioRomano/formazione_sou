@@ -163,4 +163,4 @@ Da scrivere insieme a lezione finita, partendo dalle mie parole: cosa ho imparat
 
 ---
 
-↑ [[00-percorso-linux|Il percorso]] · ← [[10-selinux-firewalld|Lezione 10]]
+← [[10-selinux-firewalld|Lezione 10]] · ↑ [[00-percorso-linux|Il percorso]]

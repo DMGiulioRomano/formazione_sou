@@ -271,4 +271,4 @@ Da scrivere insieme a lezione finita, partendo dalle mie parole.
 
 ---
 
-↑ [[00-percorso-linux|Il percorso]] · ← [[09-systemd|Lezione 09]] · → [[11-progetto-finale-linux|Lezione 11]]
+← [[09-systemd|Lezione 09]] · ↑ [[00-percorso-linux|Il percorso]] · → [[11-progetto-finale-linux|Lezione 11]]

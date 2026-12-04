@@ -222,4 +222,4 @@ Da scrivere insieme a lezione finita, partendo dalle mie parole.
 
 ---
 
-↑ [[00-percorso-linux|Il percorso]] · ← [[06-lvm-snapshot|Lezione 06]] · → [[08-avvio-grub|Lezione 08]]
+← [[06-lvm-snapshot|Lezione 06]] · ↑ [[00-percorso-linux|Il percorso]] · → [[08-avvio-grub|Lezione 08]]

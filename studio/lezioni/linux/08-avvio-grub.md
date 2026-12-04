@@ -226,4 +226,4 @@ Da scrivere insieme a lezione finita, partendo dalle mie parole.
 
 ---
 
-↑ [[00-percorso-linux|Il percorso]] · ← [[07-fsck-emergency|Lezione 07]] · → [[09-systemd|Lezione 09]]
+← [[07-fsck-emergency|Lezione 07]] · ↑ [[00-percorso-linux|Il percorso]] · → [[09-systemd|Lezione 09]]

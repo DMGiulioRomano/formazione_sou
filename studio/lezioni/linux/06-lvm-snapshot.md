@@ -163,4 +163,4 @@ Da scrivere insieme a lezione finita, partendo dalle mie parole.
 
 ---
 
-↑ [[00-percorso-linux|Il percorso]] · ← [[05-lvm|Lezione 05]] · → [[07-fsck-emergency|Lezione 07]]
+← [[05-lvm|Lezione 05]] · ↑ [[00-percorso-linux|Il percorso]] · → [[07-fsck-emergency|Lezione 07]]

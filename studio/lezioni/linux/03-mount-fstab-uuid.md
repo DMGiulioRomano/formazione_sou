@@ -219,4 +219,4 @@ Da scrivere insieme a lezione finita, partendo dalle mie parole.
 
 ---
 
-↑ [[00-percorso-linux|Il percorso]] · ← [[02-filesystem|Lezione 02]] · → [[04-swap|Lezione 04]]
+← [[02-filesystem|Lezione 02]] · ↑ [[00-percorso-linux|Il percorso]] · → [[04-swap|Lezione 04]]

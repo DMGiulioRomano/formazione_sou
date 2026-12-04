@@ -199,4 +199,4 @@ Da scrivere insieme a lezione finita, partendo dalle mie parole.
 
 ---
 
-↑ [[00-percorso-linux|Il percorso]] · ← [[01-dischi-partizioni|Lezione 01]] · → [[03-mount-fstab-uuid|Lezione 03]]
+← [[01-dischi-partizioni|Lezione 01]] · ↑ [[00-percorso-linux|Il percorso]] · → [[03-mount-fstab-uuid|Lezione 03]]

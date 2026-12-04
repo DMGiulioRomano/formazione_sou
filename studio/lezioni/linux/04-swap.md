@@ -176,4 +176,4 @@ Da scrivere insieme a lezione finita, partendo dalle mie parole.
 
 ---
 
-↑ [[00-percorso-linux|Il percorso]] · ← [[03-mount-fstab-uuid|Lezione 03]] · → [[05-lvm|Lezione 05]]
+← [[03-mount-fstab-uuid|Lezione 03]] · ↑ [[00-percorso-linux|Il percorso]] · → [[05-lvm|Lezione 05]]

@@ -253,4 +253,4 @@ Da scrivere insieme a lezione finita, partendo dalle mie parole.
 
 ---
 
-↑ [[00-percorso-linux|Il percorso]] · ← [[08-avvio-grub|Lezione 08]] · → [[10-selinux-firewalld|Lezione 10]]
+← [[08-avvio-grub|Lezione 08]] · ↑ [[00-percorso-linux|Il percorso]] · → [[10-selinux-firewalld|Lezione 10]]

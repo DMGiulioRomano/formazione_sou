@@ -228,4 +228,4 @@ Da scrivere insieme a lezione finita, partendo dalle mie parole.
 
 ---
 
-↑ [[00-percorso-linux|Il percorso]] · ← [[04-swap|Lezione 04]] · → [[06-lvm-snapshot|Lezione 06]]
+← [[04-swap|Lezione 04]] · ↑ [[00-percorso-linux|Il percorso]] · → [[06-lvm-snapshot|Lezione 06]]
