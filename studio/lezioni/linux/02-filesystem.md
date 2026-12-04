@@ -108,7 +108,7 @@ Criteri di accettazione: `sudo ./verifica.sh 02 2` esce con 0.
 >
 > **Perché conta.** Ingrandire il disco non basta: lo spazio nuovo resta inutilizzato finché partizione e filesystem non lo raggiungono. Se ne serve uno solo dei due, il ticket resta aperto e il disco si riempie lo stesso.
 
-**Compito.** Esegui `palestra/l02/ticket-3.txt`: `/srv/app` deve usare tutto il disco, online. La partizione mantiene il primo settore e il PARTUUID, il servizio `lab-occupa-app` non si ferma e non si perde nessun dato.
+**Compito.** Esegui `palestra/l02/ticket-3.txt`: `/srv/app` deve usare tutto il disco, online. La partizione mantiene il primo settore, il PARTUUID e il nome GPT «app», il servizio `lab-occupa-app` non si ferma e non si perde nessun dato.
 
 Criteri di accettazione: `sudo ./verifica.sh 02 3` esce con 0.
 

@@ -1585,8 +1585,8 @@ Dentro la VM /srv/app vede ancora 1 GiB.
 Cosa serve:
 - /srv/app deve usare tutto il disco;
 - online: /srv/app resta montato e il servizio lab-occupa-app non si ferma;
-- la partizione non cambia identità (l'applicazione la cerca per PARTUUID) e non si
-  sposta: stesso primo settore;
+- la partizione non cambia identità (l'applicazione la cerca per PARTUUID, e il nome
+  GPT «app» resta) e non si sposta: stesso primo settore;
 - nessun dato perso.
 
 Prima di chiudere il ticket: sudo ./verifica.sh 02 3 deve uscire con 0.
