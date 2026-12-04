@@ -1504,7 +1504,7 @@ s = socket.socket()
 s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
 s.bind(("0.0.0.0", int(sys.argv[1])))
 s.listen(8)
-time.sleep(120)' "$1" 2>/dev/null &
+time.sleep(120)' "$1" 2>/dev/null 9>&- &
     ASCOLTATORI+=($!)
     aspetta 5 in_ascolto "$1"
 }
@@ -1979,7 +1979,20 @@ if [[ $cl != "$n" || $cp != "$pr" ]]; then
 fi
 
 printf '\n== Lezione %s, problema %s ==\n' "$n" "$pr"
-"p_${n}_$pr"
+# N23: il correttore gira senza errexit. Un errore di bash del kit dentro $(…) chiude solo
+# la sottoshell, e il controllo riceve un valore vuoto, che può passare. Lo stderr del
+# problema passa anche da un file (descrittore 9): un errore del kit conta come non passato.
+ERRORI_KIT=$(mktemp)
+exec 9> >(tee "$ERRORI_KIT" >&2)
+copia_errori=$!
+"p_${n}_$pr" 2>&9
+exec 9>&-
+for _ in {1..50}; do kill -0 "$copia_errori" 2>/dev/null || break; sleep 0.1; done
+if grep -qF -e "$0: line " -e "$RADICE/lib/comune.sh: line " -e "$RADICE/lib/dati.sh: line " "$ERRORI_KIT"; then
+    FALLITE=$((FALLITE + 1))
+    echo "NO il correttore stesso ha avuto un errore (la riga «…: line N: …» qui sopra): il verdetto non vale. Rilancia; se si ripete, segnalalo con l'output."
+fi
+rm -f "$ERRORI_KIT"
 printf '\nPassate: %d   Non passate: %d\n' "$PASSATE" "$FALLITE"
 if ((NASCOSTI)); then echo "Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo $0 $n $pr --dettagli"; fi
 if ((FALLITE == 0)); then registra "$n" "$pr" passa; exit 0; else registra "$n" "$pr" boccia; exit 1; fi
