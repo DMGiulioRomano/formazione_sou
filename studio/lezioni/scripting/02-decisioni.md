@@ -20,7 +20,7 @@ Uno script che non decide è solo una lista di comandi. In shell ogni decisione 
 | 0 | Previsioni — i test che sembrano giusti | ✅ |
 | 1 | `utente-esiste.sh` — una domanda con risposta sì o no | ✅ |
 | 2 | `soglia-disco.sh` — l'allarme del disco pieno | ✅ |
-| 3 | `estrai.sh` — scegliere in base al nome | ⏳ |
+| 3 | `estrai.sh` — scegliere in base al nome | ✅ |
 
 ---
 
@@ -312,7 +312,30 @@ Ripreso il 2026-12-03, verifica superata (12/12), ancora da chiudere:
 > **D18.** Cosa succede se l'archivio è già nella cartella di destinazione?
 > **R.** `cp` copia il file su se stesso e fallisce, poi `gzip -d` cancella l'originale. ✅
 
-**Da riprendere:** decomprimere senza fare la copia (opzione da cercare in `man gzip`), cosa resta nella cartella dopo l'estrazione di un tar, poi le domande «Dopo».
+Concluso il 2026-12-04, verifica superata (12/12), senza copia e senza file intermedi. Trovati nel manuale `gzip -c`, `tar -C`, `-f -` e `pipefail`. La struttura finale a tre rami me l'ha mostrata Claude, su mia richiesta, dopo che mi ero perso fra troppi cambiamenti insieme.
+
+- Togliere la copia ha separato due percorsi che prima coincidevano: l'archivio da leggere e il risultato da scrivere. `BASE_AR` faceva da nome e da percorso, e con il `.tar` semplice puntava a un file mai creato. Visto stampando i valori con `echo` e cercandoli con `ls`.
+- Per il `.tar` semplice avevo cambiato la condizione dell'`if`: decide se `tar` parte, non quale file apre. `[[ … == *.tar ]]` confronta del testo e non guarda se il file esiste.
+- `tar -xvfC`: `-f` prende come valore ciò che la segue, quindi cercava un archivio chiamato `C`. Capito dal messaggio di errore.
+- `+` per unire le stringhe: in bash è un carattere come gli altri, i pezzi si uniscono mettendoli attaccati.
+- `--one-top-level=DIR` non aggiunge la cartella ai nomi che iniziano già con quella: `uscita/a` resta `uscita/a`. Visto con un archivio di prova. `-O` invece perde nomi e cartelle.
+- Regex senza `$` finale: `nota.gz.bak` e `log.gz.tar` passavano per file gzip. Nella cartella di destinazione il comando diventava `gzip -dc X > X`, e la shell svuota `X` prima di avviare `gzip`.
+- Nella pipe, `tar -f` con il nome di un file: i byte di `gzip` non li legge nessuno.
+- `*.gz` al posto di `*.tar.gz`: il `.gz` singolo finiva a `tar`.
+
+> **D19.** Con `gzip -c` serve anche `-k`?
+> **R.** No: `-c` scrive su stdout e lascia l'originale. ✅
+
+> **D20.** In `gzip … | tar …`, con un archivio senza la somma di controllo finale, che codice resta in `$?`?
+> **R.** Quello di `tar`, cioè 0, anche se `gzip` è fallito. Con `set -o pipefail` la pipeline fallisce. ✅
+
+> **D21.** Il nome di un file garantisce cosa contiene?
+> **R.** No: `strano.rar` è un file di testo. ✅
+
+> **D22.** Come cambierebbe lo script guardando il contenuto?
+> **R.** Interrogherei `file` e userei la sua risposta nella condizione. ✅ Precisazione: `file -b --mime-type` dà una risposta fatta per gli script; un `.tar.gz` e un `.gz` singolo danno entrambi `application/gzip`, quindi va guardato anche il contenuto decompresso.
+
+Approfondimento: [[pipe|Come funziona una pipe]].
 
 ## Sintesi
 

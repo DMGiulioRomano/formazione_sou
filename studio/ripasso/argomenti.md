@@ -16,7 +16,7 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 |---|---|---|
 | Assegnazione davanti al comando (`x=… cmd`) letta come assegnazione normale | 4 | 01 D4; 02 P2 (due volte); mensile 2026-12-04 |
 | Confronto lessicografico usato al posto di quello numerico | 2 | 02 P0; 02 P2 |
-| Caratteri speciali delle regex dimenticati (il punto, le ancore) | 3 | 02 P1 `m.rio`; 02 P2 `^` e `/va.` |
+| Caratteri speciali delle regex dimenticati (il punto, le ancore) | 4 | 02 P1 `m.rio`; 02 P2 `^` e `/va.`; 02 P3 `$` |
 | Due shell leggono la stessa riga (virgolette consumate da `ssh`) | 2 | 01 P2; 01 P3 |
 | Variabili o `$( )` senza virgolette che si spezzano o spariscono | 7 | 01 P2, P3; 02 P0, P1, P3; settimanale 2026-12-03; mensile 2026-12-04 |
 | Zero iniziale letto come ottale | 2 | 02 P0; 02 P2 |
@@ -242,9 +242,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Forme usate:** aperta, `cp` di `estrai.sh` con il disco che si riempie a metà (2026-12-04)
 
 ### Solo cifre: glob su tutta la stringa, regex con le ancore
-- **Fonte:** [[02-decisioni]] P2; track extra 5
-- **Livello:** 1 · **Prossima:** 2026-12-18
-- **Esiti:** 2026-12-04 ✅ mensile
+- **Fonte:** [[02-decisioni]] P2, P3; track extra 5
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-12-04 ✅ mensile · 2026-12-04 ❌ lezione (regex sull'estensione senza `$`: passavano `nota.gz.bak` e `log.gz.tar`)
 - **Forme usate:** crocette, quale test riesce solo con sole cifre (2026-12-04)
 
 ### `set -e` e i contesti in cui non interviene
@@ -306,3 +306,27 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-11
 - **Esiti:** 2026-12-04 ◐ mensile
 - **Forme usate:** aperta, `rm -r "/srv/dati vecchi"` annotato con `echo "$*"` e rilanciato dal registro (2026-12-04)
+
+### Opzioni corte e lunghe con un valore (`-f archivio`, `--file=archivio`)
+- **Fonte:** [[02-decisioni]] P3
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-12-04 ❌ lezione (`tar -xvfC`, poi il dubbio su `-C=`)
+- **Forme usate:** —
+
+### `[[ x == *.tar ]]` confronta testo, non guarda il disco
+- **Fonte:** [[02-decisioni]] P3
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-12-04 ❌ lezione (condizione cambiata al posto del percorso dato a `tar`)
+- **Forme usate:** —
+
+### Unire stringhe in bash: pezzi attaccati, non `+`
+- **Fonte:** [[02-decisioni]] P3
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-12-04 ❌ lezione (`"${ARCHIVIO%%/*}"+'/'+"$BASE_AR"`)
+- **Forme usate:** —
+
+### In una pipe il comando di destra deve leggere da stdin (`-f -`)
+- **Fonte:** [[02-decisioni]] P3
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-12-04 ❌ lezione (`gzip -dc … | tar … -f "$BASE_AR"`)
+- **Forme usate:** —
