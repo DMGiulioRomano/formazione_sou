@@ -3345,6 +3345,7 @@ come nuovi. Su questa macchina qualcuno li sta ancora usando.
 
 - Niente di montato dai dischi dedicati, nessun servizio che li tenga occupati.
 - Nessuna firma: né tabelle delle partizioni, né filesystem.
+- /etc/fstab resta com'era prima della lezione.
 - Il disco di sistema non si tocca.
 
 Prima di chiudere il ticket: sudo ./verifica.sh 01 pulizia deve uscire con 0.
@@ -3380,7 +3381,8 @@ Da: responsabile dell'infrastruttura
 
 Il server applicativo viene spento per sempre. Prima, il suo disco dati (quello con
 $(come_riconoscerlo "$d")) va restituito pulito: niente di montato, nessun servizio che lo
-usi, nessuna firma di tabelle o filesystem. Il disco di sistema non si tocca.
+usi, nessuna firma di tabelle o filesystem; /etc/fstab resta com'era prima della lezione.
+Il disco di sistema non si tocca.
 
 Prima di chiudere il ticket: sudo ./verifica.sh 02 pulizia deve uscire con 0.
 EOF
@@ -3585,7 +3587,7 @@ configurazione standard dei server:
 - i prossimi aggiornamenti del kernel tornano a renderlo il predefinito, e il
   predefinito adesso è il kernel più recente installato;
 - il disco dedicato con /srv/dati torna in magazzino: niente di montato, nessuna firma,
-  /etc/fstab com'era prima della lezione.
+  /etc/fstab com'era prima della lezione, già riletto dal sistema di avvio.
 
 Non serve riavviare. Prima di chiudere il ticket: sudo ./verifica.sh 08 pulizia deve
 uscire con 0.
@@ -3654,7 +3656,7 @@ va con loro. Qui vanno dismessi, senza lasciare tracce:
 - crond torna come lo vuole il pacchetto: niente ritocchi locali, e il crond che gira
   adesso non ha più i limiti;
 - il disco dedicato con /srv/app torna in magazzino: niente di montato, nessuna firma,
-  /etc/fstab com'era prima della lezione;
+  /etc/fstab com'era prima della lezione, già riletto dal sistema di avvio;
 - l'utente labapp e i programmi in /opt restano: li toglie il kit.
 
 Prima di chiudere il ticket: sudo ./verifica.sh 09 pulizia deve uscire con 0.
@@ -3737,7 +3739,8 @@ un'altra macchina. Questa torna com'era prima della lezione:
   booleano del proxy, tornati come li prevede la politica; resta enforcing,
   anche dopo un riavvio;
 - i due dischi dedicati, con /srv/www e /srv/web, tornano in magazzino: niente di
-  montato, nessuna firma, /etc/fstab com'era prima della lezione.
+  montato, nessuna firma, /etc/fstab com'era prima della lezione, già riletto dal
+  sistema di avvio.
 
 Prima di chiudere il ticket: sudo ./verifica.sh 10 pulizia deve uscire con 0.
 EOF
@@ -3799,7 +3802,7 @@ com'era prima del progetto:
 - la swap sul disco con $(come_riconoscerlo "$d3") spenta;
 - i tre dischi dedicati in magazzino: niente di montato, nessuna firma, nessun PV,
   e LVM non deve più cercarli all'avvio, come nella lezione 05;
-  /etc/fstab com'era prima del progetto.
+  /etc/fstab com'era prima del progetto, già riletto dal sistema di avvio.
 
 Prima di chiudere il ticket: sudo ./verifica.sh 11 pulizia deve uscire con 0.
 EOF
@@ -3880,6 +3883,11 @@ prepara() {
     fi
     ATTESO=$STATO/atteso
     ((A_SECCO)) || : >"$ATTESO"
+    # m15: «com'era prima della lezione» è /etc/fstab dopo azzera, prima dello scenario.
+    if ((!A_SECCO)) && [[ $PROBLEMA == pulizia ]]; then
+        mkdir -p "$STATO/l$LEZIONE"
+        cp -p /etc/fstab "$STATO/l$LEZIONE/ppulizia.fstab"
+    fi
     "l${LEZIONE}_p$PROBLEMA"
     ((A_SECCO)) || [[ $PROBLEMA != pulizia ]] || ricorda_per_la_pulizia
     ((A_SECCO)) || echo "$LEZIONE $PROBLEMA" >"$CORRENTE"

@@ -1816,10 +1816,14 @@ pulizia() {
     done < <(findmnt -rn -o TARGET,SOURCE)
     uguale "niente di montato dai bersagli" "" "${montati[*]}"
     uguale "nessun servizio del kit attivo" "" "$(systemctl list-units --state=active --plain --no-legend 'lab-occupa-*' | awk '{ print $1 }' | paste -sd' ' -)"
-    if diff -q <(grep -Ev '^[[:space:]]*(#|$)' "$BASE/fstab") <(grep -Ev '^[[:space:]]*(#|$)' /etc/fstab) >/dev/null; then
-        passa "/etc/fstab è come al momento dell'inventario"
+    # m15: il confronto è con /etc/fstab di prima della lezione (lo salva prepara.sh NN
+    # pulizia); una pulizia preparata con un kit più vecchio usa quello dell'inventario.
+    local prima=$STATO/l$cl/ppulizia.fstab
+    [[ -f $prima ]] || prima=$BASE/fstab
+    if diff -q <(grep -Ev '^[[:space:]]*(#|$)' "$prima") <(grep -Ev '^[[:space:]]*(#|$)' /etc/fstab) >/dev/null; then
+        passa "/etc/fstab è com'era prima della lezione"
     else
-        boccia "/etc/fstab è come al momento dell'inventario" "$(diff <(grep -Ev '^[[:space:]]*(#|$)' "$BASE/fstab") <(grep -Ev '^[[:space:]]*(#|$)' /etc/fstab))"
+        boccia "/etc/fstab è com'era prima della lezione" "$(diff "$prima" /etc/fstab | grep '^[<>]')"
     fi
     local swap=() p
     while read -r s; do
