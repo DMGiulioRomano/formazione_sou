@@ -1,4 +1,4 @@
-# Prompt — Costruire il percorso di rete
+# Prompt — Costruire il percorso di networking
 
 Prompt per Claude Opus 5.5 in Claude Code, da usare in questo repo.
 
@@ -44,7 +44,7 @@ Leggi questi file prima di proporre qualunque cosa. Non fare affermazioni sul co
 </prima_di_scrivere>
 
 <obiettivo>
-Un percorso di 10-14 lezioni pratiche in `studio/lezioni/rete/`, dal cavo all'applicazione, in cui ogni concetto si vede accadere su VM VirtualBox: lo prevedo, lo provoco, lo osservo con `tcpdump`, `ss` o `ip`, lo rompo e lo riparo. Alla fine devo saper costruire da zero una piccola rete con router, DHCP, DNS, NAT e firewall, e trovare un guasto che ci ha messo qualcun altro.
+Un argomento nuovo del repo, organizzato come scripting: le lezioni in `studio/lezioni/networking/`, accanto a `studio/lezioni/scripting/`, con il percorso in `00-percorso.md` e le lezioni numerate `NN-nome.md`; il kit in `lab/networking/`, accanto a `lab/scripting/`. È un percorso di 10-14 lezioni pratiche, dal cavo all'applicazione, in cui ogni concetto si vede accadere su VM VirtualBox: lo prevedo, lo provoco, lo osservo con `tcpdump`, `ss` o `ip`, lo rompo e lo riparo. Alla fine devo saper costruire da zero una piccola rete con router, DHCP, DNS, NAT e firewall, e trovare un guasto che ci ha messo qualcun altro.
 </obiettivo>
 
 <argomenti>
@@ -65,7 +65,7 @@ Se un argomento non vale una lezione intera, uniscilo a un altro. Se manca qualc
 </argomenti>
 
 <come_si_insegna>
-- Le lezioni di rete sono laboratori. Nei passi guidati vale la «Modalità lezione» di `CLAUDE.md`: una domanda, la correzione, la spiegazione con nome, riferimento, concetto e momento, poi il comando. Nei guasti da trovare valgono «Indizi» e «Comandi e soluzioni» della «Modalità problema». Una sessione futura deve poter capire quale modalità usare in `studio/lezioni/rete/` senza trovare regole in contraddizione: è il compito della fase 2.
+- Le lezioni di networking sono laboratori. Nei passi guidati vale la «Modalità lezione» di `CLAUDE.md`: una domanda, la correzione, la spiegazione con nome, riferimento, concetto e momento, poi il comando. Nei guasti da trovare valgono «Indizi» e «Comandi e soluzioni» della «Modalità problema». Una sessione futura deve poter capire quale modalità usare in `studio/lezioni/networking/` senza trovare regole in contraddizione: è il compito della fase 2.
 - Ogni passo parte da una previsione: cosa succederà, quale pacchetto vedrò, da quale scheda uscirà. Poi lo osservo. Lo scarto fra previsione e osservazione è ciò che imparo.
 - Ogni lezione ha almeno un guasto realistico da diagnosticare: un cavo virtuale scollegato, una maschera o un gateway sbagliati, una rotta mancante, un DNS rotto, un firewall che scarta, un servizio in ascolto solo su `127.0.0.1`. Gli indizi vanno in riquadri chiusi, dal più lontano al più vicino alla soluzione.
 - Dove c'entrano, usa i miei errori ricorrenti di `argomenti.md` come trappole: per esempio le virgolette consumate da `ssh` nei comandi dei tunnel.
@@ -74,7 +74,7 @@ Se un argomento non vale una lezione intera, uniscilo a un altro. Se manca qualc
 </come_si_insegna>
 
 <laboratorio>
-- La topologia di ogni lezione si crea con script bash sul Mac, secondo le convenzioni del `README.md`: `set -euo pipefail`, variabili in un `config.sh`, un target del Makefile per ogni script e nessuna logica nel Makefile. Proponi se estendere `lab/vm/` o creare `lab/rete/`.
+- La topologia di ogni lezione si crea con script bash sul Mac, secondo le convenzioni del `README.md`: `set -euo pipefail`, variabili in un `config.sh`, un target del Makefile per ogni script e nessuna logica nel Makefile. Gli script delle topologie vanno nel kit `lab/networking/`; per creare e clonare le VM riusa `lab/vm/` invece di duplicarlo.
 - Riusa le VM che ho. Per quelle nuove preferisci cloni collegati di una VM base, avviati senza interfaccia e con poca RAM. Prima di decidere quante VM tenere accese insieme, chiedimi le risorse del Mac.
 - Un comportamento che dipende dalla versione (di VirtualBox, della distribuzione, dei nomi delle schede) va verificato: dammi il comando che lo mostra e aspetta l'output. Su macOS la rete host-only di VirtualBox 7 funziona in modo diverso dalle altre piattaforme: controlla sul manuale della mia versione.
 - Gli script del lab non li puoi lanciare: fai i controlli statici (`bash -n`, `shellcheck -x`). Se nel tuo ambiente puoi creare network namespace, usali per collaudare comandi e guasti prima di metterli in una lezione; altrimenti segna nella lezione cosa va verificato al primo giro.
@@ -84,7 +84,7 @@ Se un argomento non vale una lezione intera, uniscilo a un altro. Se manca qualc
 <formato>
 - Ogni lezione segue il formato dei laboratori esistenti: frontmatter con tag e alias; un'introduzione con i riferimenti; «La mappa» con gli stati ✅, ⏳ e —; per ogni passo la Situazione, il riquadro `> [!info] Il contesto` di 4-8 righe, la domanda, i comandi in riquadri chiusi `> [!example]-` divisi per macchina («sul Mac», «sul router»...) e la verifica; il guasto con i riquadri `> [!question]- Indizio N`; le domande «Dopo»; in fondo «Diario» e «Sintesi», vuoti, da riempire durante la lezione.
 - In testa a ogni lezione, lo schema della topologia: VM, schede, reti e indirizzi, come blocco di testo o diagramma Mermaid.
-- I concetti riusabili vanno in note brevi di un'area nuova del vault, `studio/11-rete/`, con la sua `mappa-rete.md` collegata da `studio/00-home.md`. I termini nuovi vanno in `studio/glossario.md`. Le note di rete che esistono già restano dove sono e si collegano dalla mappa.
+- I concetti riusabili vanno in note brevi di un'area nuova del vault, `studio/11-networking/`, con la sua `mappa-networking.md` collegata da `studio/00-home.md`. I termini nuovi vanno in `studio/glossario.md`. Le note di rete che esistono già restano dove sono e si collegano dalla mappa.
 </formato>
 
 <fonti>
@@ -98,8 +98,8 @@ Se un argomento non vale una lezione intera, uniscilo a un altro. Se manca qualc
 <fasi>
 Lavora in quattro fasi e fermati alla fine di ognuna, in attesa della mia risposta: seguo il lavoro, e ogni fase dipende da ciò che decido in quella prima.
 0. Inventario. Dopo aver letto i file, dimmi in poche righe cosa so già e cosa manca. Poi dammi i comandi da lanciare sul Mac per conoscere versione di VirtualBox, architettura, RAM, VM e reti già create (per esempio `VBoxManage --version`, `VBoxManage list vms`, `VBoxManage list natnets`, `VBoxManage list hostonlynets`, `VBoxManage list intnets`, `uname -m`, `sysctl -n hw.memsize hw.ncpu`). Fermati.
-1. Il percorso. Scrivi `studio/lezioni/rete/00-percorso.md` sul modello di quello di scripting: una mappa con ordine, lezione, caso pratico, topologia, prerequisiti e stato; per ogni lezione due righe su cosa imparo e perché viene in quel punto. Fermati e aspetta le correzioni.
-2. Il banco di lavoro. Lo script della topologia di base e i target del Makefile; la regola sulla modalità delle lezioni di rete, con la tua proposta su dove metterla (una riga in `CLAUDE.md` che rimanda a `.claude/rules/rete.md` con `paths` su `studio/lezioni/rete/**`, oppure una sezione di `CLAUDE.md`, che deve restare sotto le 200 righe); la mappa `studio/11-rete/mappa-rete.md` e il suo collegamento da `00-home.md`. Fermati.
+1. Il percorso. Scrivi `studio/lezioni/networking/00-percorso.md` sul modello di quello di scripting: una mappa con ordine, lezione, caso pratico, topologia, prerequisiti e stato; per ogni lezione due righe su cosa imparo e perché viene in quel punto. Fermati e aspetta le correzioni.
+2. Il banco di lavoro. Lo script della topologia di base e i target del Makefile; la regola sulla modalità delle lezioni di networking, con la tua proposta su dove metterla (una riga in `CLAUDE.md` che rimanda a `.claude/rules/networking.md` con `paths` su `studio/lezioni/networking/**`, oppure una sezione di `CLAUDE.md`, che deve restare sotto le 200 righe); la mappa `studio/11-networking/mappa-networking.md` e il suo collegamento da `00-home.md`. Fermati.
 3. La prima lezione, completa e collaudata come dice <laboratorio>. Fermati.
 Le lezioni successive le scriviamo una per conversazione.
 </fasi>
@@ -114,5 +114,5 @@ Inizia dalla fase 0.
 ## Il prompt per le lezioni successive
 
 ```text
-Scrivi la lezione N del percorso di rete, `studio/lezioni/rete/00-percorso.md`, con le regole e il formato della lezione 1. Prima rileggi la lezione precedente, il suo diario e `studio/ripasso/argomenti.md`, e riprendi come trappole gli errori che ho fatto. Usa le fonti indicate nel percorso e quelle che allego in cima. Collauda topologia e guasto come per la lezione 1; aggiorna la mappa del percorso, `mappa-rete.md` e il glossario. Poi fermati e dimmi cosa devo verificare sulle VM.
+Scrivi la lezione N del percorso di networking, `studio/lezioni/networking/00-percorso.md`, con le regole e il formato della lezione 1. Prima rileggi la lezione precedente, il suo diario e `studio/ripasso/argomenti.md`, e riprendi come trappole gli errori che ho fatto. Usa le fonti indicate nel percorso e quelle che allego in cima. Collauda topologia e guasto come per la lezione 1; aggiorna la mappa del percorso, `mappa-networking.md` e il glossario. Poi fermati e dimmi cosa devo verificare sulle VM.
 ```
