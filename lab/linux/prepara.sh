@@ -394,7 +394,12 @@ riporta_sysctl() {
             ! cmp -s "$t" /etc/sysctl.conf && fai cp -- "$t" /etc/sysctl.conf
         rm -f -- "$t"
     fi
-    fai sysctl -q -w vm.swappiness="$(cat "$BASE/swappiness")"
+    # m45: in memoria va il valore che la configurazione rimasta dà (un file dell'utente che
+    # imposta anche altro resta, e vale anche al prossimo avvio); senza, quello dell'inventario.
+    local v
+    v=$(/usr/lib/systemd/systemd-sysctl --cat-config 2>/dev/null |
+        sed -n 's/^[[:space:]]*vm\.swappiness[[:space:]]*=[[:space:]]*\([0-9]*\).*/\1/p' | tail -1)
+    fai sysctl -q -w vm.swappiness="${v:-$(cat "$BASE/swappiness")}"
 }
 
 # ---- Journal e avvio (lezioni 07 e 08) ------------------------------------------------
