@@ -232,7 +232,7 @@ Criteri di accettazione:
 
 ## Pulizia — Dismettere il sito interno
 
-**Situazione.** Il sito, la console e il backend sono passati su un'altra macchina. Questa torna com'era prima della lezione: Apache, firewall, SELinux e i due dischi dedicati.
+**Situazione.** Il sito, la console e il backend sono passati su un'altra macchina. Questa torna com'era prima della lezione: Apache, firewall, SELinux e i dischi dedicati.
 
 > [!info] Il contesto
 > **Lo scenario.** Le eccezioni di sicurezza si chiudono quando il servizio se ne va: una porta etichettata o un interruttore acceso senza più un motivo sono un permesso in più per chiunque arrivi dopo.
@@ -246,7 +246,7 @@ Criteri di accettazione:
 - `lab-backend.service` fermo e cancellato;
 - firewall come prima, adesso e in modo permanente;
 - SELinux senza la regola di `/srv/web`, l'etichetta della 8081 e l'interruttore del proxy, e sempre enforcing;
-- i due dischi dedicati restituiti puliti, `/etc/fstab` com'era prima della lezione.
+- i dischi dedicati restituiti puliti, `/etc/fstab` com'era prima della lezione.
 
 Criteri di accettazione: `sudo ./verifica.sh 10 pulizia` esce con 0.
 

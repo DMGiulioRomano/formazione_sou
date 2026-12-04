@@ -3349,7 +3349,7 @@ EOF
 TICKET 4790 — Restituire i dischi
 Da: responsabile dell'infrastruttura
 
-La lezione è finita: i due dischi dedicati tornano in magazzino e devono uscire puliti,
+La lezione è finita: tutti i dischi dedicati tornano in magazzino e devono uscire puliti,
 come nuovi. Su questa macchina qualcuno li sta ancora usando.
 
 - Niente di montato dai dischi dedicati, nessun servizio che li tenga occupati.
@@ -3747,7 +3747,7 @@ un'altra macchina. Questa torna com'era prima della lezione:
 - SELinux: via la regola delle etichette di /srv/web, l'etichetta della porta 8081 e il
   booleano del proxy, tornati come li prevede la politica; resta enforcing,
   anche dopo un riavvio;
-- i due dischi dedicati, con /srv/www e /srv/web, tornano in magazzino: niente di
+- i dischi dedicati, compresi quelli con /srv/www e /srv/web, tornano in magazzino: niente di
   montato, nessuna firma, /etc/fstab com'era prima della lezione, già riletto dal
   sistema di avvio.
 
