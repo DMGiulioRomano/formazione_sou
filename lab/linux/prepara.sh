@@ -341,17 +341,29 @@ gruppo_kit() {
         grep -qxF -- "gruppo $1" "$UTENTI_KIT" 2>/dev/null || rifiuta "esiste già un gruppo $1 che non è del kit."
         return 0
     fi
+    registra_kit gruppo "$1"
     fai groupadd "$1"
-    ((A_SECCO)) || echo "gruppo $1" >>"$UTENTI_KIT"
+}
+
+# m44: si registra prima di creare, e si scrive sul disco: uno spegnimento brusco fra le due
+# cose lascia al massimo una riga di troppo, che azzera salta, non un utente orfano.
+registra_kit() { # utente|gruppo NOME
+    ((A_SECCO)) && return 0
+    grep -qxF -- "$1 $2" "$UTENTI_KIT" 2>/dev/null || echo "$1 $2" >>"$UTENTI_KIT"
+    sync -- "$UTENTI_KIT" 2>/dev/null || sync
 }
 
 utente_kit() { # NOME [GRUPPO]
     if getent passwd "$1" >/dev/null; then
-        grep -qxF -- "utente $1" "$UTENTI_KIT" 2>/dev/null || rifiuta "esiste già un utente $1 che non è del kit."
+        if ! grep -qxF -- "utente $1" "$UTENTI_KIT" 2>/dev/null; then
+            [[ $(getent passwd "$1" | cut -d: -f5) == "$COMMENTO_UTENTI" ]] &&
+                rifiuta "esiste già un utente $1 con il commento del kit, ma il kit non l'ha registrato (forse la macchina si è spenta durante un prepara): se non è tuo, toglilo con sudo userdel $1 e rilancia."
+            rifiuta "esiste già un utente $1 che non è del kit."
+        fi
         return 0
     fi
+    registra_kit utente "$1"
     fai useradd -M -s /sbin/nologin -c "$COMMENTO_UTENTI" ${2:+-G "$2"} "$1"
-    ((A_SECCO)) || echo "utente $1" >>"$UTENTI_KIT"
 }
 
 # La swappiness torna al valore dell'inventario; i file di /etc/sysctl.d creati dopo
