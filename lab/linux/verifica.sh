@@ -1688,13 +1688,15 @@ righe_orfane() {
         [[ -n $s && -b $s ]] || echo "$f1"
     done | paste -sd' ' -
 }
+# m26: una swap su file viene dal dispositivo del filesystem che contiene il file.
+origine_swap() { if [[ -b $1 ]]; then echo "$1"; else findmnt -n -o SOURCE -T "$1" 2>/dev/null; fi; }
 # La swap attiva che viene dai bersagli, in MiB. /proc/swaps non conta la prima pagina,
 # che è l'intestazione della swap: una partizione da 512 MiB lì risulta 4 KiB in meno.
 swap_sui_bersagli() {
     local dev kib d tot=0
     while read -r dev kib; do
         for d in $(tutti_i_bersagli); do
-            if antenati "$dev" | grep -qx -- "$d"; then tot=$((tot + kib + 4)); break; fi
+            if antenati "$(origine_swap "$dev")" | grep -qx -- "$d"; then tot=$((tot + kib + 4)); break; fi
         done
     done < <(awk 'NR > 1 { print $1, $3 }' /proc/swaps)
     echo $((tot / 1024))
@@ -1704,7 +1706,7 @@ swap_da_fstab() {
     local dev d
     while read -r dev; do
         for d in $(tutti_i_bersagli); do
-            antenati "$dev" | grep -qx -- "$d" || continue
+            antenati "$(origine_swap "$dev")" | grep -qx -- "$d" || continue
             [[ -n $(fstab_swap_per "$(realpath "$dev")") ]] || return 1
         done
     done < <(awk 'NR > 1 { print $1 }' /proc/swaps)
