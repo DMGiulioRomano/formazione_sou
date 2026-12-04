@@ -488,6 +488,8 @@ riporta_journald() {
         echo "  /var/log/journal non c'era prima della lezione: lo sposto in $via"
         fai journalctl --relinquish-var || true
         fai mv /var/log/journal "$via"
+        # Se ne tengono le ultime 3, come le copie di fstab.
+        ((A_SECCO)) || find "$STATO" -maxdepth 1 -name 'journal.prima-di-azzera.*' | sort -r | tail -n +4 | xargs -r rm -rf
         cambiato=1
     fi
     if ((cambiato)); then fai systemctl restart systemd-journald; fi
@@ -762,6 +764,12 @@ togli_unita_del_kit() {
     return 0
 }
 
+# Il contenuto di un file di pacchetto non è quello del pacchetto (rpm -V: dimensione,
+# digest, o file mancante). Data e permessi non contano.
+ritoccato_nel_pacchetto() {
+    { rpm -Vf "$1" 2>/dev/null || true; } | awk -v f="$1" '$NF == f && ($1 ~ /[S5]/ || $1 == "missing") { e = 1 } END { exit !e }'
+}
+
 # crond: i ritocchi locali nati dopo la fotografia si tolgono, il file del pacchetto torna
 # com'era, e crond riparte solo se è cambiato qualcosa.
 riporta_crond() {
@@ -777,7 +785,7 @@ riporta_crond() {
     # m11: il file è del pacchetto cronie. Se rpm lo trova intatto è quello del pacchetto,
     # magari aggiornato dopo la fotografia, e resta; solo se è stato ritoccato torna com'era.
     if [[ -f $SERVIZI/crond.service ]] && ! cmp -s "$CROND_FORNITORE" "$SERVIZI/crond.service" &&
-        { ! command -v rpm >/dev/null || rpm -Vf "$CROND_FORNITORE" 2>/dev/null | grep -q " $CROND_FORNITORE\$"; }; then
+        { ! command -v rpm >/dev/null || ritoccato_nel_pacchetto "$CROND_FORNITORE"; }; then
         echo "  $CROND_FORNITORE torna com'era"
         copia_di_sicurezza "$CROND_FORNITORE"
         fai cp -p "$SERVIZI/crond.service" "$CROND_FORNITORE"
