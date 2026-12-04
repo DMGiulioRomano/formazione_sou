@@ -137,6 +137,17 @@ inventario() {
         fi
     fi
     mv "$nuovo" "$BERSAGLI"
+    # m12: tornando ai dischi veri, le immagini dell'inventario --loop non servono più.
+    if ((!loop)); then
+        local img l
+        for img in "$IMMAGINI"/d[0-9].img; do
+            [[ -f $img ]] || continue
+            for l in $(losetup -nO NAME -j "$img" 2>/dev/null); do
+                losetup -d "$l" || errore "Non riesco a staccare $l ($img): staccalo a mano."
+            done
+            [[ -n $(losetup -nO NAME -j "$img" 2>/dev/null) ]] || { echo "Tolgo $img: l'inventario ora usa i dischi."; rm -f -- "$img"; }
+        done
+    fi
     fotografa_base
     echo "Inventario salvato:"
     mostra_bersagli
