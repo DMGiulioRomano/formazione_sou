@@ -144,7 +144,7 @@ Criteri di accettazione: `sudo ./verifica.sh 01 2` esce con 0, e il kernel vede 
 >
 > **Perché conta.** Se il kernel non conosce una partizione, per il sistema non esiste: non la puoi formattare né montare. Se per aggiungerla riscrivi tutta la tabella, cambi identità anche a ciò che c'era, e chi la cercava non la trova più.
 
-**Compito.** Esegui `palestra/l01/ticket-3.txt`: una seconda partizione da 1 GiB esatto, subito dopo la prima, con nome «indici». `/srv/archivio` resta montato, il servizio `lab-occupa-archivio` non si ferma e non riparte, la prima partizione e il disco non cambiano identità. Il kernel deve vedere la nuova partizione.
+**Compito.** Esegui `palestra/l01/ticket-3.txt`: una seconda partizione da 1 GiB esatto, subito dopo la prima e con il primo settore allineato al MiB, con nome «indici» e tipo «Linux filesystem». `/srv/archivio` resta montato, il servizio `lab-occupa-archivio` non si ferma e non riparte, la prima partizione e il disco non cambiano identità. Il kernel deve vedere la nuova partizione subito, senza riavviare.
 
 Criteri di accettazione: `sudo ./verifica.sh 01 3` esce con 0.
 

@@ -604,9 +604,11 @@ p_03_1() {
     vero "con il tipo giusto (ora: ${F3:-niente})" test "$F3" = xfs -o "$F3" = auto
     vero "con l'opzione noatime" ha_opzione "$F4" noatime
     vero "e findmnt --verify la trova corretta" verifica_riga "$(head -1 <<<"$righe")"
+    vero "findmnt --verify non trova errori in tutto /etc/fstab, come chiede il ticket" fstab_verificata
     montato_da "/srv/archivio è montato da quel filesystem" /srv/archivio "$dev"
     vero "con noatime già attivo" ha_opzione "$(opzioni_attive /srv/archivio)" noatime
     vero "systemd ha riletto /etc/fstab" systemd_aggiornato
+    vero "senza riavviare la macchina" non_riavviato
     vero "e l'unità di /srv/archivio nasce da /etc/fstab" dalla_fstab "$(unita /srv/archivio mount)"
     vero "i dati sono intatti" controlla_manifest /srv/archivio "$STATO/l03/p1.manifest"
 }
@@ -623,6 +625,7 @@ p_03_2() {
     vero "la riga trova il filesystem da qualcosa scritto sul disco (ora: ${F1:-niente})" stabile "$F1"
     uguale "e quel qualcosa porta proprio a DATI" "$dati" "$(sorgente_reale "$F1")"
     vero "findmnt --verify la trova corretta" verifica_riga "$(head -1 <<<"$righe")"
+    vero "findmnt --verify non trova errori in tutto /etc/fstab, come chiede il ticket" fstab_verificata
     vero "systemd ha riletto /etc/fstab" systemd_aggiornato
     vero "e l'unità di /srv/dati nasce da /etc/fstab" dalla_fstab "$(unita /srv/dati mount)"
     if [[ -n $(findmnt -n -S "$vecchi") ]]; then
@@ -650,6 +653,7 @@ p_03_3() {
     campi_fstab "$(head -1 <<<"$righe")"
     vero "la riga cerca il filesystem per UUID (ora: ${F1:-niente})" per_uuid "$F1" "$u"
     vero "findmnt --verify la trova corretta" verifica_riga "$(head -1 <<<"$righe")"
+    vero "findmnt --verify non trova errori in tutto /etc/fstab, come chiede il ticket" fstab_verificata
     montato_da "/srv/backup è montato adesso da quel filesystem" /srv/backup "$dev"
     vero "systemd ha riletto /etc/fstab" systemd_aggiornato
     vero "e l'unità di /srv/backup nasce da /etc/fstab" dalla_fstab "$(unita /srv/backup mount)"
@@ -671,6 +675,7 @@ p_03_4() {
     vero "la riga cerca il filesystem per UUID (ora: ${F1:-niente})" per_uuid "$F1" "$u"
     vero "i file di dispositivo e i programmi che prendono i poteri del proprietario non hanno effetto lì sopra$(tra_parentesi nodev, nosuid)" ha_opzioni "$F4" nodev nosuid
     vero "findmnt --verify la trova corretta" verifica_riga "$(head -1 <<<"$righe")"
+    vero "findmnt --verify non trova errori in tutto /etc/fstab, come chiede il ticket" fstab_verificata
     montato_da "/srv/progetti è montato adesso da quel filesystem" "$t" "$dev"
     vero "e le due protezioni valgono già sul montaggio di adesso" ha_opzioni "$(opzioni_attive "$t")" nodev nosuid
     vero "systemd ha riletto /etc/fstab" systemd_aggiornato
@@ -752,6 +757,7 @@ p_04_3() {
     uguale "e varrà 10 a ogni avvio (ultimo valore nella configurazione di sysctl)" 10 \
         "$(/usr/lib/systemd/systemd-sysctl --cat-config 2>/dev/null | sed -n 's/^[[:space:]]*vm\.swappiness[[:space:]]*=[[:space:]]*\([0-9]*\).*/\1/p' | tail -1)"
     vero "systemd ha riletto /etc/fstab" systemd_aggiornato
+    vero "senza riavviare la macchina" non_riavviato
 }
 
 # ---- Lezione 05 ----------------------------------------------------------------------
@@ -856,6 +862,10 @@ p_06_3() {
 # ---- Lezione 07 ----------------------------------------------------------------------
 
 avvio_attuale() { tr -d - </proc/sys/kernel/random/boot_id; }
+# m41: il criterio «findmnt --verify esce con 0» dei ticket riguarda tutto /etc/fstab.
+fstab_verificata() { findmnt --verify >/dev/null 2>&1; }
+# m41: «senza riavviare» vuol dire lo stesso avvio della preparazione (un kit vecchio non lo annota).
+non_riavviato() { [[ -z $(atteso BOOT_ID) || $(avvio_attuale) == "$(atteso BOOT_ID)" ]]; }
 riavviato() { [[ $(avvio_attuale) != "$(atteso BOOT_ID)" ]]; }
 pid_journald() { systemctl show -p MainPID --value systemd-journald; }
 # L'ultimo valore di una chiave nella configurazione di journald, file aggiunti compresi.
@@ -894,6 +904,7 @@ p_07_1() {
     # M4: «al massimo» vuol dire fino a 200 MiB, scritto come lo capisce journald.
     vero "e gli dà al massimo 200 MiB, in una forma che journald capisce$(tra_parentesi "SystemMaxUse=${m:-non impostato}")" fino_a_200 "$(byte_journald "$m")"
     vero "journald sta già scrivendo in /var/log/journal" journal_su_disco
+    vero "senza riavviare la macchina" non_riavviato
     vero "e ha annunciato il limite nuovo all'ultimo avvio del servizio (ora: $(limite_annunciato))" annunciato_fino_a_200 "$(limite_annunciato)"
 }
 
@@ -956,6 +967,7 @@ p_07_4() {
     uguale "nessun montaggio né swap fallito" "" "$(systemctl --failed --type=mount,swap,automount --plain --no-legend 2>/dev/null | awk '{ print $1 }' | paste -sd' ' -)"
     uguale "local-fs.target è attivo" active "$(systemctl is-active local-fs.target)"
     montato_da_fstab_part /srv/dati "$p"
+    vero "findmnt --verify non trova errori in tutto /etc/fstab, come chiede il ticket" fstab_verificata
     righe=$(fstab_per_punto /srv/dati)
     campi_fstab "$(head -1 <<<"$righe")"
     vero "senza nofail: se il disco manca, la macchina se ne accorge" test -n "$F4" -a "$(ha_opzione "$F4" nofail && echo si)" != si

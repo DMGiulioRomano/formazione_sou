@@ -1638,6 +1638,7 @@ EOF
 l03_p1() {
     local d p1
     d=$(bersaglio D1)
+    atteso BOOT_ID "$(boot_id)"  # m41: il ticket dice «senza riavviare»
     una_partizione "$d" archivio
     if ((!A_SECCO)); then
         p1=$(parte "$d" 1)
@@ -1870,6 +1871,7 @@ EOF
 l04_p3() {
     local d p2
     d=$(bersaglio D1)
+    atteso BOOT_ID "$(boot_id)"  # m41: il ticket dice «senza riavviare»
     fai sfdisk -q --wipe always "$d" <<EOF
 label: gpt
 start=2048, size=2097152, type=$GUID_LINUX, name="dati"
@@ -2231,6 +2233,7 @@ genera_fatture() {
 }
 
 l07_p1() {
+    atteso BOOT_ID "$(boot_id)"  # m41: il ticket dice «senza riavviare la macchina»
     fai mkdir -p "$DROPIN_JOURNAL"
     if ((A_SECCO)); then
         echo "+ scrivo $DROPIN_JOURNAL/10-spazio.conf (Storage=volatile)"

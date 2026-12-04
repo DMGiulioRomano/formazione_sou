@@ -68,10 +68,10 @@ I VG del kit stanno solo sui dischi dedicati: `prepara.sh` li toglie con tutti i
 
 **Compito.** Esegui `palestra/l05/ticket-1.txt`:
 
-- una partizione «Linux LVM» su tutto il primo disco, e il secondo intero, come PV;
+- una partizione «Linux LVM» su tutto il primo disco, e il secondo intero, senza tabella delle partizioni, come PV (arriva da un server dismesso: quello che c'è sopra non serve più);
 - il VG `vgdati` con extent da 8 MiB;
 - il LV `lvdb` da 2,5 GiB esatti, con un XFS etichettato DB;
-- montato su `/srv/db` a ogni avvio e adesso.
+- montato su `/srv/db` a ogni avvio e adesso, con il sistema di avvio che usa già la configurazione nuova.
 
 Criteri di accettazione: `sudo ./verifica.sh 05 1` esce con 0, `sudo vgs vgdati` mostra 2 PV.
 
@@ -170,7 +170,8 @@ Nota: se la tua VM non ha `/etc/lvm/devices/system.devices`, `prepara.sh` si fer
 
 - `vgvecchio` visibile e attivo, senza toccarne il contenuto;
 - `lvdati` montato su `/srv/archivio` a ogni avvio e adesso;
-- anche dopo un riavvio LVM lo trova da solo.
+- anche dopo un riavvio LVM lo trova da solo;
+- il sistema di avvio usa già la configurazione nuova.
 
 Criteri di accettazione: `sudo ./verifica.sh 05 4` esce con 0, `sudo vgs vgvecchio` esce con 0.
 

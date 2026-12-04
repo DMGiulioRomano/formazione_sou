@@ -157,7 +157,8 @@ Criteri di accettazione: `sudo ./verifica.sh 03 3` esce con 0, `findmnt --verify
 - anna e luca creano file e cartelle e vedono quelli dell'altro;
 - tutto ciò che nasce lì appartiene al gruppo sviluppo, anche nelle sottocartelle;
 - nessuno cancella o rinomina i file degli altri;
-- marco, che non è del gruppo, non può nemmeno elencare la cartella.
+- marco, che non è del gruppo, non può nemmeno elencare la cartella;
+- il sistema di avvio usa già la configurazione nuova.
 
 Criteri di accettazione: `sudo ./verifica.sh 03 4` esce con 0, `findmnt --verify` esce con 0. Il correttore crea e prova a cancellare file come anna, luca e marco, poi li toglie.
 
