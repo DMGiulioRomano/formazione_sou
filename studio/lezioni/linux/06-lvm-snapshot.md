@@ -131,6 +131,8 @@ Non riavviare finché `vgdati` non è intero: `/srv/db` è fra i montaggi dell'a
 
 > [!info] Il contesto
 > **Lo scenario.** Uno snapshot dipende dalla sua origine: si toglie prima lui.
+> - **Origine** (*origin*): il LV di cui lo snapshot è la fotografia. Senza di lei, lo spazio COW dello snapshot è un elenco di blocchi vecchi che non servono a niente.
+> - **Device-mapper** («mappatore di dispositivi»): la parte del kernel che tiene vivi i LV. Uno snapshot è un dispositivo suo, appoggiato a quello dell'origine.
 >
 > **Perché conta.** Cancellare a forza le firme dei dischi con i volumi ancora accesi lascia il device-mapper a lavorare su dischi che non hanno più niente.
 

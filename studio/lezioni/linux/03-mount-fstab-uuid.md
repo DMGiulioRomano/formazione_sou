@@ -186,7 +186,9 @@ Criteri di accettazione: `sudo ./verifica.sh 03 4` esce con 0, `findmnt --verify
 
 > [!info] Il contesto
 > **Lo scenario.** Dismettere un disco non finisce quando lo si cancella: la macchina deve ripartire senza di lui.
+> - **Dismettere** (*decommission*): ritirare dal servizio, compreso ciò che lo riaccende a ogni avvio.
 > - **Riga orfana**: una riga di fstab che cita un disco che non c'è più.
+> - **Generatore** (*generator*): il programma con cui systemd trasforma le righe di fstab in unità di montaggio. Lavora solo quando systemd rilegge la configurazione.
 >
 > **Perché conta.** Un disco tolto con la sua riga ancora in fstab è il modo più comune di finire in emergency mode al riavvio. Lo vedrai nella lezione 07.
 

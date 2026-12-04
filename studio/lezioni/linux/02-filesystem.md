@@ -171,6 +171,8 @@ Criteri di accettazione: `sudo ./verifica.sh 02 4` esce con 0.
 > [!info] Il contesto
 > **Lo scenario.** La dismissione è l'ultimo passo di ogni servizio: si toglie ciò che sta sopra prima di ciò che sta sotto, e si lascia scritto cosa si è cancellato.
 > - **Dismettere** (*decommission*): ritirare dal servizio.
+> - **Numero magico** (*magic number*): la sequenza fissa di byte che dice «qui c'è un ext4», o un XFS, o una FAT. Chi la cancella cancella la firma, non i dati.
+> - **Smontare** (*unmount*): staccare un filesystem dall'albero delle cartelle, dopo che il kernel ha scritto tutto ciò che aveva in sospeso.
 >
 > **Perché conta.** Un disco non si cancella sotto un filesystem montato: chi lo sta usando continua a scriverci, e certi filesystem, smontandosi, riscrivono le loro strutture e fanno tornare la firma appena tolta.
 

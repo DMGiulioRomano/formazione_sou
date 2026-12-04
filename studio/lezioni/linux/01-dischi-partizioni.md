@@ -218,6 +218,8 @@ sudo losetup -d /dev/loop0              # a fine prova
 > [!info] Il contesto
 > **Lo scenario.** Quando un disco o un server si **dismette** (*decommission*, ritiro dal servizio), si toglie ciò che c'è sopra in ordine inverso a come lo si è costruito: prima chi usa, poi chi è usato.
 > - **Dismettere**: ritirare dal servizio, documentando cosa si spegne e cosa si cancella.
+> - **Firma** (*signature*): i pochi byte, di solito all'inizio del disco, con cui una tabella delle partizioni o un filesystem si fa riconoscere.
+> - **Occupato** (*busy*): un disco che il kernel o un processo tiene aperto. Finché lo è, non si smonta e la sua tabella non si rilegge.
 >
 > **Perché conta.** Un disco cancellato mentre è montato lascia il kernel a lavorare su una tabella che non c'è più. E un disco restituito con le vecchie firme confonde la macchina che lo riceve.
 

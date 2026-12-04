@@ -144,6 +144,8 @@ Criteri di accettazione: `sudo ./verifica.sh 04 3` esce con 0, `cat /proc/sys/vm
 > [!info] Il contesto
 > **Lo scenario.** Anche la swap si dismette: una swap attiva tiene occupato il suo disco, o il filesystem che contiene il file.
 > - **Dismettere** (*decommission*): ritirare dal servizio, in ordine inverso a come si è costruito.
+> - **Swap del sistema**: quella che l'installatore ha creato sul disco di sistema. Non è dei dischi dedicati, e resta accesa.
+> - **Timeout del dispositivo**: quanto systemd aspetta un disco citato in configurazione prima di arrendersi, di solito 90 secondi.
 >
 > **Perché conta.** Una riga di swap che cita un disco tolto non ferma l'avvio come un filesystem, ma a ogni riavvio lo fa aspettare un minuto e mezzo un disco che non arriverà. E spegnere tutte le swap insieme spegne anche quella del sistema.
 

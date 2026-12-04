@@ -221,6 +221,8 @@ Criteri di accettazione:
 > [!info] Il contesto
 > **Lo scenario.** Un servizio dismesso a metà lascia dietro un'unità fallita che fa suonare il monitoraggio ogni notte, o un timer che lancia uno script che non c'è più.
 > - **Unità fallita** (*failed*): systemd la ricorda finché qualcuno non la azzera, anche se il file non c'è più.
+> - **Timer**: un'unità che avvia un servizio a un'ora. Fermare il servizio non ferma il timer.
+> - **Drop-in** («che si infila dentro»): un file in una cartella `.d` che ritocca un'unità senza riscriverla.
 >
 > **Perché conta.** `systemctl --failed` è una delle prime cose che il monitoraggio guarda.
 

@@ -190,6 +190,8 @@ Criteri di accettazione: dopo il riavvio finale `sudo ./verifica.sh 07 4` esce c
 
 > [!info] Il contesto
 > **Lo scenario.** Si dismette in ordine inverso a come si è costruito: chi usa, cosa è montato, cosa lo monta all'avvio, cosa c'è sul disco.
+> - **Riga orfana**: una riga di `/etc/fstab` che cita un disco che non c'è più.
+> - **Occupato** (*busy*, in inglese anche nel messaggio *target is busy*): un filesystem che un processo tiene aperto, anche solo come cartella corrente di una shell. Non si smonta.
 >
 > **Perché conta.** Una riga di `/etc/fstab` che cita un disco tolto è proprio il guasto del problema 4, rimandato al prossimo riavvio.
 

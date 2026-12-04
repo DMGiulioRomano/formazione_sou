@@ -130,6 +130,7 @@ Una o due pagine bastano (400-800 parole). Le ore della notte non sono nel ticke
 > [!info] Il contesto
 > **Lo scenario.** Dismettere una macchina che ha avuto un incidente è l'ultima occasione per controllare di aver capito tutto ciò che ci si era sopra.
 > - **Dismissione** (*decommissioning*): togliere un servizio da una macchina senza lasciare niente di attivo, di montato o di aperto.
+> - **Com'era prima**: lo stato fotografato all'inizio del progetto. Dismettere vuol dire tornare lì, non a una macchina «pulita» qualsiasi.
 >
 > **Perché conta.** Un VG rimasto su un disco che torna in magazzino ricompare, con il suo nome e i suoi dati, sulla prossima macchina che lo cerca: su una Rocky 9 basta che qualcuno aggiunga il disco al file dei dispositivi.
 

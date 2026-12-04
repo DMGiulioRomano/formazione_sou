@@ -196,6 +196,8 @@ Criteri di accettazione: `sudo ./verifica.sh 05 4` esce con 0, `sudo vgs vgvecch
 
 > [!info] Il contesto
 > **Lo scenario.** Si smonta in ordine inverso a come si è costruito: chi usa il filesystem, il montaggio, il LV, il VG, il PV, poi l'elenco dei dischi che LVM cerca.
+> - **Device-mapper** («mappatore di dispositivi»): la parte del kernel che crea i dispositivi dei LV in `/dev/mapper`, traducendo ogni blocco del LV in un blocco di un disco.
+> - **File dei dispositivi** (*devices file*): su Rocky 9, l'elenco dei dischi che LVM usa. Un disco che non c'è, LVM non lo guarda nemmeno.
 >
 > **Perché conta.** Un PV cancellato ma rimasto nel file dei dispositivi fa avvisare LVM a ogni elenco dei PV. E dei volumi lasciati accesi tengono occupati i dischi: se se ne cancellano le firme a forza, nel device-mapper restano volumi che puntano a dischi ormai vuoti.
 

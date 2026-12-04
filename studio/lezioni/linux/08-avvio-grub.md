@@ -194,6 +194,7 @@ Criteri di accettazione: `sudo ./verifica.sh 08 4` esce con 0, e `uname -r` stam
 > [!info] Il contesto
 > **Lo scenario.** Anche le eccezioni si dismettono. Un server che si discosta dallo standard senza un motivo scritto è un server che nessuno sa più gestire.
 > - **Deriva della configurazione** (*configuration drift*): le differenze che si accumulano fra macchine che dovrebbero essere uguali.
+> - **Configurazione standard** (*baseline*, «linea di base»): quella che tutti i server dovrebbero avere, e da cui si misura la deriva.
 >
 > **Perché conta.** Un parametro tolto dalle voci ma non dalla configurazione dei kernel futuri torna da solo al prossimo aggiornamento.
 

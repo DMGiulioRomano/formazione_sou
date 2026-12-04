@@ -236,7 +236,9 @@ Criteri di accettazione:
 
 > [!info] Il contesto
 > **Lo scenario.** Le eccezioni di sicurezza si chiudono quando il servizio se ne va: una porta etichettata o un interruttore acceso senza più un motivo sono un permesso in più per chiunque arrivi dopo.
-> - **Personalizzazioni locali**: ciò che l'amministratore ha aggiunto alla politica di SELinux. `semanage export` ne elenca la maggior parte, ma non tutte: i moduli aggiunti alla politica, per esempio, li mostra `semodule`.
+> - **Personalizzazioni locali**: ciò che l'amministratore ha aggiunto alla politica di SELinux, cioè regole per le etichette dei file e delle porte, booleani e moduli. Non stanno tutte nello stesso elenco.
+> - **Booleano** (da George Boole, il matematico della logica a due valori): un interruttore della politica, acceso o spento.
+> - **Permanente** e **attiva**: le due configurazioni del firewall, quella salvata e quella che filtra adesso. Si chiudono entrambe.
 >
 > **Perché conta.** Un'eccezione dimenticata non dà nessun errore. La trova un attaccante, o un controllo di conformità.
 
