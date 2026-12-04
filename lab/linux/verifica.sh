@@ -1774,7 +1774,16 @@ p_11_1() {
     vero "e nemmeno la sua voce nel menu" test ! -e "$VOCI/$(atteso VOCE_FINTA).conf"
     vero "questo avvio non è passato né da emergency né da rescue" avvio_senza_soccorso
     # Su una macchina lenta l'avvio può non essere finito quando SSH risponde: si aspetta.
-    uguale "l'avvio è arrivato in fondo (systemctl is-system-running)" running "$(timeout 300 systemctl is-system-running --wait 2>/dev/null)"
+    # m51: al primo avvio dopo un cambio di fstab kdump rifà il suo initramfs, e «running»
+    # può arrivare anche 15 minuti dopo che SSH risponde.
+    local stato
+    stato=$(timeout 900 systemctl is-system-running --wait 2>/dev/null || true)
+    [[ -n $stato ]] || stato=$(systemctl is-system-running 2>/dev/null || true)
+    if [[ $stato == starting ]]; then
+        boccia "l'avvio è arrivato in fondo (systemctl is-system-running)" "dopo 15 minuti systemd sta ancora avviando: guarda cosa aspetta con systemctl list-jobs, poi rilancia il correttore"
+    else
+        uguale "l'avvio è arrivato in fondo (systemctl is-system-running)" running "$stato"
+    fi
     uguale "nessuna unità fallita" "" "$(falliti)"
 
     sezione "I dischi" "lsblk -f, findmnt --verify e /etc/fstab"
