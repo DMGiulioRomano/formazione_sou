@@ -99,7 +99,7 @@ Se un controllo fallisce, il kit si ferma con codice 3 e non tocca niente.
 - i VG di LVM che stanno solo sui dischi dedicati, con i loro LV, le etichette dei PV e le voci di quei dischi nel file dei dispositivi di LVM;
 - le righe di `/etc/fstab` che li citano, quelle che ha scritto il kit anche se puntano a un dispositivo che non c'è più (la swap del progetto finale) e quelle sui punti del kit che non portano più a niente, con una copia del file prima della modifica in `/var/lib/lab-linux/` (si tengono le venti più recenti). Una riga tua che monta altro su un punto del kit (`/srv/www`, `/srv/dati`…) non si tocca: `azzera` si rifiuta (codice 3) finché non la sposti;
 - le firme sui dischi dedicati;
-- gli utenti e i gruppi di prova (anna, luca, marco, sviluppo), se li ha creati il kit;
+- gli utenti e i gruppi di prova (anna, luca, marco, labapp, sviluppo, amministrazione), se li ha creati il kit;
 - `vm.swappiness`, insieme ai file di `/etc/sysctl.d` nati dopo l'inventario che impostano solo quella;
 - dalla lezione 07, il journal e l'avvio: i file di `/etc/systemd/journald.conf.d` nati dopo la fotografia, il target predefinito, le opzioni delle voci di GRUB, `/etc/default/grub`, `/etc/kernel/cmdline`, `/etc/sysconfig/kernel` e il kernel finto della lezione 08. La fotografia si fa al primo `prepara.sh` delle lezioni 07, 08, 10 o 11, in `/var/lib/lab-linux/base/avvio/`; i kernel veri installati nel frattempo restano;
 - dalla lezione 09, i servizi: le unità della lezione (`lab-app`, `lab-report`, `lab-sincro`, `lab-backend`) dovunque siano scritte, comprese quelle transitorie del report, i ritocchi di `crond` nati dopo la fotografia (fatta al primo `prepara.sh` della 09 o della 11, in `/var/lib/lab-linux/base/servizi/`) e i programmi del kit in `/opt` e `/var/lib`;
@@ -134,12 +134,13 @@ VBoxManage snapshot lab-rocky restore prima-di-linux   # per tornare indietro, a
 
 ```sh
 sudo dnf install -y parted gdisk cloud-utils-growpart jq dosfstools xfsprogs e2fsprogs lvm2 psmisc \
-    httpd firewalld policycoreutils-python-utils setroubleshoot-server
+    httpd firewalld policycoreutils-python-utils setroubleshoot-server setools-console git
 ```
 
-**4. Il kit e l'inventario:**
+**4. Il kit e l'inventario.** Il repository va portato nella VM: con `git clone` dell'indirizzo del tuo repository (lo stesso che usi sul PC), nella home dell'utente del laboratorio.
 
 ```sh
+git clone INDIRIZZO-DEL-REPOSITORY formazione_sou
 cd formazione_sou/lab/linux
 sudo ./prepara.sh dischi
 ```
