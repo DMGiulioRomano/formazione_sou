@@ -2131,7 +2131,7 @@ fatto lo snapshot lvapp-prima.
 
 Criteri di accettazione:
   sudo ./verifica.sh 06 2          esce con 0
-  sudo lvs vgapp                   non mostra più lvapp-prima
+  sudo lvs -a vgapp                non mostra più lvapp-prima, nemmeno fra parentesi
 EOF
 }
 

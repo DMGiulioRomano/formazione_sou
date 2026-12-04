@@ -73,7 +73,7 @@ Criteri di accettazione: `sudo ./verifica.sh 06 1` esce con 0, `sudo lvs vgapp` 
 
 **Compito.** Esegui `palestra/l06/ticket-2.txt`: `lvapp` torna esattamente com'era al momento dello snapshot. Il servizio si può fermare (`sudo systemctl stop lab-occupa-app`). Alla fine `/srv/app` è montato come prima e lo snapshot non esiste più.
 
-Criteri di accettazione: `sudo ./verifica.sh 06 2` esce con 0, `sudo lvs vgapp` non mostra più `lvapp-prima`.
+Criteri di accettazione: `sudo ./verifica.sh 06 2` esce con 0, `sudo lvs -a vgapp` non mostra più `lvapp-prima`, nemmeno fra parentesi quadre.
 
 **Verifica.** `sudo ./verifica.sh 06 2`
 
