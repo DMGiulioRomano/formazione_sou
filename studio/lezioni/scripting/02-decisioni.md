@@ -339,7 +339,14 @@ Approfondimento: [[pipe|Come funziona una pipe]].
 
 ## Sintesi
 
-Da scrivere a lezione finita, con le tue parole.
+*Scritta da Claude su mia richiesta, a partire dal diario.*
+
+In shell ogni decisione si basa sul codice di uscita di un comando: `if`, `&&` e `||` lanciano qualcosa e guardano se è riuscito. Quasi tutti gli errori di questa lezione nascono dal non sapere quale comando sta rispondendo, o quali argomenti ha ricevuto.
+
+- **Problema 0.** `[` è un comando: riceve gli argomenti già espansi, quindi una variabile vuota senza virgolette sparisce e cambia il test. `[[` è sintassi della shell: non divide in parole, e a destra di `==` le virgolette distinguono una stringa da un modello. `<` confronta testo, `-lt` numeri; lo zero davanti vale ottale in `[[ ]]` e `(( ))`, non in `[ ]`.
+- **Problema 1.** Un comando che cerca risponde già con il suo codice di uscita: non serve confrontare l'output. Va deciso cosa conta come corrispondenza, perché un nome simile non è lo stesso nome. «Non esiste» e «non ho potuto controllare» sono risposte diverse e vogliono codici diversi.
+- **Problema 2.** Su stdout va il risultato, anche se è una cattiva notizia; su stderr il motivo per cui lo script non ha potuto rispondere. `$( )` cattura il testo, il codice resta in `$?`. Un `exit` dentro una subshell chiude solo quella.
+- **Problema 3.** Il modello di un glob descrive tutta la stringa, una regex cerca in un punto qualsiasi se non la ancoro. Lo script esce con il codice dell'ultimo comando eseguito, e una pipeline con quello del suo ultimo pezzo, salvo `pipefail`: così un fallimento può passare in silenzio. Il nome di un file non garantisce il contenuto.
 
 ---
 
