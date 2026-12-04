@@ -28,7 +28,7 @@ sudo ./prepara.sh 11
 | # | Problema | Stato |
 |---|---|---|
 | 1 | La macchina non è tornata su dopo la manutenzione | — |
-| R | Il resoconto dell'incidente | — |
+| R | Il resoconto dell'incidente (un'attività da rileggere insieme, senza correttore né «Dopo») | — |
 | P | Pulizia — dismettere la macchina dell'applicazione | — |
 
 ---
@@ -116,6 +116,8 @@ Criteri di accettazione, dopo il riavvio finale:
 - la cronologia, dal verbale del collega al riavvio finale;
 - per ogni guasto: il sintomo, la causa, la correzione, la lezione del percorso che lo spiegava;
 - tre azioni correttive per la procedura di manutenzione.
+
+Una o due pagine bastano (400-800 parole). Le ore della notte non sono nel ticket: ricostruiscile da ciò che la macchina ha registrato, e per ogni ora scrivi da dove l'hai presa. Prima di cercare, chiediti quali tracce lascia una modifica a un file, un comando di root, un avvio.
 
 **Verifica.** Il resoconto non ha un correttore: lo rileggiamo insieme. Ti faccio domande, non lo riscrivo.
 
