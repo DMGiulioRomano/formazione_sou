@@ -18,11 +18,12 @@
 set -euo pipefail
 shopt -s inherit_errexit
 
-RADICE=$(cd "$(dirname "$0")" && pwd)
+# m48: anche lanciato da un link simbolico, il kit cerca lib/ accanto al file vero.
+RADICE=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
 # shellcheck source=SCRIPTDIR/lib/comune.sh
-source "$RADICE/lib/comune.sh"
+source "$RADICE/lib/comune.sh" || { echo "Non trovo $RADICE/lib/comune.sh: lancia il kit dalla sua cartella." >&2; exit 2; }
 # shellcheck source=SCRIPTDIR/lib/dati.sh
-source "$RADICE/lib/dati.sh"
+source "$RADICE/lib/dati.sh" || { echo "Non trovo $RADICE/lib/dati.sh: lancia il kit dalla sua cartella." >&2; exit 2; }
 PALESTRA=${PALESTRA:-$RADICE/palestra}
 AZZERA_INCOMPLETO=0  # azzera è andato fino in fondo ma qualcosa è rimasto (M13)
 LEZIONI=(01 02 03 04 05 06 07 08 09 10 11)
