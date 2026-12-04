@@ -186,7 +186,8 @@ File di lavoro, da togliere nel lotto 9. Tiene il conto dei findings della revie
 
 ## Lotto 9: rilettura finale
 
-- [ ] `bash -n` e `shellcheck` su tutto il kit
+- [x] 668c92f `bash -n` e `shellcheck` su tutto il kit — `bash -n` passa sui quattro script; `shellcheck -x` 0.11 chiama SC2329 le funzioni `p_NN_P` chiamate per nome: aggiunto alla direttiva che aveva già SC2317 (il codice della 0.9). Ora esce con 0
+- [x] 4d79f3a N23 — la review la mette dentro m41: `verifica.sh` gira senza errexit, e un errore di bash del kit dentro `$(…)` lasciava un valore vuoto, che può passare. Ora un errore del kit durante il problema boccia, con un messaggio. Collaudato
 - [ ] togliere questo file
 - [ ] aggiornare la descrizione della PR: fatto e da collaudare
 
@@ -460,3 +461,16 @@ Quasi tutto il lotto cambia il testo delle lezioni e dei ticket. Il correttore c
 - m50: la soluzione nuova del banco (`servizi-pulizia.sh`) sta fuori dal repo. Nella prima versione cancellava anche un drop-in dell'utente del banco: corretta, e il drop-in rimesso.
 - m53: `prepara 11 1` dura circa 3 minuti e mezzo sul banco.
 - m29, m35, m38-m40, m42, m49, m51, m52 e s1-s4 cambiano testi o controlli già provati in altri lotti: niente collaudo a parte.
+
+### Collaudo lotto 9 — fatto sul banco, 04/12
+
+| ID | Prova | Kit del ramo | Kit di prima |
+|---|---|---|---|
+| N23 | 03 1 giusta | rc=0, 12/12 | |
+| N23 | 10 1 giusta (con l'ascoltatore sulla 3306) | rc=0, 17/17, 159 s | rc=0, 175 s |
+| N23 | 10 1 giusta, variabile non definita nel controllo delle sorgenti della zona | **rc=1**, «NO il correttore stesso ha avuto un errore» | rc=0, il controllo dice «ok» |
+| N23 | 10 1 giusta, variabile non definita in `regole_tranne_sito` (`lib/comune.sh`) | **rc=1**, stesso messaggio | |
+
+**Osservazioni.**
+- Nei due casi iniettati il controllo colpito dice «ok»: il valore vuoto coincide con l'atteso (nessuna sorgente; l'impronta di nessuna regola ricca). È il «passa» che la review descrive.
+- Gli errori degli script dello studente non contano: hanno il loro nome davanti a «line N:», non quello del kit.
