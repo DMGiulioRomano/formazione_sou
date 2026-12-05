@@ -9,11 +9,6 @@
 # La topologia è descritta in studio/lezioni/networking/00-percorso.md
 # ─────────────────────────────────────────────────────────────
 
-# Riusa le costanti di lab/vm: il nome del controller (CTL) e la porta
-# del lettore DVD (PORTA_DVD)
-# shellcheck source=SCRIPTDIR/../vm/config.sh
-source "$SCRIPT_DIR/../vm/config.sh"
-
 # ─────────────────────────────────────────────────────────────
 # Le VM del banco
 # Per ognuna: nome del clone, VM di partenza, RAM in MB, porta del Mac
@@ -75,7 +70,8 @@ GESTIONE_DHCP_FINE="${GESTIONE_DHCP_FINE:-$GESTIONE_RETE.9}"
 LAN="${LAN:-lan}"
 SRV="${SRV:-srv}"
 
-# Prefisso dei MAC: 08:00:27 è il blocco assegnato a VirtualBox.
+# Prefisso dei MAC: 08:00:27 è il blocco che VirtualBox usa per le sue
+# schede (nel registro IEEE è intestato a PCS Systemtechnik GmbH).
 # Un MAC del banco è 08:00:27:00:<numero della VM>:<numero della scheda>,
 # per esempio 08:00:27:00:0a:03 per la scheda 3 di net-arch.
 MAC_PREFISSO="080027"

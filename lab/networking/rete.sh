@@ -35,10 +35,13 @@ istantanea_esiste() {
 # Le VM su cui agire: QUALI, oppure tutto il banco. Il risultato va
 # nell'array "scelte"; ogni VM deve esistere.
 scegli() {
-  if [[ -n "$QUALI" ]]; then
+  if [[ -z "$QUALI" ]]; then
+    scelte=("${BANCO[@]}")
+  elif [[ "$QUALI" =~ [^[:space:]] ]]; then
     read -r -a scelte <<< "$QUALI"
   else
-    scelte=("${BANCO[@]}")
+    echo "QUALI ha solo spazi: indica almeno una VM, o lasciala vuota per tutto il banco" >&2
+    return 1
   fi
   local v
   for v in "${scelte[@]}"; do
@@ -66,20 +69,20 @@ tutte_spente() {
 # Stato del banco: stato di ogni VM, schede e istantanea corrente
 # ─────────────────────────────────────────────────────────────
 cmd_stato() {
-  local v info n tipo rete
+  local v info n tipo rete snap
   for v in "${BANCO[@]}"; do
     if ! info="$(VBoxManage showvminfo "$v" --machinereadable 2>/dev/null)"; then
       printf '%-12s non creata\n' "$v"
       continue
     fi
-    printf '%-12s %-10s istantanea: %s\n' "$v" "$(campo VMState "$info")" \
-      "$(campo CurrentSnapshotName "$info" | sed "s/^$/—/")"
+    snap="$(campo CurrentSnapshotName "$info")"
+    printf '%-12s %-10s istantanea: %s\n' "$v" "$(campo VMState "$info")" "${snap:-—}"
     # Una riga per scheda: tipo, rete, cavo, MAC
     for n in 1 2 3 4; do
       tipo="$(campo "nic$n" "$info")"
       [[ -n "$tipo" && "$tipo" != "none" ]] || continue
       rete="$(sed -n -E "s/^(intnet|hostonly[a-z-]*)$n=\"(.*)\"\$/\2/p" <<< "$info")"
-      printf '    scheda %s  %-12s %-10s cavo %-4s %s\n' "$n" "$tipo" "${rete:--}" \
+      printf '    scheda %s  %-15s %-10s cavo %-4s %s\n' "$n" "$tipo" "${rete:--}" \
         "$(campo "cableconnected$n" "$info")" "$(campo "macaddress$n" "$info")"
     done
   done
@@ -156,16 +159,22 @@ cmd_nat() {
 # Istantanee: all'inizio di ogni lezione, e per ripartire
 # ─────────────────────────────────────────────────────────────
 
+# Nessuna VM scelta deve avere già un'istantanea con questo nome
+nome_libero() {
+  local v
+  for v in "${scelte[@]}"; do
+    if istantanea_esiste "$v" "$1"; then
+      echo "'$v' ha già un'istantanea '$1'." >&2
+      return 1
+    fi
+  done
+}
+
 # Un'istantanea di ogni VM scelta. A VM accesa salva anche la RAM:
 # ripristinandola, la VM riparte da dove era.
 fai_istantanea() {
   local nome="$1" v
-  for v in "${scelte[@]}"; do
-    if istantanea_esiste "$v" "$nome"; then
-      echo "'$v' ha già un'istantanea '$nome': scegli un altro nome." >&2
-      return 1
-    fi
-  done
+  nome_libero "$nome"
   for v in "${scelte[@]}"; do
     VBoxManage snapshot "$v" take "$nome"
   done
@@ -203,6 +212,12 @@ cmd_pronto() {
   QUALI=""
   scegli
   tutte_spente
+  # Prima il controllo, poi i cavi: un rifiuto non deve lasciare mezze modifiche
+  if ! nome_libero "$ISTANTANEA_PRONTO"; then
+    echo "La preparazione è già chiusa. Per rifarla, togli l'istantanea da ogni VM:" >&2
+    echo "  VBoxManage snapshot <vm> delete $ISTANTANEA_PRONTO" >&2
+    return 1
+  fi
   VBoxManage modifyvm "$CLIENT" --cable-connected1 off
   VBoxManage modifyvm "$SERVER" --cable-connected1 off
   fai_istantanea "$ISTANTANEA_PRONTO"

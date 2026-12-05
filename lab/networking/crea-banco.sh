@@ -3,8 +3,10 @@ set -euo pipefail
 
 # Crea il banco di networking: la rete host-only di gestione e tre cloni
 # collegati, con le schede di rete come nel percorso. Si può rilanciare:
-# ciò che esiste già non viene ricreato, e le schede dei cloni spenti
-# vengono rimesse com'erano previste.
+# ciò che esiste già non viene ricreato. Le schede dei cloni spenti si
+# rimettono come previste solo finché il clone non ha l'istantanea
+# ISTANTANEA_PRONTO: da lì in poi il clone è nelle lezioni (cavo NAT
+# staccato, server su srv dalla 03) e un rilancio non lo tocca.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=SCRIPTDIR/config.sh
@@ -22,6 +24,13 @@ vm_esiste() {
 stato_vm() {
   VBoxManage showvminfo "$1" --machinereadable \
     | sed -n 's/^VMState="\(.*\)"$/\1/p'
+}
+
+istantanea_esiste() {
+  local snaps
+  # Senza istantanee "snapshot list" esce con un errore: vuol dire "no"
+  snaps="$(VBoxManage snapshot "$1" list --machinereadable 2>/dev/null || true)"
+  grep -qE "^SnapshotName(-[0-9]+)*=\"$2\"\$" <<< "$snaps"
 }
 
 # MAC della scheda $2 della VM numero $1, senza i due punti
@@ -51,8 +60,9 @@ echo "== Rete di gestione =="
 reti="$(VBoxManage list hostonlynets)"
 if grep -qE "^Name: +$GESTIONE\$" <<< "$reti"; then
   echo "  '$GESTIONE' esiste già"
-elif grep -qE "^LowerIP: +${GESTIONE_MAC_IP//./\\.}\$" <<< "$reti"; then
-  echo "Un'altra rete host-only usa già $GESTIONE_MAC_IP:" >&2
+elif grep -qE "^LowerIP: +${GESTIONE_RETE//./\\.}\.[0-9]+\$" <<< "$reti"; then
+  # Due reti host-only sulla stessa sottorete si contenderebbero il Mac
+  echo "Un'altra rete host-only usa già $GESTIONE_RETE.0/24:" >&2
   echo "  VBoxManage list hostonlynets" >&2
   exit 1
 else
@@ -67,7 +77,8 @@ fi
 
 # Le funzioni qui sotto non si chiamano mai dentro la condizione di un
 # if: lì set -e non interviene, e un VBoxManage fallito passerebbe in
-# silenzio. Dentro la condizione va solo spento, che non cambia niente.
+# silenzio. Dentro una condizione vanno solo spento e istantanea_esiste,
+# che non cambiano niente.
 
 clona_se_manca() {
   local vm="$1" base="$2"
@@ -91,17 +102,32 @@ spento() {
   return 1
 }
 
+# I lettori DVD restano, vuoti: con una ISO dentro la VM partirebbe
+# dall'installer, che viene prima del disco nell'ordine di avvio.
+# Controller e porta si leggono dalla VM, perché non tutte le VM di
+# partenza sono nate da lab.sh: ogni lettore DVD ha in showvminfo una
+# riga "<controller>-IsEjected-<porta>-<dispositivo>".
+svuota_dvd() {
+  local vm="$1" lettori ctl porta disp
+  lettori="$(VBoxManage showvminfo "$vm" --machinereadable \
+             | sed -n 's/^"\(.*\)-IsEjected-\([0-9]*\)-\([0-9]*\)"=.*$/\1|\2|\3/p')"
+  if [[ -z "$lettori" ]]; then
+    echo "  nessun lettore DVD"
+    return 0
+  fi
+  while IFS='|' read -r ctl porta disp; do
+    VBoxManage storageattach "$vm" --storagectl "$ctl" --port "$porta" \
+      --device "$disp" --type dvddrive --medium emptydrive < /dev/null
+  done <<< "$lettori"
+}
+
 # RAM, lettore DVD e schede 1 e 2, uguali per tutti i cloni
 schede_comuni() {
   local vm="$1" ram="$2" porta="$3" id="$4"
   local inoltri regola
 
   VBoxManage modifyvm "$vm" --memory "$ram" --cpus 1
-
-  # Il lettore DVD resta, vuoto: con una ISO dentro la VM partirebbe
-  # dall'installer, che viene prima del disco nell'ordine di avvio
-  VBoxManage storageattach "$vm" --storagectl "$CTL" --port "$PORTA_DVD" \
-    --device 0 --type dvddrive --medium emptydrive
+  svuota_dvd "$vm"
 
   # Scheda 1, NAT: le regole di inoltro ereditate dalla VM di partenza
   # userebbero le sue porte sul Mac. Si tolgono e si mette quella del clone.
@@ -134,35 +160,33 @@ reti_interne() {
   fi
 }
 
+# Le schede di un clone: solo se è spento e se la preparazione non è
+# ancora chiusa dall'istantanea ISTANTANEA_PRONTO
 saltate=0
+prepara() {
+  local vm="$1" ram="$2" porta="$3" id="$4" rete3="$5" rete4="${6:-}"
+  if istantanea_esiste "$vm" "$ISTANTANEA_PRONTO"; then
+    echo "  ha l'istantanea '$ISTANTANEA_PRONTO': schede lasciate come sono"
+  elif spento "$vm"; then
+    schede_comuni "$vm" "$ram" "$porta" "$id"
+    reti_interne "$vm" "$id" "$rete3" "$rete4"
+  else
+    saltate=1
+  fi
+}
 
 # Il router sta su lan e srv
 clona_se_manca "$ROUTER" "$ROUTER_BASE"
-if spento "$ROUTER"; then
-  schede_comuni "$ROUTER" "$ROUTER_RAM" "$ROUTER_PORTA" "$ROUTER_ID"
-  reti_interne "$ROUTER" "$ROUTER_ID" "$LAN" "$SRV"
-else
-  saltate=1
-fi
+prepara "$ROUTER" "$ROUTER_RAM" "$ROUTER_PORTA" "$ROUTER_ID" "$LAN" "$SRV"
 
 # Il client sta su lan
 clona_se_manca "$CLIENT" "$CLIENT_BASE"
-if spento "$CLIENT"; then
-  schede_comuni "$CLIENT" "$CLIENT_RAM" "$CLIENT_PORTA" "$CLIENT_ID"
-  reti_interne "$CLIENT" "$CLIENT_ID" "$LAN"
-else
-  saltate=1
-fi
+prepara "$CLIENT" "$CLIENT_RAM" "$CLIENT_PORTA" "$CLIENT_ID" "$LAN"
 
 # Il server parte su lan: le lezioni 01 e 02 non hanno router.
 # Dalla 03 la sua scheda 3 passa su srv.
 clona_se_manca "$SERVER" "$SERVER_BASE"
-if spento "$SERVER"; then
-  schede_comuni "$SERVER" "$SERVER_RAM" "$SERVER_PORTA" "$SERVER_ID"
-  reti_interne "$SERVER" "$SERVER_ID" "$LAN"
-else
-  saltate=1
-fi
+prepara "$SERVER" "$SERVER_RAM" "$SERVER_PORTA" "$SERVER_ID" "$LAN"
 
 # ─────────────────────────────────────────────────────────────
 # 4. Cosa fare adesso
