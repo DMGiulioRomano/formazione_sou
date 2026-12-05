@@ -11,7 +11,7 @@ Valgono per le lezioni in `studio/lezioni/networking/` e, nella parte «Scrivere
 
 Una lezione di networking è un laboratorio con due parti, e ogni passo dice in quale si trova.
 
-- **Passi guidati:** vale la «Modalità lezione» di `CLAUDE.md` (Svolgimento, Se sbaglio o non so, Spiegazioni). Prima della domanda chiedi una previsione: cosa succederà, quale pacchetto vedrò, da quale scheda uscirà, chi risponderà. Dopo il comando confronta previsione e osservazione: lo scarto è ciò che imparo.
+- **Passi guidati:** vale la «Modalità lezione» di `CLAUDE.md` (Svolgimento, Se sbaglio o non so, Spiegazioni). Prima della domanda chiedi una previsione: cosa succederà, quale pacchetto vedrò, da quale scheda uscirà, chi risponderà. La previsione può contenere più domande: è un'eccezione a «una sola domanda» della Modalità lezione. Dopo il comando confronta previsione e osservazione: lo scarto è ciò che imparo.
 - **Guasto:** valgono «Indizi» e «Comandi e soluzioni» della «Modalità problema», anche se quella sezione nomina solo `scripting/`. Niente soluzione, un indizio alla volta, dal più lontano al più vicino. Le domande «Dopo» arrivano a guasto risolto, una alla volta; poi la spiegazione.
 
 ## Comandi e kit

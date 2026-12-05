@@ -280,7 +280,7 @@ Poi apri tre terminali: il Mac; la Arch con `ssh remoto@192.168.56.10`, e `su -`
 > Ferma `tcpdump`.
 
 > [!check]- Verifica
-> Quando lo fermi, `tcpdump` stampa tre righe di conteggio: trame catturate, ricevute dal filtro, scartate dal kernel. Se non le vedi, guarda cosa dice `jobs`.
+> Confronta le righe con la tua previsione, una per una: MAC di provenienza e di destinazione, `ARP` o `IPv4`, e dopo quanti secondi arriva ciascuna (la prima colonna è l'ora). Quando fermi `tcpdump`, stampa tre righe di conteggio: trame catturate, ricevute dal filtro, scartate dal kernel. Se non le vedi, guarda cosa dice `jobs`.
 
 ---
 
@@ -360,10 +360,10 @@ ping -c 4 192.168.10.20
 
 **Dopo.** Una domanda alla volta, a guasto risolto.
 
-1. «Destination Host Unreachable» lo scriveva la Arch stessa. Dopo quante richieste ARP senza risposta, e in che stato era la voce della Rocky in quel momento?
+1. Chi ha scritto «Destination Host Unreachable»? Dopo quante richieste ARP senza risposta, e in che stato era la voce della Rocky in quel momento?
 2. Se la Arch ricordava ancora il MAC della Rocky (voce `STALE`), i primi ping dopo il guasto si perdono per qualche secondo senza messaggi. Cosa fa la Arch in quei secondi? Se non l'hai visto, prevedilo.
-3. In un ufficio vero, cosa corrisponde a una scheda collegata alla rete interna sbagliata? E quale osservazione dentro le VM ti ha detto che le due macchine non erano più sullo stesso switch?
-4. Vuoi la sola voce della Rocky e scrivi `ip neigh | grep 192.168.10.2`. Cosa può stampare in più, e quale comando di `ip` fa lo stesso senza sorprese?
+3. In un ufficio vero, a cosa corrisponde il guasto che hai trovato? E quale osservazione dentro le VM ti ha messo sulla strada giusta?
+4. Dalla Arch lancia `ping -c 1 192.168.10.200`, poi, per avere la sola voce della Rocky, `ip neigh | grep 192.168.10.2`. Cosa stampa in più, e perché? Quale comando di `ip` fa lo stesso senza sorprese?
 
 ---
 
@@ -387,11 +387,11 @@ Se qualcosa resta storto, torna all'inizio della lezione. L'istantanea riporta l
 
 ## Da verificare al primo giro
 
-Ho collaudato lezione e guasto in network namespace: due macchine finte collegate a un bridge Linux, che fa da switch. Il cavo staccato (`NO-CARRIER` da un solo lato), ARP, `ip neigh` (da `REACHABLE` a `STALE` in meno di un minuto), `tcpdump -e`, gli esiti dei ping e il guasto si comportano come descritto. Sulle VM restano da vedere:
+Ho collaudato i comandi dei passi 2-7 e il guasto in network namespace: due macchine finte collegate a un bridge Linux, che fa da switch. Lì si comportano come descritto. Sulle VM restano da vedere:
 
 - Cosa mostrano `nmcli device` e `networkctl list` per `enp0s9` prima del passo 4. Probabilmente NetworkManager ci prova con un profilo automatico in DHCP, e `systemd-networkd` lo stesso per via di `20-wired.network`.
 - Il testo dei messaggi del driver nel giornale del kernel (passo 3), e se NetworkManager reagisce allo stacco del cavo.
-- Le righe di `ip route` sulla Rocky: NetworkManager di solito aggiunge `metric 100`.
+- Le righe di `ip route` sulla Rocky: NetworkManager di solito aggiunge `metric 100` o più, e in `ip addr` l'indirizzo compare con `noprefixroute`.
 - Su macOS: il nome della scheda della rete `gestione` in `route -n get`, e cosa stampa `ping` per le risposte che non arrivano. Se il firewall di macOS è in modalità invisibile, il Mac non risponde al ping della Arch.
 - Se la rete di casa usa anch'essa `192.168.10.0/24`, il ping del Mac a `192.168.10.20` finisce su una macchina di casa: dimmelo.
 - Che il guasto dia gli stessi sintomi del collaudo.
@@ -399,7 +399,7 @@ Ho collaudato lezione e guasto in network namespace: due macchine finte collegat
 ## Fonti
 
 - *VirtualBox 7.2 User Guide*: §9.3, «Introduction to Networking Modes», con la tabella 6 (pp. 145-146); §9.8, «Internal Networking» (p. 153); §15.12.2.13-14, `controlvm … setlinkstateN` e `nicN` (p. 313).
-- Pagine di manuale: `ip-link(8)`, `ip-neighbour(8)`, `ip-monitor(8)`, `arp(7)` per gli stati e i tempi della tabella dei vicini, `tcpdump(1)`, `pcap-filter(7)`, `systemd.net-naming-scheme(7)` per i nomi `en`, `p`, `s`.
+- Pagine di manuale: `ip-link(8)`, `ip-neighbour(8)`, `ip-monitor(8)`, `ip-neighbour(8)` per i nomi degli stati (`nud`), `arp(7)` per i loro tempi, `tcpdump(1)`, `pcap-filter(7)`, `systemd.net-naming-scheme(7)` per i nomi `en`, `p`, `s`.
 - ArchWiki, «Network configuration», §3, «Network interfaces»: nomi prevedibili, `ip link`, il flag `UP`. ArchWiki, «systemd-networkd», §3.3, «Wired adapter using a static IP».
 - Documentazione Rocky Linux, «Network Configuration»: `nmcli`, `ip addr`.
 - RFC 826, *An Ethernet Address Resolution Protocol* (1982). RFC 4861, §7.3, per gli stati di NUD.

@@ -69,7 +69,7 @@ Durante l'installazione: nome della macchina `deb-base`, dominio vuoto. **Lascia
 > make rete-avvia
 > ```
 >
-> `rete-crea` fa un'istantanea `base-rete` di `lab-arch`, `lab-rocky` e `deb-base`, crea la rete `gestione` e i tre cloni, e collega le schede come nella tabella. Si può rilanciare: ciò che c'è già resta. Il cavo NAT, per ora, è attaccato a tutti.
+> `rete-crea` fa un'istantanea `base-rete` di `lab-arch`, `lab-rocky` e `deb-base`, crea la rete `gestione` e i tre cloni, e collega le schede come nella tabella. Si può rilanciare: ciò che c'è già non si ricrea, e le schede dei cloni spenti tornano come nella tabella. Dopo il passo 4, con l'istantanea `pronto`, un rilancio non tocca più i cloni. Il cavo NAT, per ora, è attaccato a tutti.
 
 **3. Dentro ogni clone.** Entri dal NAT, ognuno sulla sua porta del Mac. Dai alla macchina il suo nome, installi gli strumenti delle lezioni e un indirizzo fisso sulla scheda di gestione.
 
@@ -127,7 +127,7 @@ Durante l'installazione: nome della macchina `deb-base`, dominio vuoto. **Lascia
 
 **Verifica.** Dal Mac rispondono `192.168.56.10`, `.20` e `.30`. Nel client e nel server `ip route` non mostra una rotta `default`: né il NAT, staccato, né la rete di gestione danno un'uscita.
 
-**Da verificare al primo giro.** Che il DHCP di VirtualBox sulla rete `gestione` non consegni un gateway. Che le schede si chiamino davvero da `enp0s3` a `enp0s10` (`ip -br link`). Quale servizio gestisce la rete su Debian. I nomi dei pacchetti, se uno non si trova.
+**Da verificare al primo giro.** Che il DHCP di VirtualBox sulla rete `gestione` non consegni un gateway. Che le schede si chiamino davvero da `enp0s3` a `enp0s10` (`ip -br link`). Quale servizio gestisce la rete su Debian. I nomi dei pacchetti, se uno non si trova. Sulla Rocky, se `dnf` vuole aggiornare anche altro: il repository di Rocky 9 segue l'ultima versione minore, che a dicembre 2026 è la 9.9.
 
 ### Tornare allo stato di partenza
 

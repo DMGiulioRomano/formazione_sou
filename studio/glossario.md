@@ -58,7 +58,7 @@ aliases:
 
 **Portante (carrier):** il segnale che una scheda sente quando all'altro capo del cavo c'è qualcosa di acceso; `LOWER_UP` se c'è, `NO-CARRIER` se manca → [[01-un-cavo|Networking 01]].
 
-**Switch:** apparato che inoltra ogni trama solo verso la porta del destinatario, imparando dai MAC di provenienza → [[01-un-cavo|Networking 01]].
+**Switch:** apparato che inoltra ogni trama verso la porta del destinatario, imparando dai MAC di provenienza; i broadcast e le trame per un MAC che non conosce ancora vanno a tutte le porte → [[01-un-cavo|Networking 01]].
 
 **Trama (frame):** il pacchetto come viaggia sul cavo, con in testa i MAC di destinazione e di provenienza → [[01-un-cavo|Networking 01]].
 
