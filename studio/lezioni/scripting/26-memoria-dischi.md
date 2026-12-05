@@ -243,4 +243,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[25-processi-dal-vivo|Lezione 25]] · ↑ [[00-percorso|Il percorso]] · → [[27-rotte-ping|Lezione 27]]
+← [[25-processi-dal-vivo|Lezione 25]] · ↑ [[scripting/00-percorso|Il percorso]] · → [[27-rotte-ping|Lezione 27]]

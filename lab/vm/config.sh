@@ -43,6 +43,16 @@ GFX="${GFX:-vmsvga}"
 DISK_MB="${DISK_MB:-20480}"
 
 # ─────────────────────────────────────────────────────────────
+# Cloni collegati (lab.sh clona)
+#   VM=net-arch SORGENTE=lab-arch ISTANTANEA=base-rete make lab-clona
+# ─────────────────────────────────────────────────────────────
+
+# VM da clonare: nessun valore predefinito, va sempre indicata
+SORGENTE="${SORGENTE:-}"
+# Istantanea della sorgente da cui nasce il clone; se manca, si crea
+ISTANTANEA="${ISTANTANEA:-base}"
+
+# ─────────────────────────────────────────────────────────────
 # Dischi extra (aggiungi-dischi.sh)
 # ─────────────────────────────────────────────────────────────
 
