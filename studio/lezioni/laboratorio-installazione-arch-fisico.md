@@ -43,6 +43,7 @@ La scrivo io, un passo alla volta, quando lo decido.
 | 4 | Preparare la live: tastiera, rete (tethering USB), SSH dal Mac (Tailscale), orologio | ✅ |
 | 5 | Partizionare `sdc` (GPT) | ✅ |
 | 6 | Formattare le partizioni di `sdc`, ripulire `sda`, `sdb`, `sdd` | ✅ |
+| 7 | Montare (root in `/mnt`, EFI in `/mnt/boot`, swap attiva) | ✅ |
 
 ---
 
