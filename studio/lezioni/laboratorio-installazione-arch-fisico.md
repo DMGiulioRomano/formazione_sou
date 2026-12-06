@@ -42,6 +42,7 @@ La scrivo io, un passo alla volta, quando lo decido.
 | 3 | Collegarla e accendere il fisso (firmware, avvio in UEFI) | ✅ |
 | 4 | Preparare la live: tastiera, rete (tethering USB), SSH dal Mac (Tailscale), orologio | ✅ |
 | 5 | Partizionare `sdc` (GPT) | ✅ |
+| 6 | Formattare le partizioni di `sdc`, ripulire `sda`, `sdb`, `sdd` | ✅ |
 
 ---
 
@@ -127,6 +128,12 @@ Nomi stabili dei dischi: `ls -l /dev/disk/by-id/`. I nomi `sdX` li assegna il ke
 | `sdc1` | 2048 | 1 GiB | EFI System |
 | `sdc2` | 2099200 | 8 GiB | Linux swap |
 | `sdc3` | 18876416 | 456,8 GiB | Linux filesystem |
+
+> **D30.** Partizioni vuote: prossimo passo, e perché ognuna ha un trattamento diverso? **R.** Formattarle: `mkfs.ext4` per la root, `mkswap` per la swap ✅; per la EFI «non so», poi `mkfs.fat -F 32` ✅. Il perché: le legge qualcuno di diverso. La root la legge Linux (ext4); la swap la usa il kernel come estensione della RAM (non è un filesystem: solo intestazione e firma); la EFI la legge il firmware, e la specifica UEFI garantisce solo FAT.
+> Output di `mke2fs`: blocchi da 4 KiB (uguali al settore fisico), ~30 milioni di inode (uno ogni 16 KiB, numero fisso), UUID del filesystem. In `lsblk -f` l'«UUID» della FAT è il numero di serie del volume, a 32 bit.
+
+> **D31.** Gli altri tre dischi (`zfs_member`, pool `BEAM_NAS_1.0.0`): ripuliti o utilizzabili? **R.** Solo ripuliti. Con `wipefs -a` prima sulle partizioni e poi sul disco ✅ (al contrario, cancellata la tabella, `sdX1` e `sdX2` sparirebbero). `wipefs` cancella le firme, non i dati. Comandi chiesti: ciclo su `sda sdb sdd` con `"/dev/${d}1"` (le graffe delimitano il nome della variabile). Proposto di cancellare anche `sde`: ❌ è la chiavetta della live in uso (`loop0` è un file dentro `sde1`).
+> `lsblk` elenca i dispositivi a blocchi, non i dischi: 4 hard disk, la chiavetta, i 4 slot del lettore di schede (0B senza scheda), il `loop0` della live; `sd` viene da *SCSI disk*.
 
 > **D6.** Deviazione: come metto la chiave di Pierre nella mia rete di fiducia, così che `--verify` non dia l'avviso?
 > **R.** Creare una mia chiave e firmare con quella la chiave di Pierre. ✅ La mia chiave diventa da sola *ultimately trusted*: è il punto di partenza da cui `gpg` segue le firme.

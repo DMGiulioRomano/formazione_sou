@@ -392,3 +392,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-13
 - **Esiti:** 2026-12-06 ❌ lezione
 - **Forme usate:** —
+
+### Filesystem della partizione EFI (FAT, letto dal firmware)
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D30
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione («non so», poi arrivato)
+- **Forme usate:** —
