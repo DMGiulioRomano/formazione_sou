@@ -110,6 +110,9 @@ Login Tailscale sul Mac e sul fisso (QR code), poi `ssh root@100.x.y.z`: lavoro 
 
 > **D26.** Prossimo passo prima dei dischi? **R.** Sincronizzare l'orologio con `timedatectl`. ✅ Il perché: «per installare i pacchetti correttamente», troppo vago; poi «non ricordo», risposta chiesta ❌. `pacman` verifica la firma di ogni pacchetto, e firme e chiavi hanno date di creazione e scadenza; lo stesso i certificati HTTPS dei mirror. Con l'ora sbagliata (batteria della scheda scarica, su una macchina del 2011) le firme sembrano dal futuro o le chiavi scadute. Comando: `timedatectl set-ntp true`, verifica con `timedatectl`. ✅
 
+> **D19.** Quattro dischi da 500 GB: dove installo Arch e cosa faccio degli altri? **R.** Un disco solo per ora; LVM l'ho considerato ma lo rimando (su più dischi, se uno si rompe si perde tutto il volume). Per scegliere: `lsblk -d -o NAME,MODEL,SIZE,ROTA` e SMART (`smartctl -a`, filtrato con `grep -E` in un ciclo, comando chiesto). Tutti sani (zero settori riallocati, in attesa, non correggibili, errori CRC); ore: `sda` 2584, `sdb` 9620, `sdc` 704, `sdd` 1200. Scelto **`sdc`** (Seagate ST500LT012, 2,5", 5400 giri): meno ore e consumo basso. ✅ Compromesso: più lento di un 7200 giri, irrilevante per un server minimale. Gli altri tre restano liberi.
+> Dall'output di `lsblk`: ogni disco aveva lo schema FreeNAS (2 GB di swap + ZFS); `sdf`–`sdi` sono il lettore di schede; `127` prima del prompt è il codice di uscita (*command not found*); `ROTA` è ciò che il dispositivo dichiara (la chiavetta dice 1).
+
 > **D6.** Deviazione: come metto la chiave di Pierre nella mia rete di fiducia, così che `--verify` non dia l'avviso?
 > **R.** Creare una mia chiave e firmare con quella la chiave di Pierre. ✅ La mia chiave diventa da sola *ultimately trusted*: è il punto di partenza da cui `gpg` segue le firme.
 
