@@ -44,6 +44,7 @@ La scrivo io, un passo alla volta, quando lo decido.
 | 5 | Partizionare `sdc` (GPT) | ✅ |
 | 6 | Formattare le partizioni di `sdc`, ripulire `sda`, `sdb`, `sdd` | ✅ |
 | 7 | Montare (root in `/mnt`, EFI in `/mnt/boot`, swap attiva) | ✅ |
+| 8 | Installare il sistema base (`pacstrap`) | ✅ |
 
 ---
 
@@ -137,6 +138,9 @@ Nomi stabili dei dischi: `ls -l /dev/disk/by-id/`. I nomi `sdX` li assegna il ke
 > `lsblk` elenca i dispositivi a blocchi, non i dischi: 4 hard disk, la chiavetta, i 4 slot del lettore di schede (0B senza scheda), il `loop0` della live; `sd` viene da *SCSI disk*.
 
 > **D32.** Cosa monto, dove, in che ordine, e la swap? **R.** Root in `/mnt`, poi EFI in `/mnt/boot`, `swapon` per la swap. ✅ Perché l'ordine non l'ho detto: `/mnt/boot` sta dentro la root, che montata dopo coprirebbe la EFI (kernel e initramfs finirebbero nella root, invisibili al firmware). `/mnt/boot` va creata (`mount --mkdir`). La swap va attivata ora perché `genfstab` scrive ciò che è attivo. Comandi chiesti: `mount /dev/sdc3 /mnt`, `mount --mkdir /dev/sdc1 /mnt/boot`, `swapon /dev/sdc2`.
+
+> **D33.** Cosa installo con `pacstrap`, e perché? **R.** Il firmware ◐ (non i driver: quelli sono moduli dentro `linux`); il resto chiesto ❌. `base`; **`linux-lts`** (scelto: meno rischio che un aggiornamento lasci senza avvio una macchina gestita da remoto); `linux-firmware` (hardware vero); `intel-ucode` (microcode più recente della revisione `0x25` caricata dal BIOS); `e2fsprogs` e `dosfstools` (`fsck` per ext4 e FAT: `base` non li include, nella VM mancavano); `grub` ed `efibootmgr` (avvio UEFI); `openssh`, `tailscale`, `sudo` (raggiungibile dal Mac, utente amministratore); **`vim`** (scelto: lo uso già).
+> `pacstrap -K /mnt base linux-lts linux-firmware intel-ucode e2fsprogs dosfstools grub efibootmgr openssh sudo tailscale vim`. In `/boot`: `vmlinuz-linux-lts` (16M), `initramfs-linux-lts.img` (122M), `intel-ucode.img` (16M), 154M in tutto: la EFI da 1G ci sta con margine.
 
 > **D6.** Deviazione: come metto la chiave di Pierre nella mia rete di fiducia, così che `--verify` non dia l'avviso?
 > **R.** Creare una mia chiave e firmare con quella la chiave di Pierre. ✅ La mia chiave diventa da sola *ultimately trusted*: è il punto di partenza da cui `gpg` segue le firme.
