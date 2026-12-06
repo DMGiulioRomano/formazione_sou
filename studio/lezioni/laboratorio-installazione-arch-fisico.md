@@ -150,6 +150,10 @@ Nomi stabili dei dischi: `ls -l /dev/disk/by-id/`. I nomi `sdX` li assegna il ke
 
 > **D36.** Nel chroot: cosa configuro, in che ordine, per arrivare ai cinque punti del Risultato? **R.** Risposta chiesta. ❌ Prima l'identità del sistema (fuso orario e orologio, lingua, tastiera, nome), poi la rete, gli utenti, SSH e Tailscale, per ultimo il bootloader.
 
+**Requisito aggiunto:** a ogni accensione niente tastiera né schermo, e accesso dal Mac sempre tramite il tethering USB del telefono, con tutto configurato all'avvio. Conseguenze: rete `systemd-networkd` per tutte le `en*` (il nome del tethering cambia con la porta), `sshd` e `tailscaled` abilitati, Tailscale autenticato prima del riavvio e *key expiry* disattivata. Limiti del telefono: il tethering deve partire da solo (*Configurazione USB predefinita → Tethering USB*, da verificare a telefono bloccato) e il telefono deve restare collegato; da fuori casa serve una connessione fissa.
+
+**10.1 Fuso orario e orologio** (comandi chiesti): `ln -sf /usr/share/zoneinfo/Europe/Rome /etc/localtime`, `hwclock --systohc` (scrive l'ora nell'RTC, in UTC, e crea `/etc/adjtime`), `systemctl enable systemd-timesyncd` (NTP a ogni avvio; `timedatectl set-ntp` nel chroot non funziona perché systemd non è in esecuzione).
+
 > **D6.** Deviazione: come metto la chiave di Pierre nella mia rete di fiducia, così che `--verify` non dia l'avviso?
 > **R.** Creare una mia chiave e firmare con quella la chiave di Pierre. ✅ La mia chiave diventa da sola *ultimately trusted*: è il punto di partenza da cui `gpg` segue le firme.
 
