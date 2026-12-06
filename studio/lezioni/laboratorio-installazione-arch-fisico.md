@@ -59,6 +59,22 @@ Domande numerate, risposte, errori e cosa me li ha fatti capire.
 > **D4.** Sul sito c'è l'ID corto `0x54449A5C` (8 caratteri), `gpg` mostra la fingerprint di 40. Bastano gli 8 per dire che la chiave è giusta?
 > **R.** No, sono pochi e possono esserci collisioni. ✅ In più: la collisione non serve aspettarla per caso, si fabbrica. 8 caratteri esadecimali sono 32 bit, circa 4 miliardi di valori: generare chiavi finché una ha l'ID corto voluto richiede pochi secondi (progetto *evil32*, 2016). Si confronta la fingerprint intera.
 
+> **D5.** *(aperta)* Cosa deve esserci sulla chiavetta perché il fisso possa avviarsi da lì, e come ce lo metti dal Mac?
+
+> **D6.** Deviazione: come metto la chiave di Pierre nella mia rete di fiducia, così che `--verify` non dia l'avviso?
+> **R.** Creare una mia chiave e firmare con quella la chiave di Pierre. ✅ La mia chiave diventa da sola *ultimately trusted*: è il punto di partenza da cui `gpg` segue le firme.
+
+> **D7.** Con che comando creo la mia chiave, e con quale algoritmo?
+> **R.** `gpg --full-generate-key`, con ed25519 come Pierre. ✅
+
+> **D8.** *Sign and encrypt* o *sign only*? E cosa metto nel `uid`?
+> **R.** *Sign and encrypt*, nome vero ed email personale. Scelte valide, senza il perché. Compromessi: la sottochiave di cifratura permette ad altri di mandarmi file cifrati, ma ciò che è cifrato per lei è perso se perdo la chiave privata; per certificare Pierre basta la `C` della chiave principale, che c'è in tutti e due i casi. Nome ed email veri rendono la chiave verificabile, ma se la pubblico restano leggibili a tutti, anche agli spammer; finché non la esporto resta solo sul Mac.
+
+Chiave creata: ed25519 `[SC]` con sottochiave cv25519 `[E]`, commento `(macbook)`, nessuna scadenza. Passphrase generata con il metodo Diceware e salvata nell'app Password; `pinentry-mac` configurato. Il certificato di revoca è in `~/.gnupg/openpgp-revocs.d/`.
+
+> **D9.** Perché nessuna scadenza? Cosa succede se perdo sia il Mac sia il certificato di revoca?
+> **R.** Il perché non l'ho dato. Al primo tentativo «non so», poi: la chiave non sarà più revocabile. ◐ Il resto: resta valida per sempre per chiunque la abbia. Chi l'ha rubata può firmare a nome mio, e chi non sa nulla continua a cifrare per una chiave che non posso più aprire. Una scadenza fa da rete di sicurezza: se perdo tutto, la chiave muore da sola. Costa poco, perché finché ho la chiave privata posso spostarla in avanti (`gpg --quick-set-expire`).
+
 ## Differenze con la VM
 
 Da compilare a lezione finita, con le mie parole: cosa è cambiato rispetto alla VM e perché.
