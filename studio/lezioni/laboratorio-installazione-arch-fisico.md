@@ -145,6 +145,8 @@ Nomi stabili dei dischi: `ls -l /dev/disk/by-id/`. I nomi `sdX` li assegna il ke
 
 > **D34.** Cosa manca perché al riavvio il sistema sappia cosa montare e dove? **R.** `genfstab` per generare `fstab`. ✅ Comando chiesto: `genfstab -U /mnt >> /mnt/etc/fstab` (`-U` per gli UUID, che seguono il filesystem mentre `sdX` può cambiare; `>>` aggiunge, e lanciato due volte duplica le righe). Tre righe: `/` ext4 (`pass 1`), `/boot` vfat (`pass 2`), swap (`pass 0`). La colonna `pass` è l'ordine di `fsck` all'avvio: per questo servivano `e2fsprogs` e `dosfstools`.
 
+> **D35.** Prossimo passo, e perché non configurare tutto dalla live? **R.** `arch-chroot /mnt` ✅; il perché «non lo ricordo», risposta chiesta ❌ (già trovato nella VM, D37 di quel laboratorio). I comandi leggono e scrivono il **proprio** `/`: dalla live, `passwd` cambierebbe `/etc/shadow` della live in RAM, perso al riavvio. `chroot` (*change root*, chiamata di sistema di Unix V7, 1979) fa vedere `/mnt` come `/` al processo: programmi, librerie e configurazione diventano quelli del disco. `arch-chroot` in più monta `/proc`, `/sys`, `/dev`, `/run` e porta dentro il `resolv.conf` della live, così rete e dispositivi funzionano.
+
 > **D6.** Deviazione: come metto la chiave di Pierre nella mia rete di fiducia, così che `--verify` non dia l'avviso?
 > **R.** Creare una mia chiave e firmare con quella la chiave di Pierre. ✅ La mia chiave diventa da sola *ultimately trusted*: è il punto di partenza da cui `gpg` segue le firme.
 
