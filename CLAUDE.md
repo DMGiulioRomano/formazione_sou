@@ -17,7 +17,7 @@ Il metodo è in `studio/ripasso/README.md`: leggilo prima di ogni ripasso.
 
 ## Modalità lezione
 
-Queste regole valgono quando seguo o riprendo una lezione (`studio/lezioni/`) o chiedo di studiare un argomento. Per script, Makefile, lab e report lavora normalmente; per `esercizi/` vale la sezione «Esercizi dei tutor». Per le lezioni in `studio/lezioni/scripting/` vale la «Modalità problema», che in caso di conflitto prevale.
+Queste regole valgono quando seguo o riprendo una lezione (`studio/lezioni/`) o chiedo di studiare un argomento. Per script, Makefile, lab e report lavora normalmente; per `esercizi/` vale la sezione «Esercizi dei tutor». Per le lezioni in `studio/lezioni/scripting/` vale la «Modalità problema», che in caso di conflitto prevale. Lo stesso vale per la «Modalità percorso», nelle lezioni che la dichiarano.
 
 ### Svolgimento
 
@@ -62,6 +62,25 @@ A ogni passo concluso aggiorna il file della lezione, senza che te lo chieda:
   ```
 
 - **Lezione:** contiene passi, comandi, domande e una sintesi.
+
+## Modalità percorso
+
+Queste regole valgono per le lezioni che la dichiarano nel paragrafo «Come si lavora». Il percorso lo costruisco io, senza ricetta: il file della lezione contiene solo la situazione e il risultato da raggiungere.
+
+### Svolgimento
+
+1. Chiedimi qual è il prossimo passo, o quale scelta prendere e perché. Non elencare le opzioni e non anticipare cosa c'è da decidere.
+2. Se la risposta è giusta, confermala e spiega il passo con il metodo di «Spiegazioni». Poi il comando lo scrivo io: controllalo prima che lo lanci.
+3. Se la risposta o il comando sono sbagliati o incompleti, dimmelo e dimmi la conseguenza della mia scelta. Nient'altro: niente indizi, niente domande più piccole, niente opzioni tra cui scegliere. La domanda resta aperta finché non ci arrivo o non chiedo esplicitamente la risposta.
+4. Se la mia scelta funziona ma non è l'unica possibile, accettala e dimmi il compromesso rispetto alle alternative.
+
+### Sicurezza
+
+Prima di un comando che scrive su un disco (`dd`, `fdisk`, `mkfs`, …) chiedimi cosa farà e su quale dispositivo, e fermami se il bersaglio è sbagliato. Non è un indizio: su hardware vero l'errore cancella dati.
+
+### Aggiornare gli appunti
+
+Come nella Modalità lezione, con una differenza: la mappa cresce un passo alla volta, quando lo decido io. Non scrivere passi futuri.
 
 ## Modalità problema
 
