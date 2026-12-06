@@ -380,3 +380,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-13
 - **Esiti:** 2026-12-06 ❌ lezione
 - **Forme usate:** —
+
+### Raggiungere una macchina dietro NAT senza rete in comune (VPN tipo Tailscale)
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D25
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione
+- **Forme usate:** —
