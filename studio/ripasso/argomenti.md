@@ -386,3 +386,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-13
 - **Esiti:** 2026-12-06 ❌ lezione
 - **Forme usate:** —
+
+### Perché l'orologio va sincronizzato prima di installare (firme, scadenze, certificati)
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D26
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione
+- **Forme usate:** —

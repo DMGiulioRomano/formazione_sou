@@ -40,6 +40,8 @@ La scrivo io, un passo alla volta, quando lo decido.
 | 1 | Verificare la ISO | ✅ |
 | 2 | Preparare la chiavetta | ✅ |
 | 3 | Collegarla e accendere il fisso (firmware, avvio in UEFI) | ✅ |
+| 4 | Preparare la live: tastiera, rete (tethering USB), SSH dal Mac (Tailscale), orologio | ✅ |
+| 5 | Partizionare | ⏳ |
 
 ---
 
@@ -103,6 +105,10 @@ Backup della Kingston prima di sovrascriverla: 5326 file su 5328; due file con v
 > **D24.** Il Mac può raggiungere il fisso via SSH? Come verifico? **R.** Confronto gli indirizzi: Mac `10.181.42.1/24` (hotspot Wi-Fi, `ifconfig en0`), fisso `10.70.103.246/24` (USB). Reti diverse, quindi il ping non arriva. ◐ Correzione: reti diverse non vuol dire irraggiungibili, decide il gateway, cioè se il telefono instrada tra le due. Prova: `ping` dal Mac, 100% packet loss. Il telefono inoltra solo verso la rete mobile, con NAT, non tra hotspot e USB. Nella live `sshd` è già attivo, serve solo `passwd` per root.
 
 > **D25.** Come raggiungo il fisso dal Mac così come siamo? **R.** Risposta chiesta. ❌ Tailscale: una VPN sopra internet (WireGuard), ogni dispositivo ha un indirizzo `100.x.y.z`; se non si collegano direttamente passano dai relay DERP. Nella live: `passwd`, `pacman -Sy tailscale`, `systemctl start tailscaled`, `tailscale up --qr`. Sul Mac l'app Tailscale, con il comando da terminale.
+
+Login Tailscale sul Mac e sul fisso (QR code), poi `ssh root@100.x.y.z`: lavoro dal Mac. L'impronta dell'host l'ho accettata senza confrontarla: la verifica si fa sullo schermo del fisso con `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` (canale diverso, come nella D2). La live rigenera le chiavi a ogni avvio.
+
+> **D26.** Prossimo passo prima dei dischi? **R.** Sincronizzare l'orologio con `timedatectl`. ✅ Il perché: «per installare i pacchetti correttamente», troppo vago; poi «non ricordo», risposta chiesta ❌. `pacman` verifica la firma di ogni pacchetto, e firme e chiavi hanno date di creazione e scadenza; lo stesso i certificati HTTPS dei mirror. Con l'ora sbagliata (batteria della scheda scarica, su una macchina del 2011) le firme sembrano dal futuro o le chiavi scadute. Comando: `timedatectl set-ntp true`, verifica con `timedatectl`. ✅
 
 > **D6.** Deviazione: come metto la chiave di Pierre nella mia rete di fiducia, così che `--verify` non dia l'avviso?
 > **R.** Creare una mia chiave e firmare con quella la chiave di Pierre. ✅ La mia chiave diventa da sola *ultimately trusted*: è il punto di partenza da cui `gpg` segue le firme.
