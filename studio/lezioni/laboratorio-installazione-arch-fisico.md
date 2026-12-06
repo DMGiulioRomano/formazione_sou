@@ -94,6 +94,10 @@ Backup della Kingston prima di sovrascriverla: 5326 file su 5328; due file con v
 
 > **D21.** Senza Wi-Fi, come porto la rete a un fisso sempre acceso e usato da remoto? **R.** Non lo sapevo, risposta chiesta. ❌ Per sempre: il **cavo ethernet** al router (stabile, nessun driver, Wake on LAN funziona solo via cavo); se il router è lontano, un cavo lungo o due adattatori **powerline** (la rete passa dai fili della corrente). Ripieghi: chiavetta Wi-Fi USB (dipende dal driver del chipset, meno stabile). Solo per l'installazione: **tethering USB** dal telefono.
 
+> **D22.** Quale soluzione adesso e quale dopo? **R.** Tethering USB adesso, cavo ethernet dopo. ✅ Il tethering non partiva («USB non connessa», nessuna notifica, cinque cavi provati): la causa era *Configurazione USB predefinita* nelle Opzioni sviluppatore di ColorOS. Sistemata quella, il telefono mostra le modalità USB e il tethering si attiva da *Hotspot personale*.
+
+> **D23.** Come verifico che la rete funziona? **R.** `ip addr` per l'indirizzo, poi `ping`. ✅ Interfaccia `enp0s29u1u6`: *en* ethernet, *p0s29* il controller USB sul bus PCI, *u1u6* porta 1 e poi porta 6 dell'hub. Il ping verso un nome funziona: indirizzo, instradamento e DNS a posto. Per separare i problemi conviene pingare prima un indirizzo IP e poi un nome.
+
 > **D6.** Deviazione: come metto la chiave di Pierre nella mia rete di fiducia, così che `--verify` non dia l'avviso?
 > **R.** Creare una mia chiave e firmare con quella la chiave di Pierre. ✅ La mia chiave diventa da sola *ultimately trusted*: è il punto di partenza da cui `gpg` segue le firme.
 
