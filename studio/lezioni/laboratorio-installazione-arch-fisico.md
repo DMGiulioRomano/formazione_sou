@@ -98,6 +98,10 @@ Backup della Kingston prima di sovrascriverla: 5326 file su 5328; due file con v
 
 > **D23.** Come verifico che la rete funziona? **R.** `ip addr` per l'indirizzo, poi `ping`. ✅ Interfaccia `enp0s29u1u6`: *en* ethernet, *p0s29* il controller USB sul bus PCI, *u1u6* porta 1 e poi porta 6 dell'hub. Il ping verso un nome funziona: indirizzo, instradamento e DNS a posto. Per separare i problemi conviene pingare prima un indirizzo IP e poi un nome.
 
+**Vincolo nuovo:** a casa non c'è internet, l'unica connessione è il telefono. Il piano «cavo ethernet al router» va rivisto.
+
+> **D24.** Il Mac può raggiungere il fisso via SSH? Come verifico? **R.** Confronto gli indirizzi: Mac `10.181.42.1/24` (hotspot Wi-Fi, `ifconfig en0`), fisso `10.70.103.246/24` (USB). Reti diverse, quindi il ping non arriva. ◐ Correzione: reti diverse non vuol dire irraggiungibili, decide il gateway, cioè se il telefono instrada tra le due. Prova: `ping` dal Mac, 100% packet loss. Il telefono inoltra solo verso la rete mobile, con NAT, non tra hotspot e USB. Nella live `sshd` è già attivo, serve solo `passwd` per root.
+
 > **D6.** Deviazione: come metto la chiave di Pierre nella mia rete di fiducia, così che `--verify` non dia l'avviso?
 > **R.** Creare una mia chiave e firmare con quella la chiave di Pierre. ✅ La mia chiave diventa da sola *ultimately trusted*: è il punto di partenza da cui `gpg` segue le firme.
 
