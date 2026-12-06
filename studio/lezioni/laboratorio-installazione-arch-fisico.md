@@ -88,6 +88,12 @@ Backup della Kingston prima di sovrascriverla: 5326 file su 5328; due file con v
 
 **Avvio della live.** Menu UEFI della ISO (systemd-boot): voce *with speech* (lettore di schermo, si spegne con `systemctl stop espeakup`), *Memtest86+* (test della RAM, da fare prima o poi su questi moduli misti), *EFI Shell*. Font più grande con `setfont ter-132b` (Terminus, 32 pixel, grassetto). `cat /sys/firmware/efi/fw_platform_size` → `64`: avviato in UEFI a 64 bit. ✅
 
+> **D18.** Nella live: prossimo passo? **R.** Tastiera italiana fatta, poi «la tabella delle partizioni». Ordine valido, con due compromessi: la rete non è ancora verificata (servirà per i pacchetti) e senza SSH lavoro solo dalla tastiera del fisso. Scelto di verificare prima la rete.
+
+> **D20.** `ping` dice *Temporary failure in name resolution*: è il DNS o manca proprio la rete? **R.** Prima `ip addr`, per vedere se c'è un indirizzo. ✅ `state DOWN` e flag `NO-CARRIER`: nessun segnale sul cavo, quindi controllare il cavo. ✅ Interfacce: solo `lo` ed `enp…` (nomi prevedibili di systemd: *en* ethernet, *p* bus PCI, *s* slot). Nessuna `wl…`: il fisso non ha Wi-Fi.
+
+> **D21.** Senza Wi-Fi, come porto la rete a un fisso sempre acceso e usato da remoto? **R.** Non lo sapevo, risposta chiesta. ❌ Per sempre: il **cavo ethernet** al router (stabile, nessun driver, Wake on LAN funziona solo via cavo); se il router è lontano, un cavo lungo o due adattatori **powerline** (la rete passa dai fili della corrente). Ripieghi: chiavetta Wi-Fi USB (dipende dal driver del chipset, meno stabile). Solo per l'installazione: **tethering USB** dal telefono.
+
 > **D6.** Deviazione: come metto la chiave di Pierre nella mia rete di fiducia, così che `--verify` non dia l'avviso?
 > **R.** Creare una mia chiave e firmare con quella la chiave di Pierre. ✅ La mia chiave diventa da sola *ultimately trusted*: è il punto di partenza da cui `gpg` segue le firme.
 
