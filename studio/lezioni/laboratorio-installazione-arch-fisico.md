@@ -75,6 +75,13 @@ Chiave creata: ed25519 `[SC]` con sottochiave cv25519 `[E]`, commento `(macbook)
 > **D9.** Perché nessuna scadenza? Cosa succede se perdo sia il Mac sia il certificato di revoca?
 > **R.** Il perché non l'ho dato. Al primo tentativo «non so», poi: la chiave non sarà più revocabile. ◐ Il resto: resta valida per sempre per chiunque la abbia. Chi l'ha rubata può firmare a nome mio, e chi non sa nulla continua a cifrare per una chiave che non posso più aprire. Una scadenza fa da rete di sicurezza: se perdo tutto, la chiave muore da sola. Costa poco, perché finché ho la chiave privata posso spostarla in avanti (`gpg --quick-set-expire`).
 
+Passphrase della prima chiave non salvata: chiave cancellata e rifatta, con scadenza a 2 anni e passphrase salvata prima nell'app Password, insieme alla fingerprint. Il certificato di revoca può stare lì: chi lo ha può solo revocare la chiave, non usarla. Conta che stia lontano dalla chiave privata; la copia più prudente è offline.
+
+> **D10.** Con quale comando colleghi la tua chiave a quella di Pierre, e quale delle due chiavi di Pierre firmi?
+> **R.** Primo tentativo: `gpg --sign-key` sulla mia chiave. ❌ `gpg` risponde `Nothing to sign`: ogni chiave nasce già autofirmata, e Pierre resta `[unknown]`. Poi `gpg --sign-key 3E80CA1A8B89F69CBA57D98A76A5EF9054449A5C`, la ed25519, perché è quella che ha firmato la ISO. ✅ Compromesso: `--sign-key` crea una certificazione esportabile, che se pubblicata dice a tutti «ho verificato l'identità di Pierre», mentre l'ho verificata solo via HTTPS e WKD. `--lsign-key` (*local*) resta solo nel mio portachiavi. Finché non esporto, l'effetto è lo stesso.
+
+> **D11.** Cosa cambia nella verifica dopo la firma? *(nessuna previsione data)* Risultato: `Good signature … [full]`, senza avviso. La catena: io `ultimate` a profondità 0, Pierre valido a profondità 1, con fiducia come certificatore non espressa (`1-`), quindi la catena si ferma a lui.
+
 ## Differenze con la VM
 
 Da compilare a lezione finita, con le mie parole: cosa è cambiato rispetto alla VM e perché.

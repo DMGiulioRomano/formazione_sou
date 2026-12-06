@@ -356,3 +356,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-13
 - **Esiti:** 2026-12-06 ❌ lezione («non so», poi arrivato a metà)
 - **Forme usate:** —
+
+### Certificare una chiave: si firma quella dell'altro (autofirma, `--sign-key`, `--lsign-key`)
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D10
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione (firmata la propria chiave)
+- **Forme usate:** —
