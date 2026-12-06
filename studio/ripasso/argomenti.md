@@ -410,3 +410,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-13
 - **Esiti:** 2026-12-06 ❌ lezione (già trovato nella VM, non ricordato)
 - **Forme usate:** —
+
+### Cosa configurare nel chroot e in che ordine
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D36
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione
+- **Forme usate:** —
