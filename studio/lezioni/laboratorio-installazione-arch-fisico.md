@@ -177,6 +177,8 @@ Scelto: **root senza password**. Compromesso accettato: se `sudo` si rompe, si r
 
 **Password SSH vietate.** `PasswordAuthentication no` e `KbdInteractiveAuthentication no` aggiunte con `sudo tee -a` (la redirezione `>>` la farebbe la shell di `giulio`, senza permessi su `/etc/ssh`), `sshd -t`, `systemctl reload sshd` (non chiude le sessioni aperte). Verifica da una seconda scheda: con la chiave entra; con `-o PubkeyAuthentication=no` → `Permission denied (publickey)`. ✅ Punto 2 del Risultato raggiunto.
 
+**Verifiche** (`tailscale set --hostname=archbox` fatto): `timedatectl` → `Europe/Rome`, `System clock synchronized: yes`, `NTP service: active`, `RTC in local TZ: no` ✅. `networkctl` → `enp0s29u1u6` (telefono) `routable configured`, `enp0s25` (ethernet della scheda, senza cavo) `no-carrier configuring`, `tailscale0` (interfaccia virtuale della VPN) `routable unmanaged` ✅. `journalctl -b -p err` → `-- No entries --` ✅ (`giulio` legge il registro di sistema perché è in `wheel`). Punti 3 e 5 del Risultato raggiunti.
+
 > **D6.** Deviazione: come metto la chiave di Pierre nella mia rete di fiducia, così che `--verify` non dia l'avviso?
 > **R.** Creare una mia chiave e firmare con quella la chiave di Pierre. ✅ La mia chiave diventa da sola *ultimately trusted*: è il punto di partenza da cui `gpg` segue le firme.
 
