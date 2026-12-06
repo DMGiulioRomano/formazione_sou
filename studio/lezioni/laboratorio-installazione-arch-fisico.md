@@ -78,6 +78,14 @@ Backup della Kingston prima di sovrascriverla: 5326 file su 5328; due file con v
 > **D14.** Chiavetta pronta: prossimo passo e perché? Cosa controlli nel firmware?
 > **R.** Collegarla, accendere ed entrare nel BIOS. Il perché: «non lo so», poi l'ordine di avvio (pensavo che la USB avesse la precedenza di default: non è detto) e il Secure Boot ◐ (il firmware esegue solo bootloader firmati con le chiavi del suo database, di solito Microsoft; la ISO di Arch non usa *shim* e viene rifiutata). La terza, essenziale, chiesta ❌: la **modalità di avvio**, UEFI o Legacy/CSM. Decide come parte la chiavetta e quindi l'installazione: tabella GPT con partizione EFI e GRUB `x86_64-efi` invece di MBR e GRUB `i386-pc` come nella VM. Ipotesi sbagliata: guardare le partizioni (il firmware non le mostra, e il disco va comunque cancellato).
 
+**La macchina.** Scheda madre Fujitsu, firmware AMI Aptio (2010), revisione R1.17.0; F2 per il setup, F12 per il menu di avvio. CPU Intel Core i5-2500 (Sandy Bridge, 2011, 4 core / 4 thread), 8 GB DDR3 1333 su tre moduli (4 + 2 + 2). Quattro dischi da 500 GB di un vecchio FreeNAS (P2 e P3 Seagate ST500DM002 da 3,5", P4 Seagate ST500LT012 e P5 WD WD5000LPCX da 2,5"): tutti cancellabili. Al primo avvio è partito il disco interno: *"This is a FreeNAS data disk and can not boot system"*, cioè codice di avvio Legacy nell'MBR, e la USB non aveva la precedenza.
+
+> **D15.** Marca, modello e come si entra nel firmware? Cosa c'è per ordine di avvio, Secure Boot, UEFI/CSM?
+> **R.** Fujitsu, F2 (trovato provando). Nei menu: `Virus Warning` già disattivato, `Quiet Boot` disattivato, `PCI ROM Priority` messo su *EFI Compatible ROM* (riguarda le option ROM delle schede, non la modalità di avvio della chiavetta). Secure Boot non cercato: probabilmente assente su un firmware del 2010.
+
+> **D17.** Il menu della chiavetta dice `(x86_64, BIOS)`: installare in BIOS o in UEFI?
+> **R.** UEFI, «perché è più moderno». ◐ Il perché vero: GPT, bootloader come file `.efi` in una partizione FAT32 invece che nei primi settori, voci gestite con `efibootmgr`. Compromesso: i firmware UEFI dei primi anni possono dimenticare le voci di avvio. Per partire in UEFI: `UEFI: Unknown Device` in cima a *Boot Option Priorities*. Al primo tentativo ho scelto la EFI Shell dal menu con il bip: schermo nero.
+
 > **D6.** Deviazione: come metto la chiave di Pierre nella mia rete di fiducia, così che `--verify` non dia l'avviso?
 > **R.** Creare una mia chiave e firmare con quella la chiave di Pierre. ✅ La mia chiave diventa da sola *ultimately trusted*: è il punto di partenza da cui `gpg` segue le firme.
 
