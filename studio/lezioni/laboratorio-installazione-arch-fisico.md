@@ -135,6 +135,8 @@ Nomi stabili dei dischi: `ls -l /dev/disk/by-id/`. I nomi `sdX` li assegna il ke
 > **D31.** Gli altri tre dischi (`zfs_member`, pool `BEAM_NAS_1.0.0`): ripuliti o utilizzabili? **R.** Solo ripuliti. Con `wipefs -a` prima sulle partizioni e poi sul disco ✅ (al contrario, cancellata la tabella, `sdX1` e `sdX2` sparirebbero). `wipefs` cancella le firme, non i dati. Comandi chiesti: ciclo su `sda sdb sdd` con `"/dev/${d}1"` (le graffe delimitano il nome della variabile). Proposto di cancellare anche `sde`: ❌ è la chiavetta della live in uso (`loop0` è un file dentro `sde1`).
 > `lsblk` elenca i dispositivi a blocchi, non i dischi: 4 hard disk, la chiavetta, i 4 slot del lettore di schede (0B senza scheda), il `loop0` della live; `sd` viene da *SCSI disk*.
 
+> **D32.** Cosa monto, dove, in che ordine, e la swap? **R.** Root in `/mnt`, poi EFI in `/mnt/boot`, `swapon` per la swap. ✅ Perché l'ordine non l'ho detto: `/mnt/boot` sta dentro la root, che montata dopo coprirebbe la EFI (kernel e initramfs finirebbero nella root, invisibili al firmware). `/mnt/boot` va creata (`mount --mkdir`). La swap va attivata ora perché `genfstab` scrive ciò che è attivo. Comandi chiesti: `mount /dev/sdc3 /mnt`, `mount --mkdir /dev/sdc1 /mnt/boot`, `swapon /dev/sdc2`.
+
 > **D6.** Deviazione: come metto la chiave di Pierre nella mia rete di fiducia, così che `--verify` non dia l'avviso?
 > **R.** Creare una mia chiave e firmare con quella la chiave di Pierre. ✅ La mia chiave diventa da sola *ultimately trusted*: è il punto di partenza da cui `gpg` segue le firme.
 
