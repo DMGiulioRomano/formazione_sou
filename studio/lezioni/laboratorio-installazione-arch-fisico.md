@@ -42,7 +42,6 @@ La scrivo io, un passo alla volta, quando lo decido.
 | 3 | Collegarla e accendere il fisso (firmware, avvio in UEFI) | ✅ |
 | 4 | Preparare la live: tastiera, rete (tethering USB), SSH dal Mac (Tailscale), orologio | ✅ |
 | 5 | Partizionare `sdc` (GPT) | ✅ |
-| 6 | Formattare | ⏳ |
 
 ---
 
