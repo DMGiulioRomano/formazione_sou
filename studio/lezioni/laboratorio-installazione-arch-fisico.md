@@ -45,6 +45,7 @@ La scrivo io, un passo alla volta, quando lo decido.
 | 6 | Formattare le partizioni di `sdc`, ripulire `sda`, `sdb`, `sdd` | ✅ |
 | 7 | Montare (root in `/mnt`, EFI in `/mnt/boot`, swap attiva) | ✅ |
 | 8 | Installare il sistema base (`pacstrap`) | ✅ |
+| 9 | Generare `fstab` (`genfstab -U`) | ✅ |
 
 ---
 
@@ -141,6 +142,8 @@ Nomi stabili dei dischi: `ls -l /dev/disk/by-id/`. I nomi `sdX` li assegna il ke
 
 > **D33.** Cosa installo con `pacstrap`, e perché? **R.** Il firmware ◐ (non i driver: quelli sono moduli dentro `linux`); il resto chiesto ❌. `base`; **`linux-lts`** (scelto: meno rischio che un aggiornamento lasci senza avvio una macchina gestita da remoto); `linux-firmware` (hardware vero); `intel-ucode` (microcode più recente della revisione `0x25` caricata dal BIOS); `e2fsprogs` e `dosfstools` (`fsck` per ext4 e FAT: `base` non li include, nella VM mancavano); `grub` ed `efibootmgr` (avvio UEFI); `openssh`, `tailscale`, `sudo` (raggiungibile dal Mac, utente amministratore); **`vim`** (scelto: lo uso già).
 > `pacstrap -K /mnt base linux-lts linux-firmware intel-ucode e2fsprogs dosfstools grub efibootmgr openssh sudo tailscale vim`. In `/boot`: `vmlinuz-linux-lts` (16M), `initramfs-linux-lts.img` (122M), `intel-ucode.img` (16M), 154M in tutto: la EFI da 1G ci sta con margine.
+
+> **D34.** Cosa manca perché al riavvio il sistema sappia cosa montare e dove? **R.** `genfstab` per generare `fstab`. ✅ Comando chiesto: `genfstab -U /mnt >> /mnt/etc/fstab` (`-U` per gli UUID, che seguono il filesystem mentre `sdX` può cambiare; `>>` aggiunge, e lanciato due volte duplica le righe). Tre righe: `/` ext4 (`pass 1`), `/boot` vfat (`pass 2`), swap (`pass 0`). La colonna `pass` è l'ordine di `fsck` all'avvio: per questo servivano `e2fsprogs` e `dosfstools`.
 
 > **D6.** Deviazione: come metto la chiave di Pierre nella mia rete di fiducia, così che `--verify` non dia l'avviso?
 > **R.** Creare una mia chiave e firmare con quella la chiave di Pierre. ✅ La mia chiave diventa da sola *ultimately trusted*: è il punto di partenza da cui `gpg` segue le firme.
