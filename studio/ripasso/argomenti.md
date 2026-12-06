@@ -362,3 +362,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-13
 - **Esiti:** 2026-12-06 ❌ lezione (firmata la propria chiave)
 - **Forme usate:** —
+
+### Scrivere un'immagine su un dispositivo dal Mac (`diskutil`, `unmountDisk`, `sudo dd`, `rdisk`, `bs`)
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D12
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione (formattare prima, `lsblk` sul Mac, `unmount`, `dd` senza `sudo`)
+- **Forme usate:** —

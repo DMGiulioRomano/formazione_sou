@@ -38,7 +38,7 @@ La scrivo io, un passo alla volta, quando lo decido.
 | # | Passo | Stato |
 |---|---|---|
 | 1 | Verificare la ISO | ✅ |
-| 2 | Preparare la chiavetta | ⏳ |
+| 2 | Preparare la chiavetta | ✅ |
 | 3 | Collegarla e accendere il fisso | — |
 
 ---
@@ -59,7 +59,21 @@ Domande numerate, risposte, errori e cosa me li ha fatti capire.
 > **D4.** Sul sito c'è l'ID corto `0x54449A5C` (8 caratteri), `gpg` mostra la fingerprint di 40. Bastano gli 8 per dire che la chiave è giusta?
 > **R.** No, sono pochi e possono esserci collisioni. ✅ In più: la collisione non serve aspettarla per caso, si fabbrica. 8 caratteri esadecimali sono 32 bit, circa 4 miliardi di valori: generare chiavi finché una ha l'ID corto voluto richiede pochi secondi (progetto *evil32*, 2016). Si confronta la fingerprint intera.
 
-> **D5.** *(aperta)* Cosa deve esserci sulla chiavetta perché il fisso possa avviarsi da lì, e come ce lo metti dal Mac?
+> **D5.** Cosa deve esserci sulla chiavetta perché il fisso possa avviarsi da lì, e come ce lo metti dal Mac?
+> **R.** La ISO scritta con `dd`, così diventa avviabile. ✅ Il perché: `dd` copia l'immagine byte per byte dall'inizio del dispositivo, comprese la tabella delle partizioni e la partizione EFI che la ISO contiene (immagine *ibrida*). Trascinare il file `.iso` nella chiavetta lo metterebbe come un file qualunque dentro il filesystem esistente: il firmware non lo apre.
+
+Backup della Kingston prima di sovrascriverla: 5326 file su 5328; due file con voci FAT rovinate non leggibili.
+
+> **D12.** Quali comandi scrivono la ISO sulla chiavetta, partendo da come trovi il dispositivo?
+> **R.** Errori lungo la strada: formattare prima (inutile, `dd` sovrascrive tutto dal byte 0) ❌; `lsblk` (è di Linux, sul Mac c'è `diskutil list`) ❌; `unmount` (non esiste: `umount` su Linux, `diskutil unmountDisk` su macOS) ❌; `dd` senza `sudo`, due volte ❌. Arrivato a: `diskutil list` → `disk4`, `external, physical`, 124 GB; `diskutil unmountDisk /dev/disk4`; `sudo dd if=…iso of=/dev/rdisk4 bs=1m status=progress`. ✅
+> - **`bs`** (*block size*): byte per ogni ciclo lettura-scrittura. Piccolo = milioni di chiamate di sistema; oltre qualche MB nessun guadagno.
+> - **`rdisk`** (*raw*): dispositivo a caratteri, scrive direttamente senza la cache del kernel. `disk` è a blocchi e passa dalla cache: più lento, e con `dd` la misura risulta gonfiata.
+> - **Test di velocità** con `/dev/zero`, 512 MB: 1m 7,2 MB/s, 4m 7,6, 8m 7,4. Differenze di rumore, curva già piatta da 1m: il limite è la chiavetta. `time` mostra `0.14s system` su 70 s.
+> - **Scatti di velocità** (10 MB/s ↔ 700 kB/s): il controller della flash alterna cache e cancellazione dei blocchi.
+> - **Sicurezza:** i test li ho lanciati senza rispondere prima alla domanda sul dispositivo. Per il `dd` della ISO ho controllato con `diskutil list` subito prima.
+
+> **D13.** Dopo `dd` macOS dice «disk not readable»: Eject, Ignore o Initialise?
+> **R.** Eject, perché ho finito di scriverla e va staccata. ✅ Initialise avrebbe formattato la chiavetta. L'avviso compare perché macOS prova a montare le partizioni della ISO (ISO 9660 + EFI) e non le interpreta.
 
 > **D6.** Deviazione: come metto la chiave di Pierre nella mia rete di fiducia, così che `--verify` non dia l'avviso?
 > **R.** Creare una mia chiave e firmare con quella la chiave di Pierre. ✅ La mia chiave diventa da sola *ultimately trusted*: è il punto di partenza da cui `gpg` segue le firme.
