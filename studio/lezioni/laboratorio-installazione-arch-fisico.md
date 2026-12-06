@@ -162,6 +162,10 @@ Nomi stabili dei dischi: `ls -l /dev/disk/by-id/`. I nomi `sdX` li assegna il ke
 
 **10.5 Rete.** > **D39.** La regola `en*` della VM copre tethering e cavo? Cosa va fatto fuori dal chroot? *(non risposta, comandi chiesti)* `20-wired.network` con `Name=en* usb*` e `DHCP=yes`: `en*` copre il cavo e il tethering con nomi prevedibili su ogni porta (`enp0s29u1u6`), `usb*` il caso in cui il tethering prenda il vecchio nome `usb0`. `systemctl enable systemd-networkd systemd-resolved`. **Fuori dal chroot, prima del riavvio:** `ln -sf ../run/systemd/resolve/stub-resolv.conf /mnt/etc/resolv.conf`.
 
+**10.6 Utente.** > **D40.** `giulio`, comandi chiesti: `useradd -m -G wheel giulio`, `passwd giulio` (la password serve a `sudo`), `%wheel ALL=(ALL:ALL) ALL` in `/etc/sudoers.d/wheel` con `chmod 440`, `visudo -c` → `parsed OK`. `id giulio`: UID 1000, gruppo `wheel` (998). *wheel* da *big wheel*, «pezzo grosso».
+
+> **D41.** Password a root o no? **R.** Risposta chiesta. ❌ Senza password, se `sudo` si rompe l'unica strada è fisica: monitor, tastiera e la chiavetta (anche la modalità di emergenza chiede la password di root, e con root bloccato rifiuta). Con una password robusta, salvata nell'app Password, si ripara da SSH con `su -`. Il login SSH di root resta comunque vietato.
+
 > **D6.** Deviazione: come metto la chiave di Pierre nella mia rete di fiducia, così che `--verify` non dia l'avviso?
 > **R.** Creare una mia chiave e firmare con quella la chiave di Pierre. ✅ La mia chiave diventa da sola *ultimately trusted*: è il punto di partenza da cui `gpg` segue le firme.
 

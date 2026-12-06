@@ -416,3 +416,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-13
 - **Esiti:** 2026-12-06 ❌ lezione
 - **Forme usate:** —
+
+### Root senza password su una macchina senza schermo (`sudo` rotto, `su -`, modalità di emergenza)
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D41
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione
+- **Forme usate:** —
