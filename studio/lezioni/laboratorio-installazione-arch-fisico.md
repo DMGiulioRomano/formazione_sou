@@ -154,6 +154,14 @@ Nomi stabili dei dischi: `ls -l /dev/disk/by-id/`. I nomi `sdX` li assegna il ke
 
 **10.1 Fuso orario e orologio** (comandi chiesti): `ln -sf /usr/share/zoneinfo/Europe/Rome /etc/localtime`, `hwclock --systohc` (scrive l'ora nell'RTC, in UTC, e crea `/etc/adjtime`), `systemctl enable systemd-timesyncd` (NTP a ogni avvio; `timedatectl set-ntp` nel chroot non funziona perché systemd non è in esecuzione).
 
+**10.2 Lingua.** `LANG=en_US.UTF-8` (errori cercabili, termini uguali a `man` e wiki, punto decimale) con `LC_TIME=it_IT.UTF-8` per le date. > **D37.** «Bo», poi scelto dopo il confronto. Comandi chiesti: `sed -i` su `/etc/locale.gen` (con `^`), `locale-gen` su una riga a parte, `printf` in `/etc/locale.conf`.
+
+**10.3 Tastiera.** `KEYMAP=it` in `/etc/vconsole.conf` (comando chiesto). Font Terminus non installato: senza schermo non serve.
+
+**10.4 Nome.** > **D38.** `archbox`. Comando chiesto: `echo archbox > /etc/hostname`. `/etc/hosts` non serve: `nss-myhostname` risolve il nome della macchina.
+
+**10.5 Rete.** > **D39.** La regola `en*` della VM copre tethering e cavo? Cosa va fatto fuori dal chroot? *(non risposta, comandi chiesti)* `20-wired.network` con `Name=en* usb*` e `DHCP=yes`: `en*` copre il cavo e il tethering con nomi prevedibili su ogni porta (`enp0s29u1u6`), `usb*` il caso in cui il tethering prenda il vecchio nome `usb0`. `systemctl enable systemd-networkd systemd-resolved`. **Fuori dal chroot, prima del riavvio:** `ln -sf ../run/systemd/resolve/stub-resolv.conf /mnt/etc/resolv.conf`.
+
 > **D6.** Deviazione: come metto la chiave di Pierre nella mia rete di fiducia, così che `--verify` non dia l'avviso?
 > **R.** Creare una mia chiave e firmare con quella la chiave di Pierre. ✅ La mia chiave diventa da sola *ultimately trusted*: è il punto di partenza da cui `gpg` segue le firme.
 
