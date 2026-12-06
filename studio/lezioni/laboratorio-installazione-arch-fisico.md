@@ -75,6 +75,9 @@ Backup della Kingston prima di sovrascriverla: 5326 file su 5328; due file con v
 > **D13.** Dopo `dd` macOS dice «disk not readable»: Eject, Ignore o Initialise?
 > **R.** Eject, perché ho finito di scriverla e va staccata. ✅ Initialise avrebbe formattato la chiavetta. L'avviso compare perché macOS prova a montare le partizioni della ISO (ISO 9660 + EFI) e non le interpreta.
 
+> **D14.** Chiavetta pronta: prossimo passo e perché? Cosa controlli nel firmware?
+> **R.** Collegarla, accendere ed entrare nel BIOS. Il perché: «non lo so», poi l'ordine di avvio (pensavo che la USB avesse la precedenza di default: non è detto) e il Secure Boot ◐ (il firmware esegue solo bootloader firmati con le chiavi del suo database, di solito Microsoft; la ISO di Arch non usa *shim* e viene rifiutata). La terza, essenziale, chiesta ❌: la **modalità di avvio**, UEFI o Legacy/CSM. Decide come parte la chiavetta e quindi l'installazione: tabella GPT con partizione EFI e GRUB `x86_64-efi` invece di MBR e GRUB `i386-pc` come nella VM. Ipotesi sbagliata: guardare le partizioni (il firmware non le mostra, e il disco va comunque cancellato).
+
 > **D6.** Deviazione: come metto la chiave di Pierre nella mia rete di fiducia, così che `--verify` non dia l'avviso?
 > **R.** Creare una mia chiave e firmare con quella la chiave di Pierre. ✅ La mia chiave diventa da sola *ultimately trusted*: è il punto di partenza da cui `gpg` segue le firme.
 
