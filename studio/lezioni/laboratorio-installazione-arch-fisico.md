@@ -41,7 +41,8 @@ La scrivo io, un passo alla volta, quando lo decido.
 | 2 | Preparare la chiavetta | ✅ |
 | 3 | Collegarla e accendere il fisso (firmware, avvio in UEFI) | ✅ |
 | 4 | Preparare la live: tastiera, rete (tethering USB), SSH dal Mac (Tailscale), orologio | ✅ |
-| 5 | Partizionare | ⏳ |
+| 5 | Partizionare `sdc` (GPT) | ✅ |
+| 6 | Formattare | ⏳ |
 
 ---
 
@@ -112,6 +113,21 @@ Login Tailscale sul Mac e sul fisso (QR code), poi `ssh root@100.x.y.z`: lavoro 
 
 > **D19.** Quattro dischi da 500 GB: dove installo Arch e cosa faccio degli altri? **R.** Un disco solo per ora; LVM l'ho considerato ma lo rimando (su più dischi, se uno si rompe si perde tutto il volume). Per scegliere: `lsblk -d -o NAME,MODEL,SIZE,ROTA` e SMART (`smartctl -a`, filtrato con `grep -E` in un ciclo, comando chiesto). Tutti sani (zero settori riallocati, in attesa, non correggibili, errori CRC); ore: `sda` 2584, `sdb` 9620, `sdc` 704, `sdd` 1200. Scelto **`sdc`** (Seagate ST500LT012, 2,5", 5400 giri): meno ore e consumo basso. ✅ Compromesso: più lento di un 7200 giri, irrilevante per un server minimale. Gli altri tre restano liberi.
 > Dall'output di `lsblk`: ogni disco aveva lo schema FreeNAS (2 GB di swap + ZFS); `sdf`–`sdi` sono il lettore di schede; `127` prima del prompt è il codice di uscita (*command not found*); `ROTA` è ciò che il dispositivo dichiara (la chiavetta dice 1).
+
+Nomi stabili dei dischi: `ls -l /dev/disk/by-id/`. I nomi `sdX` li assegna il kernel nell'ordine in cui trova i dischi e possono cambiare.
+
+> **D27.** Che partizioni su `sdc`, quanto grandi e perché? **R.** EFI, swap e root ✅; dimensioni EFI 512M, swap 8G, root il resto, senza il perché ◐. Compromessi: la EFI montata in `/boot` contiene anche kernel e initramfs (100–200 MB per kernel), da qui 1 GiB consigliato; swap pari alla RAM permette l'ibernazione, inutile su un server. Alla fine: **EFI 1G** «per stare larghi con i kernel» (quindi EFI in `/boot`), **swap 8G**, **root 456,8G**.
+
+> **D28.** Con che strumento e quale sequenza? Che tipo a ogni partizione? **R.** `fdisk /dev/sdc`, `g` per una tabella GPT nuova (sostituisce la vecchia: niente da cancellare una per una; le firme vecchie restano nei dati, `fdisk` chiede se rimuoverle), poi `n` per ogni partizione, `t` per i tipi, `p` per controllare, `w` per scrivere. Tipi: *EFI System* (è da lì che il firmware trova il bootloader), *Linux swap*, *Linux filesystem*. ✅ *Linux root (x86-64)* è della Discoverable Partitions Specification: `systemd-gpt-auto-generator` monta la root senza `root=` solo se il bootloader imposta `LoaderDevicePartUUID` (systemd-boot); con GRUB, che passa sempre `root=UUID=…`, è solo un'etichetta. Scelto *Linux filesystem* per coerenza con **GRUB + fstab**. Errori corretti prima di `w`: swap 2G invece di 8G, root con tipo *Linux root*.
+> Output di `fdisk`: GPT ha 128 voci; 2081 settori non disponibili (2048 all'inizio per allineare a 1 MiB, 33 alla fine per la copia di riserva). Disco *512e*: settori logici da 512, fisici da 4096, quindi l'allineamento conta.
+
+> **D29.** In che ordine EFI, swap, root? **R.** EFI, swap, root per ultima così prende il resto. ✅ In più: l'ultima partizione è l'unica che si allarga senza spostare le altre.
+
+| Partizione | Inizio | Dimensione | Tipo |
+|---|---|---|---|
+| `sdc1` | 2048 | 1 GiB | EFI System |
+| `sdc2` | 2099200 | 8 GiB | Linux swap |
+| `sdc3` | 18876416 | 456,8 GiB | Linux filesystem |
 
 > **D6.** Deviazione: come metto la chiave di Pierre nella mia rete di fiducia, così che `--verify` non dia l'avviso?
 > **R.** Creare una mia chiave e firmare con quella la chiave di Pierre. ✅ La mia chiave diventa da sola *ultimately trusted*: è il punto di partenza da cui `gpg` segue le firme.
