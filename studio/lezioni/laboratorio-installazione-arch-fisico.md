@@ -39,7 +39,7 @@ La scrivo io, un passo alla volta, quando lo decido.
 |---|---|---|
 | 1 | Verificare la ISO | ✅ |
 | 2 | Preparare la chiavetta | ✅ |
-| 3 | Collegarla e accendere il fisso | — |
+| 3 | Collegarla e accendere il fisso (firmware, avvio in UEFI) | ✅ |
 
 ---
 
@@ -85,6 +85,8 @@ Backup della Kingston prima di sovrascriverla: 5326 file su 5328; due file con v
 
 > **D17.** Il menu della chiavetta dice `(x86_64, BIOS)`: installare in BIOS o in UEFI?
 > **R.** UEFI, «perché è più moderno». ◐ Il perché vero: GPT, bootloader come file `.efi` in una partizione FAT32 invece che nei primi settori, voci gestite con `efibootmgr`. Compromesso: i firmware UEFI dei primi anni possono dimenticare le voci di avvio. Per partire in UEFI: `UEFI: Unknown Device` in cima a *Boot Option Priorities*. Al primo tentativo ho scelto la EFI Shell dal menu con il bip: schermo nero.
+
+**Avvio della live.** Menu UEFI della ISO (systemd-boot): voce *with speech* (lettore di schermo, si spegne con `systemctl stop espeakup`), *Memtest86+* (test della RAM, da fare prima o poi su questi moduli misti), *EFI Shell*. Font più grande con `setfont ter-132b` (Terminus, 32 pixel, grassetto). `cat /sys/firmware/efi/fw_platform_size` → `64`: avviato in UEFI a 64 bit. ✅
 
 > **D6.** Deviazione: come metto la chiave di Pierre nella mia rete di fiducia, così che `--verify` non dia l'avviso?
 > **R.** Creare una mia chiave e firmare con quella la chiave di Pierre. ✅ La mia chiave diventa da sola *ultimately trusted*: è il punto di partenza da cui `gpg` segue le firme.
