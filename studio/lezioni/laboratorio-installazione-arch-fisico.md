@@ -179,6 +179,8 @@ Scelto: **root senza password**. Compromesso accettato: se `sudo` si rompe, si r
 
 **Verifiche** (`tailscale set --hostname=archbox` fatto): `timedatectl` → `Europe/Rome`, `System clock synchronized: yes`, `NTP service: active`, `RTC in local TZ: no` ✅. `networkctl` → `enp0s29u1u6` (telefono) `routable configured`, `enp0s25` (ethernet della scheda, senza cavo) `no-carrier configuring`, `tailscale0` (interfaccia virtuale della VPN) `routable unmanaged` ✅. `journalctl -b -p err` → `-- No entries --` ✅ (`giulio` legge il registro di sistema perché è in `wheel`). Punti 3 e 5 del Risultato raggiunti.
 
+**Dopo l'installazione: masterizzatore.** Nessun `sr0`: le due unità ottiche (in alto *Super Multi* Blu-ray, in basso *Super Multi DVD*) erano scollegate. Staccato uno dei Seagate ST500DM002 ripuliti e usati i suoi cavi (dati, stretto; alimentazione, largo), a spina staccata e scaricando la statica sul telaio. Al riavvio: *"Reboot and select proper boot device"*. Il firmware Aptio, visto l'hardware cambiato, aveva riordinato le voci: `GRUB` rimesso primo in **F2 → Boot → Boot Option Priorities**. Ora: `sr0` = Optiarc DVD RW AD-7270H, `Can write CD-R: 1`. I dischi hanno cambiato posizione (WD ora `sda`), senza effetti: `fstab` e GRUB usano gli UUID.
+
 > **D6.** Deviazione: come metto la chiave di Pierre nella mia rete di fiducia, così che `--verify` non dia l'avviso?
 > **R.** Creare una mia chiave e firmare con quella la chiave di Pierre. ✅ La mia chiave diventa da sola *ultimately trusted*: è il punto di partenza da cui `gpg` segue le firme.
 
