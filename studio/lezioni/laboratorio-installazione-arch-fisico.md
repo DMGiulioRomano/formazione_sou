@@ -37,12 +37,27 @@ La scrivo io, un passo alla volta, quando lo decido.
 
 | # | Passo | Stato |
 |---|---|---|
+| 1 | Verificare la ISO | ✅ |
+| 2 | Preparare la chiavetta | ⏳ |
+| 3 | Collegarla e accendere il fisso | — |
 
 ---
 
 ## Diario
 
 Domande numerate, risposte, errori e cosa me li ha fatti capire.
+
+> **D1.** Con la ISO sul Mac, la chiavetta e il fisso spento: qual è la prima cosa da fare, e perché?
+> **R.** Verificare la ISO, poi preparare la chiavetta, poi collegarla e accendere. ✅ Il perché al primo tentativo era solo «non è corrotto». Al secondo: anche che è il file vero e non uno malevolo. ✅ Correzione: non «scaricato per sbaglio», ma sostituito apposta da qualcuno, ad esempio su un mirror compromesso.
+
+> **D2.** Come fai a sapere che la chiave pubblica con cui verifichi la firma è davvero di uno sviluppatore di Arch?
+> **R.** Non lo sapevo, risposta chiesta. ❌ La chiave va presa da un canale diverso da quello della ISO: dal sito `archlinux.org` via HTTPS, che pubblica l'impronta (*fingerprint*) della chiave sulla pagina di download e la chiave stessa tramite WKD (*Web Key Directory*). La fiducia non diventa assoluta: si sposta su qualcosa di cui ti fidi già, il certificato HTTPS di `archlinux.org`. Chi compromette un mirror non controlla anche quel sito.
+
+> **D3.** Con quali comandi, dal Mac, ottieni la chiave e verifichi la ISO?
+> **R.** Errore di partenza: pensavo che dal canale fidato andasse presa la firma. ❌ No: il `.sig` del mirror va bene, perché senza la chiave privata non si può falsificare una firma valida. Dal canale fidato va presa la **chiave**. Comandi: non li conoscevo, risposta chiesta. ❌ `gpg --auto-key-locate clear,wkd -v --locate-external-key <email>` e `gpg --verify <iso>.sig <iso>`.
+
+> **D4.** Sul sito c'è l'ID corto `0x54449A5C` (8 caratteri), `gpg` mostra la fingerprint di 40. Bastano gli 8 per dire che la chiave è giusta?
+> **R.** No, sono pochi e possono esserci collisioni. ✅ In più: la collisione non serve aspettarla per caso, si fabbrica. 8 caratteri esadecimali sono 32 bit, circa 4 miliardi di valori: generare chiavi finché una ha l'ID corto voluto richiede pochi secondi (progetto *evil32*, 2016). Si confronta la fingerprint intera.
 
 ## Differenze con la VM
 

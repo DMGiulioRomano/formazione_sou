@@ -330,3 +330,23 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-11
 - **Esiti:** 2026-12-04 ❌ lezione (`gzip -dc … | tar … -f "$BASE_AR"`)
 - **Forme usate:** —
+
+## Installazione e sistema
+
+### Fidarsi della chiave pubblica che verifica una firma
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D2
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione
+- **Forme usate:** —
+
+### Cosa va preso da un canale fidato: la chiave, non la firma
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D3
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione
+- **Forme usate:** —
+
+### Verificare una firma con `gpg` (WKD, `--verify`)
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D3
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione
+- **Forme usate:** —
