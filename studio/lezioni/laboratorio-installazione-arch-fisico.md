@@ -46,7 +46,9 @@ La scrivo io, un passo alla volta, quando lo decido.
 | 7 | Montare (root in `/mnt`, EFI in `/mnt/boot`, swap attiva) | ✅ |
 | 8 | Installare il sistema base (`pacstrap`) | ✅ |
 | 9 | Generare `fstab` (`genfstab -U`) | ✅ |
-| 10 | Configurare nel chroot | ⏳ |
+| 10 | Configurare nel chroot (orologio, lingua, tastiera, nome, rete, utente, SSH, Tailscale, GRUB) | ✅ |
+| 11 | Riavviare dal disco ed entrare dal Mac con la chiave | ✅ |
+| 12 | Rifinire e verificare il Risultato | ⏳ |
 
 ---
 
@@ -170,6 +172,8 @@ Scelto: **root senza password**. Compromesso accettato: se `sudo` si rompe, si r
 **10.7 SSH.** > **D42.** Chiave esistente o nuova? **R.** Nuova ✅ (sul Mac c'erano solo due RSA per GitHub e GitLab): `ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_archbox -C "giulio@archbox"`, una chiave per macchina. La pubblica in `/home/giulio/.ssh/authorized_keys` (`install -d -m 700 -o giulio -g giulio`, file `600`: `sshd` rifiuta chiavi in cartelle scrivibili da altri). Configurazione in due tempi, per non chiudersi fuori: adesso solo `PermitRootLogin no` in `sshd_config.d/10-hardening.conf`; il divieto delle password dopo aver verificato la chiave. `ssh-keygen -A` genera ora le chiavi dell'host (anche `MLDSA44-ED25519`, ibrida post-quantistica); `sshd -t` controlla, `sshd -T` mostra i valori effettivi; `systemctl enable sshd`. Impronta da confrontare al primo collegamento: `SHA256:Uf8d5lTEkCqgErknuDTkeaaAtP2//Ykb99gbN6MYEuQ` (ED25519).
 
 > **D43.** *(non risposta)* Come autenticare Tailscale sul disco senza schermo al primo avvio? Da qui in poi, su mia richiesta, i passi rimanenti mi sono stati dati tutti insieme, senza domande: Tailscale (stato copiato dalla live), GRUB (anche nel percorso di riserva `--removable`), uscita e riavvio, verifiche dal Mac, divieto delle password SSH.
+
+**Primo avvio dal disco.** Senza chiavetta, con il telefono collegato. Dal Mac: `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!` perché `known_hosts` ricordava la chiave della live sullo stesso indirizzo Tailscale (`100.125.159.126`). L'impronta inviata era `SHA256:Uf8d5lTE…`, la stessa annotata nel chroot: è `archbox`. `ssh-keygen -R` e nuovo collegamento: entrato come `giulio` con la chiave, senza password. Funzionano insieme GRUB in UEFI, rete via tethering, Tailscale con lo stato copiato dalla live, `sshd`.
 
 > **D6.** Deviazione: come metto la chiave di Pierre nella mia rete di fiducia, così che `--verify` non dia l'avviso?
 > **R.** Creare una mia chiave e firmare con quella la chiave di Pierre. ✅ La mia chiave diventa da sola *ultimately trusted*: è il punto di partenza da cui `gpg` segue le firme.
