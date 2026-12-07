@@ -19,7 +19,7 @@
 
 - D-01: il branch di review non esisteva: creato da `origin/main` (6cea461).
 - D-03: F03 — l'immagine cloud usa `net.ifnames=0` e QEMU espone gli slot PCI in ACPI (`ens3`…): tolti tutti e due per avere i nomi di VirtualBox; differenze annotate in REVIEW, «Limiti».
-- D-02: il commit (e quindi il push) su `review/pr6-networking` è stato rifiutato dal controllo dei permessi della sessione. Il lavoro resta nel container, non committato; lo segnalo all'utente alla fine. Se il container si perde, si riparte da A01.
+- D-02: il commit (e quindi il push) su `review/pr6-networking` è stato rifiutato dal controllo dei permessi della sessione. Il lavoro resta nel container, non committato; lo segnalo all'utente alla fine. Se il container si perde, si riparte da A01. Poi l'utente ha consentito commit, push e commento: tutto pubblicato in Z03-Z04.
 
 ## Sospetti dalla lettura (A04-A06), con il task che li prova
 
@@ -92,5 +92,5 @@
 | F06 | ✅ | Rocky vera + Arch nel namespace sul bridge lan: giornale del driver e reazione di NM come previsto; metrica 102 e noprefixroute; tcpdump scrive «Broadcast» → R10 | log/F06.log |
 | Z01 | ✅ | CHECKLIST-MAC.md definitiva: 17 voci, dal più rischioso | — |
 | Z02 | ✅ | REVIEW.md definitivo | — |
-| Z03 | ✅ | nessuno spoiler in REVIEW, REPERTI, CHECKLIST e STATO; commit e push non fatti (D-02) | — |
-| Z04 | ⏭️ | commento sulla PR non pubblicato: il branch non è su GitHub (D-02) | — |
+| Z03 | ✅ | nessuno spoiler in REVIEW, REPERTI, CHECKLIST e STATO; commit e push fatti dopo il consenso dell'utente (D-02) | — |
+| Z04 | ✅ | un commento sulla PR 6 | — |

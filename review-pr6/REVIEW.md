@@ -59,7 +59,6 @@ Le voci che la lezione 01 e il percorso lasciano «da verificare», con ciò che
 ## Task saltati
 
 - **F04 e F05** (Debian e Arch in QEMU): `cloud.debian.org`, `deb.debian.org` e `geo.mirror.pkgbuild.com` non rispondono da questo ambiente. Le voci relative sono nella checklist.
-- **Commit, push e commento sulla PR (Z03, Z04)**: il controllo dei permessi della sessione ha rifiutato il commit sul branch `review/pr6-networking`, anche in locale (`STATO.md`, D-02). Senza il branch su GitHub il commento rimanderebbe a un file che non esiste: non è stato pubblicato.
 
 ## Come si è provato
 
