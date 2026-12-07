@@ -6,7 +6,7 @@ ARCHIVIO="$1"
 CARTELLA="$2"
 
 [ "$#" != 2 ] && exit 1
-[ -e "$ARCHIVIO" ] || { echo "L'archivio non esiste" && exit 3; }
+[ -e "$ARCHIVIO" ] || { echo "L'archivio non esiste" >&2 && exit 3; }
 if ! [[ $1 =~ .*\.(tar|gz|tgz)$ ]]; then
     echo "formato non supportato" >&2 && exit 2
 fi
