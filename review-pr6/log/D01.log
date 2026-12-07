@@ -1,0 +1,58 @@
+== Rete di gestione ==
+  'gestione' creata: il Mac sarà 192.168.56.1
+
+== net-debian, clone di deb-base ==
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 859be01d-7992-4785-a136-51967ffe6a83
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "net-debian"
+
+== net-arch, clone di lab-arch ==
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: a2b8b399-06ac-4fc3-b3ec-375c213684d0
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "net-arch"
+
+== net-rocky, clone di lab-rocky ==
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 2cfc4b32-4795-4dc9-ac9d-cae5372d20e5
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "net-rocky"
+
+== Il banco ==
+  VM           RAM (MB)   SSH per la preparazione   gestione
+  net-debian   512        127.0.0.1:2230            192.168.56.30
+  net-arch     512        127.0.0.1:2210            192.168.56.10
+  net-rocky    1024       127.0.0.1:2220            192.168.56.20
+
+Prossimo passo: make rete-avvia, poi la preparazione dentro ogni clone
+(studio/lezioni/networking/00-percorso.md, «Preparare le macchine»).
+== verifica D01
+-- net-arch
+memory=512 cpus=1 macaddress1="080027000A01" cableconnected1="on" nic1="nat" Forwarding(0)="ssh,tcp,127.0.0.1,2210,,22" hostonly-network2="gestione" macaddress2="080027000A02" cableconnected2="on" nic2="hostonlynetwork" intnet3="lan" macaddress3="080027000A03" cableconnected3="on" nic3="intnet" nic4="none" "SATA-1-0"="emptydrive" 
+-- net-rocky
+memory=1024 cpus=1 macaddress1="080027001401" cableconnected1="on" nic1="nat" Forwarding(0)="ssh,tcp,127.0.0.1,2220,,22" hostonly-network2="gestione" macaddress2="080027001402" cableconnected2="on" nic2="hostonlynetwork" intnet3="lan" macaddress3="080027001403" cableconnected3="on" nic3="intnet" nic4="none" "SATA-1-0"="emptydrive" 
+-- net-debian
+memory=512 cpus=1 macaddress1="080027001E01" cableconnected1="on" nic1="nat" Forwarding(0)="ssh,tcp,127.0.0.1,2230,,22" hostonly-network2="gestione" macaddress2="080027001E02" cableconnected2="on" nic2="hostonlynetwork" intnet3="lan" macaddress3="080027001E03" cableconnected3="on" nic3="intnet" intnet4="srv" macaddress4="080027001E04" cableconnected4="on" nic4="intnet" "SATA-1-0"="emptydrive" 
+-- base: differenze tranne istantanea
+lab-arch invariata
+SnapshotName="base-rete"
+CurrentSnapshotName="base-rete"
+CurrentSnapshotNode="SnapshotName"
+lab-rocky invariata
+SnapshotName="base-rete"
+CurrentSnapshotName="base-rete"
+CurrentSnapshotNode="SnapshotName"
+deb-base invariata
+SnapshotName="base-rete"
+CurrentSnapshotName="base-rete"
+CurrentSnapshotNode="SnapshotName"
+Name:            gestione
+GUID:            f0962b69-6840-440e-a5e9-192226949bc3
+
+State:           Enabled
+NetworkMask:     255.255.255.0
+LowerIP:         192.168.56.1
+UpperIP:         192.168.56.9
+VBoxNetworkName: hostonly-gestione
+

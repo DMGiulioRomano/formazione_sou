@@ -1,0 +1,36 @@
+### n
+Annullato.
+rc=0
+lab-arch lab-rocky deb-base net-debian net-arch net-rocky 
+### y, cloni con istantanee, net-arch accesa; dischi prima: 18
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+net-debian eliminata.
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+net-arch eliminata.
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+net-rocky eliminata.
+rc=0
+lab-arch lab-rocky deb-base 
+dischi dopo: 10
+126061c1-bb26-4eca-83e9-4b89c155316a-b8fceee1.vdi
+297c74ec-d415-4c59-831f-b628e653fa9a-33bfe74e.vdi
+3c259d95-2404-4e30-a9f3-509854a29f98-7ecd7482.vdi
+84db8c98-4650-4914-a511-48bbf22babf1-2f6fbdec.vdi
+ce3c792e-aa1a-4553-bed7-714648d22aeb-5961437b.vdi
+ce3c792e-aa1a-4553-bed7-714648d22aeb-a7a89fd8.vdi
+deb-base-base.vdi
+eb9d7491-77f4-405a-a3cd-22ea6249f516-e012af87.vdi
+lab-arch-base.vdi
+lab-rocky-base.vdi
+Name:            gestione
+2
+2
+2
+### y, con sblocco della sessione lento (2 s) e net-arch accesa
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+net-debian eliminata.
+VBoxManage: error: Cannot unregister the machine 'net-arch' while it is locked
+VBoxManage: error: Details: code VBOX_E_INVALID_OBJECT_STATE (0x80bb0007), component MachineWrap, interface IMachine, callee nsISupports
+make: *** [Makefile:169: rete-distruggi] Error 1
+rc=2
+lab-arch lab-rocky deb-base net-arch net-rocky 

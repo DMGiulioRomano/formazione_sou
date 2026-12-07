@@ -1,0 +1,78 @@
+MANCA studio/lezioni/networking/00-percorso.md -> 02-indirizzi-maschere
+MANCA studio/lezioni/networking/00-percorso.md -> 03-router
+MANCA studio/lezioni/networking/00-percorso.md -> 04-nat
+MANCA studio/lezioni/networking/00-percorso.md -> 05-dhcp
+MANCA studio/lezioni/networking/00-percorso.md -> 06-dns
+MANCA studio/lezioni/networking/00-percorso.md -> 07-porte-tcp-udp
+MANCA studio/lezioni/networking/00-percorso.md -> 08-firewall
+MANCA studio/lezioni/networking/00-percorso.md -> 09-mtu
+MANCA studio/lezioni/networking/00-percorso.md -> 10-ipv6
+MANCA studio/lezioni/networking/00-percorso.md -> 11-ssh-salti-tunnel
+MANCA studio/lezioni/networking/00-percorso.md -> 12-rete-container
+MANCA studio/lezioni/networking/00-percorso.md -> 13-lunedi-mattina
+MANCA studio/lezioni/networking/01-un-cavo.md -> 02-indirizzi-maschere
+== [[00-percorso bare
+== home
++11. [[mappa-networking|Networking]] — indirizzi, rotte, nomi, porte e firewall
+== CLAUDE.md
+-Queste regole valgono quando seguo o riprendo una lezione (`studio/lezioni/`) o chiedo di studiare un argomento. Per script, Makefile, lab e report lavora normalmente; per `esercizi/` vale la sezione «Esercizi dei tutor». Per le lezioni in `studio/lezioni/scripting/` vale la «Modalità problema», che in caso di conflitto prevale. Lo stesso vale per la «Modalità percorso», nelle lezioni che la dichiarano.
++Queste regole valgono quando seguo o riprendo una lezione (`studio/lezioni/`) o chiedo di studiare un argomento. Per script, Makefile, lab e report lavora normalmente; per `esercizi/` vale la sezione «Esercizi dei tutor». Per le lezioni in `studio/lezioni/scripting/` vale la «Modalità problema», che in caso di conflitto prevale. Lo stesso vale per la «Modalità percorso», nelle lezioni che la dichiarano. Per le lezioni in `studio/lezioni/networking/` leggi prima `.claude/rules/networking.md`, che in caso di conflitto prevale.
++| `lab/networking/` | banco delle lezioni di networking: rete di gestione e cloni collegati, comandi `make rete-*`, i guasti delle lezioni in `guasti/` | io |
+== glossario
++++ b/studio/glossario.md
++**Interfaccia di rete:** il nome con cui il kernel presenta una scheda di rete; in `enp0s9`, Ethernet, bus PC
++
++**MAC (Media Access Control):** l'indirizzo di una scheda sul cavo, sei byte; i primi tre (OUI) indicano il p
++
++**Portante (carrier):** il segnale che una scheda sente quando all'altro capo del cavo c'è qualcosa di acces
++
++**Switch:** apparato che inoltra ogni trama verso la porta del destinatario, imparando dai MAC di provenienza
++
++**Trama (frame):** il pacchetto come viaggia sul cavo, con in testa i MAC di destinazione e di provenienza �
++
++**Broadcast:** trama destinata a tutte le schede del cavo, MAC `ff:ff:ff:ff:ff:ff` → [[01-un-cavo|Networkin
++
++**ARP (Address Resolution Protocol):** trova il MAC che corrisponde a un indirizzo IP sullo stesso cavo (RFC 
++
++**Tabella dei vicini (cache ARP):** gli IP e i MAC delle macchine sullo stesso cavo, con lo stato di ogni voc
++
++**Rete di gestione:** rete riservata all'amministrazione delle macchine, separata da quella di lavoro → [[0
++
+== mappa
+---
+tags:
+  - networking
+  - mappa
+aliases:
+  - Networking
+---
+# Networking
+
+Le reti, dal cavo al servizio: come si parlano le macchine, e come si trova il punto in cui smettono di farlo. Si impara sul banco di tre VM
+
+## Le note
+
+Arrivano con le lezioni del percorso: un concetto per nota, collegata dalla lezione in cui nasce.
+
+## Le note di rete in altre aree
+
+- [[ip-addr|Leggere ip addr]] — interfacce, stato e indirizzi
+- [[ss-porte|Leggere ss]] — porte in ascolto e indirizzi
+- [[ssh|Come funziona SSH]] — client, server, nome utente e chiavi
+- [[nat-port-forwarding|NAT e inoltro di porta]] — perché il Mac non raggiunge la VM e come farlo entrare
+- [[clonazione-vm-cloud-init|Clonazione VM e cloud-init]] — cosa cambiare dopo un clone, come per le VM del banco
+- [[namespaces-cgroups|Namespaces e cgroups]] — il namespace di rete, su cui poggiano i container
+- [[nss-utenti|Da dove vengono gli utenti]] — `nsswitch.conf`, che decide anche dove si cercano i nomi delle macchine
+
+## Lezioni e laboratori
+
+- [[networking/00-percorso|Networking — Il percorso]] — un client, un router e un server, dal cavo al firewall
+- [[01-un-cavo|Networking 01 — Due macchine, un cavo]] — schede, portante, switch, ARP e `tcpdump -e`
+- [[laboratorio-vm-headless-ssh|VM senza interfaccia e accesso via SSH]] — NAT, inoltro di porta, `sshd`
+- [[laboratorio-port-scanner|Port scanner con nc]] — due VM in rete e uno script che trova le porte aperte
+- [[27-rotte-ping|Scripting 27 — Rotte e ping]] — da che parte escono i pacchetti, e in quale punto si fermano
+- [[21-rete|Scripting 21 — Rete]] — script che aspettano un servizio e controllano siti e certificati
+
+---
+
+↑ [[00-home|Home]]

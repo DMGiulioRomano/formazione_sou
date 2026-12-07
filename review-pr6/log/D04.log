@@ -1,0 +1,51 @@
+### altra VM accesa + 3 del banco (limite 3)
+Con queste sarebbero 4 VM accese, il limite è 3.
+Accese ora:
+  lab-rocky
+make: *** [Makefile:148: rete-avvia] Error 1
+rc=2
+running: lab-rocky 
+### QUALI vuota, dopo aver spento lab-rocky
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+rc=0
+running: net-debian net-arch net-rocky 
+### già accese
+Già accese: net-debian net-arch net-rocky
+rc=0
+running: net-debian net-arch net-rocky 
+### QUALI solo spazi
+QUALI ha solo spazi: indica almeno una VM, o lasciala vuota per tutto il banco
+make: *** [Makefile:148: rete-avvia] Error 1
+rc=2
+running: net-debian net-arch net-rocky 
+### QUALI inesistente
+VM 'nessuna' non registrata: prima make rete-crea
+make: *** [Makefile:148: rete-avvia] Error 1
+rc=2
+running: net-debian net-arch net-rocky 
+### spegni tutto, QUALI una sola
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+rc=0
+running: net-arch 
+### QUALI come argomento di make
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+rc=0
+running: net-arch net-rocky 
+### una in pausa fra le scelte
+Con queste sarebbero 4 VM accese, il limite è 3.
+Accese ora:
+  net-arch
+  net-rocky
+make: *** [Makefile:148: rete-avvia] Error 1
+rc=2
+running: net-arch net-rocky 

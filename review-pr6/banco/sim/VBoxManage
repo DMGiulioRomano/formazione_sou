@@ -1,0 +1,609 @@
+#!/usr/bin/env python3
+"""VBoxManage simulato per la review della PR 6.
+
+Implementa solo i sottocomandi chiamati dal kit lab/networking, da lab/vm/lab.sh
+e dalla lezione 01, con i formati di VirtualBox 7.2.22 descritti in
+../formati.md (ogni formato ha accanto il file e la funzione del sorgente).
+
+Stato su file JSON: $VBOXSIM_DIR/state.json (predefinito /var/tmp/review-pr6/sim).
+Con VBOXSIM_NETNS=1 le VM accese diventano network namespace (livello 3).
+
+Comandi solo del simulatore:
+  VBoxManage _sim reset                 stato vuoto (e rete smontata)
+  VBoxManage _sim seed                  VM di partenza finte (lab-arch, lab-rocky, deb-base)
+  VBoxManage _sim state <vm> <stato>    forza VMState (saved, paused, aborted, ...)
+  VBoxManage _sim fail '<cmd> <sub>' <vm>   il prossimo comando così fallisce
+  VBoxManage _sim hostonlyif <nome> <ip>    aggiunge una vecchia host-only adapter
+  VBoxManage _sim guest <vm> <if> <cidr|-> indirizzo "permanente" dentro la VM
+  VBoxManage _sim dump                  stampa lo stato
+"""
+import json, os, sys, time, uuid, subprocess, copy, re
+
+D = os.environ.get("VBOXSIM_DIR", "/var/tmp/review-pr6/sim")
+ST = os.path.join(D, "state.json")
+NETNS = os.environ.get("VBOXSIM_NETNS") == "1"
+ACPI_DELAY = float(os.environ.get("VBOXSIM_ACPI_DELAY", "4"))
+UNLOCK_DELAY = float(os.environ.get("VBOXSIM_UNLOCK_DELAY", "0"))
+LINKUP_DELAY = float(os.environ.get("VBOXSIM_LINKUP_DELAY", "5"))
+IFNAMES = {1: "enp0s3", 2: "enp0s8", 3: "enp0s9", 4: "enp0s10"}
+
+def err(msg, details=None):
+    # Forma di VBoxManage: "VBoxManage: error: ..." su stderr, uscita 1
+    sys.stderr.write("VBoxManage: error: %s\n" % msg)
+    if details:
+        sys.stderr.write("VBoxManage: error: Details: %s\n" % details)
+    sys.exit(1)
+
+def load():
+    if not os.path.exists(ST):
+        return {"vms": {}, "hostonlynets": {}, "hostonlyifs": [], "fail": [], "next_idx": 1}
+    with open(ST) as f:
+        return json.load(f)
+
+def save(s):
+    os.makedirs(D, exist_ok=True)
+    tmp = ST + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(s, f, indent=1)
+    os.replace(tmp, ST)
+
+def sh(*cmd, check=False):
+    r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    if check and r.returncode:
+        sys.stderr.write("sim: %s: %s" % (" ".join(cmd), r.stderr))
+    return r
+
+def newmac():
+    return "080027" + uuid.uuid4().hex[:6].upper()
+
+def blank_nic(n):
+    return {"enabled": n == 1, "type": "nat" if n == 1 else "null", "intnet": "intnet",
+            "hostonlynet": "", "cable": True, "mac": newmac(), "fwd": []}
+
+def new_vm(s, name, memory=2048, cpus=2):
+    s["next_idx"] += 1
+    return {"name": name, "uuid": str(uuid.uuid4()), "state": "poweroff", "memory": memory,
+            "cpus": cpus, "nics": {str(n): blank_nic(n) for n in range(1, 9)},
+            "storage": [{"ctl": "SATA", "port": 0, "dev": 0, "type": "hdd", "medium": ""},
+                        {"ctl": "SATA", "port": 1, "dev": 0, "type": "dvd", "medium": "emptydrive"}],
+            "snapshots": [], "current": None, "disks": [], "guest": {}, "idx": s["next_idx"],
+            "acpi_at": None, "locked_until": 0, "online_saved": False}
+
+def find_vm(s, name):
+    for v in s["vms"].values():
+        if v["name"] == name or v["uuid"] == name:
+            return v
+    err("Could not find a registered machine named '%s'" % name,
+        "code VBOX_E_OBJECT_NOT_FOUND (0x80bb0001), component VirtualBoxWrap, interface IVirtualBox, callee nsISupports")
+
+def check_fail(s, key, vm):
+    for i, f in enumerate(s["fail"]):
+        if f["cmd"] == key and f["vm"] == vm:
+            s["fail"].pop(i)
+            save(s)
+            err("simulated failure of '%s' on '%s'" % (key, vm))
+
+# ── transizioni a tempo: lo spegnimento ACPI ─────────────────────────
+def tick(s):
+    now = time.time()
+    for v in s["vms"].values():
+        if v["state"] == "running" and v["acpi_at"] and now >= v["acpi_at"]:
+            v["acpi_at"] = None
+            power_off(s, v)
+
+# ── livello 3: rete in namespace ─────────────────────────────────────
+def br_name(kind, net):
+    return ("i-" if kind == "intnet" else "h-") + net[:12]
+
+def host_if(v, n):
+    return "s%dn%d" % (v["idx"], n)
+
+def ensure_bridge(s, kind, net):
+    if not NETNS:
+        return None
+    b = br_name(kind, net)
+    if sh("ip", "link", "show", b).returncode:
+        sh("ip", "link", "add", b, "type", "bridge", check=True)
+        sh("ip", "link", "set", b, "type", "bridge", "ageing_time", "30000")
+        sh("ip", "link", "set", b, "up")
+        if kind == "hostonlynet" and net in s["hostonlynets"]:
+            h = s["hostonlynets"][net]
+            pfx = sum(bin(int(x)).count("1") for x in h["mask"].split("."))
+            sh("ip", "addr", "add", "%s/%d" % (h["lower"], pfx), "dev", b)
+    return b
+
+def attach_nic(s, v, n):
+    nic = v["nics"][str(n)]
+    hi = host_if(v, n)
+    if nic["type"] == "intnet":
+        b = ensure_bridge(s, "intnet", nic["intnet"])
+    elif nic["type"] == "hostonlynet":
+        b = ensure_bridge(s, "hostonlynet", nic["hostonlynet"])
+    else:
+        b = None
+    sh("ip", "link", "set", hi, "nomaster")
+    if b:
+        sh("ip", "link", "set", hi, "master", b)
+
+def set_cable(v, n, on):
+    if NETNS:
+        sh("ip", "link", "set", host_if(v, n), "up" if on else "down")
+
+def net_up(s, v):
+    if not NETNS:
+        return
+    ns = v["name"]
+    sh("ip", "netns", "add", ns)
+    sh("ip", "-n", ns, "link", "set", "lo", "up")
+    for n in range(1, 5):
+        nic = v["nics"][str(n)]
+        if not nic["enabled"]:
+            continue
+        hi, gi = host_if(v, n), IFNAMES[n]
+        sh("ip", "link", "del", hi)
+        sh("ip", "link", "add", hi, "type", "veth", "peer", "name", gi, "netns", ns, check=True)
+        mac = ":".join(nic["mac"][i:i + 2] for i in range(0, 12, 2)).lower()
+        sh("ip", "-n", ns, "link", "set", gi, "address", mac)
+        attach_nic(s, v, n)
+        set_cable(v, n, nic["cable"])
+        # Il sistema della VM: tutte le schede su, poi gli indirizzi permanenti
+        sh("ip", "-n", ns, "link", "set", gi, "up")
+        for cidr in v["guest"].get(gi, []):
+            sh("ip", "-n", ns, "addr", "add", cidr, "dev", gi)
+
+def net_down(v):
+    if not NETNS:
+        return
+    for n in range(1, 9):
+        sh("ip", "link", "del", host_if(v, n))
+    sh("ip", "netns", "del", v["name"])
+
+def power_off(s, v, state="poweroff"):
+    v["state"] = state
+    v["acpi_at"] = None
+    v["locked_until"] = time.time() + UNLOCK_DELAY
+    net_down(v)
+
+# ── uscite ───────────────────────────────────────────────────────────
+def snap_lines(v, mr=True):
+    out = []
+    def walk(sid, prefix):
+        sn = v["snapshots"][sid]
+        out.append('SnapshotName%s="%s"' % (prefix, sn["name"]))
+        out.append('SnapshotUUID%s="%s"' % (prefix, sn["uuid"]))
+        if sn.get("desc"):
+            out.append('SnapshotDescription%s="%s"' % (prefix, sn["desc"]))
+        if v["current"] == sid:
+            out.append('CurrentSnapshotName="%s"' % sn["name"])
+            out.append('CurrentSnapshotUUID="%s"' % sn["uuid"])
+            out.append('CurrentSnapshotNode="SnapshotName%s"' % prefix)
+        kids = [i for i, x in enumerate(v["snapshots"]) if x["parent"] == sid]
+        for k, c in enumerate(kids):
+            walk(c, "%s-%d" % (prefix, k + 1))
+    roots = [i for i, x in enumerate(v["snapshots"]) if x["parent"] is None]
+    for r in roots:  # VirtualBox ne ha una sola: più radici = errore del simulatore, resta visibile
+        walk(r, "")
+    return out
+
+def showvminfo(s, v, mr):
+    if not mr:
+        print("Name:                        %s" % v["name"])
+        print("UUID:                        %s" % v["uuid"])
+        print("State:                       %s" % {"poweroff": "powered off"}.get(v["state"], v["state"]))
+        return
+    L = ['name="%s"' % v["name"], 'UUID="%s"' % v["uuid"],
+         'memory=%d' % v["memory"], 'cpus=%d' % v["cpus"],
+         'VMState="%s"' % v["state"], 'VMStateChangeTime="2026-12-07T10:00:00.000000000"']
+    for n in range(1, 9):
+        nic = v["nics"][str(n)]
+        if not nic["enabled"]:
+            L.append('nic%d="none"' % n)
+            continue
+        t = nic["type"]
+        if t == "nat":
+            L.append('natnet%d="nat"' % n)
+            att = "nat"
+        elif t == "intnet":
+            L.append('intnet%d="%s"' % (n, nic["intnet"]))
+            att = "intnet"
+        elif t == "hostonlynet":
+            L.append('hostonly-network%d="%s"' % (n, nic["hostonlynet"]))
+            att = "hostonlynetwork"
+        else:
+            att = "null"
+        L.append('macaddress%d="%s"' % (n, nic["mac"]))
+        L.append('cableconnected%d="%s"' % (n, "on" if nic["cable"] else "off"))
+        L.append('nic%d="%s"' % (n, att))
+        L.append('nictype%d="82540EM"' % n)
+        L.append('nicspeed%d="0"' % n)
+        if t == "nat":
+            for i, r in enumerate(nic["fwd"]):
+                L.append('Forwarding(%d)="%s"' % (i, r))
+    L.append('storagecontrollername0="SATA"')
+    for a in v["storage"]:
+        k = "%s-%d-%d" % (a["ctl"], a["port"], a["dev"])
+        if a["type"] == "dvd":
+            if a["medium"] == "emptydrive":
+                L.append('"%s"="emptydrive"' % k)
+            else:
+                L.append('"%s"="%s"' % (k, a["medium"]))
+                L.append('"%s-ImageUUID-%d-%d"="%s"' % (a["ctl"], a["port"], a["dev"], uuid.uuid5(uuid.NAMESPACE_URL, a["medium"])))
+                L.append('"%s-tempeject-%d-%d"="off"' % (a["ctl"], a["port"], a["dev"]))
+            L.append('"%s-IsEjected-%d-%d"="off"' % (a["ctl"], a["port"], a["dev"]))
+        else:
+            L.append('"%s"="%s"' % (k, a["medium"] or "/sim/%s.vdi" % v["name"]))
+    L += snap_lines(v)
+    print("\n".join(L))
+
+# ── comandi ──────────────────────────────────────────────────────────
+def opts(args):
+    """--opt=val, --opt val, e indici: ('--nic', 2, 'nat')"""
+    out, i = [], 0
+    while i < len(args):
+        a = args[i]
+        if not a.startswith("--"):
+            out.append((None, None, a)); i += 1; continue
+        if "=" in a:
+            k, val = a.split("=", 1); i += 1
+        else:
+            k = a
+            val = args[i + 1] if i + 1 < len(args) else None
+            i += 2
+        k = k.replace("cableconnected", "cable-connected").replace("macaddress", "mac-address") \
+             .replace("hostonlynet", "host-only-net").replace("nat-pf", "natpf")
+        m = re.match(r"^(--[a-z-]+?)(\d+)$", k)
+        if m:
+            out.append((m.group(1), int(m.group(2)), val))
+        else:
+            out.append((k, None, val))
+        if k == "--natpf" or (m and m.group(1) == "--natpf" and val == "delete"):
+            if val == "delete":
+                out[-1] = (out[-1][0], out[-1][1], ("delete", args[i])); i += 1
+    return out
+
+def require_unlocked(v):
+    if v["state"] in ("running", "paused") or time.time() < v.get("locked_until", 0):
+        err("The machine '%s' is already locked for a session (or being unlocked)" % v["name"],
+            "code VBOX_E_INVALID_OBJECT_STATE (0x80bb0007), component MachineWrap, interface IMachine, callee nsISupports")
+
+def cmd_modifyvm(s, a):
+    v = find_vm(s, a[0])
+    check_fail(s, "modifyvm", v["name"])
+    require_unlocked(v)
+    saved = v["state"] == "saved"
+    new = copy.deepcopy(v)
+    def mutable(what):
+        if saved:
+            err("The machine is not mutable (state is Saved)",
+                "code VBOX_E_INVALID_VM_STATE (0x80bb0002), component SessionMachine, interface IMachine (%s)" % what)
+    for k, n, val in opts(a[1:]):
+        if k == "--memory":
+            mutable("memory"); new["memory"] = int(val)
+        elif k == "--cpus":
+            mutable("cpus"); new["cpus"] = int(val)
+        elif k == "--nic":
+            nic = new["nics"][str(n)]
+            if val == "none":
+                mutable("nic"); nic["enabled"] = False
+            else:
+                if not nic["enabled"]:
+                    mutable("nic")
+                nic["enabled"] = True; nic["type"] = val
+        elif k == "--cable-connected":
+            new["nics"][str(n)]["cable"] = val == "on"
+        elif k == "--mac-address":
+            mutable("mac"); new["nics"][str(n)]["mac"] = val.upper()
+        elif k == "--intnet":
+            new["nics"][str(n)]["intnet"] = val
+        elif k == "--host-only-net":
+            new["nics"][str(n)]["hostonlynet"] = val
+        elif k == "--natpf":
+            fwd = new["nics"][str(n)]["fwd"]
+            if isinstance(val, list) or isinstance(val, tuple):
+                name = val[1]
+                hit = [r for r in fwd if r.split(",")[0] == name]
+                if not hit:
+                    err("A NAT rule of this name does not exist",
+                        "code E_INVALIDARG (0x80070057), component NATEngineWrap, interface INATEngine")
+                fwd.remove(hit[0])
+            else:
+                p = [x.strip() for x in val.split(",")]
+                if len(p) != 6 or p[1].lower() not in ("tcp", "udp"):
+                    err("Invalid proto '%s' specfied for NIC %d" % (val, n))
+                allfwd = [r for nn in new["nics"].values() for r in nn["fwd"]]
+                if any(r.split(",")[0] == p[0] for r in allfwd):
+                    err("A NAT rule of this name already exists",
+                        "code E_INVALIDARG (0x80070057), component NATEngineWrap, interface INATEngine")
+                if any(r.split(",")[2:4] == p[2:4] and r.split(",")[1] == p[1].lower() for r in fwd):
+                    err("A NAT rule for this host port and this host IP already exists",
+                        "code E_INVALIDARG (0x80070057), component NATEngineWrap, interface INATEngine")
+                fwd.append(",".join([p[0], p[1].lower()] + p[2:]))
+        else:
+            err("Invalid parameter '%s'" % k)
+    s["vms"][v["uuid"]] = new
+    save(s)
+
+def cmd_storageattach(s, a):
+    v = find_vm(s, a[0]); require_unlocked(v)
+    o = {k: val for k, n, val in opts(a[1:])}
+    for at in v["storage"]:
+        if at["ctl"] == o["--storagectl"] and at["port"] == int(o["--port"]) and at["dev"] == int(o["--device"]):
+            at["medium"] = o["--medium"]; at["type"] = "dvd" if o.get("--type") == "dvddrive" else at["type"]
+            save(s); return
+    err("Could not find a controller named '%s'" % o["--storagectl"])
+
+def cmd_list(s, a):
+    what = a[0]
+    if what in ("vms", "runningvms"):
+        for v in s["vms"].values():
+            if what == "vms" or v["state"] in ("running", "paused"):
+                print('"%s" {%s}' % (v["name"], v["uuid"]))
+    elif what == "hostonlynets":
+        for name, h in s["hostonlynets"].items():
+            print("Name:            %s" % name)
+            print("GUID:            %s\n" % h["uuid"])
+            print("State:           %s" % ("Enabled" if h["enabled"] else "Disabled"))
+            print("NetworkMask:     %s" % h["mask"])
+            print("LowerIP:         %s" % h["lower"])
+            print("UpperIP:         %s" % h["upper"])
+            print("VBoxNetworkName: hostonly-%s\n" % name)
+    elif what == "hostonlyifs":
+        for h in s["hostonlyifs"]:
+            print("Name:            %s\nGUID:            %s\nDHCP:            Disabled\nIPAddress:       %s\n"
+                  "NetworkMask:     255.255.255.0\nIPV6Address:     \nIPV6NetworkMaskPrefixLength: 0\n"
+                  "HardwareAddress: 0a:00:27:00:00:00\nMediumType:      Ethernet\nWireless:        No\n"
+                  "Status:          Up\nVBoxNetworkName: HostInterfaceNetworking-%s\n" % (h["name"], uuid.uuid4(), h["ip"], h["name"]))
+    else:
+        err("Unknown list '%s' (simulatore)" % what)
+
+def cmd_hostonlynet(s, a):
+    if a[0] != "add":
+        err("Unknown sub-command '%s' (simulatore)" % a[0])
+    o = {k: val for k, n, val in opts(a[1:])}
+    for need in ("--name", "--netmask", "--lower-ip", "--upper-ip"):
+        if not o.get(need):
+            err("The %s parameter must be specified" % need)
+    if o["--name"] in s["hostonlynets"]:
+        err("Host-only network '%s' already exists (messaggio approssimato)" % o["--name"])
+    s["hostonlynets"][o["--name"]] = {"uuid": str(uuid.uuid4()), "mask": o["--netmask"],
+        "lower": o["--lower-ip"], "upper": o["--upper-ip"], "enabled": "--enable" in o}
+    save(s)
+
+def find_snap(v, name):
+    for i, x in enumerate(v["snapshots"]):
+        if x["name"] == name or x["uuid"] == name:
+            return i
+    return None
+
+def disk_file(name):
+    p = os.path.join(D, "disks", name)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, "w").close()
+    return p
+
+def cmd_snapshot(s, a):
+    v = find_vm(s, a[0]); sub = a[1]
+    if sub == "list":
+        if not v["snapshots"]:
+            print("This machine does not have any snapshots"); sys.exit(1)
+        print("\n".join(snap_lines(v))); return
+    check_fail(s, "snapshot " + sub, v["name"])
+    if sub == "take":
+        name = a[2]
+        o = {k: val for k, n, val in opts(a[3:])}
+        if v["state"] not in ("poweroff", "aborted", "saved", "running", "paused"):
+            err("invalid state")
+        online = v["state"] in ("running", "paused")
+        v["snapshots"].append({"name": name, "uuid": str(uuid.uuid4()), "parent": v["current"],
+            "desc": o.get("--description", ""), "online": online or v["state"] == "saved",
+            "conf": {k: copy.deepcopy(v[k]) for k in ("memory", "cpus", "nics", "storage", "guest")}})
+        v["current"] = len(v["snapshots"]) - 1
+        # il disco corrente diventa un differenziale nuovo
+        v["disks"].append(disk_file("%s-%s.vdi" % (v["uuid"], uuid.uuid4().hex[:8])))
+        save(s)
+        print("0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%")
+        print("Snapshot taken. UUID: %s" % v["snapshots"][-1]["uuid"])
+    elif sub == "restore":
+        i = find_snap(v, a[2])
+        if i is None:
+            err("Could not find a snapshot named '%s'" % a[2])
+        if v["state"] in ("running", "paused"):
+            err("Cannot restore a snapshot while the machine is %s" % ("running" if v["state"] == "running" else "paused"),
+                "code VBOX_E_INVALID_VM_STATE (0x80bb0002), component SessionMachine, interface IMachine")
+        require_unlocked(v)
+        sn = v["snapshots"][i]
+        for k, val in sn["conf"].items():
+            v[k] = copy.deepcopy(val)
+        v["current"] = i
+        v["state"] = "saved" if sn["online"] else "poweroff"
+        save(s)
+        print("Restoring snapshot '%s' (%s)" % (sn["name"], sn["uuid"]))
+        print("0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%")
+    elif sub == "delete":
+        i = find_snap(v, a[2])
+        if i is None:
+            err("Could not find a snapshot named '%s'" % a[2])
+        par = v["snapshots"][i]["parent"]
+        kids = [x for x in v["snapshots"] if x["parent"] == i]
+        if len(kids) > 1:
+            err("Snapshot '%s' of the machine '%s' cannot be deleted, because it has %d child snapshots, "
+                "which is more than the one snapshot allowed for deletion" % (a[2], v["name"], len(kids)))
+        if par is None and kids and v["current"] == i:
+            par = v["snapshots"].index(kids[0])
+        for x in v["snapshots"]:
+            if x["parent"] == i:
+                x["parent"] = par
+        if v["current"] == i:
+            v["current"] = par
+        v["snapshots"][i] = {"name": "\0deleted", "uuid": "", "parent": -1, "conf": {}}
+        # compatta gli indici
+        keep = [j for j, x in enumerate(v["snapshots"]) if x["name"] != "\0deleted"]
+        remap = {old: new for new, old in enumerate(keep)}
+        v["snapshots"] = [v["snapshots"][j] for j in keep]
+        for x in v["snapshots"]:
+            x["parent"] = remap.get(x["parent"]) if x["parent"] is not None else None
+        v["current"] = remap.get(v["current"]) if v["current"] is not None else None
+        save(s)
+    else:
+        err("Unknown snapshot sub-command (simulatore)")
+
+def cmd_clonevm(s, a):
+    src = find_vm(s, a[0])
+    o = {k: val for k, n, val in opts(a[1:])}
+    name = o.get("--name")
+    if any(x["name"] == name for x in s["vms"].values()):
+        err("Could not create machine '%s': a machine with this name already exists (messaggio approssimato)" % name)
+    if o.get("--options") == "link" and not o.get("--snapshot"):
+        err("Linked clones are only possible from a snapshot (messaggio approssimato)")
+    conf = src
+    if o.get("--snapshot"):
+        i = find_snap(src, o["--snapshot"])
+        if i is None:
+            err("Could not find a snapshot named '%s'" % o["--snapshot"])
+        conf = src["snapshots"][i]["conf"]
+    v = new_vm(s, name)
+    for k in ("memory", "cpus", "nics", "storage", "guest"):
+        v[k] = copy.deepcopy(conf[k])
+    for nic in v["nics"].values():  # senza keepallmacs: MAC nuovi
+        nic["mac"] = newmac()
+    v["disks"].append(disk_file("%s-clone.vdi" % v["uuid"]))
+    s["vms"][v["uuid"]] = v
+    save(s)
+    print("0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%")
+    print('Machine has been successfully cloned as "%s"' % name)
+
+def cmd_startvm(s, a):
+    v = find_vm(s, a[0])
+    check_fail(s, "startvm", v["name"])
+    if v["state"] in ("running", "paused") or time.time() < v.get("locked_until", 0):
+        err("The machine '%s' is already locked by a session (or being locked or unlocked)" % v["name"],
+            "code VBOX_E_INVALID_OBJECT_STATE (0x80bb0007), component MachineWrap, interface IMachine, callee nsISupports")
+    print('Waiting for VM "%s" to power on...' % v["name"])
+    v["state"] = "running"
+    net_up(s, v)
+    save(s)
+    print('VM "%s" has been successfully started.' % v["name"])
+
+def cmd_controlvm(s, a):
+    v = find_vm(s, a[0]); sub = a[1]
+    check_fail(s, "controlvm " + sub, v["name"])
+    if v["state"] not in ("running", "paused"):
+        err("Machine '%s' is not currently running" % v["name"])
+    m = re.match(r"^(setlinkstate|nic)(\d+)$", sub)
+    if sub == "acpipowerbutton":
+        v["acpi_at"] = time.time() + ACPI_DELAY
+    elif sub == "poweroff":
+        print("0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%", file=sys.stderr)
+        power_off(s, v)
+    elif sub == "pause":
+        v["state"] = "paused"
+    elif sub == "resume":
+        v["state"] = "running"
+    elif sub == "savestate":
+        power_off(s, v, "saved")
+    elif m and m.group(1) == "setlinkstate":
+        n = int(m.group(2))
+        v["nics"][str(n)]["cable"] = a[2] == "on"
+        set_cable(v, n, a[2] == "on")
+    elif m and m.group(1) == "nic":
+        n = int(m.group(2)); nic = v["nics"][str(n)]
+        if not nic["enabled"]:
+            sys.stderr.write("VBoxManage: error: The NIC %d is currently disabled and thus its attachment type can't be changed.\n" % n)
+        else:
+            nic["type"] = {"intnet": "intnet", "nat": "nat", "null": "null"}.get(a[2], a[2])
+            if a[2] == "intnet":
+                nic["intnet"] = a[3]
+            if NETNS:
+                attach_nic(s, v, n)
+                # e1kR3Attach → e1kR3LinkDownTemp: il link cade e torna dopo LinkUpDelay
+                if nic["cable"]:
+                    hi = host_if(v, n)
+                    sh("ip", "link", "set", hi, "down")
+                    subprocess.Popen(["sh", "-c", "sleep %s; ip link set %s up" % (LINKUP_DELAY, hi)],
+                                     start_new_session=True)
+    else:
+        err("Invalid parameter '%s' (simulatore)" % sub)
+    save(s)
+
+def cmd_unregistervm(s, a):
+    v = find_vm(s, a[0])
+    if v["state"] in ("running", "paused") or time.time() < v.get("locked_until", 0):
+        err("Cannot unregister the machine '%s' while it is locked" % v["name"],
+            "code VBOX_E_INVALID_OBJECT_STATE (0x80bb0007), component MachineWrap, interface IMachine, callee nsISupports")
+    if "--delete" in a or "--delete-all" in a:
+        for p in v["disks"]:
+            if os.path.exists(p):
+                os.remove(p)
+        print("0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%")
+    del s["vms"][v["uuid"]]
+    save(s)
+
+def cmd_sim(s, a):
+    sub = a[0]
+    if sub == "reset":
+        for v in s["vms"].values():
+            net_down(v)
+        if NETNS:
+            for line in sh("ip", "-o", "link", "show", "type", "bridge").stdout.splitlines():
+                b = line.split(":")[1].strip().split("@")[0]
+                if b.startswith(("i-", "h-")):
+                    sh("ip", "link", "del", b)
+        import shutil
+        shutil.rmtree(os.path.join(D, "disks"), ignore_errors=True)
+        save({"vms": {}, "hostonlynets": {}, "hostonlyifs": [], "fail": [], "next_idx": 1})
+    elif sub == "seed":
+        # VM di partenza: NAT sulla scheda 1 con un inoltro SSH, come lab/vm e le lezioni
+        # headless (lab-arch 2222, lab-rocky 2223), deb-base appena installata con la ISO dentro.
+        for name, mem, port, iso in (("lab-arch", 2048, 2222, ""), ("lab-rocky", 2048, 2223, ""),
+                                     ("deb-base", 2048, None, "/Users/pino/iso/debian-13.7.0-amd64-netinst.iso")):
+            v = new_vm(s, name, mem, 2)
+            if port:
+                v["nics"]["1"]["fwd"] = ["ssh,tcp,127.0.0.1,%d,,22" % port]
+            if name == "lab-arch":  # il port scanner: scheda 2 su labnet
+                v["nics"]["2"].update(enabled=True, type="intnet", intnet="labnet")
+            if name == "lab-rocky":
+                v["nics"]["2"].update(enabled=True, type="intnet", intnet="labnet")
+                v["nics"]["1"]["fwd"].append("http,tcp,127.0.0.1,8080,,80")
+            if iso:
+                v["storage"][1]["medium"] = iso
+            v["disks"].append(disk_file("%s-base.vdi" % name))
+            s["vms"][v["uuid"]] = v
+        save(s)
+    elif sub == "state":
+        v = find_vm(s, a[1]); v["state"] = a[2]
+        if a[2] in ("poweroff", "aborted", "saved"):
+            net_down(v)
+        save(s)
+    elif sub == "fail":
+        s["fail"].append({"cmd": a[1], "vm": a[2]}); save(s)
+    elif sub == "hostonlyif":
+        s["hostonlyifs"].append({"name": a[1], "ip": a[2]}); save(s)
+    elif sub == "guest":
+        v = find_vm(s, a[1])
+        v["guest"][a[2]] = [] if a[3] == "-" else v["guest"].get(a[2], []) + [a[3]]
+        save(s)
+    elif sub == "dump":
+        print(json.dumps(s, indent=1))
+
+def main():
+    a = sys.argv[1:]
+    if not a:
+        print("Oracle VirtualBox Command Line Management Interface Version 7.2.22 (simulatore)"); return
+    if a[0] in ("--version", "-v"):
+        print("7.2.22r999999 (simulatore)"); return
+    s = load()
+    tick(s)
+    save(s)
+    cmd = a[0]
+    table = {"modifyvm": cmd_modifyvm, "storageattach": cmd_storageattach, "list": cmd_list,
+             "hostonlynet": cmd_hostonlynet, "snapshot": cmd_snapshot, "clonevm": cmd_clonevm,
+             "startvm": cmd_startvm, "controlvm": cmd_controlvm, "unregistervm": cmd_unregistervm,
+             "_sim": cmd_sim}
+    if cmd == "showvminfo":
+        v = find_vm(s, a[1]); showvminfo(s, v, "--machinereadable" in a); return
+    if cmd not in table:
+        err("Unknown command '%s' (simulatore)" % cmd)
+    table[cmd](s, a[1:])
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,63 @@
+### voce prima del guasto
+192.168.10.20 lladdr 08:00:27:00:14:03 REACHABLE 
+### guasto
+Lezione 01: guasto pronto.
+rc=0
+### sintomo: ping -c 4 (subito)
+PING 192.168.10.20 (192.168.10.20) 56(84) bytes of data.
+
+--- 192.168.10.20 ping statistics ---
+4 packets transmitted, 0 received, 100% packet loss, time 3079ms
+
+### neigh Arch
+192.168.10.20 lladdr 08:00:27:00:14:03 REACHABLE 
+### ping -c 4 (dopo 6 s)
+PING 192.168.10.20 (192.168.10.20) 56(84) bytes of data.
+
+--- 192.168.10.20 ping statistics ---
+4 packets transmitted, 0 received, 100% packet loss, time 3062ms
+
+### neigh Arch
+192.168.56.1 dev enp0s8 lladdr 7e:84:a8:0d:d6:28 STALE 
+192.168.10.20 dev enp0s9 FAILED 
+### terzo ping -c 4, voce FAILED
+192.168.10.20 FAILED 
+PING 192.168.10.20 (192.168.10.20) 56(84) bytes of data.
+From 192.168.10.10 icmp_seq=1 Destination Host Unreachable
+From 192.168.10.10 icmp_seq=2 Destination Host Unreachable
+From 192.168.10.10 icmp_seq=3 Destination Host Unreachable
+From 192.168.10.10 icmp_seq=4 Destination Host Unreachable
+
+--- 192.168.10.20 ping statistics ---
+4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3069ms
+pipe 4
+### caso STALE: voce messa a STALE a mano, poi ping -c 4
+PING 192.168.10.20 (192.168.10.20) 56(84) bytes of data.
+
+--- 192.168.10.20 ping statistics ---
+4 packets transmitted, 0 received, 100% packet loss, time 3064ms
+
+192.168.10.20 FAILED 
+### caso STALE con ping -c 12
+PING 192.168.10.20 (192.168.10.20) 56(84) bytes of data.
+From 192.168.10.10 icmp_seq=10 Destination Host Unreachable
+From 192.168.10.10 icmp_seq=11 Destination Host Unreachable
+From 192.168.10.10 icmp_seq=12 Destination Host Unreachable
+--- 192.168.10.20 ping statistics ---
+12 packets transmitted, 0 received, +3 errors, 100% packet loss, time 11267ms
+pipe 3
+### indizio 2: tcpdump sulla Arch
+13:52:50.009210 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.10.20 tell 192.168.10.10, length 28
+13:52:51.031550 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.10.20 tell 192.168.10.10, length 28
+13:52:52.055561 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.10.20 tell 192.168.10.10, length 28
+3 packets captured
+### indizio 2: tcpdump sulla Rocky
+0 packets captured
+### indizio 4: rete-stato
+net-rocky    running    istantanea: inizio-01
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+### Rocky: link e indirizzi
+enp0s9@if91      UP             08:00:27:00:14:03 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enp0s9@if91      UP             192.168.10.20/24 

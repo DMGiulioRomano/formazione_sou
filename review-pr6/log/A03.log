@@ -1,0 +1,24 @@
+== rete-test
+Kit di rete: controlli statici passati.
+exit=0
+== lab-test
+== 1/6  Sintassi bash ==
+        OK
+
+== 2/6  ShellCheck ==
+        OK
+
+== 3/6  Dispatcher: help ==
+        OK
+
+== 4/6  Dispatcher: comando sconosciuto deve fallire ==
+        OK (fallisce come previsto)
+
+== 5/6  Dispatcher: vms ==
+NOME                         STATO
+──────────────────────────── ─────
+lab/vm/lab.sh: line 82: VBoxManage: command not found
+make: *** [Makefile:126: lab-test] Error 127
+exit=2
+== marcatori
+grep exit=1

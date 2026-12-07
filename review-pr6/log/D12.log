@@ -1,0 +1,21 @@
+[saved] QUALI=net-arch make rete-avvia → startvm torna prima della fine del boot: SSH risponde qualche secondo dopo. 
+[saved] NODO=net-arch CAVO=on make rete-nat → net-arch: cavo NAT on 
+[saved] make rete-pronto → 'net-debian' ha già un'istantanea 'pronto'. La preparazione è già chiusa. Per rifarla, togli l'istantanea da ogni VM:   VBoxManage snapshot <vm> de
+[saved] QUALI=net-arch make rete-ripristina → Ripristinata 'pronto' su: net-arch 
+[saved] LEZIONE=01 make rete-guasto → Lezione 01: guasto pronto. 
+[paused] QUALI=net-arch make rete-avvia → VBoxManage: error: The machine 'net-arch' is already locked by a session (or being locked or unlocked) VBoxManage: error: Details: code VBOX_E_INVALID
+[paused] NODO=net-arch CAVO=on make rete-nat → VBoxManage: error: The machine 'net-arch' is already locked for a session (or being unlocked) VBoxManage: error: Details: code VBOX_E_INVALID_OBJECT_S
+[paused] make rete-pronto → 'net-arch' è 'paused': prima make rete-spegni 
+[paused] QUALI=net-arch make rete-ripristina → 'net-arch' è 'paused': prima make rete-spegni 
+[paused] LEZIONE=01 make rete-guasto → VBoxManage: error: The machine 'net-rocky' is already locked for a session (or being unlocked) VBoxManage: error: Details: code VBOX_E_INVALID_OBJECT_
+[aborted] QUALI=net-arch make rete-avvia → startvm torna prima della fine del boot: SSH risponde qualche secondo dopo. 
+[aborted] NODO=net-arch CAVO=on make rete-nat → net-arch: cavo NAT on 
+[aborted] make rete-pronto → 'net-debian' ha già un'istantanea 'pronto'. La preparazione è già chiusa. Per rifarla, togli l'istantanea da ogni VM:   VBoxManage snapshot <vm> de
+[aborted] QUALI=net-arch make rete-ripristina → Ripristinata 'pronto' su: net-arch 
+[aborted] LEZIONE=01 make rete-guasto → Lezione 01: guasto pronto. 
+[saved, prima di pronto] make rete-pronto
+Istantanea 'pronto' su: net-debian net-arch net-rocky
+Cavo NAT staccato a net-arch e net-rocky: si esce solo dal router.
+net-debian   poweroff   istantanea: pronto
+net-arch     saved      istantanea: pronto
+net-rocky    poweroff   istantanea: pronto

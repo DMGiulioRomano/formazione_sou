@@ -1,0 +1,46 @@
+### senza SORGENTE
+Manca SORGENTE, la VM da clonare: SORGENTE=<nome> make lab-clona
+make: *** [Makefile:92: lab-clona] Error 1
+rc=2
+vms: lab-arch lab-rocky deb-base 
+### SORGENTE inesistente
+VM sorgente 'nessuna' non registrata.
+make: *** [Makefile:92: lab-clona] Error 1
+rc=2
+vms: lab-arch lab-rocky deb-base 
+### VM esistente
+Esiste già una VM 'lab-rocky', salto.
+rc=0
+vms: lab-arch lab-rocky deb-base 
+### senza VM (S2)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 7bfd71b3-ba70-4d49-9c2d-658c4eb3e189
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "lab-test"
+rc=0
+vms: lab-arch lab-rocky deb-base lab-test 
+### senza VM, secondo lancio
+Esiste già una VM 'lab-test', salto.
+rc=0
+vms: lab-arch lab-rocky deb-base lab-test 
+### sorgente accesa senza istantanea
+'deb-base' è 'running': spegnila prima dell'istantanea.
+make: *** [Makefile:92: lab-clona] Error 1
+rc=2
+vms: lab-arch lab-rocky deb-base lab-test 
+### sorgente accesa con istantanea già fatta
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "c3"
+rc=0
+vms: lab-arch lab-rocky deb-base lab-test c3 
+### clone riuscito
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 4ea92851-d212-4874-86b4-bf40b1aaca5f
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "c4"
+SnapshotName="base"
+SnapshotName-1="prova"
+CurrentSnapshotName="prova"
+CurrentSnapshotNode="SnapshotName-1"
+rc=0
+vms: lab-arch lab-rocky deb-base lab-test c3 c4 

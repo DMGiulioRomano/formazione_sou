@@ -1,0 +1,58 @@
+### passo 2: nmcli device prima del passo 4
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+enp0s3           UP             08:00:27:00:14:01 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enp0s8           UP             08:00:27:00:14:02 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enp0s9           UP             08:00:27:00:14:03 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+DEVICE  TYPE      STATE                                  CONNECTION         
+enp0s3  ethernet  connected                              System enp0s3      
+enp0s8  ethernet  connected                              gestione           
+enp0s9  ethernet  connecting (getting IP configuration)  Wired connection 1 
+lo      loopback  connected (externally)                 lo                 
+### passo 3: stacco (monitor di QEMU: set_link n3 off)
+enp0s9           DOWN           08:00:27:00:14:03 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+enp0s9  ethernet  connecting (getting IP configuration)  Wired connection 1 
+enp0s9@if96      UP             08:00:27:00:0a:03 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enp0s9           UP             08:00:27:00:14:03 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+Dec 07 14:27:48 net-rocky kernel: e1000: enp0s9 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+Dec 07 14:30:42 net-rocky kernel: e1000: enp0s9 NIC Link is Down
+Dec 07 14:30:50 net-rocky kernel: e1000: enp0s9 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+--- NetworkManager
+Dec 07 14:30:50 net-rocky NetworkManager[2778]: <info>  [1796653850.3286] device (enp0s9): state change: unavailable -> disconnected (reason 'carrier-changed', managed-type: 'full')
+Dec 07 14:30:50 net-rocky NetworkManager[2778]: <info>  [1796653850.3633] device (enp0s9): Activation: starting connection 'Wired connection 1' (26b950d7-194a-3ef2-9447-188260a1cd47)
+Dec 07 14:30:50 net-rocky NetworkManager[2778]: <info>  [1796653850.3651] device (enp0s9): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec 07 14:30:50 net-rocky NetworkManager[2778]: <info>  [1796653850.3774] device (enp0s9): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec 07 14:30:50 net-rocky NetworkManager[2778]: <info>  [1796653850.3889] device (enp0s9): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec 07 14:30:50 net-rocky NetworkManager[2778]: <info>  [1796653850.4047] dhcp4 (enp0s9): activation: beginning transaction (timeout in 45 seconds)
+### passo 4
+Connection 'lan' (0788c222-3db4-4316-bfff-959ba5cb699b) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/9)
+enp0s9           UP             192.168.10.20/24 fe80::523a:6650:1688:fad8/64 
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.20 metric 102 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.20 metric 101 
+    inet 192.168.10.20/24 brd 192.168.10.255 scope global noprefixroute enp0s9
+### passo 5
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 0.991/1.905/3.210/0.947 ms
+192.168.10.20 lladdr 08:00:27:00:14:03 REACHABLE 
+192.168.10.10 lladdr 08:00:27:00:0a:03 REACHABLE 
+### passo 6: tcpdump sulla Rocky vera
+rtt min/avg/max/mdev = 1.148/289.411/577.675/288.263 ms
+[1]+  Exit 124                $S 'sudo ip neigh flush dev enp0s9; sudo timeout -s INT 14 tcpdump -n -e -i enp0s9 arp or icmp 2>&1' > /var/tmp/review-pr6/f06-tcpdump.txt
+dropped privs to tcpdump
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s9, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+14:31:25.104127 08:00:27:00:0a:03 > Broadcast, ethertype ARP (0x0806), length 60: Request who-has 192.168.10.20 tell 192.168.10.10, length 4
+14:31:25.104707 08:00:27:00:14:03 > 08:00:27:00:0a:03, ethertype ARP (0x0806), length 42: Reply 192.168.10.20 is-at 08:00:27:00:14:03, lengt
+14:31:25.105025 08:00:27:00:0a:03 > 08:00:27:00:14:03, ethertype IPv4 (0x0800), length 98: 192.168.10.10 > 192.168.10.20: ICMP echo request,
+14:31:25.105210 08:00:27:00:14:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.20 > 192.168.10.10: ICMP echo reply, i
+14:31:25.528430 08:00:27:00:0a:03 > 08:00:27:00:14:03, ethertype IPv4 (0x0800), length 98: 192.168.10.10 > 192.168.10.20: ICMP echo request,
+14:31:25.528946 08:00:27:00:14:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.20 > 192.168.10.10: ICMP echo reply, i
+14:31:30.572041 08:00:27:00:14:03 > 08:00:27:00:0a:03, ethertype ARP (0x0806), length 42: Request who-has 192.168.10.10 tell 192.168.10.20, 
+14:31:30.572590 08:00:27:00:0a:03 > 08:00:27:00:14:03, ethertype ARP (0x0806), length 60: Reply 192.168.10.10 is-at 08:00:27:00:0a:03, lengt
+8 packets captured
+8 packets received by filter
+0 packets dropped by kernel
+### giornale e NM dopo il passo 4
+enp0s9  ethernet  connected               lan           

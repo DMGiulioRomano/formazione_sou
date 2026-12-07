@@ -1,0 +1,15 @@
+hostname del «Mac»: vm
+### ciclo 1
+10: vm
+20: vm
+### ciclo 2
+net-arch
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+enp0s3@if86      DOWN           08:00:27:00:0a:01 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+enp0s8@if87      UP             08:00:27:00:0a:02 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enp0s9@if88      UP             08:00:27:00:0a:03 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+net-rocky
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+enp0s3@if89      DOWN           08:00:27:00:14:01 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+enp0s8@if90      UP             08:00:27:00:14:02 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enp0s9@if91      UP             08:00:27:00:14:03 <BROADCAST,MULTICAST,UP,LOWER_UP> 

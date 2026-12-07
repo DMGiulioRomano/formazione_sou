@@ -1,0 +1,50 @@
+### prima
+net-debian cableconnected1="on"  | net-arch cableconnected1="on"  | net-rocky cableconnected1="on"  | 
+### pronto
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 6e9ae8bc-d512-4a87-a8bf-3316b838cd2f
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: ffd94204-ded5-4abe-b030-6b4810ade055
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: c5516356-d2b8-4b01-854f-27e2042315a4
+Istantanea 'pronto' su: net-debian net-arch net-rocky
+Cavo NAT staccato a net-arch e net-rocky: si esce solo dal router.
+rc=0
+net-debian cableconnected1="on" CurrentSnapshotName="pronto" | net-arch cableconnected1="off" CurrentSnapshotName="pronto" | net-rocky cableconnected1="off" CurrentSnapshotName="pronto" | 
+### secondo pronto
+'net-debian' ha già un'istantanea 'pronto'.
+La preparazione è già chiusa. Per rifarla, togli l'istantanea da ogni VM:
+  VBoxManage snapshot <vm> delete pronto
+make: *** [Makefile:157: rete-pronto] Error 1
+rc=2
+### rete-crea dopo pronto
+  'gestione' esiste già
+  esiste già
+  ha l'istantanea 'pronto': schede lasciate come sono
+  esiste già
+  ha l'istantanea 'pronto': schede lasciate come sono
+  esiste già
+  ha l'istantanea 'pronto': schede lasciate come sono
+rc=0
+intnet3="deriva"
+### S5: fallisce snapshot take su net-arch
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 69e0ea6c-a7cd-4f54-8bf1-e96306afff00
+VBoxManage: error: simulated failure of 'snapshot take' on 'net-arch'
+make: *** [Makefile:157: rete-pronto] Error 1
+rc=2
+net-debian cableconnected1="on" CurrentSnapshotName="pronto" | net-arch cableconnected1="off"  | net-rocky cableconnected1="off"  | 
+### S5: rilancio
+'net-debian' ha già un'istantanea 'pronto'.
+La preparazione è già chiusa. Per rifarla, togli l'istantanea da ogni VM:
+  VBoxManage snapshot <vm> delete pronto
+make: *** [Makefile:157: rete-pronto] Error 1
+rc=2
+net-debian cableconnected1="on" CurrentSnapshotName="pronto" | net-arch cableconnected1="off"  | net-rocky cableconnected1="off"  | 
+### S5: rete-crea
+== Rete di gestione ==
+== net-debian, clone di deb-base ==
+  ha l'istantanea 'pronto': schede lasciate come sono
+== net-arch, clone di lab-arch ==
+== net-rocky, clone di lab-rocky ==
+== Il banco ==

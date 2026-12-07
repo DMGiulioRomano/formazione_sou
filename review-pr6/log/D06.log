@@ -1,0 +1,43 @@
+### spenta off
+net-arch: cavo NAT off
+cableconnected1="off"
+rc=0
+### spenta on
+net-arch: cavo NAT on
+cableconnected1="on"
+rc=0
+### accesa off
+net-arch: cavo NAT off
+cableconnected1="off"
+enp0s3@if45      DOWN           08:00:27:00:0a:01 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+rc=0
+### accesa on
+net-arch: cavo NAT on
+cableconnected1="on"
+enp0s3@if45      UP             08:00:27:00:0a:01 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+rc=0
+### senza argomenti
+Uso: NODO=<vm> CAVO=on|off make rete-nat
+make: *** [Makefile:154: rete-nat] Error 1
+rc=2
+### CAVO sbagliato
+Uso: NODO=<vm> CAVO=on|off make rete-nat
+make: *** [Makefile:154: rete-nat] Error 1
+rc=2
+### CAVO maiuscolo
+Uso: NODO=<vm> CAVO=on|off make rete-nat
+make: *** [Makefile:154: rete-nat] Error 1
+rc=2
+### VM inesistente
+VM 'nessuna' non registrata.
+make: *** [Makefile:154: rete-nat] Error 1
+rc=2
+### VM fuori dal banco (S3)
+lab-rocky: cavo NAT off
+cableconnected1="off"
+rc=0
+### in pausa
+VBoxManage: error: The machine 'net-arch' is already locked for a session (or being unlocked)
+VBoxManage: error: Details: code VBOX_E_INVALID_OBJECT_STATE (0x80bb0007), component MachineWrap, interface IMachine, callee nsISupports
+make: *** [Makefile:154: rete-nat] Error 1
+rc=2

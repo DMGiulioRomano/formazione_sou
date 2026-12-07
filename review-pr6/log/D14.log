@@ -1,0 +1,39 @@
+### stessa sottorete .56
+== Rete di gestione ==
+Un'altra rete host-only usa già 192.168.56.0/24:
+  VBoxManage list hostonlynets
+make: *** [Makefile:142: rete-crea] Error 1
+rc=2
+### 192.168.57
+  b2-debian    512        127.0.0.1:3230            192.168.57.31
+  b2-arch      512        127.0.0.1:3210            192.168.57.11
+  b2-rocky     1024       127.0.0.1:3220            192.168.57.21
+
+Prossimo passo: make rete-avvia, poi la preparazione dentro ogni clone
+(studio/lezioni/networking/00-percorso.md, «Preparare le macchine»).
+rc=0
+### schede b2-debian
+macaddress1="080027001F01" Forwarding(0)="ssh,tcp,127.0.0.1,3230,,22" hostonly-network2="gestione2" macaddress2="080027001F02" intnet3="lan2" macaddress3="080027001F03" intnet4="srv2" macaddress4="080027001F04" 
+Name:            gestione
+LowerIP:         192.168.56.1
+UpperIP:         192.168.56.9
+Name:            gestione2
+LowerIP:         192.168.57.1
+UpperIP:         192.168.57.9
+### make con argomenti (non ambiente)
+b2-debian    poweroff   istantanea: —
+b2-arch      poweroff   istantanea: —
+b2-rocky     poweroff   istantanea: —
+### distruggi il secondo
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+b2-debian eliminata.
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+b2-arch eliminata.
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+b2-rocky eliminata.
+lab-arch lab-rocky deb-base net-debian net-arch net-rocky 
+### ID 300
+== b3, clone di lab-arch ==
+Machine has been successfully cloned as "b3"
+  b3           512        127.0.0.1:3210            192.168.57.300
+macaddress1="0800270012C01"

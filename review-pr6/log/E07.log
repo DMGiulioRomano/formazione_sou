@@ -1,0 +1,16 @@
+2 packets transmitted, 2 received, 0% packet loss, time 1031ms
+rtt min/avg/max/mdev = 0.074/3.166/6.258/3.092 ms
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s9, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+13:50:41.841980 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.10.20 tell 192.168.10.10, length 28
+13:50:41.841987 08:00:27:00:14:03 > 08:00:27:00:0a:03, ethertype ARP (0x0806), length 42: Reply 192.168.10.20 is-at 08:00:27:00:14:03, length 28
+13:50:41.841995 08:00:27:00:0a:03 > 08:00:27:00:14:03, ethertype IPv4 (0x0800), length 98: 192.168.10.10 > 192.168.10.20: ICMP echo request, id 9065, seq 1, length 64
+13:50:41.842003 08:00:27:00:14:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.20 > 192.168.10.10: ICMP echo reply, id 9065, seq 1, length 64
+13:50:42.877265 08:00:27:00:0a:03 > 08:00:27:00:14:03, ethertype IPv4 (0x0800), length 98: 192.168.10.10 > 192.168.10.20: ICMP echo request, id 9065, seq 2, length 64
+13:50:42.879209 08:00:27:00:14:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.20 > 192.168.10.10: ICMP echo reply, id 9065, seq 2, length 64
+13:50:47.095575 08:00:27:00:14:03 > 08:00:27:00:0a:03, ethertype ARP (0x0806), length 42: Request who-has 192.168.10.10 tell 192.168.10.20, length 28
+13:50:47.095622 08:00:27:00:0a:03 > 08:00:27:00:14:03, ethertype ARP (0x0806), length 42: Reply 192.168.10.10 is-at 08:00:27:00:0a:03, length 28
+
+8 packets captured
+8 packets received by filter
+0 packets dropped by kernel

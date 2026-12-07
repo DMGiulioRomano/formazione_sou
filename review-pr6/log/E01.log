@@ -1,0 +1,31 @@
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 013345b4-b176-4b9b-b69d-f82f63cbc061
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 890ab530-7f80-4f67-849d-f3f1ac61a65c
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: d8c22e13-53e6-4f3f-9090-6e2c5a168684
+Istantanea 'pronto' su: net-debian net-arch net-rocky
+Cavo NAT staccato a net-arch e net-rocky: si esce solo dal router.
+rc=0
+### Prima di cominciare
+net-debian   poweroff   istantanea: pronto
+net-arch     poweroff   istantanea: pronto
+net-rocky    poweroff   istantanea: pronto
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 13b2033f-2d00-47e9-9ec8-e4fe3ba40ce3
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 77c34dd4-0723-4995-bc03-a0a55f32fd24
+Istantanea 'inizio-01' su: net-arch net-rocky
+rc=0
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+rc=0
+net-debian   poweroff   istantanea: pronto
+net-arch     running    istantanea: inizio-01
+net-rocky    running    istantanea: inizio-01
+net-arch
+Warning: Permanently added '192.168.56.20' (ED25519) to the list of known hosts.
+net-rocky

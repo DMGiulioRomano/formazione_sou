@@ -1,0 +1,53 @@
+### istantanea senza NOME
+Uso: NOME=<nome> make rete-istantanea   (per esempio NOME=prima-di-01)
+make: *** [Makefile:160: rete-istantanea] Error 1
+rc=2
+### ripristina: messaggio d'uso? (NOME vuoto → pronto)
+Restoring snapshot 'pronto' (6e9ae8bc-d512-4a87-a8bf-3316b838cd2f)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Restoring snapshot 'pronto' (ffd94204-ded5-4abe-b030-6b4810ade055)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Restoring snapshot 'pronto' (c5516356-d2b8-4b01-854f-27e2042315a4)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Ripristinata 'pronto' su: net-debian net-arch net-rocky
+net-debian:pronto net-arch:pronto net-rocky:pronto 
+rc=0
+### istantanea x solo su net-rocky
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 586ff025-7607-4b48-a72f-bf6c81871bdb
+Istantanea 'x' su: net-rocky
+rc=0
+### istantanea x su tutte: nome usato su una
+'net-rocky' ha già un'istantanea 'x'.
+make: *** [Makefile:160: rete-istantanea] Error 1
+net-debian:pronto net-arch:pronto net-rocky:x 
+rc=0
+### ripristina a VM accesa
+'net-arch' è 'running': prima make rete-spegni
+make: *** [Makefile:163: rete-ripristina] Error 1
+net-debian:pronto net-arch:pronto net-rocky:x 
+rc=0
+### ripristina x: manca su due VM
+'net-debian' non ha un'istantanea 'x'.
+make: *** [Makefile:163: rete-ripristina] Error 1
+net-debian:pronto net-arch:pronto net-rocky:x 
+intnet3="toccata"
+rc=0
+### ripristina pronto: caso buono
+Restoring snapshot 'pronto' (6e9ae8bc-d512-4a87-a8bf-3316b838cd2f)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Restoring snapshot 'pronto' (ffd94204-ded5-4abe-b030-6b4810ade055)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Restoring snapshot 'pronto' (c5516356-d2b8-4b01-854f-27e2042315a4)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Ripristinata 'pronto' su: net-debian net-arch net-rocky
+net-debian:pronto net-arch:pronto net-rocky:pronto 
+intnet3="lan"
+rc=0
+### istantanea a VM accesa e ripristino (stato saved)
+Restoring snapshot 'calda' (69c69bc2-02a6-4e88-a5f0-f8a0a348306e)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Ripristinata 'calda' su: net-arch
+VMState="saved"
+net-arch     saved      istantanea: calda
+rc=0

@@ -1,0 +1,22 @@
+### spegni
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+net-rocky: spegnimento chiesto
+
+real	0m0.367s
+user	0m0.309s
+sys	0m0.054s
+### stato subito
+net-debian   running    istantanea: —
+net-arch     running    istantanea: —
+net-rocky    running    istantanea: —
+### rete-pronto subito
+'net-debian' è 'running': prima make rete-spegni
+'net-arch' è 'running': prima make rete-spegni
+'net-rocky' è 'running': prima make rete-spegni
+make: *** [Makefile:157: rete-pronto] Error 1
+rc=2
+### stato dopo
+net-debian   poweroff   istantanea: —
+net-arch     poweroff   istantanea: —
+net-rocky    poweroff   istantanea: —

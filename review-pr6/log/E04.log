@@ -1,0 +1,14 @@
+### Mac: stacca
+rc=0
+### Arch a cavo staccato
+enp0s9@if88      UP             08:00:27:00:0a:03 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+### Rocky (fuori lezione) a cavo staccato
+enp0s9@if91      DOWN           08:00:27:00:14:03 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+### Mac: riattacca
+### ip monitor sulla Rocky
+4: enp0s9@if91: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN group default 
+    link/ether 08:00:27:00:14:03 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+4: enp0s9@if91: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+    link/ether 08:00:27:00:14:03 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+### Rocky dopo
+enp0s9@if91      UP             08:00:27:00:14:03 <BROADCAST,MULTICAST,UP,LOWER_UP> 

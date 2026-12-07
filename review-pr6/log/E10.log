@@ -1,0 +1,21 @@
+### a VM spenta
+Lezione 01: guasto pronto.
+rc=0
+net-rocky    poweroff   istantanea: inizio-01
+    scheda 3  intnet          srv        cavo on   080027001403
+### LEZIONE=''
+Uso: LEZIONE=<NN> make rete-guasto   (per esempio LEZIONE=01)
+make: *** [Makefile:166: rete-guasto] Error 1
+rc=2
+### LEZIONE='1'
+Uso: LEZIONE=<NN> make rete-guasto   (per esempio LEZIONE=01)
+make: *** [Makefile:166: rete-guasto] Error 1
+rc=2
+### LEZIONE='99'
+La lezione 99 non ha un guasto nel kit.
+make: *** [Makefile:166: rete-guasto] Error 1
+rc=2
+### LEZIONE='01 '
+Uso: LEZIONE=<NN> make rete-guasto   (per esempio LEZIONE=01)
+make: *** [Makefile:166: rete-guasto] Error 1
+rc=2

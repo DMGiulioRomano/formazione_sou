@@ -1,0 +1,8 @@
+### Arch (equivalente di 10-lan.network + networkctl reload)
+enp0s9@if88      UP             192.168.10.10/24 
+192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.10 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.10 
+### Rocky (equivalente di nmcli connection add/up)
+enp0s9@if91      UP             192.168.10.20/24 
+192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.20 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.20 

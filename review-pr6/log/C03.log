@@ -1,0 +1,14 @@
+ok   accensione: namespace ta e tr
+ok   nomi enp0s3/8/9, niente enp0s10
+ok   MAC di enp0s9 = 08:00:27:00:0a:03
+ok   cavo NAT staccato: NO-CARRIER
+ok   bridge i-lanx e h-g3 con 192.168.56.1
+ok   ping lan da ta a tr
+ok   ping gestione dal container a ta
+ok   setlinkstate3 off: tr NO-CARRIER, ta no
+ok   setlinkstate3 on: torna LOWER_UP
+ok   nic3 intnet altra: ping fallisce
+ok   nic3 intnet lanx: ping torna
+ok   poweroff: namespace e veth tolti
+ok   restore: la scheda torna su lanx
+ok=13 fail=0

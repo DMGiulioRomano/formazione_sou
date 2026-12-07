@@ -1,0 +1,19 @@
+### make rete-spegni
+net-arch: spegnimento chiesto
+### subito il ripristino
+'net-arch' è 'running': prima make rete-spegni
+make: *** [Makefile:163: rete-ripristina] Error 1
+rc=2
+### a VM spente
+Ripristinata 'inizio-01' su: net-arch net-rocky
+rc=0
+net-debian   poweroff   istantanea: pronto
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 3  intnet          lan        cavo on   080027001E03
+net-arch     poweroff   istantanea: inizio-01
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-01
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 3  intnet          lan        cavo on   080027001403
+{'net-arch': {'enp0s8': ['192.168.56.10/24']}, 'net-rocky': {'enp0s8': ['192.168.56.20/24']}}

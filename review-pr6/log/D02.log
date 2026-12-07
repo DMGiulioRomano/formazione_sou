@@ -1,0 +1,103 @@
+### a: altra hostonlynet su 192.168.56.0/24
+== Rete di gestione ==
+Un'altra rete host-only usa già 192.168.56.0/24:
+  VBoxManage list hostonlynets
+make: *** [Makefile:142: rete-crea] Error 1
+rc=2
+lab-arch lab-rocky deb-base 
+### b: altra hostonlynet /21 su 192.168.57.1
+== Rete di gestione ==
+  'gestione' creata: il Mac sarà 192.168.56.1
+
+== net-debian, clone di deb-base ==
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 40e446f5-0142-419f-9602-51832e5729be
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "net-debian"
+
+== net-arch, clone di lab-arch ==
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: dd82a1e6-f86e-4ec1-8eb3-42a6a7627af8
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "net-arch"
+
+== net-rocky, clone di lab-rocky ==
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 13c1a5f0-2b36-4207-b3ff-888ba5e7d22e
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "net-rocky"
+
+== Il banco ==
+  VM           RAM (MB)   SSH per la preparazione   gestione
+  net-debian   512        127.0.0.1:2230            192.168.56.30
+  net-arch     512        127.0.0.1:2210            192.168.56.10
+  net-rocky    1024       127.0.0.1:2220            192.168.56.20
+
+Prossimo passo: make rete-avvia, poi la preparazione dentro ogni clone
+(studio/lezioni/networking/00-percorso.md, «Preparare le macchine»).
+rc=0
+lab-arch lab-rocky deb-base net-debian net-arch net-rocky 
+### c: vecchia host-only adapter vboxnet0 192.168.56.1
+== Rete di gestione ==
+  'gestione' creata: il Mac sarà 192.168.56.1
+
+== net-debian, clone di deb-base ==
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: ba3a3167-664d-4b19-b6bb-9441debb77d3
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "net-debian"
+
+== net-arch, clone di lab-arch ==
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 282090f5-b67b-47f9-b70d-4ea1708378ed
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "net-arch"
+
+== net-rocky, clone di lab-rocky ==
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 5313e906-9cb5-4d60-9376-4e973a26db06
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "net-rocky"
+
+== Il banco ==
+  VM           RAM (MB)   SSH per la preparazione   gestione
+  net-debian   512        127.0.0.1:2230            192.168.56.30
+  net-arch     512        127.0.0.1:2210            192.168.56.10
+  net-rocky    1024       127.0.0.1:2220            192.168.56.20
+
+Prossimo passo: make rete-avvia, poi la preparazione dentro ogni clone
+(studio/lezioni/networking/00-percorso.md, «Preparare le macchine»).
+rc=0
+lab-arch lab-rocky deb-base net-debian net-arch net-rocky 
+### d: GESTIONE=HostNetwork esistente, DHCP fino a .199
+== Rete di gestione ==
+  'HostNetwork' esiste già
+
+== net-debian, clone di deb-base ==
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: d23e4cb4-c906-454e-95a4-c1547eb2069c
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "net-debian"
+
+== net-arch, clone di lab-arch ==
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: fd80001f-037d-40dc-861d-666b741c3dcf
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "net-arch"
+
+== net-rocky, clone di lab-rocky ==
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 0ee0337d-1316-4993-9058-7a213f6d0673
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "net-rocky"
+
+== Il banco ==
+  VM           RAM (MB)   SSH per la preparazione   gestione
+  net-debian   512        127.0.0.1:2230            192.168.56.30
+  net-arch     512        127.0.0.1:2210            192.168.56.10
+  net-rocky    1024       127.0.0.1:2220            192.168.56.20
+
+Prossimo passo: make rete-avvia, poi la preparazione dentro ogni clone
+(studio/lezioni/networking/00-percorso.md, «Preparare le macchine»).
+rc=0
+lab-arch lab-rocky deb-base net-debian net-arch net-rocky 

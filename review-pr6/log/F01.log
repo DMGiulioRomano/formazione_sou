@@ -1,0 +1,2 @@
+- F01 approccio 1 (-cpu max, SMM): fermo nel BIOS dopo 10 min; approccio 2: smm=off, -cpu Nehalem
+rc=0 ssh dopo 195 s

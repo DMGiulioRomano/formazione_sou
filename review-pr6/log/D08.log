@@ -1,0 +1,12 @@
+### controlvm net-arch nic3 intnet prova; setlinkstate2 off
+net-arch     running    istantanea: —
+    scheda 1  nat             -          cavo on   080027000A01
+    scheda 2  hostonlynetwork gestione   cavo off  080027000A02
+    scheda 3  intnet          prova      cavo on   080027000A03
+enp0s8@if49      DOWN           08:00:27:00:0a:02 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+### dopo lo spegnimento
+net-arch     poweroff   istantanea: —
+    scheda 1  nat             -          cavo on   080027000A01
+    scheda 2  hostonlynetwork gestione   cavo off  080027000A02
+    scheda 3  intnet          prova      cavo on   080027000A03
+Cannot find device "s6n3"

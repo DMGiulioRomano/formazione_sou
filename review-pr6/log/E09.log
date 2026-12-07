@@ -1,0 +1,24 @@
+### riparazione
+rc=0
+### Verifica
+2 packets transmitted, 2 received, 0% packet loss, time 1010ms
+rtt min/avg/max/mdev = 0.063/0.073/0.083/0.010 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1020ms
+rtt min/avg/max/mdev = 0.044/0.075/0.107/0.031 ms
+192.168.10.10 lladdr 08:00:27:00:0a:03 DELAY 
+### Dopo 4
+From 192.168.10.10 icmp_seq=1 Destination Host Unreachable
+1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 0ms
+192.168.10.20 dev enp0s9 lladdr 08:00:27:00:14:03 REACHABLE 
+192.168.10.200 dev enp0s9 FAILED 
+--- ip neigh show 192.168.10.20
+192.168.10.20 dev enp0s9 lladdr 08:00:27:00:14:03 REACHABLE 
+### persistenza: guasto, spegnimento, stato
+Lezione 01: guasto pronto.
+net-rocky    poweroff   istantanea: inizio-01
+    scheda 3  intnet          srv        cavo on   080027001403
+### guasto a VM spenta, poi ripristino di inizio-01 di net-rocky
+Ripristinata 'inizio-01' su: net-rocky
+Cannot find device "s7n3"
+net-rocky    poweroff   istantanea: inizio-01
+    scheda 3  intnet          lan        cavo on   080027001403

@@ -1,0 +1,23 @@
+== 1/6  Sintassi bash ==
+        OK
+
+== 2/6  ShellCheck ==
+        OK
+
+== 3/6  Dispatcher: help ==
+        OK
+
+== 4/6  Dispatcher: comando sconosciuto deve fallire ==
+        OK (fallisce come previsto)
+
+== 5/6  Dispatcher: vms ==
+NOME                         STATO
+──────────────────────────── ─────
+lab-arch                     poweroff
+lab-rocky                    poweroff
+deb-base                     poweroff
+
+== 6/6  Dispatcher: running ==
+(nessuna VM accesa)
+
+Tutti i test statici passati.

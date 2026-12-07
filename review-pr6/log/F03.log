@@ -1,0 +1,132 @@
+Rocky Linux release 9.9 (Blue Onyx)
+5.14.0-741.22.1.el9_9.x86_64
+### ip -br link
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+eth0             UP             08:00:27:00:14:01 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+eth1             UP             08:00:27:00:14:02 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+eth2             UP             08:00:27:00:14:03 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+### nmcli connection
+NAME                TYPE      DEVICE  AUTOCONNECT-PRIORITY 
+System eth0         ethernet  eth0    0                    
+Wired connection 1  ethernet  eth1    -999                 
+Wired connection 2  ethernet  eth2    -999                 
+lo                  loopback  lo      0                    
+labnet              ethernet  --      0                    
+System enp0s3       ethernet  --      120                  
+### nmcli device
+DEVICE  TYPE      STATE                                  CONNECTION         
+eth0    ethernet  connected                              System eth0        
+eth1    ethernet  connecting (getting IP configuration)  Wired connection 1 
+eth2    ethernet  connecting (getting IP configuration)  Wired connection 2 
+lo      loopback  connected (externally)                 lo                 
+### ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             10.0.2.15/24 fec0::a00:27ff:fe00:1401/64 fe80::a00:27ff:fe00:1401/64 
+eth1             UP             fe80::c442:fdc9:dc90:82f7/64 
+eth2             UP             fe80::ccba:6aa:8855:365b/64 
+### ip route
+default via 10.0.2.2 dev eth0 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev eth0 proto kernel scope link src 10.0.2.15 metric 100 
+### no-auto-default
+NetworkManager-1.54.4-3.el9.x86_64
+package NetworkManager-config-server is not installed
+### wait-online
+enabled
+### cmdline
+BOOT_IMAGE=(hd0,gpt3)/vmlinuz-5.14.0-741.22.1.el9_9.x86_64 console=ttyS0,115200n8 no_timer_check crashkernel=1G-4G:192M,4G-64G:256M,64G-:512M net.ifnames=0 root=UUID=4b883d19-3310-42e5-914d-1e815228e12a
+Connection to 127.0.0.1 closed by remote host.
+riavvio: ssh dopo 26 s
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+ens3             UP             08:00:27:00:14:01 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+ens8             UP             08:00:27:00:14:02 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+ens9             UP             08:00:27:00:14:03 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+NAME                DEVICE  AUTOCONNECT-PRIORITY 
+Wired connection 1  ens3    -999                 
+lo                  lo      0                    
+labnet              --      0                    
+System enp0s3       --      120                  
+Wired connection 2  --      -999                 
+Wired connection 3  --      -999                 
+default via 10.0.2.2 dev ens3 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev ens3 proto kernel scope link src 10.0.2.15 metric 100 
+Bootup is not yet finished (org.freedesktop.systemd1.Manager.FinishTimestampMonotonic=0).
+Please try again later.
+Hint: Use 'systemctl list-jobs' to see active jobs
+### avvio senza _SUN: ssh dopo 200 s
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+enp0s3           UP             08:00:27:00:14:01 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enp0s8           UP             08:00:27:00:14:02 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enp0s9           UP             08:00:27:00:14:03 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+### nmcli connection
+NAME                DEVICE  AUTOCONNECT-PRIORITY  TIMESTAMP-REAL                  
+System enp0s3       enp0s3  120                   Mon 07 Dec 2026 02:20:37 PM UTC 
+labnet              enp0s8  0                     Mon 07 Dec 2026 02:20:36 PM UTC 
+Wired connection 1  enp0s9  -999                  never                           
+lo                  lo      0                     Mon 07 Dec 2026 02:20:35 PM UTC 
+### nmcli device
+DEVICE  TYPE      STATE                                  CONNECTION         
+enp0s3  ethernet  connected                              System enp0s3      
+enp0s8  ethernet  connected                              labnet             
+enp0s9  ethernet  connecting (getting IP configuration)  Wired connection 1 
+lo      loopback  connected (externally)                 lo                 
+### ip route
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+192.168.77.0/24 dev enp0s8 proto kernel scope link src 192.168.77.10 metric 101 
+### ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 fec0::a00:27ff:fe00:1401/64 fe80::a00:27ff:fe00:1401/64 
+enp0s8           UP             192.168.77.10/24 fe80::d288:85e3:d8e8:d1eb/64 
+enp0s9           UP             fe80::493b:cac6:c53e:364b/64 
+### lavori in corso all'avvio (S7)
+JOB  UNIT                        TYPE  STATE
+1213 man-db-cache-update.service start running
+233  kdump.service               start running
+
+2 jobs listed.
+Bootup is not yet finished (org.freedesktop.systemd1.Manager.FinishTimestampMonotonic=0).
+     Active: failed (Result: exit-code) since Mon 2026-12-07 14:21:35 UTC; 3min 20s ago
+   Main PID: 757 (code=exited, status=1/FAILURE)
+### comandi del percorso
+Connection 'labnet' (e89fe514-135f-4f1a-a6e0-5fb162952e07) successfully deleted.
+rc=0
+Connection 'gestione' (6599de11-bce9-4aae-a439-43baf65d0ef0) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/9)
+enp0s8           UP             192.168.56.20/24 fe80::51f4:930:be8:9521/64 
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.20 metric 101 
+NAME                DEVICE 
+System enp0s3       enp0s3 
+gestione            enp0s8 
+lo                  lo     
+Wired connection 1  --     
+### seconda volta: labnet non esiste
+Error: unknown connection 'labnet'.
+Error: cannot delete unknown connection(s): 'labnet'.
+rc=10
+### ping dal «Mac»
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 2.568/8.626/14.685/6.058 ms
+### dopo il riavvio: ssh a 209 s, avvio finito a 242 s
+net-rocky
+NAME                DEVICE 
+System enp0s3       enp0s3 
+gestione            enp0s8 
+Wired connection 1  enp0s9 
+lo                  lo     
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.20 metric 101 
+enp0s8           UP             192.168.56.20/24 fe80::51f4:930:be8:9521/64 
+Startup finished in 5.383s (kernel) + 33.576s (initrd) + 2min 56.288s (userspace) = 3min 35.247s 
+1min 694ms NetworkManager-wait-online.service
+   30.207s cloud-init-local.service
+   28.113s sys-module-configfs.device
+   27.432s sys-devices-platform-serial8250-tty-ttyS2.device
+   27.432s dev-ttyS2.device
+failed
+Hint: You are currently not seeing messages from other users and the system.
+      Users in groups 'adm', 'systemd-journal', 'wheel' can see all messages.
+      Pass -q to turn off this notice.
+-- No entries --

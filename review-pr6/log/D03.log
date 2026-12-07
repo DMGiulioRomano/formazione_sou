@@ -1,0 +1,70 @@
+### rilancio
+== Rete di gestione ==
+  'gestione' esiste già
+
+== net-debian, clone di deb-base ==
+  esiste già
+
+== net-arch, clone di lab-arch ==
+  esiste già
+
+== net-rocky, clone di lab-rocky ==
+  esiste già
+
+== Il banco ==
+  VM           RAM (MB)   SSH per la preparazione   gestione
+  net-debian   512        127.0.0.1:2230            192.168.56.30
+  net-arch     512        127.0.0.1:2210            192.168.56.10
+  net-rocky    1024       127.0.0.1:2220            192.168.56.20
+
+Prossimo passo: make rete-avvia, poi la preparazione dentro ogni clone
+(studio/lezioni/networking/00-percorso.md, «Preparare le macchine»).
+rc=0
+identiche
+3
+### deriva
+== Rete di gestione ==
+  'gestione' esiste già
+
+== net-debian, clone di deb-base ==
+  esiste già
+
+== net-arch, clone di lab-arch ==
+  esiste già
+
+== net-rocky, clone di lab-rocky ==
+  esiste già
+
+== Il banco ==
+  VM           RAM (MB)   SSH per la preparazione   gestione
+  net-debian   512        127.0.0.1:2230            192.168.56.30
+  net-arch     512        127.0.0.1:2210            192.168.56.10
+  net-rocky    1024       127.0.0.1:2220            192.168.56.20
+
+Prossimo passo: make rete-avvia, poi la preparazione dentro ogni clone
+(studio/lezioni/networking/00-percorso.md, «Preparare le macchine»).
+rc=0
+deriva corretta
+### clone acceso
+== Rete di gestione ==
+  'gestione' esiste già
+
+== net-debian, clone di deb-base ==
+  esiste già
+
+== net-arch, clone di lab-arch ==
+  esiste già
+
+== net-rocky, clone di lab-rocky ==
+  esiste già
+  'net-rocky' è 'running': la salto. Spegnila e rilancia.
+
+== Il banco ==
+  VM           RAM (MB)   SSH per la preparazione   gestione
+  net-debian   512        127.0.0.1:2230            192.168.56.30
+  net-arch     512        127.0.0.1:2210            192.168.56.10
+  net-rocky    1024       127.0.0.1:2220            192.168.56.20
+
+Alcuni cloni erano accesi e non sono stati toccati: spegnili e rilancia.
+make: *** [Makefile:142: rete-crea] Error 1
+rc=2
