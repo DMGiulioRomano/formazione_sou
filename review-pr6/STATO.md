@@ -94,3 +94,7 @@
 | Z02 | ✅ | REVIEW.md definitivo | — |
 | Z03 | ✅ | nessuno spoiler in REVIEW, REPERTI, CHECKLIST e STATO; commit e push fatti dopo il consenso dell'utente (D-02) | — |
 | Z04 | ✅ | un commento sulla PR 6 | — |
+
+## Correzioni (dopo la review)
+
+Su richiesta dell'utente, R01-R10 corretti sul branch `review/pr6-correzioni`, partito dalla testa della PR (`53c8ced`), commit `7e01a60`; worktree in `/home/user/fix-pr6`. Collaudo sul simulatore: `banco/collaudo-correzioni.sh`, uscita in `log/correzioni.log` (tutti i casi dei reperti R01-R06 si comportano come atteso; `make rete-test` passa). R09 è corretto nel testo del percorso (comportamento atteso), non con un profilo in più sulla Rocky, che non è stato provato.

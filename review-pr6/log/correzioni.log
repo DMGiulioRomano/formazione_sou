@@ -1,0 +1,118 @@
+### R01 a: rete larga /21 che copre 192.168.56.0
+$ make rete-crea
+== Rete di gestione ==
+Altre reti host-only coprono già 192.168.56.0:
+  larga (192.168.57.1, maschera 255.255.248.0)
+Toglile o cambiale prima di creare il banco: 00-percorso.md,
+«Preparare le macchine», passo 2.
+make: *** [Makefile:142: rete-crea] Error 1
+rc=2
+### R01 b: rete vicina 192.168.57.0/24, nessun conflitto
+== Rete di gestione ==
+  'gestione' creata: il Mac sarà 192.168.56.1
+  VM           RAM (MB)   SSH per la preparazione   gestione
+rc=0
+### R01 c: stessa /24 (il caso già rifiutato prima)
+$ make rete-crea
+== Rete di gestione ==
+Altre reti host-only coprono già 192.168.56.0:
+  altra (192.168.56.1, maschera 255.255.255.0)
+Toglile o cambiale prima di creare il banco: 00-percorso.md,
+«Preparare le macchine», passo 2.
+make: *** [Makefile:142: rete-crea] Error 1
+rc=2
+### R02: gestione esistente con un altro intervallo
+$ make rete-crea
+== Rete di gestione ==
+La rete 'gestione' esiste già, ma con maschera 255.255.255.0, intervallo 192.168.56.1-192.168.56.199.
+Il banco vuole maschera 255.255.255.0, intervallo 192.168.56.1-192.168.56.9:
+  VBoxManage hostonlynet modify --name=gestione --netmask=255.255.255.0 \
+      --lower-ip=192.168.56.1 --upper-ip=192.168.56.9
+make: *** [Makefile:142: rete-crea] Error 1
+rc=2
+### R02 b: gestione esistente giusta
+== Rete di gestione ==
+  'gestione' esiste già
+  VM           RAM (MB)   SSH per la preparazione   gestione
+rc=0
+### R03
+$ env NODO=lab-rocky CAVO=off make rete-nat
+'lab-rocky' non è una VM del banco: net-debian net-arch net-rocky
+make: *** [Makefile:154: rete-nat] Error 1
+rc=2
+$ env NODO=net-arch CAVO=off make rete-nat
+net-arch: cavo NAT off
+rc=0
+$ env NODO=net-arch CAVO=on make rete-nat
+net-arch: cavo NAT on
+rc=0
+### R04
+$ env SORGENTE=lab-arch make lab-clona
+Manca VM, il nome del clone: VM=<nome> SORGENTE=<vm> make lab-clona
+make: *** [Makefile:92: lab-clona] Error 1
+rc=2
+$ make lab-clona VM=prova SORGENTE=lab-arch
+Snapshot taken. UUID: 111296eb-ac25-47e4-82d5-c571fd6071b9
+Machine has been successfully cloned as "prova"
+rc=0
+$ env VM=prova2 SORGENTE=lab-arch make lab-clona
+Machine has been successfully cloned as "prova2"
+rc=0
+lab-arch lab-rocky deb-base net-debian net-arch net-rocky prova prova2 
+### R06: net-arch salvata
+$ make rete-pronto
+'net-arch' ha lo stato salvato: ripartirebbe da lì, non da un avvio pulito.
+  Per spegnerla davvero: VBoxManage discardstate net-arch
+make: *** [Makefile:157: rete-pronto] Error 1
+rc=2
+$ env QUALI=net-arch NOME=prova make rete-istantanea
+'net-arch' ha lo stato salvato: ripartirebbe da lì, non da un avvio pulito.
+  Per spegnerla davvero: VBoxManage discardstate net-arch
+make: *** [Makefile:160: rete-istantanea] Error 1
+rc=2
+== net-arch, clone di lab-arch ==
+  'net-arch' ha lo stato salvato: la salto. Buttalo via e rilancia:
+    VBoxManage discardstate net-arch
+  net-arch     512        127.0.0.1:2210            192.168.56.10
+rc=2
+### R05: istantanea fallita a metà
+$ make rete-pronto
+Snapshot taken. UUID: b4e735a3-ae9a-41e1-b7d4-75199d6406fd
+VBoxManage: error: simulated failure of 'snapshot take' on 'net-arch'
+make: *** [Makefile:157: rete-pronto] Error 1
+rc=2
+$ make rete-pronto
+La preparazione si è fermata a metà: 'pronto' c'è su net-debian, manca su net-arch net-rocky.
+Togli l'istantanea dove c'è, poi rilancia make rete-pronto:
+  VBoxManage snapshot net-debian delete pronto
+make: *** [Makefile:157: rete-pronto] Error 1
+rc=2
+$ VBoxManage snapshot net-debian delete pronto
+rc=0
+$ make rete-pronto
+Snapshot taken. UUID: 096167c2-37fb-4bad-a983-9bd469fd7187
+Snapshot taken. UUID: 78b14c75-d89c-4af2-bab2-a9ce5d707b0c
+Snapshot taken. UUID: 2012a775-3504-499e-9b9a-2b8a49136abd
+Istantanea 'pronto' su: net-debian net-arch net-rocky
+Cavo NAT staccato a net-arch e net-rocky: si esce solo dal router.
+rc=0
+$ make rete-pronto
+La preparazione è già chiusa. Per rifarla, togli l'istantanea da ogni VM:
+  VBoxManage snapshot net-debian delete pronto
+  VBoxManage snapshot net-arch delete pronto
+  VBoxManage snapshot net-rocky delete pronto
+make: *** [Makefile:157: rete-pronto] Error 1
+rc=2
+### R06 c: ripristino da salvata ammesso
+$ make rete-ripristina
+Restoring snapshot 'pronto' (096167c2-37fb-4bad-a983-9bd469fd7187)
+Restoring snapshot 'pronto' (78b14c75-d89c-4af2-bab2-a9ce5d707b0c)
+Restoring snapshot 'pronto' (2012a775-3504-499e-9b9a-2b8a49136abd)
+Ripristinata 'pronto' su: net-debian net-arch net-rocky
+rc=0
+net-debian   poweroff   istantanea: pronto
+net-arch     poweroff   istantanea: pronto
+net-rocky    poweroff   istantanea: pronto
+$ make rete-test
+Kit di rete: controlli statici passati.
+rc=0
