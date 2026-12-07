@@ -57,14 +57,63 @@ fi
 # 2. La rete host-only di gestione
 # ─────────────────────────────────────────────────────────────
 echo "== Rete di gestione =="
-reti="$(VBoxManage list hostonlynets)"
-if grep -qE "^Name: +$GESTIONE\$" <<< "$reti"; then
-  echo "  '$GESTIONE' esiste già"
-elif grep -qE "^LowerIP: +${GESTIONE_RETE//./\\.}\.[0-9]+\$" <<< "$reti"; then
-  # Due reti host-only sulla stessa sottorete si contenderebbero il Mac
-  echo "Un'altra rete host-only usa già $GESTIONE_RETE.0/24:" >&2
-  echo "  VBoxManage list hostonlynets" >&2
+
+# Un indirizzo IPv4 come numero, per confrontare reti e maschere
+ip_num() {
+  local a b c d
+  IFS=. read -r a b c d <<< "$1"
+  echo $(( (a << 24) | (b << 16) | (c << 8) | d ))
+}
+
+# Una riga per rete host-only: nome|maschera|LowerIP|UpperIP
+reti="$(VBoxManage list hostonlynets | awk '
+  /^Name:/        { sub(/^Name: +/, "");        n = $0 }
+  /^NetworkMask:/ { sub(/^NetworkMask: +/, ""); m = $0 }
+  /^LowerIP:/     { sub(/^LowerIP: +/, "");     l = $0 }
+  /^UpperIP:/     { sub(/^UpperIP: +/, "");     print n "|" m "|" l "|" $0 }')"
+
+mia_maschera="$(ip_num "$GESTIONE_MASCHERA")"
+mia_rete=$(( $(ip_num "$GESTIONE_MAC_IP") & mia_maschera ))
+esiste=0
+diversa=""
+conflitti=()
+while IFS='|' read -r nome maschera basso alto; do
+  [[ -n "$nome" ]] || continue
+  if [[ "$nome" == "$GESTIONE" ]]; then
+    esiste=1
+    # Con un altro intervallo il DHCP potrebbe dare a un'altra VM gli
+    # indirizzi fissi del banco
+    if [[ "$maschera" != "$GESTIONE_MASCHERA" || "$basso" != "$GESTIONE_MAC_IP" \
+          || "$alto" != "$GESTIONE_DHCP_FINE" ]]; then
+      diversa="maschera $maschera, intervallo $basso-$alto"
+    fi
+    continue
+  fi
+  # Due reti si sovrappongono se coincidono sui bit della maschera più corta
+  comune=$(( mia_maschera & $(ip_num "$maschera") ))
+  if (( ($(ip_num "$basso") & comune) == (mia_rete & comune) )); then
+    conflitti+=("$nome ($basso, maschera $maschera)")
+  fi
+done <<< "$reti"
+
+if (( ${#conflitti[@]} )); then
+  # Due reti host-only sovrapposte si contenderebbero il Mac: il ping a
+  # una VM potrebbe uscire dall'interfaccia sbagliata
+  echo "Altre reti host-only coprono già $GESTIONE_RETE.0:" >&2
+  printf '  %s\n' "${conflitti[@]}" >&2
+  echo "Toglile o cambiale prima di creare il banco: 00-percorso.md," >&2
+  echo "«Preparare le macchine», passo 2." >&2
   exit 1
+fi
+if [[ -n "$diversa" ]]; then
+  echo "La rete '$GESTIONE' esiste già, ma con $diversa." >&2
+  echo "Il banco vuole maschera $GESTIONE_MASCHERA, intervallo $GESTIONE_MAC_IP-$GESTIONE_DHCP_FINE:" >&2
+  echo "  VBoxManage hostonlynet modify --name=$GESTIONE --netmask=$GESTIONE_MASCHERA \\" >&2
+  echo "      --lower-ip=$GESTIONE_MAC_IP --upper-ip=$GESTIONE_DHCP_FINE" >&2
+  exit 1
+fi
+if (( esiste )); then
+  echo "  '$GESTIONE' esiste già"
 else
   VBoxManage hostonlynet add --name="$GESTIONE" --netmask="$GESTIONE_MASCHERA" \
     --lower-ip="$GESTIONE_MAC_IP" --upper-ip="$GESTIONE_DHCP_FINE" --enable
@@ -98,7 +147,12 @@ spento() {
   if [[ "$stato" == "poweroff" || "$stato" == "aborted" ]]; then
     return 0
   fi
-  echo "  '$1' è '$stato': la salto. Spegnila e rilancia." >&2
+  if [[ "$stato" == "saved" || "$stato" == "aborted-saved" ]]; then
+    echo "  '$1' ha lo stato salvato: la salto. Buttalo via e rilancia:" >&2
+    echo "    VBoxManage discardstate $1" >&2
+  else
+    echo "  '$1' è '$stato': la salto. Spegnila e rilancia." >&2
+  fi
   return 1
 }
 

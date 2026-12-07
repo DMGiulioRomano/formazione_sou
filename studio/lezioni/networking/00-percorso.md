@@ -70,6 +70,8 @@ Durante l'installazione: nome della macchina `deb-base`, dominio vuoto. **Lascia
 > ```
 >
 > `rete-crea` fa un'istantanea `base-rete` di `lab-arch`, `lab-rocky` e `deb-base`, crea la rete `gestione` e i tre cloni, e collega le schede come nella tabella. Si può rilanciare: ciò che c'è già non si ricrea, e le schede dei cloni spenti tornano come nella tabella. Dopo il passo 4, con l'istantanea `pronto`, un rilancio non tocca più i cloni. Il cavo NAT, per ora, è attaccato a tutti.
+>
+> Prima di creare `gestione`, `rete-crea` guarda le reti host-only che ci sono già. Si ferma se un'altra rete copre `192.168.56.0`, anche con una maschera più larga, o se `gestione` esiste con un intervallo diverso: con due reti sovrapposte il Mac non sa da quale interfaccia raggiungere le VM, e con un intervallo più ampio il DHCP può dare a un'altra VM un indirizzo del banco. Gli indirizzi del banco sono scritti nelle lezioni, quindi a spostarsi è l'altra rete: togli quella che non usi più con `VBoxManage hostonlynet remove --name=<nome>`, oppure correggi `gestione` con il comando che `rete-crea` stampa.
 
 **3. Dentro ogni clone.** Entri dal NAT, ognuno sulla sua porta del Mac. Dai alla macchina il suo nome, installi gli strumenti delle lezioni e un indirizzo fisso sulla scheda di gestione.
 
@@ -99,6 +101,8 @@ Durante l'installazione: nome della macchina `deb-base`, dominio vuoto. **Lascia
 > ```
 >
 > Il profilo `labnet` viene dal port scanner e userebbe la stessa scheda: se `nmcli` risponde che non esiste, va bene così. NetworkManager può anche aver creato da solo un profilo «Wired connection» per la scheda nuova. La priorità fa vincere `gestione` anche dopo un riavvio.
+>
+> Fino al passo 4 della lezione 01, `enp0s9` non ha un indirizzo: NetworkManager lo chiede in DHCP su `lan`, dove nessuno lo distribuisce. All'avvio, quindi, la Rocky aspetta la rete per circa un minuto e `systemctl is-system-running` risponde `degraded`, per `NetworkManager-wait-online.service`. È atteso, e SSH entra lo stesso; sparisce quando la lezione 01 dà alla scheda il suo profilo.
 
 > [!example]- Sulla Debian: `ssh -p 2230 remoto@127.0.0.1`
 > ```sh
@@ -124,10 +128,14 @@ Durante l'installazione: nome della macchina `deb-base`, dominio vuoto. **Lascia
 > ```
 >
 > `rete-pronto` vuole le VM spente: `rete-spegni` chiede lo spegnimento e torna subito, quindi controlla con `make rete-stato`. Poi stacca il cavo NAT del client e del server e fa l'istantanea `pronto`. Da qui in avanti si entra dalla rete di gestione.
+>
+> Una VM chiusa con «Salva lo stato» non è spenta: ripartirebbe con la memoria di quel momento, e l'istantanea la conserverebbe. `rete-pronto`, `rete-istantanea` e `rete-crea` la rifiutano e stampano il comando che butta via lo stato salvato, `VBoxManage discardstate <vm>`.
 
 **Verifica.** Dal Mac rispondono `192.168.56.10`, `.20` e `.30`. Nel client e nel server `ip route` non mostra una rotta `default`: né il NAT, staccato, né la rete di gestione danno un'uscita.
 
-**Da verificare al primo giro.** Che il DHCP di VirtualBox sulla rete `gestione` non consegni un gateway. Che le schede si chiamino davvero da `enp0s3` a `enp0s10` (`ip -br link`). Quale servizio gestisce la rete su Debian. I nomi dei pacchetti, se uno non si trova. Sulla Rocky, se `dnf` vuole aggiornare anche altro: il repository di Rocky 9 segue l'ultima versione minore, che a dicembre 2026 è la 9.9.
+**Da verificare al primo giro.** Che il DHCP di VirtualBox sulla rete `gestione` non consegni un gateway. Che la quarta scheda si chiami `enp0s10` (`ip -br link`). Quale servizio gestisce la rete su Debian. I nomi dei pacchetti di Arch e Debian, se uno non si trova. Sulla Arch, se `systemd-networkd-wait-online` fa aspettare l'avvio come sulla Rocky, per via di `20-wired.network` su `enp0s9`.
+
+Già provato in emulazione, con una Rocky 9.9 da immagine cloud e le schede negli slot di VirtualBox: le schede si chiamano `enp0s3`, `enp0s8` ed `enp0s9`; i pacchetti della Rocky si trovano tutti; partendo da una 9.9 `dnf` installa solo i pacchetti nuovi e le loro dipendenze; `nmcli connection delete labnet` senza il profilo esce con un errore e non cambia niente; dopo un riavvio vince `gestione`, e nessuna rotta `default` arriva da `enp0s8`. Da confermare sul Mac.
 
 ### Tornare allo stato di partenza
 

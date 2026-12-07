@@ -89,7 +89,7 @@ lab-dischi:  ## Crea e attacca i dischi alla VM
 	@$(SCRIPTS)/lab.sh dischi
 
 lab-clona:  ## Clone collegato: VM=<nuova> SORGENTE=<vm> [ISTANTANEA=<nome>]
-	@$(SCRIPTS)/lab.sh clona
+	@VM_INDICATA=$(if $(filter command% environment%,$(origin VM)),si,no) $(SCRIPTS)/lab.sh clona
 
 lab-stato:  ## Stato rapido della VM
 	@$(SCRIPTS)/lab.sh stato

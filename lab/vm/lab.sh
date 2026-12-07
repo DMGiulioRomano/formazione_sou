@@ -118,6 +118,10 @@ cmd_clona() {
     echo "Manca SORGENTE, la VM da clonare: SORGENTE=<nome> make lab-clona" >&2
     return 1
   fi
+  if [[ "$VM_INDICATA" != "si" ]]; then
+    echo "Manca VM, il nome del clone: VM=<nome> SORGENTE=<vm> make lab-clona" >&2
+    return 1
+  fi
   if ! info="$(VBoxManage showvminfo "$SORGENTE" --machinereadable 2>/dev/null)"; then
     echo "VM sorgente '$SORGENTE' non registrata." >&2
     return 1

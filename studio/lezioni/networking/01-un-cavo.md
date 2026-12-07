@@ -120,7 +120,7 @@ Poi apri tre terminali: il Mac; la Arch con `ssh remoto@192.168.56.10`, e `su -`
 > `networkctl` e `nmcli` mostrano le stesse schede viste dal servizio che le gestisce: `systemd-networkd` sulla Arch, NetworkManager sulla Rocky.
 
 > [!check]- Verifica
-> L'ultimo byte di ogni MAC è il numero della scheda: `01` per `enp0s3`, `03` per `enp0s9`. Il penultimo è `0a` sulla Arch e `14` sulla Rocky. Se le schede non si chiamano da `enp0s3` a `enp0s9`, annota i nomi veri e usali al posto di quelli della lezione.
+> L'ultimo byte di ogni MAC è il numero della scheda: `01` per `enp0s3`, `03` per `enp0s9`. Il penultimo è `0a` sulla Arch e `14` sulla Rocky. Se le schede non si chiamano da `enp0s3` a `enp0s9`, annota i nomi veri e usali al posto di quelli della lezione. Sulla Rocky, `nmcli device` mostra `enp0s9` in `connecting (getting IP configuration)` con il profilo `Wired connection 1`: NetworkManager chiede un indirizzo in DHCP, e su `lan` nessuno glielo dà. Il passo 4 cambia le cose.
 
 ---
 
@@ -167,7 +167,7 @@ Poi apri tre terminali: il Mac; la Arch con `ssh remoto@192.168.56.10`, e `su -`
 > Le righe del giornale le scrive il *driver*, la parte del kernel che comanda la scheda.
 
 > [!check]- Verifica
-> A cavo riattaccato, sulla Rocky `enp0s9` è di nuovo `UP` con `LOWER_UP`. Nel giornale del kernel ci sono le righe del driver per lo stacco e per il riattacco.
+> A cavo riattaccato, sulla Rocky `enp0s9` è di nuovo `UP` con `LOWER_UP`. Nel giornale del kernel ci sono le righe del driver per lo stacco e per il riattacco: con la Intel PRO/1000 che VirtualBox propone per Linux, il cui driver si chiama `e1000`, sono `e1000: enp0s9 NIC Link is Down` e `e1000: enp0s9 NIC Link is Up 1000 Mbps Full Duplex`. Anche NetworkManager se ne accorge: a cavo staccato `nmcli device` mostra `enp0s9` come `unavailable`, e al riattacco riattiva il profilo e ricomincia a chiedere l'indirizzo.
 
 ---
 
@@ -207,7 +207,7 @@ Poi apri tre terminali: il Mac; la Arch con `ssh remoto@192.168.56.10`, e `su -`
 > ```
 
 > [!check]- Verifica
-> `ip -br addr show enp0s9` mostra `192.168.10.10/24` sulla Arch e `192.168.10.20/24` sulla Rocky. In `ip route`, su tutte e due, non c'è una riga `default`.
+> `ip -br addr show enp0s9` mostra `192.168.10.10/24` sulla Arch e `192.168.10.20/24` sulla Rocky. In `ip route`, su tutte e due, non c'è una riga `default`. Sulla Rocky la riga di `192.168.10.0/24` finisce con `metric 102`, e `ip addr show enp0s9` mostra l'indirizzo con `noprefixroute`: tienine conto nella risposta alla previsione.
 
 ---
 
@@ -257,7 +257,7 @@ Poi apri tre terminali: il Mac; la Arch con `ssh remoto@192.168.56.10`, e `su -`
 > [!info] Il contesto
 > **Lo scenario.** Quando due macchine dovrebbero parlarsi e non lo fanno, si ascolta il cavo: ciò che passa davvero toglie ogni dubbio.
 > - **`tcpdump`**: cattura le trame che passano da una scheda e le stampa, una per riga. È nato nel 1988 al Lawrence Berkeley Laboratory; la sua libreria di cattura, `libpcap`, è la stessa che usa Wireshark.
-> - **Broadcast** (inglese, «trasmissione a tutti»): una trama per tutte le schede del cavo. Il suo MAC di destinazione è `ff:ff:ff:ff:ff:ff`.
+> - **Broadcast** (inglese, «trasmissione a tutti»): una trama per tutte le schede del cavo. Il suo MAC di destinazione è `ff:ff:ff:ff:ff:ff`. `tcpdump` lo scrive così o con la parola `Broadcast`, secondo la versione: quello della Rocky usa la parola.
 > - **EtherType**: il campo della trama che dice cosa trasporta, per esempio ARP o IPv4.
 >
 > **Perché conta.** Con `-e` `tcpdump` mostra i MAC, cioè il livello del cavo. Senza, vedresti solo gli indirizzi IP.
@@ -339,12 +339,14 @@ Poi apri tre terminali: il Mac; la Arch con `ssh remoto@192.168.56.10`, e `su -`
 **Il sintomo.** Dalla Arch:
 
 ```sh
-ping -c 4 192.168.10.20
+ping -c 15 192.168.10.20
 ```
+
+Guarda tutte le righe fino alla fine: i primi secondi e gli ultimi non si somigliano.
 
 **Compito.** Trova il punto in cui si interrompe la strada fra le due macchine, riparalo e dimostra che funziona. Nessun file dentro le VM va cambiato: le configurazioni dei server sono giuste. Valgono «Indizi» e «Comandi e soluzioni» della Modalità problema: niente soluzione, un indizio alla volta.
 
-**Verifica.** Dalla Arch `ping -c 2 192.168.10.20` risponde. Dalla Rocky `ping -c 2 192.168.10.10` risponde. Sulla Rocky, subito dopo, `ip neigh show dev enp0s9` ha la Arch in `REACHABLE`.
+**Verifica.** Dalla Arch `ping -c 2 192.168.10.20` risponde. Dalla Rocky `ping -c 2 192.168.10.10` risponde. Sulla Rocky, qualche secondo dopo, `ip neigh show dev enp0s9` ha la Arch in `REACHABLE`.
 
 > [!question]- Indizio 1
 > Chi scrive il messaggio che vedi nel ping, la Rocky o la Arch? In quel momento, cosa dice `ip neigh` della Rocky?
@@ -361,7 +363,7 @@ ping -c 4 192.168.10.20
 **Dopo.** Una domanda alla volta, a guasto risolto.
 
 1. Chi ha scritto «Destination Host Unreachable»? Dopo quante richieste ARP senza risposta, e in che stato era la voce della Rocky in quel momento?
-2. Se la Arch ricordava ancora il MAC della Rocky (voce `STALE`), i primi ping dopo il guasto si perdono per qualche secondo senza messaggi. Cosa fa la Arch in quei secondi? Se non l'hai visto, prevedilo.
+2. Di solito la Arch ricorda ancora il MAC della Rocky (voce `STALE`), e i primi ping dopo il guasto si perdono per qualche secondo senza messaggi. Cosa fa la Arch in quei secondi, e in quali stati passa la voce? Se il messaggio è comparso fin dal primo ping, prevedilo.
 3. In un ufficio vero, a cosa corrisponde il guasto che hai trovato? E quale osservazione dentro le VM ti ha messo sulla strada giusta?
 4. Dalla Arch lancia `ping -c 1 192.168.10.200`, poi, per avere la sola voce della Rocky, `ip neigh | grep 192.168.10.2`. Cosa stampa in più, e perché? Quale comando di `ip` fa lo stesso senza sorprese?
 
@@ -387,11 +389,10 @@ Se qualcosa resta storto, torna all'inizio della lezione. L'istantanea riporta l
 
 ## Da verificare al primo giro
 
-Ho collaudato i comandi dei passi 2-7 e il guasto in network namespace: due macchine finte collegate a un bridge Linux, che fa da switch. Lì si comportano come descritto. Sulle VM restano da vedere:
+Ho collaudato i comandi dei passi 2-7 e il guasto in network namespace: due macchine finte collegate a un bridge Linux, che fa da switch. Lì si comportano come descritto. La parte della Rocky (passi 2-6) l'ho rifatta in emulazione, con una Rocky 9.9 da immagine cloud: ciò che si è visto è nei passi 2, 3, 4 e 6. Sulle VM restano da vedere:
 
-- Cosa mostrano `nmcli device` e `networkctl list` per `enp0s9` prima del passo 4. Probabilmente NetworkManager ci prova con un profilo automatico in DHCP, e `systemd-networkd` lo stesso per via di `20-wired.network`.
-- Il testo dei messaggi del driver nel giornale del kernel (passo 3), e se NetworkManager reagisce allo stacco del cavo.
-- Le righe di `ip route` sulla Rocky: NetworkManager di solito aggiunge `metric 100` o più, e in `ip addr` l'indirizzo compare con `noprefixroute`.
+- Cosa mostra `networkctl list` sulla Arch per `enp0s9` prima del passo 4. Probabilmente `systemd-networkd` ci prova in DHCP, per via di `20-wired.network`.
+- Che sulla Rocky vera i messaggi del driver, `nmcli` e `ip route` siano quelli visti in emulazione.
 - Su macOS: il nome della scheda della rete `gestione` in `route -n get`, e cosa stampa `ping` per le risposte che non arrivano. Se il firewall di macOS è in modalità invisibile, il Mac non risponde al ping della Arch.
 - Se la rete di casa usa anch'essa `192.168.10.0/24`, il ping del Mac a `192.168.10.20` finisce su una macchina di casa: dimmelo.
 - Che il guasto dia gli stessi sintomi del collaudo.

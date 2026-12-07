@@ -52,15 +52,34 @@ scegli() {
   done
 }
 
-# Tutte le VM scelte devono essere spente
+# Lo stato salvato ("Salva lo stato" quando si chiude la finestra) non
+# è uno spegnimento: la VM ripartirebbe con la RAM di quel momento, e
+# un'istantanea lo conserverebbe.
+salvata() {
+  [[ "$1" == "saved" || "$1" == "aborted-saved" ]]
+}
+
+avviso_salvata() {
+  echo "'$1' ha lo stato salvato: ripartirebbe da lì, non da un avvio pulito." >&2
+  echo "  Per spegnerla davvero: VBoxManage discardstate $1" >&2
+}
+
+# Tutte le VM scelte devono essere spente. Con l'argomento "salvate"
+# va bene anche lo stato salvato: il ripristino di un'istantanea lo
+# butta via.
 tutte_spente() {
-  local v stato ok=0
+  local ammesse="${1:-}" v stato ok=0
   for v in "${scelte[@]}"; do
     stato="$(stato_vm "$v")"
-    if [[ "$stato" == "running" || "$stato" == "paused" ]]; then
-      echo "'$v' è '$stato': prima make rete-spegni" >&2
-      ok=1
+    if [[ "$stato" == "poweroff" || "$stato" == "aborted" ]]; then
+      continue
+    elif salvata "$stato"; then
+      [[ "$ammesse" == "salvate" ]] && continue
+      avviso_salvata "$v"
+    else
+      echo "'$v' è '$stato': prima make rete-spegni, poi controlla con make rete-stato" >&2
     fi
+    ok=1
   done
   return "$ok"
 }
@@ -142,8 +161,13 @@ cmd_nat() {
     echo "Uso: NODO=<vm> CAVO=on|off make rete-nat" >&2
     return 1
   fi
+  # Solo le VM del banco: un nome sbagliato non deve toccare altre VM
+  if [[ " ${BANCO[*]} " != *" $NODO "* ]]; then
+    echo "'$NODO' non è una VM del banco: ${BANCO[*]}" >&2
+    return 1
+  fi
   if ! vm_esiste "$NODO"; then
-    echo "VM '$NODO' non registrata." >&2
+    echo "VM '$NODO' non registrata: prima make rete-crea" >&2
     return 1
   fi
   # A VM accesa si stacca il cavo; a VM spenta si cambia la configurazione
@@ -186,14 +210,22 @@ cmd_istantanea() {
     echo "Uso: NOME=<nome> make rete-istantanea   (per esempio NOME=prima-di-01)" >&2
     return 1
   fi
+  local v ok=0
   scegli
+  for v in "${scelte[@]}"; do
+    if salvata "$(stato_vm "$v")"; then
+      avviso_salvata "$v"
+      ok=1
+    fi
+  done
+  (( ok == 0 )) || return 1
   fai_istantanea "$NOME"
 }
 
 cmd_ripristina() {
   local nome="${NOME:-$ISTANTANEA_PRONTO}" v
   scegli
-  tutte_spente
+  tutte_spente salvate
   for v in "${scelte[@]}"; do
     if ! istantanea_esiste "$v" "$nome"; then
       echo "'$v' non ha un'istantanea '$nome'." >&2
@@ -209,13 +241,29 @@ cmd_ripristina() {
 # Fine della preparazione: cavo NAT staccato a client e server,
 # poi l'istantanea da cui partono le lezioni
 cmd_pronto() {
+  local v con=() senza=()
   QUALI=""
   scegli
   tutte_spente
   # Prima il controllo, poi i cavi: un rifiuto non deve lasciare mezze modifiche
-  if ! nome_libero "$ISTANTANEA_PRONTO"; then
-    echo "La preparazione è già chiusa. Per rifarla, togli l'istantanea da ogni VM:" >&2
-    echo "  VBoxManage snapshot <vm> delete $ISTANTANEA_PRONTO" >&2
+  for v in "${scelte[@]}"; do
+    if istantanea_esiste "$v" "$ISTANTANEA_PRONTO"; then
+      con+=("$v")
+    else
+      senza+=("$v")
+    fi
+  done
+  if (( ${#con[@]} )); then
+    if (( ${#senza[@]} )); then
+      # Un'istantanea fallita a metà, per esempio con il disco pieno
+      echo "La preparazione si è fermata a metà: '$ISTANTANEA_PRONTO' c'è su ${con[*]}, manca su ${senza[*]}." >&2
+      echo "Togli l'istantanea dove c'è, poi rilancia make rete-pronto:" >&2
+    else
+      echo "La preparazione è già chiusa. Per rifarla, togli l'istantanea da ogni VM:" >&2
+    fi
+    for v in "${con[@]}"; do
+      echo "  VBoxManage snapshot $v delete $ISTANTANEA_PRONTO" >&2
+    done
     return 1
   fi
   VBoxManage modifyvm "$CLIENT" --cable-connected1 off
