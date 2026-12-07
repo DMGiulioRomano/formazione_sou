@@ -17,8 +17,8 @@ La shell sa fare i conti, ma solo con gli interi, e legge i numeri con regole ch
 
 | # | Problema | Stato |
 |---|---|---|
-| 0 | Previsioni — carta e penna, poi la prova | — |
-| 1 | `ip-calc.sh` — rete, broadcast e host di una sottorete | — |
+| 0 | Previsioni — carta e penna, poi la prova | ✅ |
+| 1 | `ip-calc.sh` — rete, broadcast e host di una sottorete | ⏳ |
 | 2 | `umana.sh` — byte che si leggono | — |
 | 3 | `durata.sh` — secondi e orologi | — |
 
@@ -193,6 +193,66 @@ host: 1022
 ## Diario
 
 Domande numerate, risposte e correzioni di questa lezione.
+
+### Problema 0 — Previsioni (2026-12-07)
+
+Approfondimento: [[aritmetica|Aritmetica nella shell]].
+
+> **D1.** `$((7 / 2)) $((-7 / 2)) $((7 % 3)) $((-7 % 3))`?
+> **R.** `3 -3 1 -1`. Previsione giusta, ma con la regola sbagliata: «fino a .5 per difetto, oltre per eccesso». Smentita da `$((9 / 5)) $((-9 / 5))`, previsti `2 -2`, usciti `1 -1`. La shell **tronca** verso lo zero. Il resto ha il segno del dividendo: −2 × 3 + (−1) = −7. ◐
+
+> **D2.** `$((2 ** 10)) $((2 ** 62)) $((2 ** 63)) $((2 ** 64))`?
+> **R.** `1024`, poi numeri enormi, gli ultimi due «tagliati». Usciti `1024 4611686018427387904 -9223372036854775808 0`. Il bit 63 è il segno; il 65° bit di `2 ** 64` non esiste e restano 64 zeri. Overflow senza avviso. ✅ dopo la domanda sul bit del segno.
+
+> **D3.** `$((010)) $((0x10)) $((2#1010)) $((16#ff))`?
+> **R.** `8 16 10 255`. `010` giusto subito; `0x10` = 16 dopo il metodo; `2#1010` prima 9 (cifre lette da sinistra), poi 10 con la colonna dei pesi 8 4 2 1; `16#ff` prima 240 (contata una sola posizione), poi 255. Metodo chiesto e spiegato: cifra × base^posizione. ◐
+
+> **D4.** `$((08))` e `$((10#08))`?
+> **R.** Errore, perché 8 non esiste in ottale; poi 8, perché `10#` forza la base dieci. ✅
+
+> **D5.** `$((1 << 4)) $((6 & 3)) $((6 | 3)) $((6 ^ 3)) $((~0))`?
+> **R.** «Non so come si usano». Ridotto: 6 = `0110`, 3 = `0011`, poi un operatore alla volta: AND 2, OR 7, XOR 5, `1 << 4` = 16 (ogni spostamento moltiplica per 2). `~0` previsto 1, poi «64 uni» con il bit del segno a 1, poi `2^64`; arrivato a −1 con x + 1 = 0. Complemento a due. ◐
+
+> **D6.** `x=5; ((x++)); echo $x; ((x += 10)); echo $x`?
+> **R.** `6`, `16`. ✅
+
+> **D7.** `x=3; y=x; echo $((y + 1))`?
+> **R.** 4: il valore di `y` è un nome e viene valutato di nuovo. Rischio: un ingresso esterno diventa un'espressione. ✅
+
+> **D8.** `a=1.5; echo $((a + 1))`?
+> **R.** Previsto 2. Uscito «operatore aritmetico non valido (`.5`)»: la shell conosce solo interi, dopo `1` si aspetta un operatore e trova `.`. Non arrotonda: non sa leggere i decimali. ❌
+
+> **D9.** `(( 0 )); echo $?`?
+> **R.** Previsto 0. Con la domanda «come dice falso un comando?»: 1. Nell'aritmetica 0 è falso, nei codici di uscita 0 è successo, e `(( ))` fa da ponte. ◐
+
+> **D10.** `(( 5 > 3 )) && echo si`?
+> **R.** `si`. ✅
+
+> **D11.** `i=0; ((i++)); echo $?`?
+> **R.** 1, perché il post-incremento restituisce 0 prima di incrementare. ✅
+
+> **D12.** `let 'z = 4 * 2'; echo $z`, e perché gli apici?
+> **R.** 8 giusto; sugli apici «non so». Esperimento senza virgolette: `*` diventa `dati` (glob) e `let` riceve cinque argomenti, valuta ciascuno da solo e si ferma su `=`. ◐
+
+> **D13.** `echo $((RANDOM % 6 + 1))`?
+> **R.** Un dado, da 1 a 6. ✅ Leggera preferenza per 1 e 2, perché 32768 non è multiplo di 6.
+
+> **D14.** `[ 010 -eq 10 ]` e `[[ 010 -eq 10 ]]`?
+> **R.** La prima stampa `uguali`, la seconda no: `[[ ]]` valuta gli operandi come aritmetica e legge ottale. ✅
+
+**Dopo.**
+
+> **D15.** Perché `((i++))` è un pericolo con `set -e`?
+> **R.** Al primo giro esce con 1 e `set -e` chiude lo script senza messaggi. ✅ Correzione proposta `((++i))`: fallisce con `i=-1`. Poi `i=$((i+1))`, un'assegnazione, che esce sempre con 0. ◐
+
+> **D16.** Differenza fra `$(( ))`, `(( ))` e `let`?
+> **R.** Prima: `(( ))` solo codice, gli altri anche testo. Con «perché ti è servito `echo $z`?»: `let` dà solo il codice, come `(( ))`; `$(( ))` è un'espansione e dà il testo. ◐
+
+> **D17.** Perché `[ ]` e `[[ ]]` leggono `010` in modo diverso?
+> **R.** `[[ ]]` valuta in aritmetica, `[` legge in decimale. ✅
+
+> **D18.** Come fai un conto con i decimali? `awk` e `bc`.
+> **R.** `awk` dà `3.5 2.5`; `bc` dà `3`, poi `3.50` dopo `scale=2`: `scale` decide quante cifre decimali tenere, e di default è 0. ✅
 
 ## Sintesi
 

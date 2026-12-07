@@ -356,6 +356,60 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Esiti:** 2026-12-07 ◐ quotidiano
 - **Forme usate:** aperta, un `.gz` singolo rinominato `backup.tar.gz` passato a `estrai.sh`; esperimento con `file -b --mime-type` sul vero e sul falso (2026-12-07)
 
+### La divisione intera tronca verso lo zero; segno del resto
+- **Fonte:** [[14-aritmetica]] P0 D1
+- **Livello:** 0 · **Prossima:** 2026-12-14
+- **Esiti:** 2026-12-07 ❌ lezione (regola «fino a .5 per difetto»: previsto `9/5` = 2)
+- **Forme usate:** —
+
+### Valore posizionale nelle basi (`2#1010`, `16#ff`)
+- **Fonte:** [[14-aritmetica]] P0 D3
+- **Livello:** 0 · **Prossima:** 2026-12-14
+- **Esiti:** 2026-12-07 ❌ lezione (`2#1010` = 9, `16#ff` = 240)
+- **Forme usate:** —
+
+### Operatori sui bit (`&`, `|`, `^`, `<<`)
+- **Fonte:** [[14-aritmetica]] P0 D5
+- **Livello:** 0 · **Prossima:** 2026-12-14
+- **Esiti:** 2026-12-07 ❌ lezione («non so come si usano», arrivato riducendo)
+- **Forme usate:** —
+
+### Complemento a due: `~0` = −1
+- **Fonte:** [[14-aritmetica]] P0 D5
+- **Livello:** 0 · **Prossima:** 2026-12-14
+- **Esiti:** 2026-12-07 ❌ lezione (previsto 1, poi `2^64`)
+- **Forme usate:** —
+
+### La shell non legge i decimali (`$((1.5 + 1))` è un errore)
+- **Fonte:** [[14-aritmetica]] P0 D8
+- **Livello:** 0 · **Prossima:** 2026-12-14
+- **Esiti:** 2026-12-07 ❌ lezione (previsto 2)
+- **Forme usate:** —
+
+### `(( 0 ))` esce con 1: aritmetica e codici di uscita invertiti
+- **Fonte:** [[14-aritmetica]] P0 D9
+- **Livello:** 0 · **Prossima:** 2026-12-14
+- **Esiti:** 2026-12-07 ❌ lezione (previsto 0)
+- **Forme usate:** —
+
+### `let` divide gli argomenti ed espande il glob: servono le virgolette
+- **Fonte:** [[14-aritmetica]] P0 D12
+- **Livello:** 0 · **Prossima:** 2026-12-14
+- **Esiti:** 2026-12-07 ❌ lezione («non so»)
+- **Forme usate:** —
+
+### Incremento sicuro con `set -e` (`((++i))` fallisce a −1, `i=$((i+1))` no)
+- **Fonte:** [[14-aritmetica]] P0 D15
+- **Livello:** 0 · **Prossima:** 2026-12-14
+- **Esiti:** 2026-12-07 ❌ lezione (proposto `((++i))`)
+- **Forme usate:** —
+
+### `$(( ))` dà testo, `(( ))` e `let` danno un codice di uscita
+- **Fonte:** [[14-aritmetica]] P0 D16
+- **Livello:** 0 · **Prossima:** 2026-12-14
+- **Esiti:** 2026-12-07 ❌ lezione (`let` creduto un produttore di testo)
+- **Forme usate:** —
+
 ## Installazione e sistema
 
 ### Fidarsi della chiave pubblica che verifica una firma
