@@ -86,7 +86,8 @@ lab-ostypes:  ## VM_OSTYPE disponibili per Rocky, Debian e Arch
 
 lab-test:  ## Controlli statici + comandi read-only (nessun effetto collaterale)
 	@echo "== 1/6  Sintassi bash =="
-	@bash -n $(SCRIPTS)/*.sh
+	@# bash -n legge solo il primo file: gli altri diventano $$1, $$2...
+	@for f in $(SCRIPTS)/*.sh; do bash -n "$$f" || exit 1; done
 	@echo "        OK"
 	@echo
 	@echo "== 2/6  ShellCheck =="
