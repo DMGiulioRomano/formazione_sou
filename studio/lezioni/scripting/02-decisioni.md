@@ -335,6 +335,17 @@ Concluso il 2026-12-04, verifica superata (12/12), senza copia e senza file inte
 > **D22.** Come cambierebbe lo script guardando il contenuto?
 > **R.** Interrogherei `file` e userei la sua risposta nella condizione. ✅ Precisazione: `file -b --mime-type` dà una risposta fatta per gli script; un `.tar.gz` e un `.gz` singolo danno entrambi `application/gzip`, quindi va guardato anche il contenuto decompresso.
 
+Ripreso il 2026-12-07, dopo una domanda del ripasso: il ramo lo sceglie il contenuto e non il nome. Verifica superata (12/12).
+
+- `file -b --mime-type` guarda l'involucro (`application/x-tar` o `application/gzip`), `file -z` il contenuto decompresso (`application/x-tar` o `text/plain`). Nessuna delle due da sola separa i tre casi; insieme sì.
+- `./estrai.sh: riga 17: [[ application/x-tar: File o directory non esistente`: uno spazio unificatore dopo `[[` univa `[[` e il risultato in una parola sola, cercata come percorso per via della `/`. Avevo pensato a un errore nella sostituzione di comando.
+- `echo … 2>&1` per scrivere su stderr: sposta il canale 2 dove punta l'1, e il messaggio resta su stdout. Trovato `>&2` in *Duplicating File Descriptors*: senza numero, `>` vale per il canale 1.
+- Difetto che le prove non vedono: un `.gz` singolo chiamato `log.tgz`, estratto nella sua cartella. `${NOME%.gz}` lascia `log.tgz`, il comando diventa `gzip -dc X > X` e la shell svuota l'originale. Previsto all'inizio che scrivesse in `dati/log` e che l'originale restasse.
+- Corretto con `${NOME%.*}`, che toglie l'ultima estensione: il nome d'uscita è sempre diverso. Il confronto fra `ARCHIVIO` e l'uscita diventava quindi sempre falso, e l'ho tolto.
+- Se l'uscita esiste già lo script esce con 6. Prima con `-f`: una cartella con quel nome passava, la shell non apriva la cartella con `>` e il messaggio dava la colpa a un archivio sano. Ora `-e`.
+- Da sistemare: il messaggio della riga 9 va ancora su stdout.
+
+
 Approfondimento: [[pipe|Come funziona una pipe]].
 
 ## Sintesi
