@@ -330,3 +330,95 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-11
 - **Esiti:** 2026-12-04 ❌ lezione (`gzip -dc … | tar … -f "$BASE_AR"`)
 - **Forme usate:** —
+
+## Installazione e sistema
+
+### Fidarsi della chiave pubblica che verifica una firma
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D2
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione
+- **Forme usate:** —
+
+### Cosa va preso da un canale fidato: la chiave, non la firma
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D3
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione
+- **Forme usate:** —
+
+### Verificare una firma con `gpg` (WKD, `--verify`)
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D3
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione
+- **Forme usate:** —
+
+### A cosa serve la scadenza di una chiave (se perdo chiave e certificato di revoca)
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D9
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione («non so», poi arrivato a metà)
+- **Forme usate:** —
+
+### Certificare una chiave: si firma quella dell'altro (autofirma, `--sign-key`, `--lsign-key`)
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D10
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione (firmata la propria chiave)
+- **Forme usate:** —
+
+### Scrivere un'immagine su un dispositivo dal Mac (`diskutil`, `unmountDisk`, `sudo dd`, `rdisk`, `bs`)
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D12
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione (formattare prima, `lsblk` sul Mac, `unmount`, `dd` senza `sudo`)
+- **Forme usate:** —
+
+### Cosa controllare nel firmware prima di installare (ordine di avvio, Secure Boot, UEFI o CSM)
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D14
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione (modalità di avvio chiesta)
+- **Forme usate:** —
+
+### Portare la rete a un server senza Wi-Fi (cavo, powerline, tethering)
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D21
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione
+- **Forme usate:** —
+
+### Raggiungere una macchina dietro NAT senza rete in comune (VPN tipo Tailscale)
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D25
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione
+- **Forme usate:** —
+
+### Perché l'orologio va sincronizzato prima di installare (firme, scadenze, certificati)
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D26
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione
+- **Forme usate:** —
+
+### Filesystem della partizione EFI (FAT, letto dal firmware)
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D30
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione («non so», poi arrivato)
+- **Forme usate:** —
+
+### Pacchetti per un'installazione su hardware vero (firmware, microcode, fsck, bootloader UEFI)
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D33
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione
+- **Forme usate:** —
+
+### Perché configurare dentro il chroot e non dalla live (`chroot`, `arch-chroot`)
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D35; [[laboratorio-installazione-arch]] D37
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione (già trovato nella VM, non ricordato)
+- **Forme usate:** —
+
+### Cosa configurare nel chroot e in che ordine
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D36
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione
+- **Forme usate:** —
+
+### Root senza password su una macchina senza schermo (`sudo` rotto, `su -`, modalità di emergenza)
+- **Fonte:** [[laboratorio-installazione-arch-fisico]] D41
+- **Livello:** 0 · **Prossima:** 2026-12-13
+- **Esiti:** 2026-12-06 ❌ lezione
+- **Forme usate:** —

@@ -28,6 +28,7 @@ Appunti del corso di Sistemi Operativi. Ogni area ha una mappa; le note sono bre
 - [[lezione-comandi-essenziali|Lezione — Comandi essenziali]]
 - [[laboratorio-installazione-arch|Laboratorio — Installazione manuale di Arch Linux]]
 - [[laboratorio-vm-headless-ssh|Laboratorio — VM senza interfaccia e accesso via SSH]]
+- [[laboratorio-installazione-arch-fisico|Laboratorio — Installazione di Arch Linux su una macchina fisica]] — il percorso lo costruisco io
 - [[laboratorio-port-scanner|Laboratorio — Port scanner con nc]] — due VM in rete e uno script che trova le porte aperte
 - [[scripting/00-percorso|Scripting — Il percorso]] — comandi Linux imparati risolvendo problemi da sistemista
 - [[networking/00-percorso|Networking — Il percorso]] — tre VM, un client, un router e un server, dal cavo al firewall
