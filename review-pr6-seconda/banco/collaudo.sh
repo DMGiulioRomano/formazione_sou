@@ -18,6 +18,7 @@ prova "T306 rete-pronto, anche fallito a metà (prova-rete-pronto.sh)" "\"$B/pro
 prova "T307 rete-istantanea e rete-ripristina (prova-rete-istantanea.sh)" "\"$B/prova-rete-istantanea.sh\""
 prova "T308 rete-guasto, in forma neutra (prova-rete-guasto.sh)" "\"$B/prova-rete-guasto.sh\""
 prova "T309 rete-distruggi e le VM fuori dal banco (prova-rete-distruggi.sh)" "\"$B/prova-rete-distruggi.sh\""
+prova "T310 lab-clona (prova-lab-clona.sh)" "\"$B/prova-lab-clona.sh\""
 # --- fine ---
 printf '\nok=%d falliti=%d\n' "$ok" "$ko"
 [[ $ko -eq 0 ]]

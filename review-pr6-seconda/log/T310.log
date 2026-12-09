@@ -1,0 +1,40 @@
+T310 — make lab-clona sul simulatore
+====================================
+
+Prova: banco/prova-lab-clona.sh (VBOXSIM_DIR=/var/tmp/review-pr6-v2/sim-t310,
+VBOXSIM_NETNS=0, variabili passate a make sulla riga di comando come
+suggerisce il Makefile). Uscite in /var/tmp/review-pr6-v2/t310/<caso>.txt.
+Risultato: ok=11 fail=0. T106 (sez. A-G) aveva provato a mano gli stessi
+messaggi e la regex dei nomi (R11, non ripetuta qui).
+
+A — argomenti
+-------------
+Senza SORGENTE: «Manca SORGENTE, la VM da clonare: ...». Senza VM: «Manca
+VM, il nome del clone: ...», e nessun clone chiamato lab-test (il valore
+predefinito di VM non vale, VM_INDICATA, T106/T107). Sorgente inesistente:
+«VM sorgente 'nessuna' non registrata.». make 2 in tutti e tre.
+
+B — caso normale e rilanci
+--------------------------
+SORGENTE=lab-arch VM=c1: rc=0; istantanea «base» creata sulla sorgente
+(ISTANTANEA predefinita in config.sh e nel Makefile); clone registrato; il
+suo disco è figlio del disco dell'istantanea (albero di T302); MAC nuovi.
+Rilancio: «Esiste già una VM 'c1', salto.», rc=0. VM=lab-arch con
+SORGENTE=lab-rocky: salta anche qui, senza fare istantanee sulla sorgente.
+
+C — sorgente accesa
+-------------------
+Senza istantanea: «'lab-rocky' è 'running': spegnila prima
+dell'istantanea.», nessun clone e nessuna istantanea. Con l'istantanea già
+presente il clone si fa. Lo ammette anche VirtualBox:
+MachineImplCloneVM.cpp non controlla lo stato della sorgente; clona dalla
+macchina dell'istantanea (righe 965-995), che non cambia.
+
+D — ISTANTANEA esplicita
+------------------------
+ISTANTANEA=base-rete: creata con quel nome, clone fatto. È la forma
+dell'esempio di lab/vm/config.sh:51 e di ciò che fa crea-banco.sh.
+
+Esito
+-----
+Nessun reperto nuovo.
