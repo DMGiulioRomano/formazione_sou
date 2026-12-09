@@ -1,0 +1,63 @@
+T503 — Lezione 01, passi 5-7, sul banco del kit in network namespace
+====================================================================
+
+Prova: banco/prova-lezione01-5a7.sh (VBOXSIM_DIR=/var/tmp/review-pr6-v2/sim-t503,
+VBOXSIM_NETNS=1, root, circa 90 s). T111 aveva provato gli stessi passi su
+namespace fatti a mano (banco/prova-vicini.sh); qui il banco è quello che
+costruisce il kit della PR (rete-crea, rete-pronto, istantanea inizio-01,
+rete-avvia delle due VM), con gli indirizzi del passo 4 salvati nelle VM.
+Il namespace radice fa da Mac. Uscite in /var/tmp/review-pr6-v2/t503/.
+  ok   fine passo 4: kit rc=0, 192.168.10.10 e .20 su enp0s9
+  ok   passo 5: prima del ping la Arch non ha la Rocky
+  ok   passo 5, Verifica: il ping risponde (3 su 3)
+  ok   passo 5, Verifica: la voce della Rocky ha il MAC 08:00:27:00:14:03, REACHABLE
+  ok   passo 5: anche la Rocky ha imparato la Arch
+  ok   passo 5: dopo un minuto senza traffico la voce resta, in STALE
+  ok   passo 6: prima trama, richiesta ARP della Arch a ff:ff:ff:ff:ff:ff
+  ok   passo 6: seconda, la risposta ARP della Rocky, diretta alla Arch
+  ok   passo 6: poi due echo request e due echo reply, alternati
+  ok   passo 6: una sola trama verso ff:ff:ff:ff:ff:ff
+  ok   passo 6: «una decina di secondi dopo»: la verifica ARP in unicast fra le due
+  ok   passo 6, Verifica: tcpdump chiude con tre righe di conteggio
+  ok   passo 7: Mac → 192.168.56.20 risponde, e la rotta esce dal bridge di gestione
+  ok   passo 7: Mac → 192.168.10.20 non risponde, e la rotta non è quella di gestione
+  ok   passo 7: Arch → 192.168.56.1 (il Mac) risponde
+  ok   passo 7: Arch → 10.0.2.2: errore immediato «Network is unreachable», rc=2
+  ok=16 fail=0
+  rc=0
+
+Passo 5, dopo un minuto senza traffico:
+  192.168.10.20 lladdr 08:00:27:00:14:03 STALE 
+
+Passo 6, le trame viste sulla Rocky (ora tolta):
+  08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.10.20 tell 192.168.10.10, length 28
+  08:00:27:00:14:03 > 08:00:27:00:0a:03, ethertype ARP (0x0806), length 42: Reply 192.168.10.20 is-at 08:00:27:00:14:03, length 28
+  08:00:27:00:0a:03 > 08:00:27:00:14:03, ethertype IPv4 (0x0800), length 98: 192.168.10.10 > 192.168.10.20: ICMP echo request, id 4343, seq 1, length 64
+  08:00:27:00:14:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.20 > 192.168.10.10: ICMP echo reply, id 4343, seq 1, length 64
+  08:00:27:00:0a:03 > 08:00:27:00:14:03, ethertype IPv4 (0x0800), length 98: 192.168.10.10 > 192.168.10.20: ICMP echo request, id 4343, seq 2, length 64
+  08:00:27:00:14:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.20 > 192.168.10.10: ICMP echo reply, id 4343, seq 2, length 64
+  08:00:27:00:14:03 > 08:00:27:00:0a:03, ethertype ARP (0x0806), length 42: Request who-has 192.168.10.10 tell 192.168.10.20, length 28
+  08:00:27:00:0a:03 > 08:00:27:00:14:03, ethertype ARP (0x0806), length 42: Reply 192.168.10.10 is-at 08:00:27:00:0a:03, length 28
+Una sola trama verso ff:ff:ff:ff:ff:ff, la richiesta ARP. Qualche secondo
+dopo l'ultimo ping la Rocky controlla in unicast la voce della Arch: è la
+coppia di righe che la lezione fa vedere con «una decina di secondi dopo».
+tcpdump di Ubuntu (4.99.4) scrive ff:ff:ff:ff:ff:ff; la parola «Broadcast»
+della Rocky è di T603 (nota già in STATO; R13 ritirato in T113).
+
+Passo 7
+-------
+Mac → 192.168.56.20: risponde, la rotta esce dal bridge di gestione.
+Mac → 192.168.10.20: non risponde; la rotta è quella predefinita del
+container, e la sua rete rimanda errori ICMP. Sul Mac l'esito dipende dalla
+rete di casa (rotta predefinita, o una rete 192.168.10.0/24 vera): voce per
+CHECKLIST-MAC.md, con `route -n get`, che esiste solo su macOS.
+Arch → 192.168.56.1: risponde.
+Arch → 10.0.2.2: subito «ping: connect: Network is unreachable», rc=2: con
+il cavo NAT staccato nessuna rotta copre 10.0.2.2.
+Tre esiti diversi nei quattro ping della VM e del Mac: la previsione regge.
+
+Esito: nessun reperto.
+
+Errore mio durante la prova: tcpdump lanciato in background attraverso una
+funzione; il SIGINT arrivava alla subshell e non a tcpdump, e la prova si
+bloccava. Corretto lanciando `ip netns exec … tcpdump` direttamente.
