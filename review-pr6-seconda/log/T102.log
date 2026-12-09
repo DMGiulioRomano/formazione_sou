@@ -1,0 +1,100 @@
+## shellcheck -x lab/networking/crea-banco.sh
+rc=0
+
+## A. Nessuna VM di partenza: che messaggio dà?
+Manca la VM di partenza 'lab-arch'.
+Manca la VM di partenza 'lab-rocky'.
+Manca la VM di partenza 'deb-base'.
+Debian si installa con: VM=deb-base make lab-crea
+rc=1
+
+## B. Manca solo lab-arch (le altre due ci sono)
+"lab-rocky" {a8737cf5-8fa6-4b43-af30-891e1b099078}
+"deb-base" {2c60e64a-d453-4e0e-bac9-db2eb26120f8}
+--- uscita di crea-banco.sh ---
+Manca la VM di partenza 'lab-arch'.
+Debian si installa con: VM=deb-base make lab-crea
+rc=1
+
+## C. Formato reale di list hostonlynets secondo il simulatore
+Name:            altra
+GUID:            3581bfbc-a225-484e-9bf4-8956d376a36d
+
+State:           Enabled
+NetworkMask:     255.255.255.0
+LowerIP:         192.168.56.1
+UpperIP:         192.168.56.99
+VBoxNetworkName: hostonly-altra
+
+
+## D. Rete host-only preesistente che copre 192.168.56.0: conflitto?
+== Rete di gestione ==
+Altre reti host-only coprono già 192.168.56.0:
+  altra (192.168.56.1, maschera 255.255.255.0)
+Toglile o cambiale prima di creare il banco: 00-percorso.md,
+«Preparare le macchine», passo 2.
+rc=1
+## E. Rete host-only DISATTIVATA che copre 192.168.56.0
+-- modify --disable supportato dal simulatore? --
+VBoxManage: error: Unknown sub-command 'modify' (simulatore)
+rc=1
+Name:            vecchia
+State:           Enabled
+VBoxNetworkName: hostonly-vecchia
+-- crea-banco.sh --
+== Rete di gestione ==
+Altre reti host-only coprono già 192.168.56.0:
+  vecchia (192.168.56.1, maschera 255.255.255.0)
+Toglile o cambiale prima di creare il banco: 00-percorso.md,
+«Preparare le macchine», passo 2.
+
+## F. NAT con regola di inoltro anche sulla scheda 2
+rc nic2 nat=0
+rc natpf2=0
+-- showvminfo: chiavi Forwarding --
+nic1="nat"
+Forwarding(0)="ssh,tcp,127.0.0.1,2222,,22"
+nic2="nat"
+Forwarding(0)="web,tcp,127.0.0.1,8080,,80"
+## G. crea-banco.sh su una VM di partenza con NAT e inoltro anche sulla scheda 2
+-- stato di partenza di deb-base --
+nic1="nat"
+nic2="nat"
+Forwarding(0)="web,tcp,127.0.0.1,8080,,80"
+
+-- make rete-crea (via crea-banco.sh) --
+== Rete di gestione ==
+  'gestione' creata: il Mac sarà 192.168.56.1
+
+== net-debian, clone di deb-base ==
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 1175ffd4-5f75-4e07-a9df-e25ac526c845
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "net-debian"
+VBoxManage: error: A NAT rule of this name does not exist
+VBoxManage: error: Details: code E_INVALIDARG (0x80070057), component NATEngineWrap, interface INATEngine
+rc=1
+
+-- cosa resta sul Mac: reti host-only e VM --
+Name:            gestione
+"lab-arch" {61992517-c50b-4d34-9381-7169e450eb4d}
+"lab-rocky" {8cf9f8ea-e2a9-4952-95f4-c8452858ad98}
+"deb-base" {e183fe81-0b0b-44d6-9456-5b35fd819e95}
+"net-debian" {eb90fa42-45a1-4b02-bb2a-d6e74bb2f99d}
+
+## H. Sospetto smentito: una rete host-only DISATTIVATA va trattata come un conflitto?
+Il controllo dei conflitti (crea-banco.sh:80-107) non legge il campo "State:"
+che "list hostonlynets" stampa (VBoxManageList.cpp:233-235). Sembrava un falso
+positivo: bloccare su una rete disattivata, che non fa niente.
+Non è un falso positivo. Nel sorgente 7.2.22 nessuno legge il flag Enabled di
+una host-only network quando una VM vi si attacca:
+ - src/VBox/Main/src-server/HostOnlyNetworkImpl.cpp:193-207: getEnabled e
+   setEnabled salvano e restituiscono il flag, e nient'altro lo usa.
+ - src/VBox/Main/src-client/ConsoleImplConfigCommon.cpp:3256-3287
+   (case NetworkAttachmentType_HostOnlyNetwork) cerca la rete per nome e legge
+   NetworkMask, LowerIP e UpperIP: non guarda Enabled.
+ - ricerca di hostOnlyNetwork->COMGETTER(Enabled) e network->COMGETTER(Enabled)
+   in src-client/ e src-server/: nessun risultato.
+Quindi una rete host-only disattivata resta usabile da una VM e il conflitto è
+reale. Il kit fa bene a bloccare. Nessun reperto.
+Da confermare su VirtualBox vero: voce in CHECKLIST-MAC.md.
