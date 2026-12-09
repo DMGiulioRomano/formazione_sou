@@ -1,0 +1,99 @@
+# T110 — 01-un-cavo.md: testa e passi 1-4
+
+## 1. Testa, topologia, stato di partenza
+
+- Lo schema (righe 14-25) e la tabella (righe 27-31) combaciano con il kit:
+  `enp0s8` = scheda 2 su `gestione` con `.10`/`.20`, `enp0s9` = scheda 3 su
+  `lan`, `enp0s3` = scheda 1 NAT con il cavo staccato. I nomi delle schede
+  sono confermati sul sorgente in T108.
+- La riga 31 mette `net-debian` **spenta**, e le righe 40-41 lo impongono:
+  `QUALI="net-arch net-rocky"` sia per l'istantanea sia per l'accensione.
+  Conta per il guasto: ne scrivo in `SPOILER-guasto-01.md`, ultima sezione.
+- Lo stato di partenza (riga 33) è l'istantanea `pronto`, che è quella che
+  `rete-pronto` crea. Coerente.
+
+## 2. Il primo comando del passo 1 è una trappola voluta, non un errore
+
+Riga 78, dentro il riquadro «Sul Mac»:
+
+    for h in 10 20; do ssh remoto@192.168.56.$h "echo $h: $(hostname)"; done
+
+Le virgolette doppie fanno espandere `$(hostname)` **sul Mac**, quindi le due
+righe portano il nome del Mac, non quello delle VM. La previsione della riga 74
+chiede «cosa stampa, riga per riga, e chi ha calcolato ogni parte della riga?»,
+e la riga 81 offre subito dopo «la versione che chiede nome e schede alle VM»
+con le virgolette singole (riga 84).
+
+È esattamente la trappola che `.claude/rules/networking.md:36` chiede di
+mettere («le virgolette consumate da `ssh`»). Non è un reperto.
+
+Da notare: la Verifica (righe 89-90) parla solo del secondo ciclo. Giusto così:
+dire cosa stampa il primo sarebbe dare la risposta alla previsione.
+
+## 3. Termini e definizioni dei riquadri «Il contesto»
+
+Controllati uno per uno contro il metodo di `CLAUDE.md` (nome, riferimento,
+concetto, momento) e contro i fatti:
+
+| Riga | Termine | Esito |
+|---|---|---|
+| 69 | rete di gestione / *management network* | nome e riferimento, corretto |
+| 70 | fuori banda / *out-of-band*, con il contrario «in banda» | corretto |
+| 100 | `enp0s9`: `en` Ethernet, `p0` bus PCI 0, `s9` slot 9, nome *prevedibile* | corretto: è lo schema `en[p<bus>][s<slot>]` di `systemd.net-naming-scheme(7)`, e gli slot 3/8/9/10 sono confermati dal sorgente in T108 |
+| 101 | MAC, sei byte; OUI i primi tre; `08:00:27` è di VirtualBox | corretto |
+| 102 | portante / *carrier*, `LOWER_UP` contro `NO-CARRIER` | corretto |
+| 104 | MAC parlanti: in `08:00:27:00:0a:03`, `0a` = VM 10 e `03` = scheda 3 | corretto, combacia con `config.sh:73-77` e con la funzione `mac()` di `crea-banco.sh:37-39` |
+| 133 | switch, impara dai MAC di provenienza | corretto |
+| 134 | trama / *frame* | corretto |
+| 135 | rete interna di VirtualBox: switch identificato da un nome | corretto |
+| 180 | indirizzo IP, quattro byte; il MAC vale solo sul cavo | corretto |
+| 181 | prefisso `/24` | rimandato alla lezione 02, coerente con la mappa |
+| 182 | tabella di instradamento | corretto |
+
+Le previsioni delle righe 74, 106, 139 e 186 non contengono la risposta. La
+106 («in che stato sarà `enp0s3`, la scheda del NAT con il cavo staccato?») è
+quella che le si avvicina di più, perché il riquadro della riga 102 ha appena
+definito `NO-CARRIER`: ma lì il riquadro dà il vocabolario e la previsione
+chiede di applicarlo, che è l'ordine prescritto da
+`.claude/rules/networking.md:37`. Non è un reperto.
+
+## 4. Comandi provati qui, dove si può
+
+    $ timeout 2 ip monitor link dev lo
+    rc=124        (è rimasto in ascolto: sintassi valida, iproute2 6.1.0)
+    $ timeout 2 ip monitor link dev nonesiste
+    Error: argument "nonesiste" is wrong: Device does not exist
+
+Quindi `ip monitor link dev enp0s9` (riga 143) è sintatticamente giusto.
+
+`ip -br link`, `ip -br addr show <dev>`, `ip route`, `journalctl -k -n 30`:
+sintassi standard, niente da rilevare dalla lettura.
+
+## 5. Quattro affermazioni che vanno provate in emulazione (F6)
+
+Sono dichiarazioni precise dentro i riquadri «Verifica», cioè ciò che lo
+studente si aspetta di vedere. Se non combaciano, la verifica lo sviа.
+
+1. **Riga 123** — «Sulla Rocky, `nmcli device` mostra `enp0s9` in
+   `connecting (getting IP configuration)` con il profilo
+   **`Wired connection 1`**». Il nome `Wired connection N` lo sceglie
+   NetworkManager in ordine di apparizione delle schede: con tre schede, e con
+   `gestione` creato a mano su `enp0s8` nella preparazione, il profilo
+   automatico di `enp0s9` può chiamarsi `Wired connection 2` o `3`. Il
+   percorso, alla riga 103, resta genericо («un profilo «Wired connection»»);
+   la lezione è più precisa di quanto possa garantire. **Da provare in T603.**
+2. **Riga 170** — le due righe del giornale del kernel:
+   `e1000: enp0s9 NIC Link is Down` e
+   `e1000: enp0s9 NIC Link is Up 1000 Mbps Full Duplex`. Il driver `e1000`
+   stampa, per il link up, anche la parte `, Flow Control: ...`: la citazione
+   sarebbe troncata. **Da provare in T603** con la e1000 di QEMU.
+3. **Riga 210** — «Sulla Rocky la riga di `192.168.10.0/24` finisce con
+   `metric 102`». Il valore lo mette NetworkManager e dipende dal dispositivo.
+   **Da provare in T603.**
+4. **Riga 192** — `networkctl reload` su una scheda che `20-wired.network`
+   stava già tenendo in DHCP: basta a farle prendere il file nuovo
+   `10-lan.network`, senza un `networkctl reconfigure enp0s9`?
+   **Da provare in T605** (Arch), e in caso in `CHECKLIST-MAC.md`.
+
+Nessun reperto da questo task: le quattro voci sopra diventano reperti solo se
+le prove di F6 le smentiscono.
