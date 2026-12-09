@@ -26,6 +26,7 @@ prova "T403a ricette rete-* senza .SHELLFLAGS, come make 3.81 (prova-make-shellf
 prova "T403b awk del kit con original-awk (prova-awk.sh)" "\"$B/prova-awk.sh\""
 prova "T404 percorsi con spazi e variabili vuote (prova-vuote.sh)" "\"$B/prova-vuote.sh\""
 prova "T501 banco in namespace contro 00-percorso.md (prova-banco-netns.sh)" "\"$B/prova-banco-netns.sh\""
+prova "T502 lezione 01, passi 1-4, in namespace (prova-lezione01-1a4.sh)" "\"$B/prova-lezione01-1a4.sh\""
 # --- fine ---
 printf '\nok=%d falliti=%d\n' "$ok" "$ko"
 [[ $ko -eq 0 ]]
