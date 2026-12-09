@@ -1,0 +1,65 @@
+T205 — hostonlynet, discardstate, clonevm, unregistervm --delete, startvm
+=========================================================================
+
+Fonti (sotto /var/tmp/review-pr6-v2/vbox/): src/src/VBox/Frontends/VBoxManage/
+VBoxManageHostonly.cpp, VBoxManageMisc.cpp; src/src/VBox/Main/idl/VirtualBox.xidl;
+src/src/VBox/Devices/Network/DrvVMNet.m; UserManual.txt. Livello 2.
+
+A. hostonlynet add / modify (crea-banco.sh:108-119)
+---------------------------------------------------
+- Opzioni --name, --netmask, --lower-ip, --upper-ip, --enable, --id:
+  VBoxManageHostonly.cpp:322-330. La forma --opzione=valore la accetta
+  RTGetOpt.
+- add esige name, netmask, lower-ip e upper-ip (:419-425): il kit li passa
+  tutti e quattro (:118-119).
+- modify cerca la rete per --name (:443-447) e accetta le stesse opzioni:
+  il comando stampato da crea-banco.sh:111-112 è valido.
+- Chi prende quale indirizzo: manuale §15.27.2.2, p. 379 (UserManual.txt
+  18647-18650): «The upper boundrary is inclusive while the lower one is
+  not, so the upper address will be handed out to a client, while the lower
+  address will be used by the host itself». Nel codice, DrvVMNet.m:362-364
+  passa lower-ip a vmnet come vmnet_start_address_key. Con config.sh:65-67
+  (lower .1, upper .9) il Mac è .1 e il DHCP dà .2-.9: crea-banco.sh:120
+  («il Mac sarà $GESTIONE_MAC_IP») è giusto.
+
+B. discardstate (rete.sh:64, crea-banco.sh:152, solo stampato)
+--------------------------------------------------------------
+- VBoxManageMisc.cpp:1272: un solo argomento, la VM; apre la VM in scrittura
+  e chiama DiscardSavedState(true): cancella anche il file dello stato.
+  Sintassi corretta; funziona solo a VM salvata e non accesa, che è proprio
+  il caso in cui il kit lo suggerisce.
+
+C. clonevm (lab.sh:151-152)
+---------------------------
+- --snapshot, --name, --options, --register, --basefolder:
+  VBoxManageMisc.cpp:565-571. «link» è un valore di --options. Sintassi
+  corretta. Il nome dell'istantanea passa da FindSnapshot: prima
+  corrispondenza per nome (log/T203.log sez. C); lab.sh:140 controlla che
+  esista, non che sia unica.
+
+D. unregistervm --delete (rete.sh:305)
+--------------------------------------
+- --delete e --delete-all: VBoxManageMisc.cpp:170-172. Con --delete il modo è
+  CleanupMode_DetachAllReturnHardDisksOnly (:232-233), poi DeleteConfig sui
+  dischi restituiti (:236-243).
+- VirtualBox.xidl:7045-7046: «Delete all snapshots, detach all media and
+  return hard disks for closing, but not removable media». Quindi su un
+  clone del banco si cancellano le istantanee del clone e i suoi dischi
+  differenziali; l'ISO nel lettore DVD (se ci fosse) non si cancella, e il
+  disco padre della VM di partenza non è un disco del clone. Coerente con
+  quanto rete-distruggi promette (cancellare i cloni, lasciare le VM di
+  partenza).
+- Sul tempo fra poweroff e unregistervm resta il sospetto S-01.
+
+E. startvm (rete.sh:136, lab.sh:39)
+-----------------------------------
+- --type: VBoxManageMisc.cpp:799; valori gui, headless, separate (:816-840).
+  RETE_VMSTART=headless (config.sh:47), VMSTART=gui (lab/vm/config.sh:28):
+  validi.
+- startvm su una VM salvata la riprende: è R07 (T103).
+
+Esito
+-----
+Sintassi e semantica dei cinque comandi combaciano col sorgente e col
+manuale; l'indirizzo del Mac sulla rete di gestione è giusto. Nessun reperto
+nuovo.
