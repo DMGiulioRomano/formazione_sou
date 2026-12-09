@@ -12,6 +12,7 @@ prova() { # prova "nome" "comando"
 prova "T003 autoverifica del simulatore (test-sim.sh)" "VBOXSIM_DIR=/var/tmp/review-pr6-v2/sim-test VBOXSIM_NETNS=0 \"$B/test-sim.sh\""
 prova "T111+T112a vicini, ARP, tcpdump e vicino irraggiungibile (prova-vicini.sh)" "\"$B/prova-vicini.sh\""
 prova "T303 make rete-crea: primo giro, rilanci, rifiuti (prova-rete-crea.sh)" "\"$B/prova-rete-crea.sh\""
+prova "T304 rete-stato, rete-avvia, rete-spegni, MAX_ACCESE (prova-rete-vita.sh)" "\"$B/prova-rete-vita.sh\""
 # --- fine ---
 printf '\nok=%d falliti=%d\n' "$ok" "$ko"
 [[ $ko -eq 0 ]]
