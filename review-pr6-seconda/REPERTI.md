@@ -863,3 +863,58 @@ utile.
   VBoxManage controlvm net-debian resume»): più semplice, ma lascia il lavoro
   allo studente per un caso che il kit sa risolvere. Scelgo la ripresa. Una
   riga di R06 (dire cosa non si spegne) resta valida per gli altri stati.
+
+---
+
+## R20 — [minore] `make lab-clona VM= SORGENTE=…`, con `VM` vuota, crea ancora un clone chiamato `lab-test`
+
+Riapre in parte R04 della prima review («`make lab-clona` senza `VM` crea un
+clone chiamato `lab-test`»): la correzione della PR copre la `VM` assente,
+non la `VM` vuota.
+
+- **Dove:** `Makefile:92` (`VM_INDICATA` guarda solo da dove viene `VM`, con
+  `$(origin VM)`, non se è vuota) e `lab/vm/config.sh:16-17` (una `VM`
+  vuota diventa `lab-test`)
+- **Livello:** simulatore
+- **Prova:** `banco/prova-vuote.sh`, parte C (`log/T404.log`):
+
+  ```
+  $ make lab-clona SORGENTE=lab-arch
+  Manca VM, il nome del clone: VM=<nome> SORGENTE=<vm> make lab-clona
+  make: *** [Makefile:92: lab-clona] Error 1
+
+  $ make lab-clona VM= SORGENTE=lab-arch
+  0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+  Snapshot taken. UUID: …
+  0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+  Machine has been successfully cloned as "lab-test"
+  ```
+
+  Stesso risultato con `VM` vuota nell'ambiente (`VM='' make lab-clona
+  SORGENTE=lab-arch`). Lanciato senza make, `lab.sh clona` con `VM` vuota
+  risponde «Manca VM», perché lì decide `${VM:+si}` in `config.sh:16`.
+  Con `make` `$(origin VM)` vale `command line` o `environment` anche per
+  un valore vuoto, `VM_INDICATA` diventa `si`, e `config.sh:17` rimette
+  `lab-test`.
+- **Effetto:** basta una variabile della shell non impostata
+  (`VM=$NUOVA make lab-clona …`). Il clone prende il nome della VM del
+  laboratorio: se `lab-test` esiste, il kit risponde «Esiste già una VM
+  'lab-test', salto.» con codice 0 e nessun clone; se non esiste, `make
+  start` e `make lab-distruggi`, che usano `lab-test` per difetto, agiscono
+  su un clone di `lab-arch`. È il caso che la PR voleva escludere (commento
+  di `config.sh:13-14`).
+- **Proposta:** in `Makefile:92` chiedere anche che `VM` non sia vuota,
+  con `$(and …)`, che GNU Make ha dalla 3.81 (NEWS di GNU Make, sezione
+  3.81):
+
+  ```make
+  lab-clona:  ## Clone collegato: VM=<nuova> SORGENTE=<vm> [ISTANTANEA=<nome>]
+  	@VM_INDICATA=$(if $(and $(filter command% environment%,$(origin VM)),$(strip $(VM))),si,no) $(SCRIPTS)/lab.sh clona
+  ```
+
+  Collaudata su una copia (`banco/proposta-r20.diff`): `VM=` sulla riga di
+  comando e `VM` vuota nell'ambiente danno «Manca VM, il nome del clone: …»
+  e make 2; senza `VM` e con `VM=c4` il comportamento non cambia.
+  Alternativa: in `cmd_clona` rifiutare `VM=lab-test`. Più corta, ma
+  vieterebbe anche un clone chiamato `lab-test` voluto davvero, e lascerebbe
+  `VM_INDICATA` a dire una cosa falsa. Scelgo la riga del Makefile.

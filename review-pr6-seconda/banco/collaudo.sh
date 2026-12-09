@@ -24,6 +24,7 @@ prova "T312 lab-distruggi con il banco in piedi (prova-lab-distruggi.sh)" "\"$B/
 prova "T313 rete-avvia e rete-spegni con una VM in pausa (prova-pausa.sh)" "\"$B/prova-pausa.sh\""
 prova "T403a ricette rete-* senza .SHELLFLAGS, come make 3.81 (prova-make-shellflags.sh)" "\"$B/prova-make-shellflags.sh\""
 prova "T403b awk del kit con original-awk (prova-awk.sh)" "\"$B/prova-awk.sh\""
+prova "T404 percorsi con spazi e variabili vuote (prova-vuote.sh)" "\"$B/prova-vuote.sh\""
 # --- fine ---
 printf '\nok=%d falliti=%d\n' "$ok" "$ko"
 [[ $ko -eq 0 ]]
