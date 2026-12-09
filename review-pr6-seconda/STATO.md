@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T201 ⏳
+T202 ⏳
 
 ## Sospetti aperti
 
@@ -87,8 +87,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T201 `list vms`, `list runningvms`, `list hostonlynets` | ⏳ | | |
-| T202 `showvminfo --machinereadable` | | | |
+| T201 `list vms`, `list runningvms`, `list hostonlynets` | ✅ | i tre formati combaciano col sorgente; `runningvms` conta 5 stati (pausa compresa); una VM inaccessibile perde il nome in `list vms` (meccanismo per T312); etichette di `hostonlynets` traducibili ma nessuna traduzione it (chiuso); R11 esteso ai nomi di VM; task nuovo T313 | `log/T201.log`, `REPERTI.md` |
+| T202 `showvminfo --machinereadable` | ⏳ | | |
 | T203 `snapshot list/take/restore/delete` | | | |
 | T204 `modifyvm` e `controlvm` | | | |
 | T205 `hostonlynet`, `discardstate`, `clonevm`, `unregistervm --delete`, `startvm` | | | |
@@ -109,6 +109,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T309 `rete-distruggi` e le VM fuori dal banco | | | |
 | T310 `lab-clona` | | | |
 | T311 Le correzioni di `7e01a60` (R01-R06) | | | |
+| T312 `lab-distruggi` su una VM con un clone collegato appeso | | nuovo, da T104/T201: la VM inaccessibile perde il nome in `list vms` e il kit la dice «non registrata» | |
+| T313 `rete-avvia` e `rete-spegni` con una VM in pausa | | nuovo, da T201: `cmd_avvia` guarda solo `running`, e con `set -e` il primo `startvm` fallito ferma il ciclo | |
 
 ### F4 — macOS
 
