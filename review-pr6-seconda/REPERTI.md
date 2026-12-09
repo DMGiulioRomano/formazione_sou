@@ -470,3 +470,54 @@ testo estratto.
   un nome che comincia per `-`. La stessa sostituzione va nei tre punti.
   L'alternativa — documentare quali caratteri non usare nei nomi — costa meno
   codice ma lascia il messaggio falso in piedi, quindi scelgo la correzione.
+
+## R12 — [documentazione] Due comandi del kit non compaiono in nessun testo: `rete-nat` e `rete-distruggi`; e nessun testo dice come si smonta il banco
+
+- **Dove:** `studio/lezioni/networking/00-percorso.md` — per il cavo NAT la
+  riga 48, e per lo smontaggio la sezione «Tornare allo stato di partenza»
+  (righe 140-142), che parla solo del ritorno fra una lezione e l'altra
+- **Livello:** lettura
+- **Prova:** `log/T109.log`. Ricerca su tutto `studio/`:
+
+  ```
+  $ grep -rn 'rete-nat\|CAVO=' studio/lezioni/networking/
+  (nessun risultato)
+  $ grep -rn 'rete-distruggi' studio/
+  (nessun risultato)
+  ```
+
+  Gli altri otto comandi ci sono tutti: `rete-crea`, `rete-stato` e
+  `rete-avvia` alle righe 67-69, `rete-spegni` e `rete-pronto` alle righe
+  123-125, `rete-ripristina` nella regola `.claude/rules/networking.md:21`,
+  `rete-guasto` alla riga 213, `rete-istantanea` alla riga 132.
+- **Effetto:** due cose diverse.
+
+  1. La riga 48 promette un modo di lavorare — «Si riattacca solo per
+     installare pacchetti, così l'unica strada verso internet passa dal
+     router» — senza dare il comando. Chi, dalla lezione 02 in poi, deve
+     installare un pacchetto sul client deve andarselo a cercare in
+     `make help`. Nella lezione 01 non serve, perché la preparazione installa
+     tutti gli strumenti al passo 3, prima di `rete-pronto`: quindi il buco si
+     apre più tardi, ed è lì che farà perdere tempo.
+  2. Finito il percorso, sul Mac restano tre cloni, tre istantanee `base-rete`
+     su `lab-arch`, `lab-rocky` e `deb-base`, e la rete host-only `gestione`.
+     `rete-distruggi` toglie solo i cloni, e nessun testo elenca il resto.
+     Peggio, l'ordine conta e non è scritto da nessuna parte: finché i cloni
+     collegati vivono, le loro istantanee di partenza non si possono
+     cancellare, perché il disco del clone è un'immagine differenziale figlia
+     di quella. Chi prova a ripulire partendo dalle istantanee si trova un
+     rifiuto che non sa leggere. Questo rende concreto il rischio che il
+     percorso non nomina: `make lab-distruggi VM=lab-rocky`, che il repo
+     documenta già, su una VM da cui pende un clone collegato — vedi il task
+     T312 di `STATO.md`.
+- **Proposta:** due aggiunte brevi al percorso.
+
+  1. Nella riga 48, o nel riquadro che la segue, il comando:
+     `NODO=net-arch CAVO=on make rete-nat` per riattaccare e `CAVO=off` per
+     staccare, con la nota che a VM accesa il cambio è immediato.
+  2. Una sezione «Smontare il banco» in fondo, con l'ordine giusto:
+     `make rete-distruggi`, poi
+     `VBoxManage snapshot <vm> delete base-rete` sulle tre VM di partenza,
+     poi `VBoxManage hostonlynet remove --name=gestione`. E la riga che spiega
+     perché quell'ordine: finché esiste un clone collegato, l'istantanea da cui
+     nasce non si tocca.

@@ -1,0 +1,102 @@
+# T109 — 00-percorso.md: mappa, lezioni, fonti
+
+## 1. I riferimenti al manuale di VirtualBox 7.2.22 (riga 224 del percorso)
+
+Il percorso cita: «Modalità di rete (cap. 9), `clonevm` (15.8), `hostonlynet`
+(15.27), limiti su macOS (13.7.9)». Controllati sull'indice del manuale
+7.2.22 (`pdftotext -layout`):
+
+    212:9 Virtual Networking ......... 143
+    405:    13.7.9 macOS Hosts ....... 262
+    428:  15.8 VBoxManage clonevm .... 294
+    454:   15.27 VBoxManage hostonlynet 378
+
+Tutti e quattro giusti, numero e contenuto.
+
+## 2. I fatti che il percorso attribuisce al manuale
+
+### Riga 245 — «Rete interna su macOS: non funziona fra VM avviate da utenti diversi»
+
+Manuale §13.7.9.1, p. 262 (riga 12709 del testo estratto):
+
+    13.7.9.1 Internal Network Not Working
+      Details   Internal networking on macOS hosts doesn't
+                work between VMs run by different users.
+
+Corrisponde.
+
+### Riga 239 — «La 7.2 su Intel richiede macOS 13 (Ventura) o successivo»
+
+Manuale, elenco degli host supportati (righe 1019-1023 del testo estratto):
+
+    • macOS / Intel hosts:
+      • 26 (Tahoe) ... • 15 (Sequoia) ... • 14 (Sonoma) ... • 13 (Ventura)
+
+Corrisponde: 13 è la più vecchia della lista.
+
+### Riga 240 — «L'esempio da riga di comando è quello vecchio (`--nicN=hostonly`)»
+
+Manuale §9.9, p. 154 (riga 7190 del testo estratto):
+
+    VBoxManage modifyvm VM-name --nicN=hostonly --host-only-adapterN=interface-name.
+
+Corrisponde: il manuale, nella sezione che dice di usare le host-only network,
+dà l'esempio con l'opzione vecchia. L'osservazione del percorso è giusta e
+utile.
+
+### Riga 241 — il limite 192.168.56.0/21
+
+Giusta e prudente: vedi R03, dove il reperto è sul commento di `config.sh`, non
+su questa riga.
+
+### Riga 244 — i nomi delle schede
+
+Confermati sul sorgente in T108: slot PCI 3, 8, 9, 10.
+
+## 3. Le RFC (riga 229)
+
+Quindici numeri, nell'ordine, contro le quattordici etichette («DNS» ne copre
+due):
+
+    826 ARP · 791 IPv4 · 792 ICMP · 1918 indirizzi privati · 4632 CIDR
+    2131 DHCP · 1034+1035 DNS · 768 UDP · 9293 TCP · 3022 NAT
+    1191 PMTUD · 8200 IPv6 · 4861 NDP · 4862 SLAAC
+
+Corrispondono una per una. Da notare in positivo: per TCP il percorso cita la
+9293 del 2022 e non la 793, e per il NAT la 3022 e non la 1631.
+
+## 4. Comandi del kit citati nei testi
+
+    $ grep -rn 'rete-nat\|CAVO=' studio/lezioni/networking/
+    (nessun risultato)
+
+    $ grep -rn 'rete-distruggi' studio/
+    (nessun risultato)
+
+    $ grep -rn 'base-rete\|hostonlynet remove' studio/
+    00-percorso.md:72   base-rete
+    00-percorso.md:74   VBoxManage hostonlynet remove --name=<nome>
+
+Gli altri otto comandi `rete-*` sono citati: righe 67-69, 123-125, 132, 213 del
+percorso e riga 21 di `.claude/rules/networking.md`.
+Da qui il reperto R12.
+
+## 5. La mappa (righe 148-163)
+
+Tredici lezioni più il port scanner, in ordine, con prerequisiti e topologia.
+Colonna «Stato» tutta a `—`: giusto, l'utente non ha ancora fatto la 01.
+
+I collegamenti `[[02-indirizzi-maschere|…]]` … `[[13-lunedi-mattina|…]]`
+puntano a file che la PR non contiene: sono lezioni future, e in Obsidian un
+link non risolto è legittimo. Non è un reperto; l'elenco completo dei link, con
+la distinzione fra «lezione futura» e «nota che dovrebbe esistere», è il
+compito di T701.
+
+## 6. Limiti di questo task
+
+Le fonti non VirtualBox della tabella (Arch Wiki, Rocky Documentation, Debian
+Reference, i testi liberi, i laboratori) non sono state aperte: il perimetro di
+rete di questa review ammette solo i sorgenti e il manuale di VirtualBox, le
+immagini delle distribuzioni e le pagine di manuale. Quindi di quella tabella
+ho verificato le righe su VirtualBox e le RFC, non le altre. Da riportare fra i
+limiti in `REVIEW.md`.
