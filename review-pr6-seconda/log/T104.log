@@ -1,0 +1,102 @@
+## A. dispatch: help, comando sconosciuto, nessun argomento
+Uso: rete.sh <comando>
+
+Comandi:
+rc help=0
+rc sconosciuto=1
+rc vuoto=0
+
+## B. rete-istantanea senza NOME, poi con NOME
+Uso: NOME=<nome> make rete-istantanea   (per esempio NOME=prima-di-01)
+rc senza nome=1
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 4333790f-f3be-4fe1-8f01-46016b937731
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 599c2f8b-118b-4ebb-b4f4-0e008e2d588d
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: a87f3c36-1aeb-4b27-a996-96d567de8236
+Istantanea 'prima-di-01' su: net-debian net-arch net-rocky
+rc=0
+'net-debian' ha già un'istantanea 'prima-di-01'.
+rc nome ripetuto=1
+
+## C. rete-istantanea con una VM a stato salvato
+'net-rocky' ha lo stato salvato: ripartirebbe da lì, non da un avvio pulito.
+  Per spegnerla davvero: VBoxManage discardstate net-rocky
+rc=1
+-- l'istantanea 'seconda' e stata creata da qualche parte? --
+net-debian: 0
+net-arch: 0
+net-rocky: 0
+
+## D. rete-ripristina su una VM con stato salvato (comando previsto dal commento 67-69)
+Restoring snapshot 'prima-di-01' (a87f3c36-1aeb-4b27-a996-96d567de8236)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Ripristinata 'prima-di-01' su: net-rocky
+rc=0
+net-rocky    poweroff   istantanea: prima-di-01
+
+## E. rete-ripristina quando una VM non ha quell'istantanea
+'net-debian' non ha un'istantanea 'solo-arch'.
+rc=1
+
+## F. rete-pronto normale
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: a93fba05-fdb2-48f9-99c8-ebf8bfc0167d
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: a878aa4d-3c49-4beb-9229-04a742cc37fd
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 09d7871b-07d9-4ced-b615-00759453a373
+Istantanea 'pronto' su: net-debian net-arch net-rocky
+Cavo NAT staccato a net-arch e net-rocky: si esce solo dal router.
+rc=0
+-- cavi NAT dopo --
+net-debian cableconnected1="on"
+net-arch cableconnected1="off"
+net-rocky cableconnected1="off"
+-- rilancio --
+La preparazione è già chiusa. Per rifarla, togli l'istantanea da ogni VM:
+  VBoxManage snapshot net-debian delete pronto
+  VBoxManage snapshot net-arch delete pronto
+  VBoxManage snapshot net-rocky delete pronto
+rc rilancio=1
+
+## G. rete-pronto con la preparazione fermata a metà
+La preparazione si è fermata a metà: 'pronto' c'è su net-arch, manca su net-debian net-rocky.
+Togli l'istantanea dove c'è, poi rilancia make rete-pronto:
+  VBoxManage snapshot net-arch delete pronto
+rc=1
+
+## H. rete-pronto con una VM accesa
+'net-arch' è 'running': prima make rete-spegni, poi controlla con make rete-stato
+rc=1
+
+## I. rete-guasto: LEZIONE assente, non numerica, inesistente, traversal
+Uso: LEZIONE=<NN> make rete-guasto   (per esempio LEZIONE=01)
+rc vuoto=1
+Uso: LEZIONE=<NN> make rete-guasto   (per esempio LEZIONE=01)
+rc una cifra=1
+La lezione 99 non ha un guasto nel kit.
+rc inesistente=1
+Uso: LEZIONE=<NN> make rete-guasto   (per esempio LEZIONE=01)
+rc traversal=1
+
+## J. rete-distruggi: ignora QUALI?
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+net-debian eliminata.
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+net-arch eliminata.
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+net-rocky eliminata.
+rc=0
+-- VM che restano --
+"lab-arch" {dcc64a90-3f52-4db4-bb65-1540b28d5984}
+"lab-rocky" {f61b8c2c-ee13-4338-b90e-c3773714af4e}
+"deb-base" {039c0bbf-2ead-4312-bd4d-e25448fe364d}
+
+## K. rete-distruggi: risposta diversa da y, e stdin chiuso
+Annullato.
+rc n=0
+rc stdin chiuso=1
+-- VM che restano --
+6
