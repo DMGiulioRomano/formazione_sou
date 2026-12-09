@@ -696,3 +696,65 @@ utile.
   `echo "Alcuni cloni non sono stati toccati: fai quello che è scritto sopra per ciascuno e rilancia." >&2`.
   L'alternativa è contare a parte accesi e salvati e dare due messaggi: più
   preciso, ma ripete ciò che `spento` ha già detto. Scelgo la riga neutra.
+
+---
+
+## R17 — [minore] `rete-istantanea` fallita a metà: il rilancio rifiuta il nome senza dire come rimediare, mentre `rete-pronto` per lo stesso caso stampa i comandi
+
+- **Dove:** `lab/networking/rete.sh:186-206` (`nome_libero` e
+  `fai_istantanea`), da confrontare con `cmd_pronto` (`rete.sh:247-267`)
+- **Livello:** simulatore (fallimento iniettato), regola dei comandi
+  verificata sul sorgente in T203
+- **Prova:** `banco/prova-rete-istantanea.sh`, caso B (`log/T307.log`
+  sez. B). Banco pronto, fallimento iniettato sul `take` del server, poi il
+  comando della lezione con un altro nome:
+
+  ```
+  $ QUALI="net-arch net-rocky" NOME=prova-b make rete-istantanea
+  Snapshot taken. UUID: 4a56b4a6-...
+  VBoxManage: error: simulated failure of 'snapshot take' on 'net-rocky'
+  make: *** [Makefile:160: rete-istantanea] Error 1
+
+  $ QUALI="net-arch net-rocky" NOME=prova-b make rete-istantanea
+  'net-arch' ha già un'istantanea 'prova-b'.
+  make: *** [Makefile:160: rete-istantanea] Error 1
+
+  $ QUALI="net-arch net-rocky" NOME=prova-b make rete-ripristina
+  'net-rocky' non ha un'istantanea 'prova-b'.
+  ```
+
+  Con `VBoxManage snapshot net-arch delete prova-b` il rilancio passa.
+  `set -e` ferma `fai_istantanea` al primo `take` fallito, e nessuno dei due
+  comandi riconosce il caso. `rete-pronto`, con lo stesso meccanismo, lo
+  riconosce e stampa il rimedio (provato in T306, caso D: «La preparazione si
+  è fermata a metà ... Togli l'istantanea dove c'è», con i comandi `delete`).
+- **Effetto:** raro: `snapshot take` su una VM spenta fallisce per disco pieno
+  o per uno stato transitorio (`SnapshotImpl.cpp:1636-1645`). Quando succede
+  con `inizio-01`, chi segue la lezione resta con un nome che non può né rifare
+  né ripristinare, e nessun testo del repo dice come si cancella
+  un'istantanea (R14). È lo stesso vuoto di R14 visto da un'altra parte: il kit
+  sa creare le istantanee ma non dice mai come toglierle, salvo in
+  `rete-pronto`.
+- **Proposta:** far stampare a `nome_libero` i comandi `delete` per ogni VM
+  scelta che ha già il nome, come fa `cmd_pronto`:
+
+  ```bash
+  nome_libero() {
+    local v con=()
+    for v in "${scelte[@]}"; do
+      istantanea_esiste "$v" "$1" && con+=("$v")
+    done
+    (( ${#con[@]} == 0 )) && return 0
+    echo "Un'istantanea '$1' c'è già su: ${con[*]}." >&2
+    echo "Se è di un tentativo fallito, toglila e rilancia:" >&2
+    for v in "${con[@]}"; do
+      echo "  VBoxManage snapshot $v delete $1" >&2
+    done
+    return 1
+  }
+  ```
+
+  L'alternativa è disfare da sé, in `fai_istantanea`, le istantanee già
+  fatte quando un `take` fallisce: tutto automatico, ma cancella senza
+  chiedere e allunga il codice più critico del kit. Scelgo il messaggio: copre
+  anche il caso di R14 (nome rimasto da un giro precedente) con la stessa riga.
