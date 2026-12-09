@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T312 ⏳
+T313 ⏳
 
 ## Sospetti aperti
 
@@ -111,8 +111,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T309 `rete-distruggi` e le VM fuori dal banco | ✅ | nessun reperto nuovo, 13/13: cloni in ogni stato cancellati con i loro dischi, VM di partenza, `base-rete` e `gestione` intatte, `rete-crea` riparte; R09 confermato; effetto di S-01 simulato e recuperabile con un rilancio | `log/T309.log`, `banco/prova-rete-distruggi.sh` |
 | T310 `lab-clona` | ✅ | nessun reperto, 11/11: messaggi, caso normale, rilancio, nome già usato, sorgente accesa (con e senza istantanea, confermato sul sorgente), `ISTANTANEA` esplicita | `log/T310.log`, `banco/prova-lab-clona.sh` |
 | T311 Le correzioni di `7e01a60` (R01-R06) | ✅ | R01-R05 corrette, provate (8/8 qui, le altre in T303-T310); R06 corretta a metà (R07). Nessuna regressione nuova | `log/T311.log`, `banco/prova-correzioni.sh` |
-| T312 `lab-distruggi` su una VM con un clone collegato appeso | ⏳ | nuovo, da T104/T201, riformulato in T302: `unregistervm --delete` deregistra la VM di partenza e si ferma sul disco con figli (`log/T302.log` sez. A). Da provare: cosa vede lo studente, cosa resta, se `lab-crea` o `rete-crea` ripartono. La VM inaccessibile resta un caso a parte (`_sim inaccessible`) | |
-| T313 `rete-avvia` e `rete-spegni` con una VM in pausa | | nuovo, da T201: `cmd_avvia` guarda solo `running`, e con `set -e` il primo `startvm` fallito ferma il ciclo | |
+| T312 `lab-distruggi` su una VM con un clone collegato appeso | ✅ | 9/9; R18: con il banco in piedi `lab-distruggi` della VM di partenza la deregistra e si ferma sul disco con figli; `rete-crea` poi non riparte. Nell'ordine inverso tutto funziona | `log/T312.log`, `banco/prova-lab-distruggi.sh`, `REPERTI.md` |
+| T313 `rete-avvia` e `rete-spegni` con una VM in pausa | ⏳ | nuovo, da T201: `cmd_avvia` guarda solo `running`, e con `set -e` il primo `startvm` fallito ferma il ciclo | |
 
 ### F4 — macOS
 
