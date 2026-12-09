@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T103 ⏳
+T104 ⏳
 
 ## Decisioni (D-nn)
 
@@ -51,8 +51,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 |---|---|---|---|
 | T101 `lab/networking/config.sh` | ✅ | shellcheck pulito; 3 rilievi di documentazione (R01-R03) | `log/T101.log`, `REPERTI.md` |
 | T102 `lab/networking/crea-banco.sh` | ✅ | shellcheck pulito; R04 (inoltri NAT, rete-crea muore a metà e il rilancio non recupera) e R05; `svuota_dvd` corretto alla fonte; un sospetto smentito | `log/T102.log`, `REPERTI.md` |
-| T103 `rete.sh`: comuni, stato, avvia, spegni, nat | ⏳ | | |
-| T104 `rete.sh`: istantanee, pronto, guasto, distruggi, dispatch | | | |
+| T103 `rete.sh`: comuni, stato, avvia, spegni, nat | ✅ | shellcheck pulito; R06 (spegni muto), R07 (avvia riprende lo stato salvato), R08 (nat su VM in pausa); `MAX_ACCESE`, `QUALI` e i guardiani di `nat` funzionano | `log/T103.log`, `REPERTI.md` |
+| T104 `rete.sh`: istantanee, pronto, guasto, distruggi, dispatch | ⏳ | | |
 | T105 `lab/networking/guasti/01.sh` | | | |
 | T106 `lab/vm/lab.sh` e `lab/vm/config.sh` | | | |
 | T107 `Makefile` | | | |
