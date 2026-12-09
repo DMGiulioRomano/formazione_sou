@@ -93,7 +93,104 @@ testo estratto.
   La scelta del banco resta sicura, perché sta dentro il `/21`; il danno è solo
   didattico. Resta da confermare sul Mac se `vmnet` rifiuti per conto suo un
   intervallo fuori da quel `/21`: voce in `CHECKLIST-MAC.md`.
+  Da notare che `00-percorso.md:241` dice la cosa giusta, e con la prudenza
+  dovuta: «Il manuale limita le *host-only adapter* a `192.168.56.0/21`, salvo
+  `/etc/vbox/networks.conf`, e non dice se il limite vale anche per le
+  *host-only network*. La rete `gestione` resta dentro quell'intervallo, così la
+  domanda non si pone». I due file della stessa PR si contraddicono: il reperto
+  sta in `config.sh`, non nel percorso.
 - **Proposta:** attribuire il vincolo agli host-only adapter e dire che il banco
   resta dentro il `/21` per abitudine e per non dover toccare
   `/etc/vbox/networks.conf` se si tornasse a un adapter — non perché
-  `hostonlynet` lo imponga.
+  `hostonlynet` lo imponga. Il modo più breve è rimandare a
+  `00-percorso.md`, «Da verificare», che già lo spiega bene.
+
+## R04 — [minore] Le regole di inoltro NAT si cancellano tutte sulla scheda 1, ma `showvminfo` non dice su quale scheda stanno: `rete-crea` muore a metà e il rilancio fallisce allo stesso punto
+
+- **Dove:** `lab/networking/crea-banco.sh:188-193`
+- **Livello:** simulatore (formato confermato sul sorgente)
+- **Prova:** `log/T102.log`, sezioni F e G.
+
+  Nel sorgente, `Forwarding(N)` non porta il numero della scheda.
+  `src/VBox/Frontends/VBoxManage/VBoxManageInfo.cpp:1664` apre il ciclo
+  `for (ULONG currentNIC = 0; currentNIC < maxNICs; currentNIC++)`;
+  `strNatForwardings` è dichiarata **dentro** quel ciclo (riga 1687) e stampata
+  alla fine del blocco di ogni scheda (righe 2023-2024); la riga 1759 la
+  riempie con `appendPrintf("Forwarding(%d)=...", i, ...)`, dove `i` è
+  l'indice dentro l'elenco della scheda corrente. Per confronto, `nic%u`
+  (1670), `natnet%d` (1786) e `intnet%d` (1825) portano tutti l'indice della
+  scheda. La cancellazione invece è per scheda:
+  `VBoxManageModifyVM.cpp:2206-2265` prende la scheda dall'indice di
+  `--natpf<N>` e chiama `RemoveRedirect`; `:3868` restituisce
+  `RTEXITCODE_FAILURE` se la regola non c'è.
+
+  Il simulatore riproduce la collisione come la descrive il sorgente:
+
+  ```
+  nic1="nat"
+  nic2="nat"
+  Forwarding(0)="web,tcp,127.0.0.1,8080,,80"
+  ```
+
+  e `crea-banco.sh` muore (sezione G del log):
+
+  ```
+  == Rete di gestione ==
+    'gestione' creata: il Mac sarà 192.168.56.1
+  == net-debian, clone di deb-base ==
+  Machine has been successfully cloned as "net-debian"
+  VBoxManage: error: A NAT rule of this name does not exist
+  rc=1
+  ```
+- **Effetto:** basta che una VM di partenza abbia il NAT anche su una scheda
+  diversa dalla 1, con una regola di inoltro. `make rete-crea` si ferma con
+  `set -e` **dopo** aver creato la rete `gestione`, aver aggiunto l'istantanea
+  `base-rete` alla VM di partenza e aver clonato `net-debian`: il banco resta a
+  un terzo, e l'errore è quello di VirtualBox, che non nomina né la scheda né la
+  regola giusta. Peggio, il rilancio non recupera: il clone eredita la stessa
+  scheda 2 NAT, quindi `rete-crea` rifallisce nello stesso punto, mentre la
+  riga 5 dello script promette «Si può rilanciare». Per uscirne serve un
+  `VBoxManage modifyvm net-debian --natpf2 delete web` che nessun testo della PR
+  suggerisce. È il caso che il commit `42d24fe` dice di voler coprire («banco di
+  rete robusto per VM create a mano»).
+
+  Scelgo **minore** e non bloccante perché il punto di partenza documentato
+  (VM nate da `lab/vm/lab.sh`, con il NAT solo sulla scheda 1) non lo innesca:
+  serve una VM fatta a mano. L'alternativa era bloccante, perché chi ci finisce
+  non esce dal percorso con ciò che la PR scrive; ho preferito pesare la
+  probabilità dello stato di partenza.
+- **Proposta:** una riga —
+
+  ```diff
+  -    VBoxManage modifyvm "$vm" --natpf1 delete "$regola" < /dev/null
+  +    VBoxManage modifyvm "$vm" --natpf1 delete "$regola" < /dev/null || true
+  ```
+
+  Se la regola non era sulla scheda 1 non c'era niente da cancellare, quindi
+  non si perde nulla. In alternativa, più preciso: leggere `nic1` prima e
+  saltare del tutto il ciclo se non è `nat`, togliendo poi le regole rimaste
+  sulle altre schede NAT con `--natpf<N> delete`. Costa più codice e copre un
+  caso ancora più raro.
+
+## R05 — [minore] Se manca `lab-arch` o `lab-rocky`, il kit suggerisce di installare Debian
+
+- **Dove:** `lab/networking/crea-banco.sh:45-54`
+- **Livello:** simulatore
+- **Prova:** `log/T102.log`, sezione B. Con `lab-rocky` e `deb-base` presenti e
+  `lab-arch` tolta:
+
+  ```
+  Manca la VM di partenza 'lab-arch'.
+  Debian si installa con: VM=deb-base make lab-crea
+  rc=1
+  ```
+
+  Il suggerimento è fuori dal ciclo (riga 52) e non guarda quale VM manchi.
+- **Effetto:** chi ha perso o rinominato la VM Arch legge un consiglio che parla
+  di un'altra distribuzione e di un'altra VM. Su tre VM di partenza, due su tre
+  ricevono il consiglio sbagliato. Chi lo segue alla lettera crea o ricrea
+  `deb-base`, che c'era già, e `rete-crea` rifallisce con lo stesso messaggio.
+- **Proposta:** dare il suggerimento dentro il ciclo, per la VM che manca
+  davvero: `echo "  si installa con: VM=$base make lab-crea" >&2`. Se la ricetta
+  vale solo per Debian, dirlo: per Arch e Rocky rimandare al punto del percorso
+  che spiega da dove vengono quelle VM.

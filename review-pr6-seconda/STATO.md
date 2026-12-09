@@ -9,10 +9,11 @@
 
 ## Task corrente
 
-T102 ⏳
+T103 ⏳
 
 ## Decisioni (D-nn)
 
+- **D-03** — Il simulatore non conosce `hostonlynet modify`. Serve per provare la risposta del kit a una rete di gestione già esistente con un intervallo diverso (`crea-banco.sh:108-114`): estensione da fare in T302.
 - **D-02** — I commit con messaggio su più paragrafi passati via heredoc o concatenati con `&&` vengono rifiutati dal controllo automatico dei permessi. Uso `git add`, poi `git commit -m "..." -m "Claude-Session: ..."`, poi `git push`, come tre chiamate separate. Senza nome del modello, come chiede il prompt.
 - **D-01** — Il branch di lavoro è `review/pr6-seconda` creato da `origin/main`, come chiede il prompt, e non il branch di sviluppo indicato dall'ambiente. Il prompt è esplicito e più recente.
 
@@ -49,8 +50,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
 | T101 `lab/networking/config.sh` | ✅ | shellcheck pulito; 3 rilievi di documentazione (R01-R03) | `log/T101.log`, `REPERTI.md` |
-| T102 `lab/networking/crea-banco.sh` | ⏳ | | |
-| T103 `rete.sh`: comuni, stato, avvia, spegni, nat | | | |
+| T102 `lab/networking/crea-banco.sh` | ✅ | shellcheck pulito; R04 (inoltri NAT, rete-crea muore a metà e il rilancio non recupera) e R05; `svuota_dvd` corretto alla fonte; un sospetto smentito | `log/T102.log`, `REPERTI.md` |
+| T103 `rete.sh`: comuni, stato, avvia, spegni, nat | ⏳ | | |
 | T104 `rete.sh`: istantanee, pronto, guasto, distruggi, dispatch | | | |
 | T105 `lab/networking/guasti/01.sh` | | | |
 | T106 `lab/vm/lab.sh` e `lab/vm/config.sh` | | | |
