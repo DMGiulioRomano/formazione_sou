@@ -1,0 +1,42 @@
+--- lab/networking/rete.sh	2026-12-09 10:01:29.865136368 +0000
++++ lab/networking/rete.sh	2026-12-09 14:47:46.884016612 +0000
+@@ -116,8 +116,17 @@
+ cmd_avvia() {
+   local v accese da_accendere=()
+   scegli
++  local da_riprendere=()
+   for v in "${scelte[@]}"; do
+-    [[ "$(stato_vm "$v")" == "running" ]] || da_accendere+=("$v")
++    case "$(stato_vm "$v")" in
++      running) ;;
++      paused)  da_riprendere+=("$v") ;;
++      *)       da_accendere+=("$v") ;;
++    esac
++  done
++  for v in "${da_riprendere[@]+"${da_riprendere[@]}"}"; do
++    VBoxManage controlvm "$v" resume
++    echo "$v: era in pausa, ripresa"
+   done
+   if (( ${#da_accendere[@]} == 0 )); then
+     echo "Già accese: ${scelte[*]}"
+@@ -145,10 +154,16 @@
+   local v
+   scegli
+   for v in "${scelte[@]}"; do
+-    if [[ "$(stato_vm "$v")" == "running" ]]; then
+-      VBoxManage controlvm "$v" acpipowerbutton
+-      echo "$v: spegnimento chiesto"
+-    fi
++    case "$(stato_vm "$v")" in
++      running)
++        VBoxManage controlvm "$v" acpipowerbutton
++        echo "$v: spegnimento chiesto" ;;
++      paused)
++        # In pausa il sistema della VM non vede il pulsante: prima riprenderla
++        VBoxManage controlvm "$v" resume
++        VBoxManage controlvm "$v" acpipowerbutton
++        echo "$v: era in pausa, ripresa e spegnimento chiesto" ;;
++    esac
+   done
+ }
+ 
