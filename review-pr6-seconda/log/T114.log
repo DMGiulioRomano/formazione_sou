@@ -1,0 +1,63 @@
+# T114 — Bonifica spoiler dei log già scritti
+
+Task non previsto, aperto in corsa: cercando nei file della review le parole
+che svelano il guasto della lezione 01 (il controllo che il prompt chiede prima
+di ogni commit) ne ho trovate due fughe nei log di task già chiusi.
+
+## A. Cosa ho cercato
+
+```
+for f in log/*.log; do n=$(grep -c 'SRV\|\bsrv\b' "$f"); [ "$n" != 0 ] && echo "$f: $n"; done
+log/T002.log: 14
+log/T103.log: 1
+log/T105.log: 10
+log/T108.log: 1
+```
+
+`srv` è il nome della seconda rete interna del banco: compare in `config.sh`,
+nella tabella delle schede del percorso e nelle lezioni dalla 03 in avanti,
+quindi non è una parola proibita. Conta dove compare.
+
+## B. Le due fughe, chiuse
+
+1. **`log/T002.log`** conteneva il diff completo della PR, compreso quello di
+   `lab/networking/guasti/01.sh`: ventiquattro righe che dicono in chiaro cosa
+   il guasto cambia e come si ripara, commenti compresi. È la fuga più grave,
+   perché quel log è il primo che si apre per capire cosa contiene la PR.
+   Sostituito il diff con l'intestazione del file, il conteggio delle righe e
+   un rimando a `SPOILER-guasto-01.md` sezione 1.
+2. **`log/T105.log`** conteneva, per ogni prova, la riga con la rete di ogni
+   scheda prima e dopo il guasto: una riga sola, ripetuta sette volte, che
+   svela il guasto senza bisogno di altro. Le tabelle sono state spostate
+   verbatim in `SPOILER-guasto-01.md` sezione 6; nel log restano l'esito di
+   ogni prova (`rc=`, i messaggi di VirtualBox, l'output del ripristino) e un
+   rimando al blocco corrispondente.
+
+Dopo la bonifica: `grep -c srv log/T105.log` dà 0, e in `log/T002.log` restano
+solo le dieci occorrenze della sezione C.
+
+## C. Le occorrenze innocue, lasciate come sono
+
+- `log/T103.log:9`: la riga di `rete-stato` per la **scheda 4 del router**, che
+  sta su `srv` nella topologia di partenza del banco, documentata nella
+  tabella del percorso. Non c'entra col guasto.
+- `log/T108.log:32`: la riga di `crea-banco.sh` che passa `"$LAN" "$SRV"` a
+  `prepara` per il router. Idem.
+- Le dieci occorrenze rimaste in `log/T002.log` sono il diff di `config.sh`,
+  del percorso e della mappa: `SRV="${SRV:-srv}"`, il disegno della topologia,
+  la tabella delle schede e la tabella delle lezioni, dove `srv` è la rete del
+  router e quella su cui il server si sposta **dalla lezione 03**. Sono testi
+  che l'utente legge comunque.
+
+Quest'ultimo punto ha prodotto un'osservazione, non un reperto: siccome il
+percorso dice già che la scheda 3 del server passerà su `srv` dalla lezione
+03, il nome della rete del guasto è in mano a chi ha letto il percorso. Sta in
+`SPOILER-guasto-01.md`, fra le sezioni 2 e 3, con la correzione minima se
+l'autore vuole che il salto costi di più.
+
+## D. Esito
+
+Nessun reperto sulla PR: la fuga era nei miei file, non nei suoi. Da qui in
+avanti il controllo va fatto anche sui log, non solo sui documenti:
+`grep -n 'SRV\|\bsrv\b' review-pr6-seconda/log/*.log`, guardando dove
+compare. T807 lo rifarà su tutto alla fine.
