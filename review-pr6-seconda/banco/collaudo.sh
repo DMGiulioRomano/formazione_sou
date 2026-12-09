@@ -14,6 +14,7 @@ prova "T111+T112a vicini, ARP, tcpdump e vicino irraggiungibile (prova-vicini.sh
 prova "T303 make rete-crea: primo giro, rilanci, rifiuti (prova-rete-crea.sh)" "\"$B/prova-rete-crea.sh\""
 prova "T304 rete-stato, rete-avvia, rete-spegni, MAX_ACCESE (prova-rete-vita.sh)" "\"$B/prova-rete-vita.sh\""
 prova "T305 rete-nat, con il cavo visto dentro la VM (prova-rete-nat.sh)" "\"$B/prova-rete-nat.sh\""
+prova "T306 rete-pronto, anche fallito a metà (prova-rete-pronto.sh)" "\"$B/prova-rete-pronto.sh\""
 # --- fine ---
 printf '\nok=%d falliti=%d\n' "$ok" "$ko"
 [[ $ko -eq 0 ]]
