@@ -31,7 +31,7 @@ Preparazione all'esercizio PORTSCANNER del tutor: due VM che si vedono in rete e
 |---|---|---|
 | 0 | La Debian minimal | ✅ |
 | 1 | Due VM che si vedono | ✅ |
-| 2 | La verità di riferimento: cosa ascolta il target | ⏳ |
+| 2 | La verità di riferimento: cosa ascolta il target | ✅ |
 | 3 | Una porta alla volta, a mano | — |
 | 4 | Una porta, in uno script che torna sempre | — |
 | 5 | Il ciclo | — |
@@ -339,6 +339,26 @@ Il target è una Debian minimal su richiesta del tutor, al posto di `lab-arch`.
 
 > **D6.** Il ping riesce: cosa sai delle porte della Debian?
 > **R.** Niente. `ping` usa ICMP, che non ha porte: risponde il kernel, senza programmi in ascolto. ✅
+
+### Passo 2 — La verità di riferimento (2026-12-09)
+
+> **D7.** Solo il server SSH installato: su quali porte e indirizzi ascolta la Debian?
+> **R.** La 22 (*well-known port*, `/etc/services`) su `192.168.77.4`, perché arrivo da lì. `ss -tln` mostra `0.0.0.0:22`: tutti gli indirizzi IPv4, previsione giusta ma più stretta del vero. ◐
+
+```
+LISTEN  0  128     0.0.0.0:22     0.0.0.0:*
+LISTEN  0  4096  127.0.0.1:5300   0.0.0.0:*
+LISTEN  0  128        [::]:22        [::]:*
+```
+
+> **D8.** Quali righe vedrà la Rocky?
+> **R.** Prima «nessuna». Indizio: quale riga ha accettato il mio `ssh` dal Mac? Arrivato a: `0.0.0.0:22` sì; `127.0.0.1:5300` no, solo loopback; `[::]:22` no, è IPv6 e la Rocky bussa a un indirizzo IPv4 (sulla rete anche IPv6 è spento). Lo scanner deve trovare solo la 22. ◐
+
+| Porta | Indirizzo | Visibile dalla Rocky? |
+|---|---|---|
+| 22 | `0.0.0.0` | sì |
+| 5300 | `127.0.0.1` | no, solo loopback |
+| 22 | `[::]` | non da questa riga: IPv6 |
 
 ## Sintesi
 

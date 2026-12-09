@@ -519,3 +519,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-16
 - **Esiti:** 2026-12-09 ❌ lezione («non so cosa sia uno scanner»; arrivato con indizi al confronto con `ss`)
 - **Forme usate:** —
+
+### Indirizzo di ascolto: `0.0.0.0` tutti, `127.0.0.1` solo locale, `[::]` IPv6
+- **Fonte:** [[laboratorio-port-scanner]] P2 D7, D8
+- **Livello:** 0 · **Prossima:** 2026-12-16
+- **Esiti:** 2026-12-09 ❌ lezione (previsto `sshd` solo su `192.168.77.4`; poi «nessuna riga visibile dalla Rocky», anche `0.0.0.0:22`)
+- **Forme usate:** —
