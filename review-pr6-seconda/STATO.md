@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T307 ⏳
+T308 ⏳
 
 ## Sospetti aperti
 
@@ -104,8 +104,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T304 `rete-stato`, `rete-avvia`, `rete-spegni`, `MAX_ACCESE` | ✅ | nessun reperto nuovo, 23/23: stato prima e dopo `rete-crea`, ordine di accensione, «Già accese», spegnimento, `QUALI`, `MAX_ACCESE` con una VM fuori accesa o in pausa | `log/T304.log`, `banco/prova-rete-vita.sh` |
 | T305 `rete-nat` | ✅ | nessun reperto nuovo, 14/14: guardiani giusti (R03 della prima review corretto), cavo staccato e riattaccato visto dentro la VM in namespace, cambio persistente, R08 confermato | `log/T305.log`, `banco/prova-rete-nat.sh` |
 | T306 `rete-pronto` | ✅ | nessun reperto, 16/16: rifiuti con VM accesa o salvata, caso normale, rilancio, istantanea fallita a metà; i comandi `delete` stampati funzionano | `log/T306.log`, `banco/prova-rete-pronto.sh` |
-| T307 `rete-istantanea` e `rete-ripristina` | ⏳ | da provare: un `take` che fallisce su una VM a metà ciclo, poi il rilancio (`log/T203.log` sez. E) | |
-| T308 `rete-guasto` | | | |
+| T307 `rete-istantanea` e `rete-ripristina` | ✅ | 19/19; R17 (dopo un `take` fallito a metà il rilancio rifiuta il nome senza rimedio, `rete-pronto` invece lo stampa); proposta collaudata in `banco/proposta-r17.sh`. Il resto come promesso | `log/T307.log`, `banco/prova-rete-istantanea.sh`, `REPERTI.md` |
+| T308 `rete-guasto` | ⏳ | | |
 | T309 `rete-distruggi` e le VM fuori dal banco | | | |
 | T310 `lab-clona` | | | |
 | T311 Le correzioni di `7e01a60` (R01-R06) | | | |
@@ -117,7 +117,7 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
 | T401 `bash` 3.2 compilata | | | |
-| T402 Il kit sotto `bash` 3.2 | | | |
+| T402 Il kit sotto `bash` 3.2 | | da provare anche: `banco/proposta-r17.sh` (array vuoto con `set -u`) | |
 | T403 `sed`, `awk`, `grep`, `make` di macOS | | | |
 | T404 Percorsi con spazi e variabili vuote | | | |
 
