@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T111 ⏳
+T112 ⏳
 
 ## Sospetti aperti
 
@@ -75,8 +75,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T108 `00-percorso.md`: topologia e preparazione | ✅ | nessun reperto nuovo: tabella delle schede confermata sul sorgente (slot PCI 3/8/9/10), porte e indirizzi coerenti col kit, istantanee `base-rete` documentate alla riga 72. R02 estesa alla riga 136; note di equità in R06 e R07 | `log/T108.log` |
 | T109 `00-percorso.md`: mappa, lezioni, fonti | ✅ | i 4 riferimenti al manuale 7.2.22 e i 3 fatti che il percorso gli attribuisce sono tutti corretti; 15 RFC giuste; R12 (due comandi del kit non documentati, nessuno smontaggio) | `log/T109.log`, `REPERTI.md` |
 | T110 `01-un-cavo.md`: testa e passi 1-4 | ✅ | nessun reperto: topologia coerente, 12 termini corretti, previsioni non anticipano, la trappola delle virgolette è voluta. 4 affermazioni delle Verifiche rimandate a T603/T605 | `log/T110.log` |
-| T111 `01-un-cavo.md`: passi 5-7 | ⏳ | | |
-| T112 `01-un-cavo.md`: guasto, ritorno, «Da verificare», fonti | | | |
+| T111 `01-un-cavo.md`: passi 5-7 | ✅ | un reperto: R13 (`tcpdump -n -e` non scrive mai `Broadcast`). MAC della «Verifica» giusto, stati dei vicini e ordine delle trame confermati, tre esiti diversi nei quattro ping del passo 7. Due voci per la checklist del Mac | `log/T111.log`, `banco/prova-vicini.sh` |
+| T112 `01-un-cavo.md`: guasto, ritorno, «Da verificare», fonti | ⏳ | | |
 | T113 Confronto con `review-pr6/REPERTI.md` | | | |
 
 ### F2 — Sorgente e manuale

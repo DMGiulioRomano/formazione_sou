@@ -1,0 +1,246 @@
+# T111 — `studio/lezioni/networking/01-un-cavo.md`, passi 5-7
+
+Oggetto: i tre passi finali della lezione 01 (righe 214-318): «Il primo ping e i
+vicini», «Dentro il cavo», «Chi vede chi». Letta anche la testa della lezione
+(topologia, stato di partenza) e il passo 4, perché i passi 5-7 ne dipendono.
+
+Livelli usati: 1 (lettura), 4 (network namespace, `banco/prova-vicini.sh`).
+Le prove di livello 4 girano in due namespace collegati da una coppia veth,
+con i nomi di scheda e i MAC del banco (`enp0s9`, `08:00:27:00:0a:03` e
+`08:00:27:00:14:03`). Non sono le VM: il kernel è lo stesso dell'host, non ci
+sono né systemd-networkd né NetworkManager, e il cavo non ha latenza. Valgono
+per il comportamento del kernel e degli strumenti, non per quello dei servizi
+di rete delle distribuzioni.
+
+Reperti: R13.
+
+---
+
+## A. Il MAC della «Verifica» del passo 5 è quello giusto
+
+Il passo 5 chiude con: «La voce della Rocky nella tabella della Arch ha il MAC
+`08:00:27:00:14:03`».
+
+`lab/networking/config.sh:77` e `lab/networking/crea-banco.sh:36-38`:
+
+```sh
+MAC_PREFISSO="080027"
+# MAC della scheda $2 della VM numero $1, senza i due punti
+mac() {
+  printf '%s00%02X%02X' "$MAC_PREFISSO" "$1" "$2"
+}
+```
+
+`SERVER_ID=20` (`config.sh:30`), e `crea-banco.sh:208` dà alla scheda 3 della
+VM il MAC `$(mac "$id" 3)`:
+
+    printf '%s00%02X%02X' 080027 20 3  ->  080027001403  ->  08:00:27:00:14:03
+
+La scheda 3 di VirtualBox è `enp0s9` nel guest (slot PCI 9; la mappa
+scheda->slot è provata in `log/T104.log`). Quindi il MAC della «Verifica» è
+quello della scheda giusta della VM giusta. ✅
+
+## B. Passo 5: la tabella dei vicini prima, dopo e un minuto dopo
+
+Prova: `banco/prova-vicini.sh`, prime quattro righe.
+
+```
+ok      passo 5: prima del ping la tabella della Arch non ha la Rocky
+ok      passo 5: il ping risponde
+ok      passo 5: subito dopo, MAC della Rocky e stato REACHABLE
+ok      passo 5: dopo un minuto senza traffico la voce resta, in STALE
+```
+
+Uscite grezze:
+
+```
+# ip neigh show dev enp0s9      (prima del ping: niente)
+# ping -c 3 192.168.10.20       -> 3 received, 0% packet loss
+# ip neigh show dev enp0s9      (subito dopo)
+192.168.10.20 lladdr 08:00:27:00:14:03 REACHABLE
+# ... 65 secondi senza altro traffico ...
+192.168.10.20 lladdr 08:00:27:00:14:03 STALE
+```
+
+La previsione del passo («Dopo un ping, cosa conterrà? E un minuto dopo, senza
+altro traffico fra le due?») ha quindi una risposta netta, e i numeri del
+kernel la reggono:
+
+```
+/proc/sys/net/ipv4/neigh/enp0s9/base_reachable_time_ms  30000
+/proc/sys/net/ipv4/neigh/enp0s9/delay_first_probe_time       5
+/proc/sys/net/ipv4/neigh/enp0s9/gc_stale_time               60
+```
+
+`REACHABLE` dura un tempo casuale fra metà e una volta e mezza
+`base_reachable_time_ms`, cioè fra 15 e 45 secondi: «un minuto» sta al di là
+del caso peggiore, e l'attesa che la lezione chiede non è al limite. La voce
+non sparisce: `gc_stale_time` manda via le voci `STALE` solo quando la
+tabella supera `gc_thresh1` (128 voci), e qui ce n'è una.
+
+«Prima del ping la tabella della Arch non ha la Rocky» regge anche sulle VM
+vere, dove il passo 4 dà l'indirizzo alla Rocky con `nmcli connection up lan`:
+NetworkManager fa il controllo di indirizzo duplicato (RFC 5227), che manda
+richieste ARP con mittente `0.0.0.0` e poi annunci con mittente il proprio
+indirizzo. Nessuno dei due crea una voce sulla Arch: il kernel scarta le
+richieste con mittente nullo prima di toccare la tabella, e per un annuncio
+non sollecitato aggiorna solo una voce che esiste già, a meno che
+`net.ipv4.conf.*.arp_accept` sia 1, che non è il valore di partenza. Nessun
+rilievo. (Da riprovare sulle VM in F6: `log/T110.log` sezione 5.)
+
+Sulla Rocky, subito dopo il ping, la voce della Arch è in `DELAY`, non in
+`REACHABLE`: è lo stato di chi ha una voce `STALE` appena usata e aspetta
+`delay_first_probe_time` prima di sondare. Il passo non afferma niente su
+questo stato, quindi non è un rilievo; è però la ragione della sonda della
+sezione D.
+
+## C. Passo 6: `tcpdump -n -e` non scrive mai la parola `Broadcast` -> R13
+
+Il riquadro «Il contesto» del passo 6 dice:
+
+> **Broadcast** [...] Il suo MAC di destinazione è `ff:ff:ff:ff:ff:ff`.
+> `tcpdump` lo scrive così o con la parola `Broadcast`, secondo la versione:
+> quello della Rocky usa la parola.
+
+La differenza non è fra versioni: è l'opzione `-n`, che il comando della
+lezione usa. Stessa cattura, stesso tcpdump (4.99.4), solo l'opzione cambia:
+
+```
+--- tcpdump -n -e ---
+10:49:04.684196 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.10.20 tell 192.168.10.10, length 28
+
+--- tcpdump -e ---      (senza -n)
+10:49:08.728183 08:00:27:00:0a:03 (oui Unknown) > Broadcast, ethertype ARP (0x0806), length 42: Request who-has 192.168.10.20 tell 192.168.10.10, length 28
+
+--- tcpdump -nn -e ---
+10:49:12.769281 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.10.20 tell 192.168.10.10, length 28
+```
+
+`Broadcast` è un nome che tcpdump tiene in una tabella interna di MAC, insieme
+a quelli di `/etc/ethers` (che qui non esiste: il nome non viene da lì). Con
+`-n` quella tabella non viene nemmeno costruita, perciò i MAC restano
+numerici. Si vede anche dall'altro verso: senza `-n` tcpdump aggiunge
+`(oui Unknown)` dopo ogni MAC, cioè prova a tradurre anche il prefisso del
+costruttore. Il comando della lezione (`-n -e`) è la scelta giusta per avere
+righe leggibili; è la frase sulla versione a essere falsa.
+
+Tentativo di smentita: ho cercato un caso in cui la parola compaia con `-n`.
+Con `-nn` (che spegne anche i nomi delle porte) resta numerico; senza
+`/etc/ethers` il nome `Broadcast` arriva comunque dalla tabella interna, quindi
+non dipende da un file di sistema che sulla Rocky potrebbe esserci. Resta un
+margine: la Rocky 9 ha tcpdump 4.99.0, qui ne gira 4.99.4. Stessa serie, e il
+pezzo che conta è il comportamento di `-n`, uguale in tutta la 4.x. Da
+riconfermare in F6 sulla VM Rocky (T603) o, se non parte, sul Mac
+(`CHECKLIST-MAC.md`).
+
+## D. Passo 6: le trame che si vedono davvero
+
+Cattura sulla «Rocky» con `-n -e` e filtro `arp or icmp`, dopo lo svuotamento
+delle due tabelle e due ping dalla «Arch», con dieci secondi di coda come
+chiede la lezione:
+
+```
+10:47:16.930394 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ARP  Request who-has 192.168.10.20 tell 192.168.10.10
+10:47:16.930402 08:00:27:00:14:03 > 08:00:27:00:0a:03, ARP  Reply 192.168.10.20 is-at 08:00:27:00:14:03
+10:47:16.930404 08:00:27:00:0a:03 > 08:00:27:00:14:03, IPv4 ICMP echo request, seq 1
+10:47:16.930412 08:00:27:00:14:03 > 08:00:27:00:0a:03, IPv4 ICMP echo reply, seq 1
+10:47:17.935185 08:00:27:00:0a:03 > 08:00:27:00:14:03, IPv4 ICMP echo request, seq 2
+10:47:17.935210 08:00:27:00:14:03 > 08:00:27:00:0a:03, IPv4 ICMP echo reply, seq 2
+10:47:22.095112 08:00:27:00:14:03 > 08:00:27:00:0a:03, ARP  Request who-has 192.168.10.10 tell 192.168.10.20
+10:47:22.095132 08:00:27:00:0a:03 > 08:00:27:00:14:03, ARP  Reply 192.168.10.10 is-at 08:00:27:00:0a:03
+
+8 packets captured
+8 packets received by filter
+0 packets dropped by kernel
+```
+
+Tre cose, tutte a favore del passo:
+
+1. Una sola trama ha destinazione `ff:ff:ff:ff:ff:ff`: la prima richiesta ARP.
+   La risposta è unicast, e la Rocky non deve chiedere il MAC della Arch per
+   rispondere al ping, perché l'ha imparato dalla richiesta. La previsione del
+   passo («quali trame vedrai, in che ordine, e quali avranno come destinazione
+   `ff:ff:ff:ff:ff:ff`?») ha una risposta precisa e non banale.
+2. A `+5,2 s` dall'ultimo ping arriva una coppia ARP in più: la sonda NUD
+   unicast della Rocky, che verifica la voce in `DELAY` perché ICMP non la
+   conferma. È il motivo per cui la «Verifica» chiede di guardare «dopo quanti
+   secondi arriva ciascuna (la prima colonna è l'ora)» e perché il passo dice
+   di fermare `tcpdump` «una decina di secondi dopo»: con una coda più corta la
+   sonda non si vede. Il nesso con `NUD` del passo 5 è voluto, non un difetto.
+3. Le righe di conteggio sono tre e dicono esattamente ciò che la «Verifica»
+   annuncia: trame catturate, ricevute dal filtro, scartate dal kernel.
+
+Il filtro `arp or icmp` non prende ICMPv6 (sarebbe `icmp6`), quindi il traffico
+IPv6 di avvio delle schede non sporca la cattura. Nessun rilievo.
+
+Sui privilegi: `ip neigh flush dev enp0s9` senza root dà
+`Failed to send flush request: Operation not permitted` (rc=1). La lezione
+mette `sudo` sulla Rocky e «come root» sulla Arch, coerente con la testa della
+lezione (`su -` sulla Arch, `sudo` sulla Rocky). Nessun rilievo.
+
+## E. Passo 7: i quattro ping
+
+| Ping | Atteso | Come lo so |
+|---|---|---|
+| Mac -> `192.168.56.20` | risponde | rete host-only: Mac e VM sullo stesso segmento |
+| Mac -> `192.168.10.20` | si perde in silenzio (o errore immediato se il Mac non ha rotta di default) | la rete interna `lan` non arriva al Mac; il pacchetto esce dalla rotta di default |
+| Arch -> `192.168.56.1` | risponde | `GESTIONE_MAC_IP=192.168.56.1`, il Mac prende l'indirizzo più basso dell'intervallo (`log/T104.log`) |
+| Arch -> `10.0.2.2` | errore immediato | `enp0s3` ha il cavo NAT staccato, quindi nessun indirizzo e nessuna rotta |
+
+L'ultimo caso è l'unico provabile qui. Scheda senza indirizzo e tabella di
+instradamento con la sola rotta di `lan`:
+
+```
+# ip route
+192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.10
+# ping -c 2 10.0.2.2
+ping: connect: Network is unreachable      (rc=2, subito)
+```
+
+Tutte e tre le risposte che la previsione offre («risponde, si perde in
+silenzio o dà subito un errore») si verificano almeno una volta nei quattro
+ping, e ognuna per un motivo diverso: il passo è costruito bene e non ha un
+esito scontato. Nessun rilievo sul testo.
+
+Due cose che qui non si possono provare e vanno in `CHECKLIST-MAC.md`:
+
+- `route -n get 192.168.10.20` sul Mac: se il Mac non ha rotta di default
+  (niente Wi-Fi, niente Ethernet) il comando non stampa nessuna riga
+  `interface:` ma `route: writing to routing socket: not in table`, e la
+  «Verifica» del passo 7, che chiede di confrontare quella riga con gli esiti
+  dei ping, resta senza riga da confrontare. Non è un errore del testo: è un
+  caso in cui la «Verifica» non si applica.
+- `ping 192.168.56.1` dalla Arch: macOS ha un'opzione del firewall («modalità
+  invisibile») che fa scartare le richieste ICMP in arrivo. Con quella attiva
+  il ping al Mac non risponde mentre `ssh` dal Mac alla VM continua a
+  funzionare, e il passo 7 non dice dove guardare. Non ho modo di provarlo da
+  qui, nemmeno di verificare il nome esatto dell'opzione: va in checklist, non
+  fra i reperti.
+
+## F. Resto letto senza rilievi
+
+- Passo 5, «Il contesto»: ARP nella RFC 826 del 1982 ✅; «vicino»/tabella dei
+  vicini ✅; NUD dalla RFC 4861 di IPv6, con gli stati `REACHABLE` e `STALE`
+  che sono quelli di Linux ✅ (visti in B).
+- Passo 5, nota sulla Rocky: «Le righe che iniziano con `fe80::` sono vicini
+  IPv6». Vero come affermazione; se compaiano davvero dipende dal traffico
+  IPv6 delle due VM, e in namespace senza servizi di rete non ne ho viste. La
+  frase non promette che ci siano, quindi nessun rilievo.
+- Passo 6, «Il contesto»: `tcpdump` nato nel 1988 al Lawrence Berkeley
+  Laboratory e `libpcap` come libreria di cattura condivisa con Wireshark:
+  lettura, non verificabile con gli strumenti permessi qui; nessun elemento
+  contrario. EtherType ✅ (`ethertype ARP (0x0806)` e `IPv4 (0x0800)` nelle
+  catture). «Con `-e` mostra i MAC, senza vedresti solo gli indirizzi IP» ✅.
+- Passo 7, «Il contesto»: NAT con il router privato `10.0.2.2` che fa uscire la
+  VM con l'indirizzo del Mac ✅ (manuale di VirtualBox, `log/T109.log`); rete
+  interna solo fra VM ✅; host-only con le VM e il Mac ✅.
+- Previsioni con più domande: volute, `.claude/rules/networking.md:36`. Non
+  segnalate.
+- Nessuna previsione anticipa la propria risposta.
+
+## G. Esito
+
+Un reperto: R13 (documentazione). I passi 5-7 sono tecnicamente in piedi: MAC
+giusto, stati dei vicini giusti, trame nell'ordine annunciato, conteggi di
+`tcpdump` esatti, e i quattro ping del passo 7 danno tre esiti diversi per tre
+motivi diversi. Due voci per la checklist del Mac.
