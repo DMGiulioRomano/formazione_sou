@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T206 ⏳
+T301 ⏳
 
 ## Sospetti aperti
 
@@ -92,13 +92,13 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T203 `snapshot list/take/restore/delete` | ✅ | nessun reperto nuovo: sintassi, chiavi `SnapshotName-…` e stati ammessi da `restore` combaciano col kit; R14 confermato (ricerca per nome = prima nell'albero); il caso del `take` fallito a metà va a T307 | `log/T203.log`, `REPERTI.md` |
 | T204 `modifyvm` e `controlvm` | ✅ | nessun reperto: 8 opzioni di `modifyvm` e 4 sottocomandi di `controlvm` esistono con la sintassi usata, MAC validi, stati ammessi coerenti col kit; R08 confermato sul sorgente | `log/T204.log`, `SPOILER-guasto-01.md` sez. 7 |
 | T205 `hostonlynet`, `discardstate`, `clonevm`, `unregistervm --delete`, `startvm` | ✅ | nessun reperto: sintassi giuste; il Mac prende l'indirizzo basso della rete di gestione (manuale §15.27.2.2, p. 379); `--delete` cancella istantanee e dischi del clone, non il padre né i supporti removibili | `log/T205.log` |
-| T206 Sezioni del manuale citate dai testi | ⏳ | | |
+| T206 Sezioni del manuale citate dai testi | ✅ | nessun reperto: i riferimenti al manuale stanno in due file e sono tutti già verificati (T109, T112a, T112b). Il sorgente chiude la domanda aperta di `00-percorso.md:241`: il limite `192.168.56.0/21` vale solo per gli adapter | `log/T206.log` |
 
 ### F3 — Simulatore
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T301 Formati del simulatore confrontati con F2 | | | |
+| T301 Formati del simulatore confrontati con F2 | ⏳ | | |
 | T302 Estensioni del simulatore | | | |
 | T303 `rete-crea` | | | |
 | T304 `rete-stato`, `rete-avvia`, `rete-spegni`, `MAX_ACCESE` | | | |
