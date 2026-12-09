@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T403 ⏳
+T403a ⏳
 
 ## Sospetti aperti
 
@@ -41,6 +41,7 @@ Raccolti qui man mano; T805 li copia in `REVIEW.md`.
 ## Azioni rifiutate
 
 - **T401**, 2026-12-09: `curl https://ftp.gnu.org/gnu/bash/bash-3.2.57.tar.gz` → «403 Forbidden (agent proxy: no rule or network setting allows this host)». Il prompt permette di compilare bash 3.2 dal sorgente GNU, ma l'ambiente non lo raggiunge, e le impostazioni dell'ambiente non si cambiano. Nessun mirror tentato. Conseguenza: T402 diventa lettura (T402a) più voci in `CHECKLIST-MAC.md`.
+- **T403c**, 2026-12-09: `curl https://man.freebsd.org/cgi/man.cgi?query=sed&sektion=1&...` (e `grep`, `awk`, `re_format`) → 403, «the egress proxy refused the connection». Nessun altro sito di pagine di manuale tentato. `make` e `awk` si provano con fonti locali (T403a, T403b); `sed` e `grep` passano alla checklist.
 
 ## Decisioni (D-nn)
 
@@ -135,7 +136,10 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T402 Il kit sotto `bash` 3.2 | ✂️ | spezzato perché senza T401 non si può eseguire | |
 | T402a Costrutti del kit, delle prove e delle proposte che bash 3.2 non conosce: lettura, con `NEWS` e `COMPAT` di bash | ✅ | Nessun costrutto successivo alla 3.2; nessuna espansione di array vuoto (COMPAT 54), nessun `"$@"` (COMPAT 45), nessun errore lasciato a `set -e` su comandi composti (COMPAT 42, 46). Resta S-02. Proposta di R19 riscritta senza virgolette annidate e ricollaudata. Nessun reperto nuovo | `log/T402a.log`, `banco/proposta-r19.diff` |
 | T402b Il kit eseguito sotto `bash` 3.2, sul simulatore | ⏭️ | dipende da T401, rifiutato; i punti non provati vanno in `CHECKLIST-MAC.md` | — |
-| T403 `sed`, `awk`, `grep`, `make` di macOS | ⏳ | | |
+| T403 `sed`, `awk`, `grep`, `make` di macOS | ✂️ | spezzato: le pagine di manuale BSD non sono raggiungibili (vedi «Azioni rifiutate») | |
+| T403a `make`: il Makefile della PR contro GNU Make 3.81 di Apple, con `NEWS` di GNU Make (pacchetto locale) | ⏳ | | |
+| T403b `awk`: il programma di `crea-banco.sh` eseguito con `original-awk` (l'awk di Kernighan, lo stesso di macOS), da apt | | | |
+| T403c `sed` e `grep` di BSD: le pagine di manuale | ⏭️ | man.freebsd.org rifiutato dal proxy; i comandi `sed` e `grep` del kit vanno in `CHECKLIST-MAC.md` | — |
 | T404 Percorsi con spazi e variabili vuote | | | |
 
 ### F5 — Namespace
