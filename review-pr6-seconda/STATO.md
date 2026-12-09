@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T310 ⏳
+T311 ⏳
 
 ## Sospetti aperti
 
@@ -109,8 +109,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T307 `rete-istantanea` e `rete-ripristina` | ✅ | 19/19; R17 (dopo un `take` fallito a metà il rilancio rifiuta il nome senza rimedio, `rete-pronto` invece lo stampa); proposta collaudata in `banco/proposta-r17.sh`. Il resto come promesso | `log/T307.log`, `banco/prova-rete-istantanea.sh`, `REPERTI.md` |
 | T308 `rete-guasto` | ✅ | nessun reperto nuovo, 14/14, prova neutra: argomenti, una sola modifica idempotente, annullata dal ripristino, uguale a VM accese; R10 confermato | `log/T308.log`, `banco/prova-rete-guasto.sh`, `SPOILER-guasto-01.md` sez. 8 |
 | T309 `rete-distruggi` e le VM fuori dal banco | ✅ | nessun reperto nuovo, 13/13: cloni in ogni stato cancellati con i loro dischi, VM di partenza, `base-rete` e `gestione` intatte, `rete-crea` riparte; R09 confermato; effetto di S-01 simulato e recuperabile con un rilancio | `log/T309.log`, `banco/prova-rete-distruggi.sh` |
-| T310 `lab-clona` | ⏳ | | |
-| T311 Le correzioni di `7e01a60` (R01-R06) | | | |
+| T310 `lab-clona` | ✅ | nessun reperto, 11/11: messaggi, caso normale, rilancio, nome già usato, sorgente accesa (con e senza istantanea, confermato sul sorgente), `ISTANTANEA` esplicita | `log/T310.log`, `banco/prova-lab-clona.sh` |
+| T311 Le correzioni di `7e01a60` (R01-R06) | ⏳ | | |
 | T312 `lab-distruggi` su una VM con un clone collegato appeso | | nuovo, da T104/T201, riformulato in T302: `unregistervm --delete` deregistra la VM di partenza e si ferma sul disco con figli (`log/T302.log` sez. A). Da provare: cosa vede lo studente, cosa resta, se `lab-crea` o `rete-crea` ripartono. La VM inaccessibile resta un caso a parte (`_sim inaccessible`) | |
 | T313 `rete-avvia` e `rete-spegni` con una VM in pausa | | nuovo, da T201: `cmd_avvia` guarda solo `running`, e con `set -e` il primo `startvm` fallito ferma il ciclo | |
 
