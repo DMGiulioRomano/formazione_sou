@@ -815,3 +815,51 @@ utile.
   il file è fuori dalla PR e il controllo (trovare i cloni di una VM) non è
   banale con `VBoxManage`. Scelgo la riga nel percorso; il controllo può
   venire quando si toccherà `distruggi-lab.sh`.
+
+---
+
+## R19 — [minore] Una VM del banco in pausa blocca `rete-avvia` (contata due volte nel limite, poi `startvm` fallisce e ferma il ciclo) e `rete-spegni` la ignora
+
+- **Dove:** `lab/networking/rete.sh:116-139` (`cmd_avvia`) e `:144-153`
+  (`cmd_spegni`): entrambi distinguono solo `running`
+- **Livello:** simulatore; messaggio d'errore e regola confermati sul
+  sorgente (`MachineImpl.cpp:7300-7306`, `i_launchVMProcess`: una VM con una
+  sessione aperta, come una VM in pausa, rifiuta l'avvio; `list runningvms`
+  elenca le VM in pausa, T201)
+- **Prova:** `banco/prova-pausa.sh` (`log/T313.log`), banco creato, router
+  acceso e messo in pausa, client e server spenti:
+
+  ```
+  $ make rete-avvia
+  Con queste sarebbero 4 VM accese, il limite è 3.
+  Accese ora:
+    net-debian
+
+  $ MAX_ACCESE=4 make rete-avvia
+  VBoxManage: error: The machine 'net-debian' is already locked by a session (or being locked or unlocked)
+  make: *** [Makefile:148: rete-avvia] Error 1
+  ```
+
+  Nel primo caso le VM sarebbero tre, non quattro: il router in pausa è
+  contato fra le accese (`list runningvms`) e anche fra quelle da accendere
+  (non è `running`). Nel secondo il primo `startvm`, sul router, fallisce e
+  `set -e` ferma il ciclo: client e server restano spenti. Poi
+  `make rete-spegni` spegne le altre e tace sul router (R06), `rete-pronto`
+  dice «'net-debian' è 'paused': prima make rete-spegni», e un altro
+  `rete-spegni` non fa nulla: si gira a vuoto.
+- **Effetto:** una VM del banco va in pausa se la si mette in pausa dalla
+  finestra di VirtualBox, o se VirtualBox la ferma da sé (per esempio con il
+  disco del Mac pieno). Da lì nessun comando del kit la sblocca, e i messaggi
+  mandano verso comandi che non fanno nulla. Stessa causa di R06, R07 e R08:
+  il kit guarda solo `running` e `poweroff`.
+- **Proposta:** trattare `paused` in tutti e due i comandi, collaudata su una
+  copia del kit (diff completo in `banco/proposta-r19.diff`): in `cmd_avvia`
+  una VM in pausa si riprende con `controlvm resume` e non entra fra quelle
+  da accendere (nel limite è già contata); in `cmd_spegni` si riprende e poi
+  si preme il pulsante ACPI, perché in pausa il sistema della VM non lo vede.
+  Con la proposta, lo stesso caso dà «net-debian: era in pausa, ripresa» e
+  accende le altre due, e `rete-spegni` porta tutte e tre a `poweroff`.
+  L'alternativa è rifiutare con un messaggio («'net-debian' è in pausa:
+  VBoxManage controlvm net-debian resume»): più semplice, ma lascia il lavoro
+  allo studente per un caso che il kit sa risolvere. Scelgo la ripresa. Una
+  riga di R06 (dire cosa non si spegne) resta valida per gli altri stati.

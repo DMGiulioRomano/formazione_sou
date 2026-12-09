@@ -21,6 +21,7 @@ prova "T309 rete-distruggi e le VM fuori dal banco (prova-rete-distruggi.sh)" "\
 prova "T310 lab-clona (prova-lab-clona.sh)" "\"$B/prova-lab-clona.sh\""
 prova "T311 correzioni di 7e01a60: conflitti di rete e VM salvate (prova-correzioni.sh)" "\"$B/prova-correzioni.sh\""
 prova "T312 lab-distruggi con il banco in piedi (prova-lab-distruggi.sh)" "\"$B/prova-lab-distruggi.sh\""
+prova "T313 rete-avvia e rete-spegni con una VM in pausa (prova-pausa.sh)" "\"$B/prova-pausa.sh\""
 # --- fine ---
 printf '\nok=%d falliti=%d\n' "$ok" "$ko"
 [[ $ko -eq 0 ]]

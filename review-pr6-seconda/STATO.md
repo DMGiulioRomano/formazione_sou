@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T313 ⏳
+T401 ⏳
 
 ## Sospetti aperti
 
@@ -112,14 +112,14 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T310 `lab-clona` | ✅ | nessun reperto, 11/11: messaggi, caso normale, rilancio, nome già usato, sorgente accesa (con e senza istantanea, confermato sul sorgente), `ISTANTANEA` esplicita | `log/T310.log`, `banco/prova-lab-clona.sh` |
 | T311 Le correzioni di `7e01a60` (R01-R06) | ✅ | R01-R05 corrette, provate (8/8 qui, le altre in T303-T310); R06 corretta a metà (R07). Nessuna regressione nuova | `log/T311.log`, `banco/prova-correzioni.sh` |
 | T312 `lab-distruggi` su una VM con un clone collegato appeso | ✅ | 9/9; R18: con il banco in piedi `lab-distruggi` della VM di partenza la deregistra e si ferma sul disco con figli; `rete-crea` poi non riparte. Nell'ordine inverso tutto funziona | `log/T312.log`, `banco/prova-lab-distruggi.sh`, `REPERTI.md` |
-| T313 `rete-avvia` e `rete-spegni` con una VM in pausa | ⏳ | nuovo, da T201: `cmd_avvia` guarda solo `running`, e con `set -e` il primo `startvm` fallito ferma il ciclo | |
+| T313 `rete-avvia` e `rete-spegni` con una VM in pausa | ✅ | 9/9; R19: una VM in pausa è contata due volte nel limite, poi `startvm` fallisce e ferma il ciclo, e `rete-spegni` la ignora. Proposta collaudata su una copia (`banco/proposta-r19.diff`) | `log/T313.log`, `banco/prova-pausa.sh`, `REPERTI.md` |
 
 ### F4 — macOS
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T401 `bash` 3.2 compilata | | | |
-| T402 Il kit sotto `bash` 3.2 | | da provare anche: `banco/proposta-r17.sh` (array vuoto con `set -u`) | |
+| T401 `bash` 3.2 compilata | ⏳ | | |
+| T402 Il kit sotto `bash` 3.2 | | da provare anche: `banco/proposta-r17.sh` e `banco/proposta-r19.diff` (array vuoti con `set -u`) | |
 | T403 `sed`, `awk`, `grep`, `make` di macOS | | | |
 | T404 Percorsi con spazi e variabili vuote | | | |
 
