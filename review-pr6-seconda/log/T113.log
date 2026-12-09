@@ -1,0 +1,114 @@
+# T113 — Confronto con i reperti della prima review
+
+Oggetto: `review-pr6/REPERTI.md` sul branch `origin/review/pr6-networking`
+(dieci reperti, testa `53c8ced`), confrontato con i quindici di questa review
+(testa `7e01a60`). Non ho toccato quel branch: l'ho solo letto con
+`git show origin/review/pr6-networking:review-pr6/...`.
+
+Il mandato è chiaro: non fidarsi delle conclusioni della prima review, riusarne
+gli strumenti, rifare le prove. Questo task è l'ultimo di F1 proprio perché i
+dieci reperti vecchi non dovevano influenzare la lettura. Qui li apro.
+
+Livelli usati: 1 (lettura), più i log della prima review come controprova.
+
+Reperti: R13 **ritirato**. Due rimandi aggiunti (R07, R08).
+
+---
+
+## A. Il confronto, reperto per reperto
+
+| 1ª review | Oggetto | Che ne è nei miei quindici |
+|---|---|---|
+| R01 [minore] | il controllo dei conflitti di `gestione` guarda solo `LowerIP` nella stessa /24 | corretto in `7e01a60` (ciclo dei conflitti in `crea-banco.sh:80-107`, confronto di sottorete con maschera). Non l'ho riaperto; in T104 ho anzi smentito un mio sospetto sul caso della rete disabilitata. Verifica puntuale in T801 |
+| R02 [minore] | una rete `GESTIONE` esistente usata senza guardare intervallo e maschera | corretto (`crea-banco.sh:86-114`, con il comando `hostonlynet modify` suggerito nel messaggio). Il simulatore non conosce ancora `hostonlynet modify`: D-03, estensione in T302 |
+| R03 [minore] | `rete-nat` cambia anche VM fuori dal banco | corretto (guardiani su `NODO` e `CAVO`). Da quella correzione nasce il mio **R08**: i guardiani coprono nome e valore, non lo stato della VM. Rimando aggiunto in R08 |
+| R04 [minore] | `make lab-clona` senza `VM` crea `lab-test` | corretto (`VM_INDICATA` in `lab/vm/config.sh` e `lab.sh`), provato nei tre casi in T106 e T107 |
+| R05 [minore] | istantanea fallita a metà in `rete-pronto` | corretto (`pronto` a metà riconosciuto), provato in T104 |
+| R06 [minore] | una VM `saved` passa per spenta | corretto **in parte**: il guardiano è in `tutte_spente` e il percorso lo spiega alla riga 132, ma `cmd_avvia` non lo chiama. È il mio **R07**, che quindi riapre in parte R06. Rimando aggiunto in R07 |
+| R07 [documentazione] | il sintomo del guasto dipende da uno stato che il testo non fissa | corretto: la domanda «Dopo» 2 ora descrive il caso normale e chiede di prevedere l'altro, e il sintomo è passato da `ping -c 4` a `ping -c 15` con la riga «i primi secondi e gli ultimi non si somigliano». In T112a ho misurato i due casi e la correzione tiene |
+| R08 [documentazione] | la «Verifica» del guasto chiedeva `REACHABLE` «subito dopo» | corretto: ora «qualche secondo dopo». Confermato per misura in T112a: appena usata, una voce già in tabella passa per `DELAY` e diventa `REACHABLE` solo dopo la sonda, cinque secondi più tardi |
+| R09 [minore] | la Rocky aspetta un minuto la rete e finisce `degraded` | corretto per documentazione: `00-percorso.md:105` lo descrive come atteso e dice perché sparisce dopo il passo 4, e la riga 136 aggiunge il controllo corrispondente sulla Arch. Il comportamento resta, la sorpresa no |
+| R10 [documentazione] | il `tcpdump` della Rocky stampa `Broadcast`, non `ff:ff:ff:ff:ff:ff` | corretto con la frase «secondo la versione: quello della Rocky usa la parola». **È la frase su cui avevo aperto R13: R13 è ritirato, vedi sotto** |
+
+Nessun reperto della prima review resta aperto del tutto. Uno resta aperto a
+metà (R06 → mio R07). Tre miei reperti stanno in zone che `7e01a60` ha toccato
+(R04, R07, R08) e due di loro nascono proprio dalle correzioni; gli altri dodici
+sono in punti che la prima review non aveva guardato o aveva guardato con un
+altro livello di prova.
+
+## B. R13 ritirato: come è andata
+
+Il mio R13 diceva che la frase del passo 6 sulla parola `Broadcast` attribuisce
+alla versione di `tcpdump` una differenza che dipende invece dall'opzione `-n`,
+e che con il comando della lezione la parola non compare mai. La prova era
+solida ma parziale: in namespace, con il `tcpdump` 4.99.4 di Ubuntu, `-n -e`
+stampa `> ff:ff:ff:ff:ff:ff` e `-e` da solo stampa `(oui Unknown) > Broadcast`.
+
+La prima review aveva fatto la stessa cattura su una **Rocky 9.9 vera**, in
+emulazione, con `tcpdump 4.99.0-9.el9` e lo stesso comando della lezione
+(`review-pr6/log/F06.log`, righe 42 e 46):
+
+```
+sudo timeout -s INT 14 tcpdump -n -e -i enp0s9 arp or icmp
+dropped privs to tcpdump
+14:31:25.104127 08:00:27:00:0a:03 > Broadcast, ethertype ARP (0x0806), length 60: Request who-has 192.168.10.20 tell 192.168.10.10
+```
+
+MAC di provenienza numerico — `-n` toglie l'`(oui …)` che la mia build stampa
+senza `-n` — e destinazione come parola. Cioè: su Rocky, con `-n`, la parola
+compare. La frase della lezione è vera, ed è nata proprio da quella cattura: il
+diff `53c8ced..7e01a60` la aggiunge come correzione di R10.
+
+Due lezioni per il resto di questa review:
+
+1. La differenza fra le due build è reale, dentro la stessa serie 4.99. Il mio
+   dato («su Ubuntu 4.99.4 con `-n` la parola non c'è») non autorizzava la
+   conclusione («quindi non c'è nemmeno sulla Rocky»): ho generalizzato da una
+   build sola. Dove l'affermazione del testo riguarda una distribuzione
+   precisa, la prova deve stare su quella distribuzione, o il reperto resta un
+   sospetto.
+2. Il mandato dice di non fidarsi delle conclusioni della prima review e di
+   rifare le prove. Rifatta, la prova ha smentito me. Il confronto va fatto in
+   entrambi i versi, e per questo il task esiste.
+
+Resta, non come reperto ma come voce di `CHECKLIST-MAC.md` e come prova da
+rifare in T603: la frase è vera per la Rocky 9 di oggi, e un aggiornamento di
+`tcpdump` può cambiarla. La lezione se ne protegge già con «secondo la
+versione». `log/T111.log` porta in coda la correzione, così chi legge quel log
+non si ferma alla conclusione sbagliata.
+
+## C. Cosa la prima review aveva già visto e io ho ritrovato per altra strada
+
+Non sono reperti nuovi, ma dicono quanto i due percorsi si incrociano:
+
+- Il meccanismo `DELAY` → sonda unicast → `REACHABLE` dopo cinque secondi: loro
+  in `log/E07.log` e `log/E09.log`, io in T111 e T112a con un banco diverso
+  (due namespace su bridge, porta staccata dal bridge invece di un secondo
+  bridge). Stessi numeri.
+- Le quattro affermazioni che le «Verifica» dei passi 2, 3 e 4 hanno guadagnato
+  in `7e01a60` (`Wired connection 1`, le due righe `e1000:`, `metric 102`,
+  `noprefixroute`) vengono dalle loro catture in QEMU (`log/F03.log`,
+  `log/F06.log`). Io le ho messe in coda a T603 senza sapere da dove venissero:
+  restano da rifare, perché è quello che il mandato chiede, ma ora so che hanno
+  già una prova e quale.
+
+## D. Differenze di metodo che spiegano i reperti nuovi
+
+Dove i dodici reperti nuovi vengono da scelte diverse, non da errori della
+prima review:
+
+- Ho letto per primi i commenti del kit: R01, R02, R03 e R12 stanno in commenti
+  e in testi che `53c8ced` aveva già (il diff di `config.sh` fra le due teste è
+  vuoto), e che la prima review non aveva messo sotto esame.
+- Ho provato i comandi con la VM in stati non ovvi (in pausa, con stato
+  salvato, con un clone collegato): R07, R08 e il task nuovo T312.
+- Ho letto i confronti di stringa come espressioni regolari: R11.
+- Ho preso le promesse di idempotenza alla lettera: R04 e R14.
+
+## E. Esito
+
+Dieci reperti della prima review: nove corretti, uno corretto a metà (il mio
+R07). Un mio reperto ritirato (R13). Due rimandi aggiunti in `REPERTI.md`. La
+verifica puntuale di ciascuna correzione, con le prove rifatte, è il task T801
+(`CORREZIONI.md`); questo task serviva a fissare la mappa fra le due review e a
+chiudere il conto con R10.
