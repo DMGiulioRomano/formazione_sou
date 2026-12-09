@@ -359,3 +359,19 @@ rc=1
   salvato (`NetworkAdapterImpl.cpp:688`), quindi il ramo a VM spenta o salvata
   funziona; a VM in pausa la scrittura fallisce (stesso meccanismo di R08,
   caso F della sez. 6).
+
+## 8. `make rete-guasto` sul simulatore, in forma ripetibile (T308)
+
+`banco/prova-rete-guasto.sh` conta le righe cambiate senza nominarle (14/14).
+Il confronto completo, in `/var/tmp/review-pr6-v2/t308/`, mostra che l'unica
+riga cambiata in tutto il banco è quella attesa (sez. 1):
+
+```
+84c84
+< net-rocky intnet3="lan"
+---
+> net-rocky intnet3="srv"
+```
+
+Uguale applicando il guasto a VM spente e a VM accese (dopo lo spegnimento);
+`rete-ripristina` con `inizio-01` riporta il banco identico a prima.

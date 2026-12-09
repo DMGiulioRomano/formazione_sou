@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T308 ⏳
+T309 ⏳
 
 ## Sospetti aperti
 
@@ -105,8 +105,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T305 `rete-nat` | ✅ | nessun reperto nuovo, 14/14: guardiani giusti (R03 della prima review corretto), cavo staccato e riattaccato visto dentro la VM in namespace, cambio persistente, R08 confermato | `log/T305.log`, `banco/prova-rete-nat.sh` |
 | T306 `rete-pronto` | ✅ | nessun reperto, 16/16: rifiuti con VM accesa o salvata, caso normale, rilancio, istantanea fallita a metà; i comandi `delete` stampati funzionano | `log/T306.log`, `banco/prova-rete-pronto.sh` |
 | T307 `rete-istantanea` e `rete-ripristina` | ✅ | 19/19; R17 (dopo un `take` fallito a metà il rilancio rifiuta il nome senza rimedio, `rete-pronto` invece lo stampa); proposta collaudata in `banco/proposta-r17.sh`. Il resto come promesso | `log/T307.log`, `banco/prova-rete-istantanea.sh`, `REPERTI.md` |
-| T308 `rete-guasto` | ⏳ | | |
-| T309 `rete-distruggi` e le VM fuori dal banco | | | |
+| T308 `rete-guasto` | ✅ | nessun reperto nuovo, 14/14, prova neutra: argomenti, una sola modifica idempotente, annullata dal ripristino, uguale a VM accese; R10 confermato | `log/T308.log`, `banco/prova-rete-guasto.sh`, `SPOILER-guasto-01.md` sez. 8 |
+| T309 `rete-distruggi` e le VM fuori dal banco | ⏳ | | |
 | T310 `lab-clona` | | | |
 | T311 Le correzioni di `7e01a60` (R01-R06) | | | |
 | T312 `lab-distruggi` su una VM con un clone collegato appeso | | nuovo, da T104/T201, riformulato in T302: `unregistervm --delete` deregistra la VM di partenza e si ferma sul disco con figli (`log/T302.log` sez. A). Da provare: cosa vede lo studente, cosa resta, se `lab-crea` o `rete-crea` ripartono. La VM inaccessibile resta un caso a parte (`_sim inaccessible`) | |

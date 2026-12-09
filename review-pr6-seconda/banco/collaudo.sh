@@ -16,6 +16,7 @@ prova "T304 rete-stato, rete-avvia, rete-spegni, MAX_ACCESE (prova-rete-vita.sh)
 prova "T305 rete-nat, con il cavo visto dentro la VM (prova-rete-nat.sh)" "\"$B/prova-rete-nat.sh\""
 prova "T306 rete-pronto, anche fallito a metà (prova-rete-pronto.sh)" "\"$B/prova-rete-pronto.sh\""
 prova "T307 rete-istantanea e rete-ripristina (prova-rete-istantanea.sh)" "\"$B/prova-rete-istantanea.sh\""
+prova "T308 rete-guasto, in forma neutra (prova-rete-guasto.sh)" "\"$B/prova-rete-guasto.sh\""
 # --- fine ---
 printf '\nok=%d falliti=%d\n' "$ok" "$ko"
 [[ $ko -eq 0 ]]
