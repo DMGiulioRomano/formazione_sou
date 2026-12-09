@@ -28,6 +28,7 @@ prova "T404 percorsi con spazi e variabili vuote (prova-vuote.sh)" "\"$B/prova-v
 prova "T501 banco in namespace contro 00-percorso.md (prova-banco-netns.sh)" "\"$B/prova-banco-netns.sh\""
 prova "T502 lezione 01, passi 1-4, in namespace (prova-lezione01-1a4.sh)" "\"$B/prova-lezione01-1a4.sh\""
 prova "T503 lezione 01, passi 5-7, in namespace, circa 90 s (prova-lezione01-5a7.sh)" "\"$B/prova-lezione01-5a7.sh\""
+prova "T504-T505 il sintomo della lezione 01, circa 3 min (prova-sintomo-01.sh)" "\"$B/prova-sintomo-01.sh\""
 # --- fine ---
 printf '\nok=%d falliti=%d\n' "$ok" "$ko"
 [[ $ko -eq 0 ]]

@@ -375,3 +375,53 @@ riga cambiata in tutto il banco è quella attesa (sez. 1):
 
 Uguale applicando il guasto a VM spente e a VM accese (dopo lo spegnimento);
 `rete-ripristina` con `inizio-01` riporta il banco identico a prima.
+
+## 9. Il sintomo con la strada vera del kit (T504, T505)
+
+Prova: `banco/prova-sintomo-01.sh`, 14/14. Banco creato dal kit nel
+simulatore in namespace (`VBOXSIM_NETNS=1`), indirizzi del passo 4 salvati
+nelle VM, istantanea `inizio-01`, poi `LEZIONE=01 make rete-guasto` e il
+`ping -c 15 192.168.10.20` del «Sintomo» dalla Arch, con
+`ip -ts monitor neigh dev enp0s9` sulla Arch. Nel simulatore il guasto sposta
+la scheda 3 della Rocky dal bridge `i-lan` al bridge `i-srv`: le due veth
+restano `UP` e `LOWER_UP`.
+
+**Caso A — voce della Rocky in `STALE`** (guasto a VM accese, dopo 65 s
+senza traffico). Tempi dal via del ping:
+
+```
++5.0 s  192.168.10.20 lladdr 08:00:27:00:14:03 PROBE
++8.1 s  192.168.10.20 FAILED
++11.3 s 192.168.10.20 FAILED     (e così via ogni ~3 s)
+```
+
+`ip monitor` non notifica il passaggio a `DELAY`: la voce ci passa al primo
+pacchetto (sez. 2), ma il primo evento visibile è `PROBE` a 5 s. Il ping:
+
+```
+From 192.168.10.10 icmp_seq=9 Destination Host Unreachable
+...
+From 192.168.10.10 icmp_seq=15 Destination Host Unreachable
+15 packets transmitted, 0 received, +7 errors, 100% packet loss, time 14343ms
+pipe 4
+```
+
+Otto ping muti, poi un errore per ciascuno dei sette rimasti. Lo scrive la
+Arch stessa (`From 192.168.10.10`), dopo le tre sonde unicast andate a
+vuoto: risposte attese alle domande «Dopo» 1 e 2 confermate (sez. 4).
+
+**Caso B — tabella vuota** (ripristino di `inizio-01`, guasto a VM spente,
+riaccensione). Nessun `PROBE`; primo `FAILED` a +3.1 s, poi ogni ~3 s.
+`From 192.168.10.10 icmp_seq=1 Destination Host Unreachable` fin dal primo
+ping, `+15 errors`. È il caso «Se il messaggio è comparso fin dal primo ping».
+
+**Ritorno.** `rete-spegni`, `QUALI="net-arch net-rocky" NOME=inizio-01 make
+rete-ripristina`, `rete-avvia`: la Arch raggiunge di nuovo la Rocky.
+
+**Correzione della sezione 2.** Lì avevo scritto che in un banco a veth e
+bridge la riga `Destination Host Unreachable` non compare. Valeva per il
+banco di T112a (la porta del vicino tolta dal bridge). Con il guasto vero,
+cioè la scheda spostata su un altro bridge, compare: un errore per ping, da
+`192.168.10.10`. Il limite non è del livello 4 in generale. La voce della
+checklist su quella riga resta utile per il Mac, ma non è più motivata da un
+limite del collaudo: va riformulata in T804.
