@@ -3,11 +3,11 @@
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
-apt-get install -y -qq --no-install-recommends \
+apt-get install -y -qq --no-install-recommends -o Dpkg::Options::=--force-confold \
   shellcheck iproute2 tcpdump make git curl bzip2 jq python3 \
   iputils-ping openssh-client openssh-server netcat-openbsd \
   qemu-system-x86 qemu-utils cloud-image-utils genisoimage \
-  bridge-utils procps psmisc xz-utils file poppler-utils original-awk
+  bridge-utils procps psmisc xz-utils file poppler-utils original-awk zsh
 mkdir -p /var/tmp/review-pr6-v2
 # NEWS e COMPAT di bash, NEWS di GNU Make: il container li esclude da /usr/share/doc
 for p in bash make; do
