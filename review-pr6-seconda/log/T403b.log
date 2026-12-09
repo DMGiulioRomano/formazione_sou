@@ -1,0 +1,53 @@
+T403b — I programmi awk del kit con l'awk di Kernighan
+======================================================
+
+Strumento: original-awk dal pacchetto Ubuntu (apt), «awk version 20231127»:
+l'awk di Aho, Weinberger e Kernighan, la stessa base dell'awk di macOS
+(macOS lo porta in una versione più vecchia, 20200816 sui sistemi recenti:
+da confermare sul Mac con `awk --version`, voce della checklist). Non è una
+pagina di manuale: è l'esecuzione dello stesso awk. Confronto con mawk,
+l'awk predefinito del container.
+
+Prova: banco/prova-awk.sh, uscite in /var/tmp/review-pr6-v2/t403b/.
+  ok   programma estratto (4 regole)
+  ok   hostonlynets, vuoto: original-awk rc=0 e uscita attesa
+  ok   hostonlynets, vuoto: mawk uguale a original-awk
+  ok   hostonlynets, una: original-awk rc=0 e uscita attesa
+  ok   hostonlynets, una: mawk uguale a original-awk
+  ok   hostonlynets, tre: original-awk rc=0 e uscita attesa
+  ok   hostonlynets, tre: mawk uguale a original-awk
+  ok   make help con original-awk: rc=0
+  ok   make help: uscita uguale con i due awk
+  ok   make help: lab-clona con la descrizione intera (contiene «:»)
+  ok   make help: rete-nat con la descrizione intera (contiene «:» e «|»)
+  ok   make help: le 11 ricette rete-*
+  ok=12 fail=0
+
+1. crea-banco.sh:69-73, lettura di `list hostonlynets`
+------------------------------------------------------
+Il programma è estratto dal file della PR così com'è:
+    /^Name:/        { sub(/^Name: +/, "");        n = $0 }
+    /^NetworkMask:/ { sub(/^NetworkMask: +/, ""); m = $0 }
+    /^LowerIP:/     { sub(/^LowerIP: +/, "");     l = $0 }
+    /^UpperIP:/     { sub(/^UpperIP: +/, "");     print n "|" m "|" l "|" $0 }
+Ingressi nel formato di listHostOnlyNetworks (banco/formati.md, con la
+riga vuota dopo GUID): nessuna rete; la sola rete di gestione; tre reti, di
+cui una con il nome che contiene spazi («Rete di casa»). Uscita attesa: una
+riga nome|maschera|basso|alto per rete. original-awk e mawk danno la stessa
+uscita, uguale all'attesa, in tutti e tre i casi. Le funzioni usate (sub,
+regex ancorate, concatenazione) sono dell'awk del 1988.
+
+2. make help
+------------
+La ricetta è di main (`grep -E '^[a-zA-Z_-]+:.*?## '` più
+`awk 'BEGIN {FS = ":.*?## "}; ...'`), ma la PR aggiunge righe ## la cui
+descrizione contiene «:» e «|» (lab-clona, rete-nat, rete-pronto, ...). Con
+awk = original-awk (link in un PATH di prova) l'uscita è identica a quella
+con mawk, rc=0, e le descrizioni con «:» restano intere:
+    lab-clona          Clone collegato: VM=<nuova> SORGENTE=<vm> [ISTANTANEA=<nome>]
+    rete-nat           Cavo NAT di una VM: NODO=<vm> CAVO=on|off
+Il grep della ricetta resta quello di GNU: grep di BSD non è provato (T403c).
+
+Esito: nessun reperto. Restano per la checklist la versione dell'awk di
+macOS (20200816 contro 20231127 provata qui) e il grep di BSD su
+`.*?` della ricetta help (main).
