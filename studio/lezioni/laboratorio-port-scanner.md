@@ -29,7 +29,7 @@ Preparazione all'esercizio PORTSCANNER del tutor: due VM che si vedono in rete e
 
 | # | Passo | Stato |
 |---|---|---|
-| 0 | La Debian minimal | — |
+| 0 | La Debian minimal | ⏳ |
 | 1 | Due VM che si vedono | — |
 | 2 | La verità di riferimento: cosa ascolta il target | — |
 | 3 | Una porta alla volta, a mano | — |
@@ -85,7 +85,7 @@ Il tutor chiede come target una Debian minimal: `lab-rocky` farà la scansione, 
 
 ## 1. Due VM che si vedono
 
-`lab-rocky` farà la scansione, `lab-debian` sarà il target. Oggi hanno una sola scheda ciascuna, in NAT, e tutte e due hanno l'indirizzo `10.0.2.15`.
+`rock_clone` farà la scansione, `deb_clone` sarà il target: sono i cloni di `lab-rocky` e `lab-debian` (passo 0), così gli originali restano puliti. Oggi hanno una sola scheda ciascuna, in NAT, e tutte e due hanno l'indirizzo `10.0.2.15`.
 
 **Domanda.** Dalla Rocky, a chi arriva una connessione verso `10.0.2.15`? Perché l'inoltro di porta che usi dal Mac non basta per far parlare le due VM fra loro?
 
@@ -93,18 +93,18 @@ Il tutor chiede come target una Debian minimal: `lab-rocky` farà la scansione, 
 
 | VM | Scheda 2 | Indirizzo |
 |---|---|---|
-| `lab-rocky` | rete interna `labnet` | `192.168.77.10/24` |
-| `lab-debian` | rete interna `labnet` | `192.168.77.20/24` |
+| `rock_clone` | rete interna `labnet` | `192.168.77.10/24` |
+| `deb_clone` | rete interna `labnet` | `192.168.77.20/24` |
 
 > [!example]- Comandi sul Mac, a VM spente
 > Si spengono da dentro, con `poweroff`.
 >
 > ```sh
-> VBoxManage modifyvm lab-rocky --nic2=intnet --intnet2=labnet
-> VBoxManage modifyvm lab-debian --nic2=intnet --intnet2=labnet
-> VBoxManage showvminfo lab-rocky --machinereadable | grep -E '^(nic|intnet)[12]='
-> VM=lab-rocky VMSTART=headless make start
-> VM=lab-debian VMSTART=headless make start
+> VBoxManage modifyvm rock_clone --nic2=intnet --intnet2=labnet
+> VBoxManage modifyvm deb_clone  --nic2=intnet --intnet2=labnet
+> VBoxManage showvminfo rock_clone --machinereadable | grep -E '^(nic|intnet)[12]='
+> VM=rock_clone VMSTART=headless make start
+> VM=deb_clone  VMSTART=headless make start
 > ```
 >
 > - **`nic2`**: *network interface card*, la scheda di rete numero 2.
@@ -327,6 +327,24 @@ La Rocky ha `firewalld` attivo, la Debian minimal nessun firewall. Invertendo i 
 ## Diario
 
 Domande numerate, risposte, errori e cosa me li ha fatti capire.
+
+### Passo 0 — La Debian minimal (2026-12-09)
+
+Il target è una Debian minimal su richiesta del tutor, al posto di `lab-arch`.
+
+> **D1.** Perché per un target di scansione conviene una macchina con meno servizi possibile?
+> **R.** Prima «non so cosa sia uno scanner»: spiegati port scanner (passare in rassegna le porte), porta e programma in ascolto. Poi, ridotta a «più facile controllare 3 porte o 40?»: «non cambia, è un ciclo», giusto sul tempo ma fuori domanda; «non so cosa faccia `ss -tln`»: spiegato (*socket statistics*, TCP, in ascolto, numerico). Arrivato a: con 3 righe, e il confronto si può fare anche con un programma. Aggiunto: ogni differenza va spiegata, meno servizi meno casi; e meno servizi vuol dire meno superficie d'attacco. ◐
+
+- ISO `debian-13.8.0` verificata con `SHA512SUMS`: integrità sì, autenticità solo con la firma (`SHA512SUMS.sign`), perché le somme vengono dallo stesso server.
+- Nell'installer non era stato scelto SSH server: installato dopo con `apt install openssh-server`.
+
+> **D2.** Perché dal Mac non basta `ssh remoto@10.0.2.15`?
+> **R.** `10.0.2.15` esiste solo dentro la rete NAT della VM. Serve l'inoltro: `controlvm lab-debian natpf1 "ssh,tcp,127.0.0.1,2224,,22"`. ✅
+
+> **D3.** Al primo `ssh`, di chi è l'impronta e dove va?
+> **R.** Del server, in `known_hosts` del Mac. Rispondere `yes` è fidarsi al primo uso (TOFU). ✅
+
+- Cloni per il laboratorio, `rock_clone` e `deb_clone` (`VBoxManage clonevm … --register`). Ereditano disco, `authorized_keys`, la regola `ssh` (errore `A NAT rule of this name already exists`: si cancella e si ricrea, 2225 e 2226), le chiavi del server (`known by the following other names: [127.0.0.1]:2222`) e il nome host. Il MAC invece viene rigenerato. Da dentro si distinguono con l'hostname, da cambiare con `hostnamectl set-hostname` (su Debian anche la riga `127.0.1.1` di `/etc/hosts`).
 
 ## Sintesi
 
