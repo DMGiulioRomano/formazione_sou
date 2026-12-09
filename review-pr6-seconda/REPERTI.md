@@ -194,3 +194,117 @@ testo estratto.
   davvero: `echo "  si installa con: VM=$base make lab-crea" >&2`. Se la ricetta
   vale solo per Debian, dirlo: per Arch e Rocky rimandare al punto del percorso
   che spiega da dove vengono quelle VM.
+
+## R06 — [minore] `rete-spegni` non dice nulla delle VM che non spegne, ed esce con 0
+
+- **Dove:** `lab/networking/rete.sh:144-153` (`cmd_spegni`)
+- **Livello:** simulatore
+- **Prova:** `log/T103.log`, sezione F. Banco acceso, poi `net-arch` messa in
+  pausa e `net-rocky` con lo stato salvato:
+
+  ```
+  -- stati --
+  net-debian   running    istantanea: —
+  net-arch     paused     istantanea: —
+  net-rocky    saved      istantanea: —
+  -- rete-spegni --
+  net-debian: spegnimento chiesto
+  rc=0
+  -- stati dopo --
+  net-debian   running    istantanea: —
+  net-arch     paused     istantanea: —
+  net-rocky    saved      istantanea: —
+  ```
+
+  Il ciclo agisce solo su `running` (riga 148); per ogni altro stato non fa e
+  non dice niente, e la funzione esce con 0.
+- **Effetto:** `make rete-spegni` riesce, in silenzio, su un banco che resta
+  acceso. Due stati arrivano facilmente: la pausa è il comportamento di
+  VirtualBox quando il Mac va in stop con la finestra aperta, e lo stato salvato
+  è la scelta predefinita quando si chiude la finestra di una VM. Chi legge
+  `rc=0` e nessun messaggio crede che il banco sia spento: poi
+  `make rete-istantanea` rifiuta, oppure si ritrova la RAM ancora occupata e
+  `make rete-avvia` che rifiuta per il limite di `MAX_ACCESE`. Lo script sa già
+  tradurre questi stati in un consiglio: ha `salvata()` e `avviso_salvata()`
+  alle righe 58-65, e `tutte_spente()` le usa. `cmd_spegni` no.
+- **Proposta:** riusare le funzioni che ci sono già. Per ogni VM non `running`:
+  se `salvata`, stampare `avviso_salvata`; se `paused`, dire di riprenderla
+  (`VBoxManage controlvm <vm> resume`) e rilanciare; per gli altri stati
+  stampare lo stato, come fa `tutte_spente` alla riga 80. E uscire con 1 se
+  almeno una VM non è stata spenta, così `make` si ferma.
+
+## R07 — [minore] `rete-avvia` riprende una VM con lo stato salvato senza avvisare, e annuncia un boot che non c'è
+
+- **Dove:** `lab/networking/rete.sh:116-139` (`cmd_avvia`), righe 120 e 138
+- **Livello:** simulatore
+- **Prova:** `log/T103.log`, sezione G. `net-rocky` con lo stato salvato:
+
+  ```
+  Waiting for VM "net-rocky" to power on...
+  VM "net-rocky" has been successfully started.
+  startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+  rc=0
+  net-rocky    running    istantanea: —
+  ```
+
+  La riga 120 mette nell'elenco da accendere tutto ciò che non è `running`,
+  quindi anche `saved` e `aborted-saved`, e `startvm` su uno stato salvato lo
+  riprende.
+- **Effetto:** chi chiude la finestra di una VM accettando il «Salva lo stato»
+  (la scelta predefinita di VirtualBox) e poi lancia `make rete-avvia` riparte
+  dalla RAM di quel momento, non da un avvio pulito — esattamente ciò che il
+  commento alle righe 55-57 dello stesso file mette in guardia. Nelle lezioni di
+  rete non è neutro: la tabella dei vicini, le rotte e lo stato delle interfacce
+  sono quelli di prima, e un passo che chiede di guardare una tabella vuota la
+  trova già piena. In più il messaggio della riga 138 parla di boot e di SSH che
+  arriva «qualche secondo dopo»: su una ripresa il boot non c'è e SSH risponde
+  subito, quindi l'unico messaggio che l'utente legge è falso.
+- **Proposta:** nel ciclo della riga 119-121, distinguere: se `salvata "$stato"`,
+  stampare `avviso_salvata "$v"` e non accenderla (o accenderla solo con una
+  variabile esplicita tipo `RIPRENDI=1`); e stampare il messaggio della riga 138
+  solo per le VM che sono partite da `poweroff` o `aborted`. Lo si può fare con
+  le funzioni che il file ha già.
+
+## R08 — [minore] `rete-nat` su una VM in pausa lascia passare l'errore di VirtualBox
+
+- **Dove:** `lab/networking/rete.sh:173-178` (`cmd_nat`)
+- **Livello:** simulatore (regola confermata sul sorgente)
+- **Prova:** `log/T103.log`, sezione I:
+
+  ```
+  VBoxManage: error: The machine 'net-arch' is already locked for a session (or being unlocked)
+  VBoxManage: error: Details: code VBOX_E_INVALID_OBJECT_STATE (0x80bb0007), ...
+  rc pausa=1
+  ```
+
+  La riga 174 manda su `controlvm` solo lo stato `running`; tutto il resto, la
+  pausa compresa, finisce su `modifyvm`, che per cambiare la configurazione
+  chiede il lock in scrittura e non lo ottiene da una VM viva.
+
+  Il criterio giusto sta nel sorgente: `NetworkAdapter::setCableConnected`
+  (`src/VBox/Main/src-server/NetworkAdapterImpl.cpp:882`, con
+  `AutoMutableOrSavedOrRunningStateDependency`) e la regola in
+  `src/VBox/Main/src-server/MachineImpl.cpp:8034-8049`, che ammette `Aborted`,
+  `Teleported`, `Saved`, `AbortedSaved`, `PoweredOff` e qualunque stato
+  «online» secondo `Global::IsOnline` — e la pausa è online. La differenza non è
+  lo stato ammesso, è il tipo di lock: `controlvm` prende
+  `LockType_Shared` sulla sessione già aperta
+  (`VBoxManageControlVM.cpp:369`), `modifyvm` ne vuole una in scrittura.
+  Il simulatore si comporta allo stesso modo: `controlvm setlinkstate1` passa su
+  una VM in pausa, `modifyvm --cable-connected1` passa su una con lo stato
+  salvato (sezioni iniziali del log di T103, seconda parte).
+- **Effetto:** piccolo ma fastidioso proprio dove il kit è altrove accurato: chi
+  ha messo in pausa una VM e stacca il cavo NAT come chiede il percorso legge un
+  errore in inglese su un lock, senza nessun consiglio. Il resto di `cmd_nat`
+  traduce ogni altro caso in un messaggio chiaro (tre su tre nelle prove della
+  sezione H).
+- **Proposta:** scegliere il ramo sullo stato «online», non sul solo `running`:
+
+  ```diff
+  -  if [[ "$(stato_vm "$NODO")" == "running" ]]; then
+  +  stato="$(stato_vm "$NODO")"
+  +  if [[ "$stato" == "running" || "$stato" == "paused" ]]; then
+  ```
+
+  Gli altri stati online (`starting`, `stopping`, `saving`, …) sono passaggeri e
+  meritano il messaggio «riprova fra un attimo» più che un comando.

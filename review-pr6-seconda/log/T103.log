@@ -1,0 +1,114 @@
+## shellcheck -x lab/networking/rete.sh
+rc=0
+
+## A. rete-stato a banco creato e spento
+net-debian   poweroff   istantanea: —
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: —
+    scheda 1  nat             -          cavo on   080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: —
+    scheda 1  nat             -          cavo on   080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          lan        cavo on   080027001403
+
+Reti host-only:
+    Name:            gestione
+    GUID:            e3e3763e-f274-479b-984f-113870e0ee9e
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    
+rc=0
+
+## B. QUALI con soli spazi
+QUALI ha solo spazi: indica almeno una VM, o lasciala vuota per tutto il banco
+rc=1
+
+## C. QUALI con una VM che non esiste
+VM 'nessuna' non registrata: prima make rete-crea
+rc=1
+
+## D. limite MAX_ACCESE: tre del banco piu una VM fuori accesa
+-- accese ora --
+"lab-arch" {81edb4db-d0ed-4ee0-b340-9c41163b7728}
+-- rete-avvia --
+Con queste sarebbero 4 VM accese, il limite è 3.
+Accese ora:
+  lab-arch
+rc=1
+
+## E. rete-avvia normale (nessuna VM fuori accesa)
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+rc=0
+"net-debian" {05a35352-de95-40c3-bab4-fae4fbe3313b}
+"net-arch" {394e52dc-4499-44be-b966-2dd7631ff485}
+"net-rocky" {5a57df1e-5ce9-41de-9931-09cf2be1c025}
+
+## F. rete-spegni con una VM in pausa e una con stato salvato
+-- stati --
+net-debian   running    istantanea: —
+net-arch     paused     istantanea: —
+net-rocky    saved      istantanea: —
+-- rete-spegni --
+net-debian: spegnimento chiesto
+rc=0
+-- stati dopo --
+net-debian   running    istantanea: —
+net-arch     paused     istantanea: —
+net-rocky    saved      istantanea: —
+
+## G. rete-avvia su una VM con stato salvato: la riprende?
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+rc=0
+net-rocky    running    istantanea: —
+
+## H. rete-nat: argomenti mancanti, VM fuori dal banco, VM spenta, VM accesa
+Uso: NODO=<vm> CAVO=on|off make rete-nat
+rc vuoto=1
+'lab-arch' non è una VM del banco: net-debian net-arch net-rocky
+rc fuori banco=1
+Uso: NODO=<vm> CAVO=on|off make rete-nat
+rc cavo errato=1
+net-arch: cavo NAT off
+rc spenta=0
+cableconnected1="off"
+net-arch: cavo NAT on
+rc accesa=0
+cableconnected1="on"
+
+## I. rete-nat su una VM in pausa
+VBoxManage: error: The machine 'net-arch' is already locked for a session (or being unlocked)
+VBoxManage: error: Details: code VBOX_E_INVALID_OBJECT_STATE (0x80bb0007), component MachineWrap, interface IMachine, callee nsISupports
+rc pausa=1
+## controlvm setlinkstate1 su VM in pausa (simulatore)
+rc=0
+VMState="paused"
+VMStateChangeTime="2026-12-07T10:00:00.000000000"
+cableconnected1="off"
+
+## modifyvm --cable-connected1 su VM con stato salvato
+rc=0
+VMState="saved"
+VMStateChangeTime="2026-12-07T10:00:00.000000000"
+cableconnected1="on"
+
+## rete-nat su VM con stato salvato (passa dal ramo modifyvm)
+net-arch: cavo NAT off
+rc=0
+cableconnected1="off"
