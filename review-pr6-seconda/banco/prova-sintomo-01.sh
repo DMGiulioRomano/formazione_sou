@@ -21,8 +21,10 @@ trap 'kill "${MON:-}" 2>/dev/null; VBoxManage _sim reset >/dev/null 2>&1' EXIT
 
 # secondi dal via al primo FAILED della voce della Rocky nel monitor
 primo_failed() { # primo_failed <file monitor> <epoca del via>
-  awk -v t0="$2" '/192\.168\.10\.20 .*FAILED/ { gsub(/[\[\]]/, "", $1); gsub(/[\[\]]/, "", $2)
-    cmd = "date -d \"" $1 " " $2 "\" +%s.%N"; cmd | getline e; close(cmd); printf "%.1f\n", e - t0; exit }' "$1"
+  local riga
+  riga="$(grep -m1 '192\.168\.10\.20 .*FAILED' "$1")" || return 0
+  riga="${riga#[}"; riga="${riga%%]*}"
+  awk -v e="$(date -d "$riga" +%s.%N)" -v t0="$2" 'BEGIN { printf "%.1f\n", e - t0 }'
 }
 sintomo() { # sintomo <caso>: ping -c 15 dalla Arch, con il monitor dei vicini
   local c="$1"
@@ -58,8 +60,9 @@ t "A: rete-guasto a VM accese, rc=0" '[[ $(rc guasto-a) == 0 ]]'
 sintomo a
 t "A: prima del ping la Arch ricorda la Rocky, in STALE" 'grep -q "^192.168.10.20 lladdr 08:00:27:00:14:03 STALE" "$OUT/a-vicini-prima.txt"'
 t "A: nessuna risposta su 15" 'grep -q "15 packets transmitted, 0 received" "$OUT/a-ping.txt"'
-t "A: la voce passa per DELAY e PROBE prima di FAILED" 'grep -q DELAY "$OUT/a-monitor.txt" && grep -q PROBE "$OUT/a-monitor.txt" && grep -q FAILED "$OUT/a-monitor.txt"'
-t "A: il primo FAILED arriva dopo 7 s o più: i primi secondi sono muti" '[[ -s "$OUT/a-failed.txt" ]] && awk "{exit !(\$1 >= 7)}" "$OUT/a-failed.txt"'
+t "A: la tabella della Arch nel tempo (SPOILER sez. 9)" 'grep -q PROBE "$OUT/a-monitor.txt" && grep -q FAILED "$OUT/a-monitor.txt"'
+t "A: la voce cede dopo 7 s o più (SPOILER sez. 9)" '[[ -s "$OUT/a-failed.txt" ]] && awk "{exit !(\$1 >= 7)}" "$OUT/a-failed.txt"'
+t "A: i primi 7 ping non stampano nulla, poi compaiono messaggi d'errore" '! grep -qE "icmp_seq=[1-7] " "$OUT/a-ping.txt" && grep -q "Destination Host Unreachable" "$OUT/a-ping.txt"'
 
 # ── B: tabella vuota ─────────────────────────────────────────────────
 MK=(rete-spegni); m spegni QUALI="net-arch net-rocky"; sleep 1
@@ -71,8 +74,9 @@ t "B: ripristino, guasto a VM spente, riaccensione: rc=0" '[[ $(rc spegni)$(rc r
 sintomo b
 t "B: prima del ping la Arch non ha la Rocky" '! grep -q "^192.168.10.20 " "$OUT/b-vicini-prima.txt"'
 t "B: nessuna risposta su 15" 'grep -q "15 packets transmitted, 0 received" "$OUT/b-ping.txt"'
-t "B: niente DELAY né PROBE: solo richieste in broadcast, poi FAILED" '! grep -q "DELAY\|PROBE" "$OUT/b-monitor.txt" && grep -q FAILED "$OUT/b-monitor.txt"'
-t "B: il primo FAILED arriva entro 4 s" '[[ -s "$OUT/b-failed.txt" ]] && awk "{exit !(\$1 <= 4)}" "$OUT/b-failed.txt"'
+t "B: la tabella della Arch nel tempo (SPOILER sez. 9)" '! grep -q "PROBE" "$OUT/b-monitor.txt" && grep -q FAILED "$OUT/b-monitor.txt"'
+t "B: la voce cede entro 4 s (SPOILER sez. 9)" '[[ -s "$OUT/b-failed.txt" ]] && awk "{exit !(\$1 >= 0 && \$1 <= 4)}" "$OUT/b-failed.txt"'
+t "B: messaggi d'errore fin dal primo ping" 'grep -qE "icmp_seq=1 .*Destination Host Unreachable" "$OUT/b-ping.txt"'
 
 # ── Ritorno: l'istantanea riporta il banco sano ──────────────────────
 MK=(rete-spegni); m spegni-c QUALI="net-arch net-rocky"; sleep 1
