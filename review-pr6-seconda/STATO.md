@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T109 ⏳
+T110 ⏳
 
 ## Sospetti aperti
 
@@ -73,8 +73,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T106 `lab/vm/lab.sh` e `lab/vm/config.sh` | ✅ | shellcheck pulito; `VM_INDICATA` dal Makefile corretto in tutti e tre i casi; opzioni di `clonevm` e `snapshot take` confermate sul sorgente; R11 (nomi di istantanea trattati come regex, 3 punti) | `log/T106.log`, `REPERTI.md` |
 | T107 `Makefile` | ✅ | nessun rilievo: 11 target, help e `rete.sh help` combaciano, `make rete-test` passa, `VM_INDICATA` corretto nei tre casi, `MAX_ACCESE` arriva anche senza `export` | `log/T107.log` |
 | T108 `00-percorso.md`: topologia e preparazione | ✅ | nessun reperto nuovo: tabella delle schede confermata sul sorgente (slot PCI 3/8/9/10), porte e indirizzi coerenti col kit, istantanee `base-rete` documentate alla riga 72. R02 estesa alla riga 136; note di equità in R06 e R07 | `log/T108.log` |
-| T109 `00-percorso.md`: mappa, lezioni, fonti | ⏳ | | |
-| T110 `01-un-cavo.md`: testa e passi 1-4 | | | |
+| T109 `00-percorso.md`: mappa, lezioni, fonti | ✅ | i 4 riferimenti al manuale 7.2.22 e i 3 fatti che il percorso gli attribuisce sono tutti corretti; 15 RFC giuste; R12 (due comandi del kit non documentati, nessuno smontaggio) | `log/T109.log`, `REPERTI.md` |
+| T110 `01-un-cavo.md`: testa e passi 1-4 | ⏳ | | |
 | T111 `01-un-cavo.md`: passi 5-7 | | | |
 | T112 `01-un-cavo.md`: guasto, ritorno, «Da verificare», fonti | | | |
 | T113 Confronto con `review-pr6/REPERTI.md` | | | |
