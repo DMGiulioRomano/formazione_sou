@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T305 ⏳
+T306 ⏳
 
 ## Sospetti aperti
 
@@ -102,8 +102,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T302 Estensioni del simulatore | ✅ | tre estensioni fatte e provate (40/40, collaudo 2/2, `rete-crea` pulito): albero dei dischi, `hostonlynet modify`, VM inaccessibile. Il sorgente corregge l'ipotesi di T201: cancellare una VM di partenza con un clone collegato non rende il clone inaccessibile, ma ferma la cancellazione a metà | `log/T302.log`, `banco/test-sim.sh` |
 | T303 `rete-crea` | ✅ | 7 casi, 52/52: primo giro e rilanci fanno ciò che il percorso promette; il comando `hostonlynet modify` stampato funziona. R16 (riga finale «spegnili» con un clone salvato) | `log/T303.log`, `banco/prova-rete-crea.sh`, `REPERTI.md` |
 | T304 `rete-stato`, `rete-avvia`, `rete-spegni`, `MAX_ACCESE` | ✅ | nessun reperto nuovo, 23/23: stato prima e dopo `rete-crea`, ordine di accensione, «Già accese», spegnimento, `QUALI`, `MAX_ACCESE` con una VM fuori accesa o in pausa | `log/T304.log`, `banco/prova-rete-vita.sh` |
-| T305 `rete-nat` | ⏳ | | |
-| T306 `rete-pronto` | | | |
+| T305 `rete-nat` | ✅ | nessun reperto nuovo, 14/14: guardiani giusti (R03 della prima review corretto), cavo staccato e riattaccato visto dentro la VM in namespace, cambio persistente, R08 confermato | `log/T305.log`, `banco/prova-rete-nat.sh` |
+| T306 `rete-pronto` | ⏳ | | |
 | T307 `rete-istantanea` e `rete-ripristina` | | da provare: un `take` che fallisce su una VM a metà ciclo, poi il rilancio (`log/T203.log` sez. E) | |
 | T308 `rete-guasto` | | | |
 | T309 `rete-distruggi` e le VM fuori dal banco | | | |

@@ -13,6 +13,7 @@ prova "T003 autoverifica del simulatore (test-sim.sh)" "VBOXSIM_DIR=/var/tmp/rev
 prova "T111+T112a vicini, ARP, tcpdump e vicino irraggiungibile (prova-vicini.sh)" "\"$B/prova-vicini.sh\""
 prova "T303 make rete-crea: primo giro, rilanci, rifiuti (prova-rete-crea.sh)" "\"$B/prova-rete-crea.sh\""
 prova "T304 rete-stato, rete-avvia, rete-spegni, MAX_ACCESE (prova-rete-vita.sh)" "\"$B/prova-rete-vita.sh\""
+prova "T305 rete-nat, con il cavo visto dentro la VM (prova-rete-nat.sh)" "\"$B/prova-rete-nat.sh\""
 # --- fine ---
 printf '\nok=%d falliti=%d\n' "$ok" "$ko"
 [[ $ko -eq 0 ]]
