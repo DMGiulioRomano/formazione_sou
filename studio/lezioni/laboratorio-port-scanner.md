@@ -30,8 +30,8 @@ Preparazione all'esercizio PORTSCANNER del tutor: due VM che si vedono in rete e
 | # | Passo | Stato |
 |---|---|---|
 | 0 | La Debian minimal | ✅ |
-| 1 | Due VM che si vedono | ⏳ |
-| 2 | La verità di riferimento: cosa ascolta il target | — |
+| 1 | Due VM che si vedono | ✅ |
+| 2 | La verità di riferimento: cosa ascolta il target | ⏳ |
 | 3 | Una porta alla volta, a mano | — |
 | 4 | Una porta, in uno script che torna sempre | — |
 | 5 | Il ciclo | — |
@@ -335,7 +335,10 @@ Il target è una Debian minimal su richiesta del tutor, al posto di `lab-arch`.
 > **D5.** Collegate le schede alla stessa rete interna, si pingano?
 > **R.** Non ancora: senza DHCP le schede non hanno indirizzo. ✅
 
-- Scelta mia: NAT Network al posto della seconda scheda `intnet`. Compromesso: niente indirizzi a mano, ma inoltri da rifare sulla rete e indirizzi dal DHCP (`.3` e `.4`, letti nel file dei lease). Trappole: `labnet`/`labnat`, e la scheda 2 `intnet` finita nella stessa rete. `ssh` su 2225 e 2226 senza password.
+- Scelta mia: NAT Network al posto della seconda scheda `intnet`. Compromesso: niente indirizzi a mano, ma inoltri da rifare sulla rete e indirizzi dal DHCP (`.3` e `.4`, letti nel file dei lease). Trappole: `labnet`/`labnat`, e la scheda 2 `intnet` finita nella stessa rete. `ssh` su 2225 e 2226 senza password. Ping riuscito fra `.3` e `.4` in tutte e due le direzioni.
+
+> **D6.** Il ping riesce: cosa sai delle porte della Debian?
+> **R.** Niente. `ping` usa ICMP, che non ha porte: risponde il kernel, senza programmi in ascolto. ✅
 
 ## Sintesi
 

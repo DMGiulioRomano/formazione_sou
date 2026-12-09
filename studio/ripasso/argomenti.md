@@ -507,3 +507,15 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-13
 - **Esiti:** 2026-12-06 ❌ lezione
 - **Forme usate:** —
+
+### `ss -tln`: i socket TCP in ascolto, visti dal kernel della macchina stessa
+- **Fonte:** [[laboratorio-port-scanner]] P0 D1
+- **Livello:** 0 · **Prossima:** 2026-12-16
+- **Esiti:** 2026-12-09 ❌ lezione («non so cosa faccia `ss -tln`»)
+- **Forme usate:** —
+
+### Port scanner e superficie d'attacco: perché un target con pochi servizi
+- **Fonte:** [[laboratorio-port-scanner]] P0 D1
+- **Livello:** 0 · **Prossima:** 2026-12-16
+- **Esiti:** 2026-12-09 ❌ lezione («non so cosa sia uno scanner»; arrivato con indizi al confronto con `ss`)
+- **Forme usate:** —
