@@ -10,7 +10,7 @@ prova() { # prova "nome" "comando"
 }
 # --- prove ---
 prova "T003 autoverifica del simulatore (test-sim.sh)" "VBOXSIM_DIR=/var/tmp/review-pr6-v2/sim-test VBOXSIM_NETNS=0 \"$B/test-sim.sh\""
-prova "T111 vicini, ARP e tcpdump dei passi 5-7 (prova-vicini.sh)" "\"$B/prova-vicini.sh\""
+prova "T111+T112a vicini, ARP, tcpdump e vicino irraggiungibile (prova-vicini.sh)" "\"$B/prova-vicini.sh\""
 # --- fine ---
 printf '\nok=%d falliti=%d\n' "$ok" "$ko"
 [[ $ko -eq 0 ]]

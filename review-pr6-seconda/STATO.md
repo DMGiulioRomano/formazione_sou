@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T112a ⏳
+T112b ⏳
 
 ## Sospetti aperti
 
@@ -29,6 +29,7 @@ Raccolti qui man mano; T805 li copia in `REVIEW.md`.
 
 ## Decisioni (D-nn)
 
+- **D-04** — Le prove che riguardano il guasto della lezione 01 (tempi, stati, risposte alle domande «Dopo») stanno in `SPOILER-guasto-01.md`, non in `log/<task>.log`. Il prompt chiede l'output delle prove nel log e, separatamente, che il guasto non sia raccontato altrove: la regola sullo spoiler è la più stretta e vince. Il log del task dice cosa è stato provato in forma neutra e rimanda alle sezioni dello SPOILER.
 - **D-03** — Il simulatore non conosce `hostonlynet modify`. Serve per provare la risposta del kit a una rete di gestione già esistente con un intervallo diverso (`crea-banco.sh:108-114`): estensione da fare in T302.
 - **D-02** — I commit con messaggio su più paragrafi passati via heredoc o concatenati con `&&` vengono rifiutati dal controllo automatico dei permessi. Uso `git add`, poi `git commit -m "..." -m "Claude-Session: ..."`, poi `git push`, come tre chiamate separate. Senza nome del modello, come chiede il prompt.
 - **D-01** — Il branch di lavoro è `review/pr6-seconda` creato da `origin/main`, come chiede il prompt, e non il branch di sviluppo indicato dall'ambiente. Il prompt è esplicito e più recente.
@@ -77,8 +78,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T110 `01-un-cavo.md`: testa e passi 1-4 | ✅ | nessun reperto: topologia coerente, 12 termini corretti, previsioni non anticipano, la trappola delle virgolette è voluta. 4 affermazioni delle Verifiche rimandate a T603/T605 | `log/T110.log` |
 | T111 `01-un-cavo.md`: passi 5-7 | ✅ | un reperto: R13 (`tcpdump -n -e` non scrive mai `Broadcast`). MAC della «Verifica» giusto, stati dei vicini e ordine delle trame confermati, tre esiti diversi nei quattro ping del passo 7. Due voci per la checklist del Mac | `log/T111.log`, `banco/prova-vicini.sh` |
 | T112 `01-un-cavo.md`: guasto, ritorno, «Da verificare», fonti | ✂️ | spezzato: quattro oggetti diversi, e la parte sul guasto vuole una prova in namespace. Vedi T112a e T112b | |
-| T112a `01-un-cavo.md`: la sezione del guasto (sintomo, compito, Verifica, indizi, «Dopo») | ⏳ | | |
-| T112b `01-un-cavo.md`: «Tornare allo stato di partenza», «Da verificare al primo giro», «Fonti» | | | |
+| T112a `01-un-cavo.md`: la sezione del guasto (sintomo, compito, Verifica, indizi, «Dopo») | ✅ | nessun reperto nuovo: sintomo, «Verifica», i quattro indizi e le quattro domande «Dopo» provati, riferimento al manuale (§15.12.2.14, p. 313) corretto. Trovato un limite del livello 4 da riportare in `REVIEW.md` | `log/T112a.log`, `SPOILER-guasto-01.md` sez. 2-4, `banco/prova-vicini.sh` |
+| T112b `01-un-cavo.md`: «Tornare allo stato di partenza», «Da verificare al primo giro», «Fonti» | ⏳ | | |
 | T113 Confronto con `review-pr6/REPERTI.md` | | | |
 
 ### F2 — Sorgente e manuale
@@ -126,8 +127,8 @@ Nuovo in T105: T507 verifica se il router mette traffico sulla rete interna dove
 | T501 Banco in namespace e collaudo della rete | | | |
 | T502 Lezione 01, passi 1-4 | | | |
 | T503 Lezione 01, passi 5-7 | | | |
-| T504 Guasto, caso A | | | |
-| T505 Guasto, caso B | | | |
+| T504 Guasto, caso A | | buona parte fatta in T112a (`banco/prova-vicini.sh`, seconda parte): resta da rifare il caso con il percorso vero del kit | |
+| T505 Guasto, caso B | | buona parte fatta in T112a: resta il caso senza voce in tabella con il percorso vero del kit | |
 | T506 Riparazione, Verifica, ritorno | | | |
 | T507 Traffico del router sulla rete interna del guasto | | | |
 
