@@ -1,0 +1,48 @@
+T306 — make rete-pronto sul simulatore
+======================================
+
+Prova: banco/prova-rete-pronto.sh (VBOXSIM_DIR=/var/tmp/review-pr6-v2/sim-t306,
+VBOXSIM_NETNS=0). Uscite in /var/tmp/review-pr6-v2/t306/<caso>.txt.
+Risultato: ok=16 fail=0.
+
+A — rifiuti
+-----------
+Server acceso: «'net-rocky' è 'running': prima make rete-spegni, poi
+controlla con make rete-stato», make 2, nessuna istantanea e cavi intatti.
+Client salvato: rifiuto con «VBoxManage discardstate net-arch»: è ciò che
+00-percorso.md:132 promette.
+
+B — caso normale
+----------------
+rc=0; istantanea pronto sulle tre VM; cavo NAT staccato a client e server,
+attaccato al router; l'istantanea contiene i cavi staccati (riattaccato e
+ripristinato pronto, torna off); messaggio «Cavo NAT staccato a net-arch e
+net-rocky: si esce solo dal router.». Con QUALI=net-arch lavora comunque su
+tutto il banco (cmd_pronto azzera QUALI, rete.sh:245): giusto, la
+preparazione è una sola.
+
+C — rilancio a preparazione chiusa
+----------------------------------
+«La preparazione è già chiusa...», make 2, tre righe
+«  VBoxManage snapshot <vm> delete pronto». Lanciate così come sono, tolgono
+le tre istantanee; poi rete-pronto chiude di nuovo.
+
+D — istantanea fallita a metà
+-----------------------------
+Fallimento iniettato sul take del server. make 2; pronto su router e client,
+non sul server; i cavi sono già staccati (si staccano prima
+dell'istantanea, rete.sh:269-271). Al rilancio:
+
+  La preparazione si è fermata a metà: 'pronto' c'è su net-debian net-arch, manca su net-rocky.
+  Togli l'istantanea dove c'è, poi rilancia make rete-pronto:
+    VBoxManage snapshot net-debian delete pronto
+    VBoxManage snapshot net-arch delete pronto
+
+Seguiti i due comandi, il rilancio chiude su tutte e tre. Il caso che in
+rete-istantanea non ha rimedio stampato (log/T203.log sez. E, T307) qui è
+gestito bene.
+
+Esito
+-----
+Nessun reperto. Rifiuti, caso normale, rilancio e caso a metà fanno ciò che
+il percorso e i messaggi promettono, e i comandi stampati funzionano.
