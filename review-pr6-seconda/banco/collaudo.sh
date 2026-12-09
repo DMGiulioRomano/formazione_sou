@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# collaudo.sh — rilancia tutte le prove ripetibili della seconda review.
+# Da riempire man mano che i task producono prove. Stampa ok o FALLITO per ciascuna.
+set -uo pipefail
+B="$(cd "$(dirname "$0")" && pwd)"
+ok=0; ko=0
+prova() { # prova "nome" "comando"
+  if eval "$2" >/dev/null 2>&1; then printf 'ok      %s\n' "$1"; ok=$((ok+1))
+  else printf 'FALLITO %s\n' "$1"; ko=$((ko+1)); fi
+}
+# --- prove ---
+prova "T003 autoverifica del simulatore (test-sim.sh)" "VBOXSIM_DIR=/var/tmp/review-pr6-v2/sim-test VBOXSIM_NETNS=0 \"$B/test-sim.sh\""
+# --- fine ---
+printf '\nok=%d falliti=%d\n' "$ok" "$ko"
+[[ $ko -eq 0 ]]

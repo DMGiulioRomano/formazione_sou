@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T003 ⏳
+T004 ⏳
 
 ## Decisioni (D-nn)
 
@@ -18,11 +18,15 @@ T003 ⏳
 
 ## Ricostruire gli strumenti in un container nuovo
 
-Da riempire in T003 e T004. Per ora:
+1. `git fetch origin review/pr6-seconda && git checkout review/pr6-seconda`, poi leggere solo questo file.
+2. Pacchetti: `review-pr6-seconda/banco/prepara-container.sh` (rilanciabile; versioni in `/var/tmp/review-pr6-v2/versioni.txt`).
+3. Worktree della PR: `git worktree add /home/user/pr6 origin/pino/funny-bardeen-556phc` (testa `7e01a60`).
+4. Simulatore: `source review-pr6-seconda/banco/env.sh`. Autoverifica: `VBOXSIM_DIR=/var/tmp/review-pr6-v2/sim-test VBOXSIM_NETNS=0 banco/test-sim.sh` (deve dare 35/35 o più).
+5. Prove ripetibili tutte insieme: `review-pr6-seconda/banco/collaudo.sh`.
+6. Sorgente e manuale di VirtualBox: vedi la riga di T004; stanno in `/var/tmp/review-pr6-v2/vbox/`.
+7. QEMU: immagini in `/var/tmp/review-pr6-v2/img/`.
 
-1. `git fetch origin review/pr6-seconda && git checkout review/pr6-seconda`
-2. Leggere solo questo file.
-3. Gli strumenti stanno in `review-pr6-seconda/banco/`; i download fuori dal repo, in `/var/tmp/review-pr6-v2/`.
+Tutto ciò che si scarica sta in `/var/tmp/review-pr6-v2/`, mai nel repo.
 
 ## Tabella dei task
 
@@ -34,8 +38,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 |---|---|---|---|
 | T001 Branch, cartella, STATO.md | ✅ | branch creato da `origin/main` e pubblicato | commit `beba27b` |
 | T002 Testa, diff completo, elenco file | ✅ | testa `7e01a60` come atteso; 44 file; diff salvato | `log/T002.log` |
-| T003 Strumenti della prima review + collaudo.sh vuoto | ⏳ | | |
-| T004 Sorgente e manuale VirtualBox 7.2.22 | | | |
+| T003 Strumenti della prima review + collaudo.sh vuoto | ✅ | strumenti copiati e ripuntati su `/var/tmp/review-pr6-v2`; `test-sim.sh` 35/35; `collaudo.sh` creato | `log/T003.log`, `log/T003-sim.log` |
+| T004 Sorgente e manuale VirtualBox 7.2.22 | ⏳ | | |
 
 ### F1 — Lettura
 
