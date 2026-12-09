@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T404 ⏳
+T501 ⏳
 
 ## Sospetti aperti
 
@@ -140,7 +140,7 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T403a `make`: il Makefile della PR contro GNU Make 3.81 di Apple, con `NEWS` di GNU Make (pacchetto locale) | ✅ | La PR usa solo funzioni presenti nella 3.81; `.SHELLFLAGS` e `SHELL` sono di main. Con `.SHELLFLAGS=-c` le 17 ricette provate danno gli stessi codici e le stesse uscite, 17/17. Nessun reperto | `log/T403a.log`, `banco/prova-make-shellflags.sh` |
 | T403b `awk`: il programma di `crea-banco.sh` eseguito con `original-awk` (l'awk di Kernighan, lo stesso di macOS), da apt | ✅ | 12/12: il programma di `crea-banco.sh` e `make help` danno con `original-awk` la stessa uscita di mawk, anche con nomi con spazi e descrizioni con «:». Nessun reperto. Per la checklist: versione dell'awk di macOS | `log/T403b.log`, `banco/prova-awk.sh` |
 | T403c `sed` e `grep` di BSD: le pagine di manuale | ⏭️ | man.freebsd.org rifiutato dal proxy; i comandi `sed` e `grep` del kit vanno in `CHECKLIST-MAC.md` | — |
-| T404 Percorsi con spazi e variabili vuote | ⏳ | | |
+| T404 Percorsi con spazi e variabili vuote | ✅ | 15/15. Dalla cartella con spazi tutto funziona; le variabili vuote danno i messaggi del kit. R20: `make lab-clona VM= …` crea ancora un clone `lab-test` (riapre in parte R04 della prima review); proposta collaudata (`banco/proposta-r20.diff`) | `log/T404.log`, `banco/prova-vuote.sh`, `REPERTI.md` |
 
 ### F5 — Namespace
 
@@ -148,7 +148,7 @@ Nuovo in T105: T507 verifica se il router mette traffico sulla rete interna dove
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T501 Banco in namespace e collaudo della rete | | | |
+| T501 Banco in namespace e collaudo della rete | ⏳ | | |
 | T502 Lezione 01, passi 1-4 | | | |
 | T503 Lezione 01, passi 5-7 | | | |
 | T504 Guasto, caso A | | buona parte fatta in T112a (`banco/prova-vicini.sh`, seconda parte): resta da rifare il caso con il percorso vero del kit | |
