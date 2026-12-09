@@ -1,0 +1,84 @@
+T203 — snapshot list / take / restore / delete, sorgente VirtualBox 7.2.22
+=========================================================================
+
+Fonti (sotto /var/tmp/review-pr6-v2/vbox/src/src/VBox/):
+  Frontends/VBoxManage/VBoxManageSnapshot.cpp
+  Frontends/VBoxManage/VBoxManageInfo.cpp
+  Main/src-server/SnapshotImpl.cpp, Main/src-server/MachineImpl.cpp
+Livello 2.
+
+Uso nel kit
+-----------
+  crea-banco.sh:32-33, rete.sh:31-32, lab.sh:139-140   snapshot <vm> list --machinereadable + grep -E "^SnapshotName(-[0-9]+)*=\"nome\"$"
+  rete.sh:203 (fai_istantanea), lab.sh:147             snapshot <vm> take <nome>
+  rete.sh:236 (cmd_ripristina)                         snapshot <vm> restore <nome>
+  rete.sh:265 (messaggio di cmd_pronto)                snapshot <vm> delete <nome>  (solo stampato)
+
+A. snapshot list
+----------------
+- VBoxManageSnapshot.cpp:204-210: senza istantanee FindSnapshot("") fallisce,
+  stampa «This machine does not have any snapshots» su stdout (RTPrintf) ed
+  esce con RTEXITCODE_FAILURE. Il kit fa `2>/dev/null || true`: la frase
+  finisce in $snaps ma non combacia con la regex. I commenti del kit («esce
+  con un errore: vuol dire no») sono esatti.
+- Chiavi: VBoxManageInfo.cpp:280 SnapshotName<prefisso>, prefisso vuoto per
+  la radice e "%s-%d" per ogni figlio (:317-318), indice da 1. Esempi:
+  SnapshotName, SnapshotName-1, SnapshotName-1-2. La regex
+  (-[0-9]+)* li copre tutti, a qualunque profondità.
+- Il nome non è tradotto né escapato (RTPrintf "%ls"): un nome con «"» rompe
+  la regex, ma il kit e le lezioni usano solo nomi semplici. La regex tratta
+  il nome come ERE: è R11 (T106), non un reperto nuovo.
+- list apre una sessione condivisa (LockMachine Shared, :350): funziona anche
+  a VM accesa.
+
+B. snapshot take
+----------------
+- VBoxManageSnapshot.cpp, ramo take: fPause = true per difetto («default is
+  NO live snapshot»); --live lo spegne.
+- SnapshotImpl.cpp:1636-1645 (takeSnapshot): rifiuta gli stati transitori
+  («Cannot take a snapshot of the virtual machine while it is changing
+  state»); poi MutableOrSavedOrRunningStateDep. Una VM accesa: istantanea
+  online, che salva la RAM (fTakingSnapshotOnline, :1672). Il commento di
+  rete.sh:197-198 («A VM accesa salva anche la RAM: ripristinandola, la VM
+  riparte da dove era») è esatto.
+- take accetta anche una VM salvata; il kit la rifiuta per scelta
+  (cmd_istantanea, avviso_salvata): coerente con R07, non un difetto.
+- Nomi duplicati: take non li rifiuta (nessun controllo nel ramo take, salvo
+  --uniquename). Conferma quanto R14 dice di VirtualBox.
+
+C. snapshot restore
+-------------------
+- VBoxManageSnapshot.cpp:536-538: il nome passa da FindSnapshot.
+- MachineImpl.cpp:5087-5107: se l'argomento è un UUID valido cerca per UUID,
+  altrimenti per nome. i_findSnapshotByName (:9350) chiama
+  mFirstSnapshot->i_findChildOrSelf(nome): la prima corrispondenza
+  nell'albero. Con due istantanee omonime si prende la prima, non la più
+  recente: conferma il motivo per cui nome_libero rifiuta i duplicati (R14).
+- SnapshotImpl.cpp:2240-2245 (restoreSnapshot): rifiuta una VM accesa o in
+  transizione; poi MutableOrSavedStateDep, che (MachineImpl.cpp:8001-8013)
+  ammette PoweredOff, Aborted, Teleported, Saved, AbortedSaved.
+  tutte_spente salvate (rete.sh) ammette poweroff, aborted, saved,
+  aborted-saved: combacia (teleported non si raggiunge sul banco).
+- restore non cancella l'istantanea: il ramo chiama solo RestoreSnapshot.
+
+D. snapshot delete
+------------------
+- Stessa sintassi `snapshot <vm> delete <nome>` (VBoxManageSnapshot.cpp:497,
+  518): il comando stampato da cmd_pronto (rete.sh:265) è corretto.
+
+E. Caso limite annotato, non un reperto
+---------------------------------------
+- Un NOME con la forma di un UUID verrebbe cercato come UUID da restore e
+  delete. Nessuno sceglie un nome così: annotato, non segnalato.
+- Se take fallisce su una VM a metà ciclo (disco pieno, stato transitorio),
+  set -e ferma fai_istantanea: alcune VM hanno l'istantanea, altre no. Al
+  rilancio nome_libero rifiuta, e il suo messaggio (rete.sh:191) non dice
+  come rimediare, mentre cmd_pronto (rete.sh:259-266) per lo stesso caso
+  stampa i comandi delete. È lo stesso vuoto di R14 (nessun comando del kit
+  per cancellare); da provare sul simulatore in T307 con un take che fallisce.
+
+Esito
+-----
+Sintassi, chiavi e stati ammessi dal kit combaciano col sorgente. Nessun
+reperto nuovo; R14 confermato sul sorgente (ricerca per nome = prima
+corrispondenza), caso del take a metà rimandato a T307.

@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T203 ⏳
+T204 ⏳
 
 ## Sospetti aperti
 
@@ -89,8 +89,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 |---|---|---|---|
 | T201 `list vms`, `list runningvms`, `list hostonlynets` | ✅ | i tre formati combaciano col sorgente; `runningvms` conta 5 stati (pausa compresa); una VM inaccessibile perde il nome in `list vms` (meccanismo per T312); etichette di `hostonlynets` traducibili ma nessuna traduzione it (chiuso); R11 esteso ai nomi di VM; task nuovo T313 | `log/T201.log`, `REPERTI.md` |
 | T202 `showvminfo --machinereadable` | ✅ | nessun reperto: le 9 chiavi lette dal kit esistono col formato atteso e non si traducono; stati brevi trattati bene (anche `gurumeditation`); R04 confermato sul sorgente | `log/T202.log` |
-| T203 `snapshot list/take/restore/delete` | ⏳ | | |
-| T204 `modifyvm` e `controlvm` | | | |
+| T203 `snapshot list/take/restore/delete` | ✅ | nessun reperto nuovo: sintassi, chiavi `SnapshotName-…` e stati ammessi da `restore` combaciano col kit; R14 confermato (ricerca per nome = prima nell'albero); il caso del `take` fallito a metà va a T307 | `log/T203.log`, `REPERTI.md` |
+| T204 `modifyvm` e `controlvm` | ⏳ | | |
 | T205 `hostonlynet`, `discardstate`, `clonevm`, `unregistervm --delete`, `startvm` | | | |
 | T206 Sezioni del manuale citate dai testi | | | |
 
@@ -104,7 +104,7 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T304 `rete-stato`, `rete-avvia`, `rete-spegni`, `MAX_ACCESE` | | | |
 | T305 `rete-nat` | | | |
 | T306 `rete-pronto` | | | |
-| T307 `rete-istantanea` e `rete-ripristina` | | | |
+| T307 `rete-istantanea` e `rete-ripristina` | | da provare: un `take` che fallisce su una VM a metà ciclo, poi il rilancio (`log/T203.log` sez. E) | |
 | T308 `rete-guasto` | | | |
 | T309 `rete-distruggi` e le VM fuori dal banco | | | |
 | T310 `lab-clona` | | | |

@@ -634,6 +634,12 @@ utile.
   caso è raro, il comando di VirtualBox è uno solo, e la lezione è il posto
   dove lo studente si trova quando sbatte contro il rifiuto.
 
+  Aggiunta di T203: il sorgente conferma il motivo del rifiuto. `snapshot
+  restore` cerca per nome con `i_findChildOrSelf`
+  (`Main/src-server/MachineImpl.cpp:9350` e seguenti), che restituisce la
+  prima corrispondenza nell'albero: con due omonime si ripristinerebbe la più
+  vecchia (`log/T203.log` sez. C).
+
 ---
 
 ## R15 — [documentazione] Nelle fonti della lezione 01 `ip-neighbour(8)` è citata due volte nella stessa riga
