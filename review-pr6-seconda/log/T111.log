@@ -246,3 +246,17 @@ Un reperto: R13 (documentazione). I passi 5-7 sono tecnicamente in piedi: MAC
 giusto, stati dei vicini giusti, trame nell'ordine annunciato, conteggi di
 `tcpdump` esatti, e i quattro ping del passo 7 danno tre esiti diversi per tre
 motivi diversi. Due voci per la checklist del Mac.
+
+---
+
+## Correzione, aggiunta in T113
+
+La sezione C di questo log concludeva che la frase del passo 6 sulla parola
+`Broadcast` è falsa, e da lì era nato il reperto R13. **R13 è stato ritirato in
+T113.** Il dato misurato qui resta giusto — con il `tcpdump` 4.99.4 di Ubuntu
+l'opzione `-n` spegne la tabella dei nomi, `Broadcast` compreso — ma non vale
+per la Rocky: su una Rocky 9.9 vera, con `tcpdump 4.99.0-9.el9` e lo stesso
+comando della lezione, la destinazione è scritta `Broadcast`
+(`review-pr6/log/F06.log` riga 46). La differenza fra le due build è reale, e
+la frase della lezione, che dice «secondo la versione», descrive ciò che
+l'utente vedrà. Dettagli in `log/T113.log` sezione B.

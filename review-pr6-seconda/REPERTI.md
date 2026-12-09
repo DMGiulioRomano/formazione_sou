@@ -251,6 +251,11 @@ testo estratto.
 
 ## R07 — [minore] `rete-avvia` riprende una VM con lo stato salvato senza avvisare, e annuncia un boot che non c'è
 
+Riapre in parte **R06 della prima review** («una VM in stato `saved` passa per
+spenta»): `7e01a60` ha messo il guardiano in `tutte_spente` e lo spiega nel
+percorso alla riga 132, ma `cmd_avvia` non lo chiama, quindi lo stato salvato
+entra ancora in una lezione senza che nessuno lo dica.
+
 - **Dove:** `lab/networking/rete.sh:116-139` (`cmd_avvia`), righe 120 e 138
 - **Livello:** simulatore
 - **Prova:** `log/T103.log`, sezione G. `net-rocky` con lo stato salvato:
@@ -290,6 +295,11 @@ testo estratto.
   aspetta che `rete-avvia` riprenda in silenzio.
 
 ## R08 — [minore] `rete-nat` su una VM in pausa lascia passare l'errore di VirtualBox
+
+Non riapre nessun reperto della prima review: nasce dalla correzione di
+**R03** («`rete-nat` cambia anche VM fuori dal banco»), che in `7e01a60` ha
+aggiunto i guardiani su `NODO` e `CAVO`. Quei guardiani coprono il nome e il
+valore, non lo stato della VM.
 
 - **Dove:** `lab/networking/rete.sh:173-178` (`cmd_nat`)
 - **Livello:** simulatore (regola confermata sul sorgente)
@@ -524,53 +534,37 @@ testo estratto.
 
 ---
 
-## R13 — [documentazione] Il passo 6 della lezione 01 promette la parola `Broadcast` nell'output di `tcpdump`, ma il comando che dà non la fa comparire mai
+## R13 — [ritirato] «Il passo 6 promette la parola `Broadcast`, ma il comando che dà non la fa comparire mai»
 
-- **Dove:** `studio/lezioni/networking/01-un-cavo.md:260` (riquadro
-  «Il contesto» del passo 6), contro il comando della riga 270
-  (`sudo tcpdump -n -e -i enp0s9 arp or icmp`)
-- **Livello:** network namespace
-- **Prova:** il testo dice «`tcpdump` lo scrive così o con la parola
-  `Broadcast`, secondo la versione: quello della Rocky usa la parola». La
-  differenza non dipende dalla versione ma dall'opzione `-n`, che il comando
-  della lezione usa. Stessa cattura, stesso `tcpdump` 4.99.4, due namespace
-  collegati da veth con i MAC del banco
-  (`banco/prova-vicini.sh`, `log/T111.log` sezione C):
+**Ritirato in T113, prima della pubblicazione: l'affermazione è falsa.** La
+lascio qui, con la smentita, perché il dato che l'aveva fatta nascere resta
+utile.
 
-  ```
-  --- tcpdump -n -e ---
-  08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), ... Request who-has 192.168.10.20
-  --- tcpdump -e ---      (senza -n)
-  08:00:27:00:0a:03 (oui Unknown) > Broadcast, ethertype ARP (0x0806), ... Request who-has 192.168.10.20
-  --- tcpdump -nn -e ---
-  08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), ... Request who-has 192.168.10.20
-  ```
-
-  `Broadcast` è un nome che `tcpdump` tiene in una tabella interna di MAC,
-  insieme a quelli di `/etc/ethers`; il file qui non esiste, quindi il nome non
-  viene da lì. Con `-n` quella tabella non viene costruita e i MAC restano
-  numerici — si vede anche dall'altro verso, perché senza `-n` `tcpdump`
-  aggiunge `(oui Unknown)` dopo ogni MAC, cioè prova a tradurre anche il
-  prefisso del costruttore.
-  Smentita tentata: con `-nn`, che spegne anche i nomi delle porte, resta
-  numerico; e il nome non arriva da `/etc/ethers`, quindi non è un file che
-  sulla Rocky potrebbe esserci e qui no. Margine residuo: la Rocky 9 ha
-  `tcpdump` 4.99.0 e qui gira 4.99.4 — stessa serie, e il pezzo che conta è
-  `-n`. Da riconfermare in F6 (T603).
-- **Effetto:** chi segue il passo legge che la sua Rocky scriverà `Broadcast`,
-  poi vede `ff:ff:ff:ff:ff:ff` e deve decidere se ha sbagliato qualcosa. Nel
-  caso migliore perde tempo; nel caso peggiore impara una cosa falsa sullo
-  strumento, cioè che la forma del MAC di destinazione dipende dalla versione
-  di `tcpdump` e non da come lo si chiama. È l'unico punto dei passi 5-7 in cui
-  il testo annuncia un output diverso da quello che il suo comando produce.
-- **Proposta:** sostituire la frase con una che leghi la forma all'opzione, per
-  esempio: «Il suo MAC di destinazione è `ff:ff:ff:ff:ff:ff`. Con `-n`
-  `tcpdump` scrive i MAC così, numerici; senza `-n` traduce i nomi che conosce
-  e per questo stampa `Broadcast`.» Il comando del passo non va cambiato: `-n`
-  è la scelta giusta, perché senza di esso ogni MAC si porta dietro un
-  `(oui Unknown)`. Se si vuole tenere l'osservazione sulla parola, può
-  diventare una riga della «Verifica»: provare la stessa cattura senza `-n` e
-  confrontare.
+- **Dove:** `studio/lezioni/networking/01-un-cavo.md:260`
+- **Cosa avevo scritto:** che la frase «`tcpdump` lo scrive così o con la
+  parola `Broadcast`, secondo la versione: quello della Rocky usa la parola»
+  attribuisce alla versione una differenza che invece dipende dall'opzione
+  `-n`, e che quindi con il comando della lezione la parola non compare mai.
+- **La prova che avevo:** in network namespace, con `tcpdump` 4.99.4 di Ubuntu,
+  `-n -e` stampa `> ff:ff:ff:ff:ff:ff` e `-e` da solo stampa
+  `(oui Unknown) > Broadcast` (`log/T111.log` sezione C). Il dato è giusto: su
+  quella build `-n` spegne davvero la tabella dei nomi, `Broadcast` compreso.
+- **La smentita:** su una Rocky 9.9 vera, in emulazione, con
+  `tcpdump 4.99.0-9.el9` e **lo stesso comando della lezione**, la riga è
+  `08:00:27:00:0a:03 > Broadcast, ethertype ARP (0x0806), length 60`: MAC di
+  provenienza numerico (è `-n` che toglie l'`(oui …)`) e destinazione come
+  parola. È il reperto R10 della prima review, con la prova in
+  `review-pr6/log/F06.log` riga 46, ed è proprio quella prova ad aver fatto
+  aggiungere la frase in `7e01a60`. Quindi la frase della lezione descrive ciò
+  che l'utente vedrà sulla sua Rocky, e la differenza fra le due build è reale.
+- **Cosa resta, e non è un reperto:** la frase è vera per la Rocky 9 di oggi,
+  non per sempre: la stessa serie 4.99 si comporta nei due modi secondo la
+  build, quindi un aggiornamento di `tcpdump` sulla Rocky può far comparire
+  `ff:ff:ff:ff:ff:ff`. La lezione se ne protegge già con «secondo la versione».
+  Voce in `CHECKLIST-MAC.md` per guardarlo una volta, e prova da rifare in F6
+  (T603), come chiede il mandato di questa review: non fidarsi delle
+  conclusioni della prima, rifare le prove. Qui la prova rifatta ha smentito me,
+  non lei.
 
 ---
 
