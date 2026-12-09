@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T403b ⏳
+T404 ⏳
 
 ## Sospetti aperti
 
@@ -138,9 +138,9 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T402b Il kit eseguito sotto `bash` 3.2, sul simulatore | ⏭️ | dipende da T401, rifiutato; i punti non provati vanno in `CHECKLIST-MAC.md` | — |
 | T403 `sed`, `awk`, `grep`, `make` di macOS | ✂️ | spezzato: le pagine di manuale BSD non sono raggiungibili (vedi «Azioni rifiutate») | |
 | T403a `make`: il Makefile della PR contro GNU Make 3.81 di Apple, con `NEWS` di GNU Make (pacchetto locale) | ✅ | La PR usa solo funzioni presenti nella 3.81; `.SHELLFLAGS` e `SHELL` sono di main. Con `.SHELLFLAGS=-c` le 17 ricette provate danno gli stessi codici e le stesse uscite, 17/17. Nessun reperto | `log/T403a.log`, `banco/prova-make-shellflags.sh` |
-| T403b `awk`: il programma di `crea-banco.sh` eseguito con `original-awk` (l'awk di Kernighan, lo stesso di macOS), da apt | ⏳ | | |
+| T403b `awk`: il programma di `crea-banco.sh` eseguito con `original-awk` (l'awk di Kernighan, lo stesso di macOS), da apt | ✅ | 12/12: il programma di `crea-banco.sh` e `make help` danno con `original-awk` la stessa uscita di mawk, anche con nomi con spazi e descrizioni con «:». Nessun reperto. Per la checklist: versione dell'awk di macOS | `log/T403b.log`, `banco/prova-awk.sh` |
 | T403c `sed` e `grep` di BSD: le pagine di manuale | ⏭️ | man.freebsd.org rifiutato dal proxy; i comandi `sed` e `grep` del kit vanno in `CHECKLIST-MAC.md` | — |
-| T404 Percorsi con spazi e variabili vuote | | | |
+| T404 Percorsi con spazi e variabili vuote | ⏳ | | |
 
 ### F5 — Namespace
 
