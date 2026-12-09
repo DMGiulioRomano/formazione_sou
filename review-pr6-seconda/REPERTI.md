@@ -308,3 +308,50 @@ testo estratto.
 
   Gli altri stati online (`starting`, `stopping`, `saving`, …) sono passaggeri e
   meritano il messaggio «riprova fra un attimo» più che un comando.
+
+## R09 — [minore] `rete-distruggi` ignora `QUALI` e cancella tutto il banco
+
+- **Dove:** `lab/networking/rete.sh:297-309` (`cmd_distruggi`), righe 299 e 301
+- **Livello:** simulatore
+- **Prova:** `log/T104.log`, sezione J. Banco creato, poi
+  `QUALI=net-arch make rete-distruggi` con risposta `y`:
+
+  ```
+  net-debian eliminata.
+  net-arch eliminata.
+  net-rocky eliminata.
+  rc=0
+  -- VM che restano --
+  "lab-arch" ... "lab-rocky" ... "deb-base"
+  ```
+
+  `cmd_distruggi` è l'unico comando che agisce su VM senza passare da
+  `scegli()`: cicla direttamente su `BANCO` (riga 301) e `QUALI` non viene né
+  usato né segnalato.
+
+  La parte buona, confermata nella stessa prova: le tre VM di partenza e la
+  rete `gestione` restano, come promette il commento alle righe 294-295. Nel
+  sorgente il motivo è che `Unregister` restituisce solo i dischi **attaccati**
+  alla macchina — per un clone collegato, l'immagine differenziale, non il
+  disco padre — e `DeleteConfig` cancella solo quelli
+  (`src/VBox/Frontends/VBoxManage/VBoxManageMisc.cpp:232-239`;
+  `src/VBox/Main/src-server/MachineImpl.cpp:11290-11303` e `:4895-4923`).
+  Nella sezione K: con una risposta diversa da `y` non cancella nulla, e con
+  stdin chiuso `read` fallisce e `set -e` ferma tutto prima di qualunque
+  cancellazione (`rc=1`, nessuna VM toccata).
+- **Effetto:** `QUALI` è il modo in cui l'utente impara a scegliere le VM: lo
+  usano `avvia`, `spegni`, `istantanea` e `ripristina`, e l'help lo nomina in
+  quattro righe su dieci (righe 321-326). Chi vuole rifare solo il clone Arch
+  scrive per analogia `QUALI=net-arch make rete-distruggi` e perde anche gli
+  altri due, con le loro istantanee e il lavoro delle lezioni già fatte. Chi
+  legge la domanda di conferma in un terminale vede i tre nomi e può fermarsi;
+  chi tira via premendo `y` no. Nessun dato fuori dal banco va perso.
+- **Proposta:** due righe. Far passare anche `distruggi` da `scegli()` e
+  cancellare `"${scelte[@]}"`, così `QUALI` funziona come negli altri comandi;
+  oppure, se la scelta parziale non si vuole, rifiutare esplicitamente un
+  `QUALI` non vuoto: `[[ -z "$QUALI" ]] || { echo "distruggi non accetta QUALI: cancella tutto il banco" >&2; return 1; }`.
+  La seconda è più sicura e si legge in un colpo d'occhio; la prima è più utile
+  e coerente con l'help. Scelgo la prima, perché il kit nasce per essere
+  rilanciato su un pezzo alla volta e l'help già promette quel comportamento;
+  in quel caso la domanda di conferma va fatta nominare `${scelte[*]}` invece
+  di `${BANCO[*]}`.

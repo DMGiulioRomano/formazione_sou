@@ -9,7 +9,23 @@
 
 ## Task corrente
 
-T104 ⏳
+T105 ⏳
+
+## Sospetti aperti
+
+Raccolti qui man mano; T805 li copia in `REVIEW.md`.
+
+- **S-01** — `cmd_distruggi` (`rete.sh:303-305`) aspetta un secondo fisso fra
+  `controlvm poweroff` e `unregistervm --delete`. Dal sorgente so che
+  `controlvm poweroff` è sincrono: aspetta il progress
+  (`VBoxManageControlVM.cpp:598-605`), e che `unregistervm` rifiuta una
+  macchina ancora bloccata da una sessione, con «Cannot unregister the machine
+  '%s' while it is locked» (`MachineImpl.cpp:4687+`, decima riga della
+  funzione). Non ho potuto stabilire, né dal sorgente estratto né qui senza
+  VirtualBox, se il processo della VM possa tenere il lock oltre il secondo
+  dopo la fine del power down, cioè se quell'attesa fissa basti sempre. Se non
+  basta, `rete-distruggi` si ferma a metà: alcuni cloni cancellati, gli altri
+  no. Voce in `CHECKLIST-MAC.md`.
 
 ## Decisioni (D-nn)
 
@@ -52,8 +68,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T101 `lab/networking/config.sh` | ✅ | shellcheck pulito; 3 rilievi di documentazione (R01-R03) | `log/T101.log`, `REPERTI.md` |
 | T102 `lab/networking/crea-banco.sh` | ✅ | shellcheck pulito; R04 (inoltri NAT, rete-crea muore a metà e il rilancio non recupera) e R05; `svuota_dvd` corretto alla fonte; un sospetto smentito | `log/T102.log`, `REPERTI.md` |
 | T103 `rete.sh`: comuni, stato, avvia, spegni, nat | ✅ | shellcheck pulito; R06 (spegni muto), R07 (avvia riprende lo stato salvato), R08 (nat su VM in pausa); `MAX_ACCESE`, `QUALI` e i guardiani di `nat` funzionano | `log/T103.log`, `REPERTI.md` |
-| T104 `rete.sh`: istantanee, pronto, guasto, distruggi, dispatch | ⏳ | | |
-| T105 `lab/networking/guasti/01.sh` | | | |
+| T104 `rete.sh`: istantanee, pronto, guasto, distruggi, dispatch | ✅ | R09 (distruggi ignora QUALI); istantanee, `pronto` a metà, traversal di `guasto` e VM di partenza dopo `distruggi` tutti corretti; sospetto S-01 | `log/T104.log`, `REPERTI.md` |
+| T105 `lab/networking/guasti/01.sh` | ⏳ | | |
 | T106 `lab/vm/lab.sh` e `lab/vm/config.sh` | | | |
 | T107 `Makefile` | | | |
 | T108 `00-percorso.md`: topologia e preparazione | | | |
