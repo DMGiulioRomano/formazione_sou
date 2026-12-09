@@ -1,0 +1,64 @@
+T501 — Il banco in network namespace e il collaudo della sua rete
+=================================================================
+
+Prova: banco/prova-banco-netns.sh (VBOXSIM_DIR=/var/tmp/review-pr6-v2/sim-t501,
+VBOXSIM_NETNS=1, root). Il banco lo crea e lo accende il kit della PR
+(make rete-crea, rete-avvia, rete-spegni, rete-pronto, rete-ripristina);
+il simulatore trasforma ogni VM accesa in un namespace, ogni rete interna
+in un bridge i-<nome>, la rete host-only in un bridge h-<nome> con
+l'indirizzo basso (il Mac) nel namespace radice. Il passo 3 di 00-percorso.md
+(indirizzo fisso su enp0s8) è imitato con `_sim guest`. Uscite in
+/var/tmp/review-pr6-v2/t501/.
+  ok   rete-crea: rc=0
+  ok   rete-avvia: rc=0 e tre namespace
+  ok   net-arch: enp0s3 enp0s8 enp0s9
+  ok   net-rocky: enp0s3 enp0s8 enp0s9
+  ok   net-debian: enp0s3 enp0s8 enp0s9 enp0s10
+  ok   MAC 08:00:27:00:<id>:<scheda> (id 10, 20, 30 in esadecimale)
+  ok   MAC tutti diversi (10 schede)
+  ok   lan: le schede 3 di net-arch, net-debian e net-rocky (lezioni 01-02)
+  ok   srv: solo la scheda 4 di net-debian
+  ok   gestione: le schede 2 delle tre VM
+  ok   gestione: il Mac è 192.168.56.1/24
+  ok   prima di rete-pronto: enp0s3 con il cavo su tutte e tre
+  ok   passo 4: rete-spegni, rete-pronto, rete-avvia: rc=0
+  ok   dopo rete-pronto: cavo NAT staccato al client e al server
+  ok   dopo rete-pronto: cavo NAT attaccato al router
+  ok   Verifica: dal Mac rispondono .10, .20 e .30
+  ok   passo 4: dal Mac una connessione TCP a 192.168.56.10:22 arriva
+  ok   Verifica: nel client e nel server nessuna rotta default (nel simulatore nessuno ne dà)
+  ok   gestione non porta da una rete di lavoro all'altra: dal client 192.168.20.1 non risponde
+  ok   rete-ripristina e riaccensione: stesse schede, stessi MAC, gestione risponde
+  ok=20 fail=0
+
+Confronto con 00-percorso.md
+----------------------------
+Tabella delle schede (righe 39-44): schede 1-3 su tutte, la 4 solo sul
+router; lan sulle schede 3 delle tre VM (la Rocky su lan nelle lezioni
+01-02), srv sulla scheda 4 del router, gestione sulle schede 2 con il Mac
+a .1. MAC 08:00:27:00:<id>:<scheda>, id 10/20/30 (config.sh), dieci schede,
+tutti diversi.
+Passo 2 (riga 72): «Il cavo NAT, per ora, è attaccato a tutti»: vero.
+Passo 4 (righe 121-130): dopo rete-pronto il cavo NAT è staccato al client
+e al server e resta al router; dal Mac rispondono .10, .20 e .30 e una
+connessione TCP alla porta 22 di .10 arriva (un `nc -l` nel namespace al
+posto di sshd).
+Verifica (riga 134): nessuna rotta default nel client e nel server.
+Dopo rete-ripristina e una nuova accensione: stesse schede, stessi MAC,
+gestione risponde.
+
+Limiti del livello
+------------------
+- I nomi enp0s3/8/9/10 li assegna il simulatore: non provano i nomi che
+  darà Linux. La prova è sugli slot PCI (T108) e in QEMU (F6).
+- La rotta default manca perché nel simulatore nessuno la distribuisce: la
+  frase della Verifica dipende dal DHCP di VirtualBox (R02, e «Da verificare
+  al primo giro» della riga 136), non provabile qui.
+- Il NAT è solo un cavo: l'uscita su internet del router non è simulata.
+
+Esito: la rete che il kit costruisce coincide con quella del percorso.
+Nessun reperto.
+
+Errore mio durante la prova: prima versione con «11 schede» invece di 10
+(3+3+4), e un `set --` dentro la prova dei MAC che cambiava il nome stampato.
+Corretti; nessun effetto sul kit.
