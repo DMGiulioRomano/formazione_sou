@@ -115,6 +115,19 @@ cioè proprio ciò su cui si regge la domanda «Dopo» 1. Non è un reperto — 
 comportamento sulle VM è quello descritto — ma è il motivo per cui quella riga
 va vista una volta sul Mac: voce in `CHECKLIST-MAC.md`.
 
+### Nota: la risposta è semi-visibile nel percorso
+
+`00-percorso.md`, nella tabella delle schede, dice che la scheda 3 del server
+sta su `lan` «nelle lezioni 01-02, poi `srv`, 192.168.20.20», e la tabella
+delle lezioni aggiunge «server su `srv` dalla 03». Chi ha letto il percorso ha
+quindi già in mano il nome della rete su cui il guasto sposta la scheda: il
+guasto è la topologia della lezione 03 applicata in anticipo. Non è un difetto
+— `make rete-stato` mostra la verità in ogni momento, e l'indizio 4 ci manda
+apposta — ma spiega perché uno studente attento può arrivarci prima degli
+indizi. Se l'autore vuole che il salto costi di più, basta che il guasto usi un
+nome di rete che non compare in nessuna tabella (per esempio `armadio`), senza
+cambiare nient'altro.
+
 ## 3. Percorribilità degli indizi
 
 Letti i quattro riquadri `> [!question]- Indizio N` (righe 345-357). Vanno dal
@@ -264,3 +277,73 @@ pacchetti che non c'entrano e sviino lo studente.
 
 Dipende da come la preparazione del percorso lascia quell'interfaccia sul
 router: da leggere in T108 e da provare in T504-T505.
+
+## 6. Le tabelle del T105 (spostate qui in T114)
+
+`log/T105.log` conteneva le righe con la rete di ogni scheda prima e dopo il
+guasto: dicono in una riga cosa il guasto cambia. Stanno qui, verbatim come le
+ha stampate il simulatore; nel log resta tutto il resto dell'output e un
+rimando a questa sezione.
+
+```
+## A. stato di partenza (dopo rete-pronto)
+net-debian  nic3="intnet" intnet3="lan"
+net-arch    nic3="intnet" intnet3="lan"
+net-rocky   nic3="intnet" intnet3="lan"
+net-debian/4 intnet4="srv"
+
+## B. guasto a VM spenta
+Lezione 01: guasto pronto.
+rc=0
+net-debian  nic3="intnet" intnet3="lan"
+net-arch    nic3="intnet" intnet3="lan"
+net-rocky   nic3="intnet" intnet3="srv"
+net-debian/4 intnet4="srv"
+
+## C. idempotenza: guasto applicato due volte
+Lezione 01: guasto pronto.
+rc=0
+net-debian  nic3="intnet" intnet3="lan"
+net-arch    nic3="intnet" intnet3="lan"
+net-rocky   nic3="intnet" intnet3="srv"
+net-debian/4 intnet4="srv"
+
+## D. ritorno con rete-ripristina
+Restoring snapshot 'pronto' (2b8f2602-1b88-48bc-917d-405c88ccd325)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Restoring snapshot 'pronto' (880ca317-3ef9-486f-8ce7-127150007711)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Restoring snapshot 'pronto' (a6bf4177-333d-4b31-a9b2-4f4ba0bdf6f9)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Ripristinata 'pronto' su: net-debian net-arch net-rocky
+rc=0
+net-debian  nic3="intnet" intnet3="lan"
+net-arch    nic3="intnet" intnet3="lan"
+net-rocky   nic3="intnet" intnet3="lan"
+net-debian/4 intnet4="srv"
+
+## E. guasto a VM accesa, e persistenza dopo lo spegnimento
+Lezione 01: guasto pronto.
+rc=0
+net-debian  nic3="intnet" intnet3="lan"
+net-arch    nic3="intnet" intnet3="lan"
+net-rocky   nic3="intnet" intnet3="srv"
+net-debian/4 intnet4="srv"
+-- stato di net-rocky --
+net-rocky    poweroff   istantanea: pronto
+-- dopo lo spegnimento --
+net-debian  nic3="intnet" intnet3="lan"
+net-arch    nic3="intnet" intnet3="lan"
+net-rocky   nic3="intnet" intnet3="srv"
+net-debian/4 intnet4="srv"
+
+## F. guasto con il server in pausa
+VBoxManage: error: The machine 'net-rocky' is already locked for a session (or being unlocked)
+VBoxManage: error: Details: code VBOX_E_INVALID_OBJECT_STATE (0x80bb0007), component MachineWrap, interface IMachine, callee nsISupports
+rc=1
+
+## G. guasto senza che il banco esista
+VBoxManage: error: Could not find a registered machine named 'net-rocky'
+VBoxManage: error: Details: code VBOX_E_OBJECT_NOT_FOUND (0x80bb0001), component VirtualBoxWrap, interface IVirtualBox, callee nsISupports
+rc=1
+```

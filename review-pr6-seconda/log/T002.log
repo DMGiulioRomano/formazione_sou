@@ -629,34 +629,11 @@ index 0000000..250d950
 +echo "(studio/lezioni/networking/00-percorso.md, «Preparare le macchine»)."
 diff --git a/lab/networking/guasti/01.sh b/lab/networking/guasti/01.sh
 new file mode 100755
-index 0000000..d4fdae9
---- /dev/null
-+++ b/lab/networking/guasti/01.sh
-@@ -0,0 +1,24 @@
-+#!/usr/bin/env bash
-+set -euo pipefail
-+
-+# Guasto della lezione 01. È la soluzione: non leggerlo prima di aver
-+# trovato il guasto.
-+#
-+# Il cablaggio rifatto: la scheda 3 del server va sullo switch di srv
-+# invece che su quello di lan. Nelle VM tutto sembra a posto: cavo
-+# collegato, indirizzi giusti. Si ripara rimettendo la scheda su lan.
-+
-+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-+# shellcheck source=SCRIPTDIR/../config.sh
-+source "$SCRIPT_DIR/config.sh"
-+
-+stato="$(VBoxManage showvminfo "$SERVER" --machinereadable \
-+         | sed -n 's/^VMState="\(.*\)"$/\1/p')"
-+
-+# A VM accesa si cambia la scheda al volo; a VM spenta la configurazione
-+if [[ "$stato" == "running" ]]; then
-+  VBoxManage controlvm "$SERVER" nic3 intnet "$SRV"
-+else
-+  VBoxManage modifyvm "$SERVER" --intnet3 "$SRV"
-+fi
-+echo "Lezione 01: guasto pronto."
+(24 righe aggiunte. Il diff non è riportato qui: svelerebbe il guasto della
+lezione 01, che l'utente non ha ancora fatto. Lo script è esaminato in
+`SPOILER-guasto-01.md`, sezione 1, e provato in T105; togliere il diff da
+questo log è il task T114.)
+
 diff --git a/lab/networking/rete.sh b/lab/networking/rete.sh
 new file mode 100755
 index 0000000..2277e08

@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T114 ⏳
+T113 ⏳
 
 ## Sospetti aperti
 
@@ -80,8 +80,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T112 `01-un-cavo.md`: guasto, ritorno, «Da verificare», fonti | ✂️ | spezzato: quattro oggetti diversi, e la parte sul guasto vuole una prova in namespace. Vedi T112a e T112b | |
 | T112a `01-un-cavo.md`: la sezione del guasto (sintomo, compito, Verifica, indizi, «Dopo») | ✅ | nessun reperto nuovo: sintomo, «Verifica», i quattro indizi e le quattro domande «Dopo» provati, riferimento al manuale (§15.12.2.14, p. 313) corretto. Trovato un limite del livello 4 da riportare in `REVIEW.md` | `log/T112a.log`, `SPOILER-guasto-01.md` sez. 2-4, `banco/prova-vicini.sh` |
 | T112b `01-un-cavo.md`: «Tornare allo stato di partenza», «Da verificare al primo giro», «Fonti» | ✅ | R14 (istantanea con nome fisso, nessun modo di cancellarla nel kit) e R15 (fonte citata due volte). Le 4 affermazioni del ritorno sono vere (§5.7.2 p. 67), i 4 riferimenti al manuale esatti, i 5 punti aperti ben posti | `log/T112b.log`, `REPERTI.md` |
-| T113 Confronto con `review-pr6/REPERTI.md` | | | |
-| T114 Bonifica spoiler dei log già scritti (`T002.log`, `T105.log`) | ⏳ | | |
+| T113 Confronto con `review-pr6/REPERTI.md` | ⏳ | | |
+| T114 Bonifica spoiler dei log già scritti (`T002.log`, `T105.log`) | ✅ | due fughe chiuse: il diff di `guasti/01.sh` in `T002.log` e le tabelle delle schede in `T105.log`, spostate in `SPOILER-guasto-01.md` sez. 6. Gli altri `srv` nei log sono topologia pubblica (router, lezione 03) | `log/T114.log`, `SPOILER-guasto-01.md` sez. 6 |
 
 ### F2 — Sorgente e manuale
 
