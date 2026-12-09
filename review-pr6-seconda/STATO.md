@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T113 ⏳
+T114 ⏳
 
 ## Sospetti aperti
 
@@ -80,7 +80,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T112 `01-un-cavo.md`: guasto, ritorno, «Da verificare», fonti | ✂️ | spezzato: quattro oggetti diversi, e la parte sul guasto vuole una prova in namespace. Vedi T112a e T112b | |
 | T112a `01-un-cavo.md`: la sezione del guasto (sintomo, compito, Verifica, indizi, «Dopo») | ✅ | nessun reperto nuovo: sintomo, «Verifica», i quattro indizi e le quattro domande «Dopo» provati, riferimento al manuale (§15.12.2.14, p. 313) corretto. Trovato un limite del livello 4 da riportare in `REVIEW.md` | `log/T112a.log`, `SPOILER-guasto-01.md` sez. 2-4, `banco/prova-vicini.sh` |
 | T112b `01-un-cavo.md`: «Tornare allo stato di partenza», «Da verificare al primo giro», «Fonti» | ✅ | R14 (istantanea con nome fisso, nessun modo di cancellarla nel kit) e R15 (fonte citata due volte). Le 4 affermazioni del ritorno sono vere (§5.7.2 p. 67), i 4 riferimenti al manuale esatti, i 5 punti aperti ben posti | `log/T112b.log`, `REPERTI.md` |
-| T113 Confronto con `review-pr6/REPERTI.md` | ⏳ | | |
+| T113 Confronto con `review-pr6/REPERTI.md` | | | |
+| T114 Bonifica spoiler dei log già scritti (`T002.log`, `T105.log`) | ⏳ | | |
 
 ### F2 — Sorgente e manuale
 
@@ -138,9 +139,9 @@ Nuovo in T105: T507 verifica se il router mette traffico sulla rete interna dove
 |---|---|---|---|
 | T601 Rocky 9.9: immagine, avvio, nomi schede | | | |
 | T602 Rocky: preparazione del percorso | | | |
-| T603 Rocky: passi 2-6 | | | |
+| T603 Rocky: passi 2-6 | | da provare: nome del profilo NM su `enp0s9`, righe `e1000:` del giornale, `metric` della rotta (`log/T110.log` sez. 5), la parola `Broadcast` di `tcpdump -n -e` (R13), `man -w tcpdump` e `man pcap-filter` (`log/T112b.log` sez. C) | |
 | T604 Rocky: riavvio e attesa della rete | | | |
-| T605 Arch: tentativo | | | |
+| T605 Arch: tentativo | | da provare: `networkctl reload` basta su una scheda già in DHCP da `20-wired.network`? e cosa mostra `networkctl list` per `enp0s9` prima del passo 4 | |
 | T606 Debian: tentativo | | | |
 
 ### F7 — Contorno e coerenza
