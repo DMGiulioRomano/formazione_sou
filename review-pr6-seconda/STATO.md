@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T004 ⏳
+T101 ⏳
 
 ## Decisioni (D-nn)
 
@@ -23,7 +23,10 @@ T004 ⏳
 3. Worktree della PR: `git worktree add /home/user/pr6 origin/pino/funny-bardeen-556phc` (testa `7e01a60`).
 4. Simulatore: `source review-pr6-seconda/banco/env.sh`. Autoverifica: `VBOXSIM_DIR=/var/tmp/review-pr6-v2/sim-test VBOXSIM_NETNS=0 banco/test-sim.sh` (deve dare 35/35 o più).
 5. Prove ripetibili tutte insieme: `review-pr6-seconda/banco/collaudo.sh`.
-6. Sorgente e manuale di VirtualBox: vedi la riga di T004; stanno in `/var/tmp/review-pr6-v2/vbox/`.
+6. Sorgente e manuale di VirtualBox 7.2.22, in `/var/tmp/review-pr6-v2/vbox/`:
+   - `curl -o VirtualBox-7.2.22.tar.bz2 https://download.virtualbox.org/virtualbox/7.2.22/VirtualBox-7.2.22.tar.bz2`, poi `tar -xjf ... -C src --strip-components=1` di `src/VBox/Frontends/VBoxManage`, `src/VBox/Main`, `src/VBox/Devices/Network`, `Config.kmk`, `Version.kmk`.
+   - `curl -o UserManual.pdf https://download.virtualbox.org/virtualbox/7.2.22/UserManual.pdf` e `pdftotext -layout UserManual.pdf UserManual.txt`.
+   - I riferimenti ai sorgenti si citano come `src/src/VBox/.../File.cpp:riga` sotto quella cartella.
 7. QEMU: immagini in `/var/tmp/review-pr6-v2/img/`.
 
 Tutto ciò che si scarica sta in `/var/tmp/review-pr6-v2/`, mai nel repo.
@@ -39,13 +42,13 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T001 Branch, cartella, STATO.md | ✅ | branch creato da `origin/main` e pubblicato | commit `beba27b` |
 | T002 Testa, diff completo, elenco file | ✅ | testa `7e01a60` come atteso; 44 file; diff salvato | `log/T002.log` |
 | T003 Strumenti della prima review + collaudo.sh vuoto | ✅ | strumenti copiati e ripuntati su `/var/tmp/review-pr6-v2`; `test-sim.sh` 35/35; `collaudo.sh` creato | `log/T003.log`, `log/T003-sim.log` |
-| T004 Sorgente e manuale VirtualBox 7.2.22 | ⏳ | | |
+| T004 Sorgente e manuale VirtualBox 7.2.22 | ✅ | `Version.kmk` dà 7.2.22; manuale convertito con `pdftotext -layout` (78890 righe) | `log/T004.log` |
 
 ### F1 — Lettura
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T101 `lab/networking/config.sh` | | | |
+| T101 `lab/networking/config.sh` | ⏳ | | |
 | T102 `lab/networking/crea-banco.sh` | | | |
 | T103 `rete.sh`: comuni, stato, avvia, spegni, nat | | | |
 | T104 `rete.sh`: istantanee, pronto, guasto, distruggi, dispatch | | | |
