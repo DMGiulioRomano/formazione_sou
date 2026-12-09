@@ -1,0 +1,71 @@
+T202 — showvminfo --machinereadable, sorgente VirtualBox 7.2.22
+==============================================================
+
+Fonte: /var/tmp/review-pr6-v2/vbox/src/src/VBox/Frontends/VBoxManage/VBoxManageInfo.cpp
+(righe sotto). Livello 2. Le righe --machinereadable si stampano con RTPrintf
+o outputMachineReadableString*: nessuna passa da Info::tr, quindi non si
+traducono (le traduzioni stanno solo nei rami human-readable).
+
+A. Chiavi lette dal kit e formato nel sorgente
+----------------------------------------------
+
+| Chiave letta dal kit | Dove nel kit | Sorgente | Esito |
+|---|---|---|---|
+| VMState="<nome breve>" | rete.sh:19-20 (stato_vm), :97 (campo), crea-banco.sh:25, guasti/01.sh:15, lab.sh:14,27,55,89,125 | :1487, nome da machineStateToName(..., fShort=true) :346 | combacia |
+| CurrentSnapshotName="..." | rete.sh:96 | :286, dentro showSnapshots, chiamata da showvminfo a :3084 solo se esistono istantanee | combacia; senza istantanee la chiave manca e il kit stampa «—» (voluto) |
+| nic<N>="none\|null\|nat\|intnet\|hostonlynetwork\|..." | rete.sh:100 | :1670 nome nic%u; scheda disattivata "none" :1678; Null "null" :1694; NAT "nat" :1787; intnet :1826; hostonlynetwork :1899; riga finale :2006 | combacia; una scheda attiva ma «non collegata» ("null") viene mostrata con rete «-»: informazione giusta, non un difetto |
+| intnet<N>="rete" | rete.sh:102 | :1825 | combacia |
+| hostonly-network<N>="rete" | rete.sh:102 (regex hostonly[a-z-]*) | :1898, solo con VBOX_WITH_VMNET (build del Mac) | combacia |
+| cableconnected<N>="on\|off" | rete.sh:104 | :2005 | combacia |
+| macaddress<N>="..." | rete.sh:104 | :2004 | combacia |
+| Forwarding(<i>)="nome,proto,hostip,hostport,guestip,guestport" | crea-banco.sh:188-189 | :1759, i = indice della regola dentro la scheda; strNatForwardings è azzerata per ogni scheda (:1707) e stampata dopo le sue righe (:2023-2024) | combacia; conferma il meccanismo di R04 (già scritto in T102): la chiave non porta il numero della scheda |
+| "<ctl>-IsEjected-<porta>-<disp>"="on\|off" | crea-banco.sh:166-167 (svuota_dvd) | :977-978 per un DVD con disco, :1003-1004 per un DVD vuoto; nome sempre tra virgolette (fQuoteName=true) | combacia: ogni lettore DVD ha la riga, pieno o vuoto, quindi svuota_dvd li trova tutti. Il commento del kit (crea-banco.sh:160-162) è esatto |
+
+B. Nomi brevi degli stati (machineStateToName, fShort)
+------------------------------------------------------
+
+poweroff, saved, teleported, aborted, aborted-saved, running, paused,
+gurumeditation (Stuck), teleporting, livesnapshotting, starting, stopping,
+saving, restoring, teleportingpausedvm, teleportingin, deletingsnapshotlive,
+deletingsnapshotlivepaused, onlinesnapshotting, restoringsnapshot,
+deletingsnapshot, settingup, snapshotting.
+
+Come li tratta il kit (letto in T103/T104, riconfermato qui):
+- salvata() in rete.sh accetta saved e aborted-saved: giusto, sono i due
+  stati con uno stato salvato da scartare.
+- tutte_spente accetta poweroff|aborted (più saved/aborted-saved con
+  l'argomento "salvate"); ogni altro stato dà «prima make rete-spegni».
+- Una VM in gurumeditation finisce in quel messaggio. rete-spegni fa
+  controlvm poweroff, che su una VM bloccata è il rimedio giusto: il
+  consiglio regge. Niente reperto.
+- Gli stati transitori (starting, stopping, saving, restoring, ...) durano
+  secondi; il messaggio «prima make rete-spegni» li copre in modo accettabile.
+  Niente reperto.
+- Stato «teleported»: non raggiungibile sul banco (nessun teleport). Niente
+  reperto.
+
+C. Formato e citazione
+----------------------
+
+- outputMachineReadableString (:507-553): il nome va tra virgolette se
+  fQuoteName o se contiene «=»; nome e valore si escapano solo se contengono
+  «"» o «\» o sono vuoti. I nomi del banco (VM, reti, controller "SATA",
+  istantanee del kit) non contengono questi caratteri: le sed del kit, che non
+  gestiscono l'escape, bastano.
+- La regex di campo() in rete.sh:24-26 usa la chiave come regex: le chiavi
+  passate (VMState, CurrentSnapshotName, nicN, cableconnectedN, macaddressN)
+  non hanno metacaratteri. Niente reperto.
+
+D. Fuori dalla PR
+-----------------
+
+lab/vm/aggiungi-dischi.sh legge storagecontrollername%u (:1631),
+storagecontrollerportcount%u (:1636) e "<ctl>-<porta>-0" con "none" per le
+porte vuote (:1008): combaciano. Il file non è nel diff main...7e01a60
+(git diff --stat vuoto), quindi non si recensisce.
+
+Esito
+-----
+
+Tutte le chiavi lette dal kit esistono con il formato atteso e non si
+traducono. Nessun reperto nuovo; R04 confermato sul sorgente.
