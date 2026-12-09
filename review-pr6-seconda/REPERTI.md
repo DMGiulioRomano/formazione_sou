@@ -571,3 +571,79 @@ testo estratto.
   `(oui Unknown)`. Se si vuole tenere l'osservazione sulla parola, può
   diventare una riga della «Verifica»: provare la stessa cattura senza `-n` e
   confrontare.
+
+---
+
+## R14 — [documentazione] La lezione fa fare un'istantanea con un nome fisso, ma il kit non sa cancellarne nessuna: al secondo giro il comando rifiuta
+
+- **Dove:** `studio/lezioni/networking/01-un-cavo.md:40` (riquadro «Prima di
+  cominciare»), `lab/networking/rete.sh:186-196` (`nome_libero`, usata da
+  `fai_istantanea`), e il `Makefile`, che fra gli undici target `rete-*` non ha
+  nessun comando per cancellare un'istantanea
+- **Livello:** simulatore
+- **Prova:** banco finto creato con `make rete-crea`, poi il comando della
+  lezione due volte (`log/T112b.log` sezione A):
+
+  ```
+  == istantanea inizio-01, prima volta ==
+  Snapshot taken. UUID: 75b0b73c-...
+  Snapshot taken. UUID: 47fc2ff7-...
+  Istantanea 'inizio-01' su: net-arch net-rocky
+  rc=0
+
+  == istantanea inizio-01, seconda volta ==
+  'net-arch' ha già un'istantanea 'inizio-01'.
+  make: *** [Makefile:160: rete-istantanea] Error 1
+  rc=2
+  ```
+
+  Il rifiuto è corretto e non lascia il banco a metà: `nome_libero` controlla
+  tutte le VM scelte prima di toccarne una, quindi se il nome è occupato su una
+  sola non viene fatta nessuna istantanea. E `snapshot restore` non consuma
+  l'istantanea: dopo `make rete-ripristina` il nome è ancora lì (provato), per
+  cui al secondo giro il nome è sempre occupato. Nel kit non c'è nessun
+  comando che la cancelli: `rete.sh help` elenca dieci comandi e nessuno è
+  `cancella-istantanea`.
+- **Effetto:** chi rifà la lezione 01 — cioè chi la ripassa, o chi la
+  interrompe e riparte da capo il giorno dopo — vede fallire il secondo dei tre
+  comandi del riquadro d'apertura, senza che il testo dica che è normale né
+  cosa fare. Il percorso, alla riga 72, dichiara che `rete-crea` «si può
+  rilanciare: ciò che c'è già non si ricrea», quindi lo studente si aspetta la
+  stessa cosa dagli altri comandi del kit. Qui invece deve capire da sé che
+  l'istantanea di ieri va bene, oppure cancellarla con un comando di
+  VirtualBox che nessun testo del repo menziona.
+  Non è un difetto del kit: rifiutare un nome occupato è la scelta giusta,
+  perché VirtualBox accetterebbe due istantanee con lo stesso nome e
+  `rete-ripristina`, che cerca il nome, non saprebbe più quale prendere.
+- **Proposta:** una riga nel riquadro «Prima di cominciare», per esempio: «Se
+  `inizio-01` c'è già da un giro precedente, salta questo comando: va bene
+  quella. Per rifarla da zero, prima
+  `VBoxManage snapshot net-arch delete inizio-01` e lo stesso su `net-rocky`.»
+  L'alternativa è aggiungere al kit un `rete-cancella-istantanea`: risolve
+  anche lo smontaggio di cui parla R12, ma allarga il kit di un comando e ne
+  lascia già due non documentati. Fra le due scelgo la riga nella lezione: il
+  caso è raro, il comando di VirtualBox è uno solo, e la lezione è il posto
+  dove lo studente si trova quando sbatte contro il rifiuto.
+
+---
+
+## R15 — [documentazione] Nelle fonti della lezione 01 `ip-neighbour(8)` è citata due volte nella stessa riga
+
+- **Dove:** `studio/lezioni/networking/01-un-cavo.md:403`
+- **Livello:** lettura
+- **Prova:** la riga dice «Pagine di manuale: `ip-link(8)`,
+  `ip-neighbour(8)`, `ip-monitor(8)`, `ip-neighbour(8)` per i nomi degli stati
+  (`nud`), `arp(7)` per i loro tempi, …». La seconda occorrenza porta la
+  precisazione, la prima no.
+- **Effetto:** nessuno sul lavoro; una lista di fonti che si ripete fa
+  sospettare che manchi una pagina al posto della seconda occorrenza — per
+  esempio `ip-route(8)`, usata al passo 4, che in effetti non è citata.
+- **Proposta:** togliere la prima occorrenza e lasciare quella con la
+  precisazione, oppure, se al suo posto doveva andare un'altra pagina,
+  metterla. Il resto della riga è corretto: `arp(7)` documenta davvero i tempi
+  (`base_reachable_time_ms`, `delay_first_probe_time`, `ucast_solicit`,
+  `mcast_solicit`, `retrans_time_ms`, `gc_stale_time`),
+  `ip-neighbour(8)` i nomi degli stati sotto `nud`, e
+  `systemd.net-naming-scheme(7)` i pezzi `en`, `p<bus>` e `s<slot>` dei nomi
+  prevedibili (verificato sulle pagine dei pacchetti, `log/T112b.log`
+  sezione C).

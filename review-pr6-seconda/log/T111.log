@@ -213,9 +213,11 @@ Due cose che qui non si possono provare e vanno in `CHECKLIST-MAC.md`:
 - `ping 192.168.56.1` dalla Arch: macOS ha un'opzione del firewall («modalità
   invisibile») che fa scartare le richieste ICMP in arrivo. Con quella attiva
   il ping al Mac non risponde mentre `ssh` dal Mac alla VM continua a
-  funzionare, e il passo 7 non dice dove guardare. Non ho modo di provarlo da
-  qui, nemmeno di verificare il nome esatto dell'opzione: va in checklist, non
-  fra i reperti.
+  funzionare. Non ho modo di provarlo da qui, nemmeno di verificare il nome
+  esatto dell'opzione: va in checklist, non fra i reperti.
+  (Aggiunta di T112b: il caso è già nominato dalla lezione, alla riga 396, fra
+  i punti «Da verificare al primo giro». Quindi è un controllo da fare sul Mac,
+  non un buco del testo del passo 7.)
 
 ## F. Resto letto senza rilievi
 
