@@ -355,3 +355,23 @@ testo estratto.
   rilanciato su un pezzo alla volta e l'help già promette quel comportamento;
   in quel caso la domanda di conferma va fatta nominare `${scelte[*]}` invece
   di `${BANCO[*]}`.
+
+## R10 — [minore] Lo script del guasto della lezione 01 non controlla niente prima di agire, e i suoi errori rivelano un pezzo dell'indovinello
+
+- **Dove:** `lab/networking/guasti/01.sh:15-23`
+- **Livello:** simulatore
+- **Prova:** dettagli in `SPOILER-guasto-01.md`, sezione 5, voce «S-R10»; uscite
+  grezze in `log/T105.log`, sezioni F e G.
+- **Effetto:** lo script legge lo stato di una VM del banco senza prima
+  controllare che il banco esista, e distingue solo lo stato `running`: con il
+  banco non ancora creato, o con la VM in pausa, l'utente legge l'errore in
+  inglese di VirtualBox invece di un messaggio del kit. Lanciare
+  `make rete-guasto` prima di `make rete-crea` è un ordine facile da sbagliare,
+  perché il percorso nomina i due comandi a poche righe di distanza. C'è un
+  secondo effetto, peggiore per la didattica: l'errore di VirtualBox **nomina la
+  VM su cui il guasto agisce**, e quindi regala allo studente una parte della
+  risposta prima che la cerchi. È la stessa causa di `R08`: il ramo sullo stato
+  guarda solo `running`.
+- **Proposta:** in `SPOILER-guasto-01.md`, sezione 5 — un controllo di esistenza
+  con il messaggio del kit (che parli del «banco», non della VM), e lo stesso
+  trattamento di `paused` proposto in `R08`.

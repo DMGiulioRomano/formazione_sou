@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T105 ⏳
+T106 ⏳
 
 ## Sospetti aperti
 
@@ -69,8 +69,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T102 `lab/networking/crea-banco.sh` | ✅ | shellcheck pulito; R04 (inoltri NAT, rete-crea muore a metà e il rilancio non recupera) e R05; `svuota_dvd` corretto alla fonte; un sospetto smentito | `log/T102.log`, `REPERTI.md` |
 | T103 `rete.sh`: comuni, stato, avvia, spegni, nat | ✅ | shellcheck pulito; R06 (spegni muto), R07 (avvia riprende lo stato salvato), R08 (nat su VM in pausa); `MAX_ACCESE`, `QUALI` e i guardiani di `nat` funzionano | `log/T103.log`, `REPERTI.md` |
 | T104 `rete.sh`: istantanee, pronto, guasto, distruggi, dispatch | ✅ | R09 (distruggi ignora QUALI); istantanee, `pronto` a metà, traversal di `guasto` e VM di partenza dopo `distruggi` tutti corretti; sospetto S-01 | `log/T104.log`, `REPERTI.md` |
-| T105 `lab/networking/guasti/01.sh` | ⏳ | | |
-| T106 `lab/vm/lab.sh` e `lab/vm/config.sh` | | | |
+| T105 `lab/networking/guasti/01.sh` | ✅ | shellcheck pulito; guasto idempotente e persistente dopo lo spegnimento; `rete-ripristina` lo annulla; R10 (nessun controllo prima di agire) | `log/T105.log`, `SPOILER-guasto-01.md` sez. 1 e 5 |
+| T106 `lab/vm/lab.sh` e `lab/vm/config.sh` | ⏳ | | |
 | T107 `Makefile` | | | |
 | T108 `00-percorso.md`: topologia e preparazione | | | |
 | T109 `00-percorso.md`: mappa, lezioni, fonti | | | |
@@ -117,6 +117,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 
 ### F5 — Namespace
 
+Nuovo in T105: T507 verifica se il router mette traffico sulla rete interna dove il guasto manda il server (dettagli in `SPOILER-guasto-01.md`, ultima sezione).
+
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
 | T501 Banco in namespace e collaudo della rete | | | |
@@ -125,6 +127,7 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T504 Guasto, caso A | | | |
 | T505 Guasto, caso B | | | |
 | T506 Riparazione, Verifica, ritorno | | | |
+| T507 Traffico del router sulla rete interna del guasto | | | |
 
 ### F6 — QEMU
 

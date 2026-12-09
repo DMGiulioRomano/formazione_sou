@@ -1,0 +1,60 @@
+## A. stato di partenza (dopo rete-pronto)
+net-debian  nic3="intnet" intnet3="lan"
+net-arch    nic3="intnet" intnet3="lan"
+net-rocky   nic3="intnet" intnet3="lan"
+net-debian/4 intnet4="srv"
+
+## B. guasto a VM spenta
+Lezione 01: guasto pronto.
+rc=0
+net-debian  nic3="intnet" intnet3="lan"
+net-arch    nic3="intnet" intnet3="lan"
+net-rocky   nic3="intnet" intnet3="srv"
+net-debian/4 intnet4="srv"
+
+## C. idempotenza: guasto applicato due volte
+Lezione 01: guasto pronto.
+rc=0
+net-debian  nic3="intnet" intnet3="lan"
+net-arch    nic3="intnet" intnet3="lan"
+net-rocky   nic3="intnet" intnet3="srv"
+net-debian/4 intnet4="srv"
+
+## D. ritorno con rete-ripristina
+Restoring snapshot 'pronto' (2b8f2602-1b88-48bc-917d-405c88ccd325)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Restoring snapshot 'pronto' (880ca317-3ef9-486f-8ce7-127150007711)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Restoring snapshot 'pronto' (a6bf4177-333d-4b31-a9b2-4f4ba0bdf6f9)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Ripristinata 'pronto' su: net-debian net-arch net-rocky
+rc=0
+net-debian  nic3="intnet" intnet3="lan"
+net-arch    nic3="intnet" intnet3="lan"
+net-rocky   nic3="intnet" intnet3="lan"
+net-debian/4 intnet4="srv"
+
+## E. guasto a VM accesa, e persistenza dopo lo spegnimento
+Lezione 01: guasto pronto.
+rc=0
+net-debian  nic3="intnet" intnet3="lan"
+net-arch    nic3="intnet" intnet3="lan"
+net-rocky   nic3="intnet" intnet3="srv"
+net-debian/4 intnet4="srv"
+-- stato di net-rocky --
+net-rocky    poweroff   istantanea: pronto
+-- dopo lo spegnimento --
+net-debian  nic3="intnet" intnet3="lan"
+net-arch    nic3="intnet" intnet3="lan"
+net-rocky   nic3="intnet" intnet3="srv"
+net-debian/4 intnet4="srv"
+
+## F. guasto con il server in pausa
+VBoxManage: error: The machine 'net-rocky' is already locked for a session (or being unlocked)
+VBoxManage: error: Details: code VBOX_E_INVALID_OBJECT_STATE (0x80bb0007), component MachineWrap, interface IMachine, callee nsISupports
+rc=1
+
+## G. guasto senza che il banco esista
+VBoxManage: error: Could not find a registered machine named 'net-rocky'
+VBoxManage: error: Details: code VBOX_E_OBJECT_NOT_FOUND (0x80bb0001), component VirtualBoxWrap, interface IVirtualBox, callee nsISupports
+rc=1
