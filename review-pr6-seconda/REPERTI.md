@@ -758,3 +758,60 @@ utile.
   fatte quando un `take` fallisce: tutto automatico, ma cancella senza
   chiedere e allunga il codice più critico del kit. Scelgo il messaggio: copre
   anche il caso di R14 (nome rimasto da un giro precedente) con la stessa riga.
+
+---
+
+## R18 — [minore] Con il banco in piedi, `make lab-distruggi` su `lab-arch` o `lab-rocky` si ferma a metà: la VM sparisce dall'elenco, i suoi file restano, e `rete-crea` non riparte più
+
+- **Dove:** l'interazione fra i cloni collegati che la PR introduce
+  (`lab/vm/lab.sh:151-152`, `crea-banco.sh` `clona_se_manca`) e
+  `lab/vm/distruggi-lab.sh` (fuori dal diff, chiamato da `make lab-distruggi`);
+  nei testi, `studio/lezioni/networking/00-percorso.md` «Preparare le
+  macchine», che non dice che le VM di partenza reggono il banco
+- **Livello:** sorgente (meccanismo) e simulatore (effetto sul kit)
+- **Prova:** il meccanismo in `log/T302.log` sez. A: `unregistervm --delete`
+  deregistra la VM (`MachineImpl.cpp:4810`) e poi cancella i dischi dal più
+  giovane al più vecchio; si ferma sul primo che ha figli
+  (`MediumImpl.cpp:7867-7870`, «Cannot close medium '%s' because it has %d
+  child media») e lascia lì tutti i file che restano, compresa la cartella
+  della VM. Il disco base resta anche nel registro del clone
+  (`MachineImpl.cpp:10532-10579`), quindi il clone continua a funzionare.
+  L'effetto sul kit in `banco/prova-lab-distruggi.sh` (`log/T312.log`), con il
+  banco creato da `make rete-crea`:
+
+  ```
+  $ printf 'y\n' | VM=lab-rocky make lab-distruggi
+  0%...
+  VBoxManage: error: Cannot close medium '.../lab-rocky-base.vdi' because it has 1 child media
+  VBoxManage: error: Details: code VBOX_E_OBJECT_IN_USE (0x80bb000c), component MediumWrap, interface IMedium
+  VBoxManage: error: Machine delete failed (messaggio approssimato: ordine e forma da verificare sul Mac)
+  make: *** [Makefile:86: lab-distruggi] Error 1
+
+  $ make rete-crea
+  Manca la VM di partenza 'lab-rocky'.
+  Debian si installa con: VM=deb-base make lab-crea
+  ```
+
+  `lab-rocky` non è più in `list vms`, il suo disco base è ancora sul disco,
+  `net-rocky` si accende. Il secondo `lab-distruggi` dice «VM 'lab-rocky' non
+  registrata, salto.». Nell'ordine inverso — prima `make rete-distruggi`, poi
+  `lab-distruggi` — tutto va a buon fine.
+- **Effetto:** prima della PR `lab-distruggi VM=lab-rocky` funzionava; dopo
+  `rete-crea` le VM di partenza hanno figli e il comando le lascia a metà:
+  non registrate, ma con cartella e disco base al loro posto, e senza più il
+  disco dello stato corrente. `rete-crea` da quel momento si ferma (e consiglia
+  di installare Debian, R05), ricrearle con lo stesso nome si scontra con la
+  cartella rimasta, e il disco base resta orfano anche dopo
+  `rete-distruggi`, perché nessuna VM lo restituisce più. Il caso tipico è chi
+  vuole reinstallare la Rocky dopo il percorso di scripting, con il banco
+  ancora lì. Non si perdono i cloni, ma si perde tempo a capire cosa è
+  successo, e i messaggi sono quelli di VirtualBox.
+- **Proposta:** due righe in `00-percorso.md`, alla fine del passo 2 di
+  «Preparare le macchine»: «I cloni sono collegati: dipendono dall'istantanea
+  `base-rete` delle VM di partenza. Finché il banco esiste non distruggere
+  `lab-arch`, `lab-rocky` e `deb-base`, e non toglierne `base-rete`: prima
+  `make rete-distruggi`.» L'alternativa è un controllo in
+  `distruggi-lab.sh` che rifiuti una VM con cloni collegati: più sicuro, ma
+  il file è fuori dalla PR e il controllo (trovare i cloni di una VM) non è
+  banale con `VBoxManage`. Scelgo la riga nel percorso; il controllo può
+  venire quando si toccherà `distruggi-lab.sh`.
