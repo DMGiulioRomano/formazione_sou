@@ -43,7 +43,7 @@ VBoxNetworkName: hostonly-gestione
 Le etichette passano da `List::tr`: VBoxManage ha traduzioni solo `ca` e `ru` (`FE/nls/`), non `it`.
 
 ### `showvminfo --machinereadable` (`FE/VBoxManageInfo.cpp`, `showVMInfo`)
-- `VMState="poweroff|running|paused|saved|aborted|..."` (riga ~1487, da `machineStateToName(..., false)`).
+- `VMState="poweroff|running|paused|saved|aborted|..."` (riga 1487, da `machineStateToName(..., fShort = true)`, riga 1477: nomi brevi come `aborted-saved` e `gurumeditation`; correzione di T301).
 - Schede (righe ~1660-2025), per ogni scheda N da 1 a 8:
   - disattivata: solo `nicN="none"`;
   - attiva: prima la riga del tipo — `natnetN="..."` per NAT; `intnetN="<nome>"`; `hostonlyadapterN="<if>"`; `hostonly-networkN="<nome>"`; poi `macaddressN="080027000A03"` (12 cifre esadecimali maiuscole, senza `:`), `cableconnectedN="on|off"`, `nicN="nat|intnet|hostonly|hostonlynetwork|bridged|natnetwork|generic|cloud|null"`, poi `nictypeN`, `nicspeedN`, ... e, per NAT, le regole `Forwarding(i)="nome,tcp,127.0.0.1,2210,,22"` (i da 0, per scheda).

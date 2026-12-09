@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T301 ⏳
+T302 ⏳
 
 ## Sospetti aperti
 
@@ -98,8 +98,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T301 Formati del simulatore confrontati con F2 | ⏳ | | |
-| T302 Estensioni del simulatore | | | |
+| T301 Formati del simulatore confrontati con F2 | ✅ | formati letti dal kit fedeli al sorgente, autoverifica 35/35; 4 differenze che non toccano il kit; 3 mancanze per T302 (`hostonlynet modify`, VM inaccessibile, dischi dei cloni collegati); corretta una riga di `banco/formati.md` | `log/T301.log` |
+| T302 Estensioni del simulatore | ⏳ | da fare: le tre di `log/T301.log` sez. C | |
 | T303 `rete-crea` | | | |
 | T304 `rete-stato`, `rete-avvia`, `rete-spegni`, `MAX_ACCESE` | | | |
 | T305 `rete-nat` | | | |
