@@ -20,7 +20,7 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 | Due shell leggono la stessa riga (virgolette consumate da `ssh`) | 2 | 01 P2; 01 P3 |
 | Variabili o `$( )` senza virgolette che si spezzano o spariscono | 7 | 01 P2, P3; 02 P0, P1, P3; settimanale 2026-12-03; mensile 2026-12-04 |
 | Redirezione: chi la esegue e quando (la shell, prima del comando) | 3 | 02 P3; quotidiano 2026-12-07; `estrai.sh` 2026-12-07 |
-| Zero iniziale letto come ottale | 2 | 02 P0; 02 P2 |
+| Zero iniziale letto come ottale | 3 | 02 P0; 02 P2; quotidiano 2026-12-09 |
 | Subshell: `exit`, variabili e cartella corrente che si perdono | 5 | 13 P2; 02 P2 (due volte); settimanale 2026-12-03; settimanale 2026-12-07 |
 | Lavoro fermato (Ctrl+Z) creduto terminato | 2 | 25 P0; quotidiano 2026-12-04 |
 
@@ -34,9 +34,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Dove finisce il nome di una variabile (`$nomeX`, `${nome}`)
 - **Fonte:** [[01-primo-script]] P0
-- **Livello:** 0 · **Prossima:** 2026-12-08
-- **Esiti:** 2026-11-12 ❌ lezione · 2026-12-01 ◐ quotidiano
-- **Forme usate:** previsione, `"$file_$ext"`, `"$file.$ext"`, `"${file}_$ext"`, `"$file-2024"` (2026-12-01)
+- **Livello:** 0 · **Prossima:** 2026-12-16
+- **Esiti:** 2026-11-12 ❌ lezione · 2026-12-01 ◐ quotidiano · 2026-12-09 ◐ quotidiano (graffe messe prima su `anno`)
+- **Forme usate:** previsione, `"$file_$ext"`, `"$file.$ext"`, `"${file}_$ext"`, `"$file-2024"` (2026-12-01); trovare l'errore, `"$prefisso_$anno.tar"` (2026-12-09)
 
 ### Lo shebang lo legge il kernel (`#!`, `execve`, `env`)
 - **Fonte:** [[01-primo-script]] D17
@@ -64,9 +64,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Virgolette attraverso due shell (`ssh '…'`)
 - **Fonte:** [[01-primo-script]] P2, P3
-- **Livello:** 0 · **Prossima:** 2026-12-08
-- **Esiti:** 2026-11-12 ❌ lezione · 2026-11-12 ❌ lezione · 2026-12-01 ◐ quotidiano
-- **Forme usate:** previsione, `ssh … "printf '<%s>\n' "a b" 'c d'"`: parole sul Mac, riga nella VM (2026-12-01)
+- **Livello:** 1 · **Prossima:** 2026-12-23
+- **Esiti:** 2026-11-12 ❌ lezione · 2026-11-12 ❌ lezione · 2026-12-01 ◐ quotidiano · 2026-12-09 ✅ quotidiano
+- **Forme usate:** previsione, `ssh … "printf '<%s>\n' "a b" 'c d'"`: parole sul Mac, riga nella VM (2026-12-01); confronto, `ssh … "echo $HOME"` e `ssh … 'echo $HOME'` (2026-12-09)
 
 ### `df -h` e `df -H`: potenze di 1024 e di 1000
 - **Fonte:** [[01-primo-script]] P1
@@ -88,9 +88,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Ottale e decimale: `-eq` in `[ ]`, `(( ))`, `-lt` in `[[ ]]`, `10#`
 - **Fonte:** [[02-decisioni]] P0 D6; P2
-- **Livello:** 1 · **Prossima:** 2026-12-15
-- **Esiti:** 2026-11-24 ❌ lezione · 2026-11-30 ❌ lezione · 2026-12-01 ✅ quotidiano
-- **Forme usate:** crocette, `[[ 08 -lt 90 ]]` (2026-12-01)
+- **Livello:** 1 · **Prossima:** 2026-12-16
+- **Esiti:** 2026-11-24 ❌ lezione · 2026-11-30 ❌ lezione · 2026-12-01 ✅ quotidiano · 2026-12-09 ◐ quotidiano (decimali `08` nella virgola fissa, visto con il caso `19.08`)
+- **Forme usate:** crocette, `[[ 08 -lt 90 ]]` (2026-12-01); trovare l'errore, `19.08` spezzato e passato a `$(( ))` (2026-12-09)
 
 ### Modello o stringa letterale a destra di `==` in `[[ ]]`
 - **Fonte:** [[02-decisioni]] P0 D7
@@ -244,15 +244,21 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Solo cifre: glob su tutta la stringa, regex con le ancore
 - **Fonte:** [[02-decisioni]] P2, P3; track extra 5
-- **Livello:** 0 · **Prossima:** 2026-12-11
-- **Esiti:** 2026-12-04 ✅ mensile · 2026-12-04 ❌ lezione (regex sull'estensione senza `$`: passavano `nota.gz.bak` e `log.gz.tar`)
-- **Forme usate:** crocette, quale test riesce solo con sole cifre (2026-12-04)
+- **Livello:** 0 · **Prossima:** 2026-12-16
+- **Esiti:** 2026-12-04 ✅ mensile · 2026-12-04 ❌ lezione (regex sull'estensione senza `$`: passavano `nota.gz.bak` e `log.gz.tar`) · 2026-12-09 ◐ quotidiano (`a.tar.gz` preso per `a@(.tar|.tgz)`; arrivato al `.gz` scoperto confrontando a pezzi)
+- **Forme usate:** crocette, quale test riesce solo con sole cifre (2026-12-04); previsione, `a?(.tar|.tgz)` e `a@(.tar|.tgz)` su quattro nomi (2026-12-09)
+
+### Glob estesi: `?( )` zero o una, `@( )` esattamente una
+- **Fonte:** [[02-decisioni]] P3
+- **Livello:** 1 · **Prossima:** 2026-12-23
+- **Esiti:** 2026-12-09 ✅ quotidiano (a distanza)
+- **Forme usate:** previsione, `a?(.tar|.tgz)` e `a@(.tar|.tgz)` su `a.tar`, `a.tgz`, `a.tar.gz`, `a` (2026-12-09)
 
 ### `set -e` e i contesti in cui non interviene
 - **Fonte:** [[13-espansioni]] P2
-- **Livello:** 1 · **Prossima:** 2026-12-18
-- **Esiti:** 2026-12-04 ✅ mensile
-- **Forme usate:** crocette, `grep -q … && echo` con `set -e` (2026-12-04)
+- **Livello:** 2 · **Prossima:** 2027-01-08
+- **Esiti:** 2026-12-04 ✅ mensile · 2026-12-09 ✅ quotidiano (corpo di un ciclo: nessuna esenzione)
+- **Forme usate:** crocette, `grep -q … && echo` con `set -e` (2026-12-04); previsione, `((c++))` nel corpo di un `for` (2026-12-09)
 
 ### `find -mtime`: i giorni interi e `+N`
 - **Fonte:** track extra 4
@@ -358,39 +364,39 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### La divisione intera tronca verso lo zero; segno del resto
 - **Fonte:** [[14-aritmetica]] P0 D1
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-12-07 ❌ lezione (regola «fino a .5 per difetto»: previsto `9/5` = 2)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-16
+- **Esiti:** 2026-12-07 ❌ lezione (regola «fino a .5 per difetto»: previsto `9/5` = 2) · 2026-12-09 ❌ quotidiano (`-17 % 5` = 2: quoziente giusto, segno del resto no)
+- **Forme usate:** crocette, `$((-17 / 5)) $((-17 % 5))` (2026-12-09)
 
 ### Valore posizionale nelle basi (`2#1010`, `16#ff`)
 - **Fonte:** [[14-aritmetica]] P0 D3
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-12-07 ❌ lezione (`2#1010` = 9, `16#ff` = 240)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2026-12-23
+- **Esiti:** 2026-12-07 ❌ lezione (`2#1010` = 9, `16#ff` = 240) · 2026-12-09 ✅ quotidiano
+- **Forme usate:** crocette, `$((8#17)) $((2#110))` (2026-12-09)
 
 ### Operatori sui bit (`&`, `|`, `^`, `<<`)
 - **Fonte:** [[14-aritmetica]] P0 D5
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-12-07 ❌ lezione («non so come si usano», arrivato riducendo)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2026-12-23
+- **Esiti:** 2026-12-07 ❌ lezione («non so come si usano», arrivato riducendo) · 2026-12-09 ✅ quotidiano
+- **Forme usate:** crocette, `$((5 & 4)) $((5 | 2)) $((1 << 3))` (2026-12-09)
 
 ### Complemento a due: `~0` = −1
 - **Fonte:** [[14-aritmetica]] P0 D5
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-12-07 ❌ lezione (previsto 1, poi `2^64`)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-16
+- **Esiti:** 2026-12-07 ❌ lezione (previsto 1, poi `2^64`) · 2026-12-09 ◐ quotidiano (detto solo «bit del segno acceso»; arrivato con `1111 + 0001` a 4 bit)
+- **Forme usate:** aperta, perché `$((~0))` è −1 e non un numero enorme (2026-12-09)
 
 ### La shell non legge i decimali (`$((1.5 + 1))` è un errore)
 - **Fonte:** [[14-aritmetica]] P0 D8
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-12-07 ❌ lezione (previsto 2)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-16
+- **Esiti:** 2026-12-07 ❌ lezione (previsto 2) · 2026-12-09 ◐ quotidiano (virgola fissa a due pezzi, trappola `08` vista solo con il caso)
+- **Forme usate:** aperta, `prezzo=19.90; $((prezzo * 3))`: perché e come ottenere `59.70` (2026-12-09)
 
 ### `(( 0 ))` esce con 1: aritmetica e codici di uscita invertiti
 - **Fonte:** [[14-aritmetica]] P0 D9
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-12-07 ❌ lezione (previsto 0)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-16
+- **Esiti:** 2026-12-07 ❌ lezione (previsto 0) · 2026-12-09 ❌ quotidiano (`(( n ))` con `n=0`: `no` giusto, poi `$?` = 0, letto come codice dell'`if` e non del secondo `(( n ))`)
+- **Forme usate:** crocette, `if (( n ))` e `(( n )); echo $?` con `n=0` (2026-12-09)
 
 ### `let` divide gli argomenti ed espande il glob: servono le virgolette
 - **Fonte:** [[14-aritmetica]] P0 D12
@@ -400,15 +406,15 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Incremento sicuro con `set -e` (`((++i))` fallisce a −1, `i=$((i+1))` no)
 - **Fonte:** [[14-aritmetica]] P0 D15
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-12-07 ❌ lezione (proposto `((++i))`)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2026-12-23
+- **Esiti:** 2026-12-07 ❌ lezione (proposto `((++i))`) · 2026-12-09 ✅ quotidiano
+- **Forme usate:** previsione, `set -e`, `c=0`, `((c++))` in un `for`: output e codice (2026-12-09)
 
 ### `$(( ))` dà testo, `(( ))` e `let` danno un codice di uscita
 - **Fonte:** [[14-aritmetica]] P0 D16
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-12-07 ❌ lezione (`let` creduto un produttore di testo)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2026-12-23
+- **Esiti:** 2026-12-07 ❌ lezione (`let` creduto un produttore di testo) · 2026-12-09 ✅ quotidiano
+- **Forme usate:** crocette, `r=$(let 'x = 3 + 4'); echo "[$r] $x"` (2026-12-09)
 
 ## Installazione e sistema
 
