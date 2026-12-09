@@ -347,3 +347,15 @@ VBoxManage: error: Could not find a registered machine named 'net-rocky'
 VBoxManage: error: Details: code VBOX_E_OBJECT_NOT_FOUND (0x80bb0001), component VirtualBoxWrap, interface IVirtualBox, callee nsISupports
 rc=1
 ```
+
+## 7. Sintassi delle chiamate di `guasti/01.sh` (T204)
+
+- `guasti/01.sh:20`, `VBoxManage controlvm <server> nic3 intnet <rete>`:
+  `VBoxManageControlVM.cpp:1129` (ramo `nic`), `:1179` (tipo `intnet`), che
+  imposta `InternalNetwork` e poi `AttachmentType` Internal. Sintassi
+  corretta; serve una VM accesa (`:379`).
+- `guasti/01.sh:22`, `VBoxManage modifyvm <server> --intnet3 <rete>`:
+  `VBoxManageModifyVM.cpp:373`. `setInternalNetwork` ammette anche lo stato
+  salvato (`NetworkAdapterImpl.cpp:688`), quindi il ramo a VM spenta o salvata
+  funziona; a VM in pausa la scrittura fallisce (stesso meccanismo di R08,
+  caso F della sez. 6).

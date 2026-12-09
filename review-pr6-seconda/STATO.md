@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T204 ⏳
+T205 ⏳
 
 ## Sospetti aperti
 
@@ -90,8 +90,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T201 `list vms`, `list runningvms`, `list hostonlynets` | ✅ | i tre formati combaciano col sorgente; `runningvms` conta 5 stati (pausa compresa); una VM inaccessibile perde il nome in `list vms` (meccanismo per T312); etichette di `hostonlynets` traducibili ma nessuna traduzione it (chiuso); R11 esteso ai nomi di VM; task nuovo T313 | `log/T201.log`, `REPERTI.md` |
 | T202 `showvminfo --machinereadable` | ✅ | nessun reperto: le 9 chiavi lette dal kit esistono col formato atteso e non si traducono; stati brevi trattati bene (anche `gurumeditation`); R04 confermato sul sorgente | `log/T202.log` |
 | T203 `snapshot list/take/restore/delete` | ✅ | nessun reperto nuovo: sintassi, chiavi `SnapshotName-…` e stati ammessi da `restore` combaciano col kit; R14 confermato (ricerca per nome = prima nell'albero); il caso del `take` fallito a metà va a T307 | `log/T203.log`, `REPERTI.md` |
-| T204 `modifyvm` e `controlvm` | ⏳ | | |
-| T205 `hostonlynet`, `discardstate`, `clonevm`, `unregistervm --delete`, `startvm` | | | |
+| T204 `modifyvm` e `controlvm` | ✅ | nessun reperto: 8 opzioni di `modifyvm` e 4 sottocomandi di `controlvm` esistono con la sintassi usata, MAC validi, stati ammessi coerenti col kit; R08 confermato sul sorgente | `log/T204.log`, `SPOILER-guasto-01.md` sez. 7 |
+| T205 `hostonlynet`, `discardstate`, `clonevm`, `unregistervm --delete`, `startvm` | ⏳ | | |
 | T206 Sezioni del manuale citate dai testi | | | |
 
 ### F3 — Simulatore
