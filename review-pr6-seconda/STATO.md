@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T504 ⏳
+T506 ⏳
 
 ## Sospetti aperti
 
@@ -151,9 +151,9 @@ Nuovo in T105: T507 verifica se il router mette traffico sulla rete interna dove
 | T501 Banco in namespace e collaudo della rete | ✅ | 20/20: il banco creato dal kit in namespace coincide con tabella, disegno, passo 4 e Verifica di `00-percorso.md` (schede, MAC, reti, cavi NAT, gestione dal Mac). Limiti: nomi delle schede e rotta default non provabili qui. Nessun reperto | `log/T501.log`, `banco/prova-banco-netns.sh` |
 | T502 Lezione 01, passi 1-4 | ✅ | 18/18 in namespace: «Prima di cominciare», i due cicli ssh del passo 1 (anche con zsh, la shell del Mac), schede e MAC, cavo staccato e switch, indirizzi e rotta del kernel. Nessun reperto. Restano per QEMU le frasi su NetworkManager e `e1000` | `log/T502.log`, `banco/prova-lezione01-1a4.sh` |
 | T503 Lezione 01, passi 5-7 | ✅ | 16/16 sul banco del kit in namespace: vicini (REACHABLE, poi STALE dopo un minuto), ordine delle trame e un solo broadcast, tre righe di conteggio di tcpdump, tre esiti nei ping del passo 7. Il ping del Mac verso `lan` dipende dalla rete di casa: checklist. Nessun reperto | `log/T503.log`, `banco/prova-lezione01-5a7.sh` |
-| T504 Guasto, caso A | ⏳ | buona parte fatta in T112a (`banco/prova-vicini.sh`, seconda parte): resta da rifare il caso con il percorso vero del kit | |
-| T505 Guasto, caso B | | buona parte fatta in T112a: resta il caso senza voce in tabella con il percorso vero del kit | |
-| T506 Riparazione, Verifica, ritorno | | | |
+| T504 Guasto, caso A | ✅ | 14/14 (script comune) sul banco del kit in namespace: il sintomo coincide con la lezione; dettagli solo nello SPOILER. Corretta una nota dello SPOILER di T112a. Nessun reperto | `log/T504.log`, `banco/prova-sintomo-01.sh`, `SPOILER-guasto-01.md` sez. 9 |
+| T505 Guasto, caso B | ✅ | 14/14 (script comune) sul banco del kit in namespace: il sintomo coincide con la lezione; dettagli solo nello SPOILER. Corretta una nota dello SPOILER di T112a. Nessun reperto | `log/T505.log`, `banco/prova-sintomo-01.sh`, `SPOILER-guasto-01.md` sez. 9 |
+| T506 Riparazione, Verifica, ritorno | ⏳ | | |
 | T507 Traffico del router sulla rete interna del guasto | | | |
 
 ### F6 — QEMU
