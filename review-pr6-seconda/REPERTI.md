@@ -39,6 +39,9 @@ testo estratto.
 ## R02 — [documentazione] Il commento attribuisce a VirtualBox il DHCP della rete di gestione; su una host-only network VirtualBox non ne accende nessuno
 
 - **Dove:** `lab/networking/config.sh:56-62` (il blocco di commento sopra `GESTIONE`)
+  e `studio/lezioni/networking/00-percorso.md:136`, che fra le cose «da
+  verificare al primo giro» scrive «Che il DHCP **di VirtualBox** sulla rete
+  `gestione` non consegni un gateway»
 - **Livello:** sorgente
 - **Prova:** il commento dice «il DHCP di VirtualBox dà gli altri, fino al più
   alto compreso». Nel sorgente 7.2.22, per un'interfaccia collegata a una
@@ -64,9 +67,16 @@ testo estratto.
   `VBoxManage hostonlynet modify --lower-ip/--upper-ip`. Chi cercasse di
   spostare il pool con `dhcpserver` perderebbe tempo senza capire perché non
   cambia nulla.
+  La cosa da verificare, in sé, è giusta e va verificata: non ho potuto
+  stabilire dal sorgente quali opzioni DHCP `vmnet` consegni, perché le
+  compone il framework di macOS e non VirtualBox. Voce in `CHECKLIST-MAC.md`.
+  Nel banco la domanda pesa poco, perché gli indirizzi di gestione sono fissi
+  e fuori dal pool (`.10`, `.20`, `.30` contro un pool `.2`-`.9`); pesa sulla
+  Rocky, dove prima del passo 3 NetworkManager tiene `enp0s8` in DHCP.
 - **Proposta:** «il servizio DHCP del framework `vmnet` di macOS dà gli altri,
   fino al più alto compreso; l'intervallo si cambia solo con
-  `hostonlynet modify`, non con `VBoxManage dhcpserver`».
+  `hostonlynet modify`, non con `VBoxManage dhcpserver`». Nella riga 136 del
+  percorso, «il DHCP della rete `gestione`» senza attribuirlo a VirtualBox.
 
 ## R03 — [documentazione] Il vincolo `192.168.56.0/21` è quello degli host-only *adapter*, non delle host-only *network* che il banco usa
 
@@ -233,6 +243,12 @@ testo estratto.
   stampare lo stato, come fa `tutte_spente` alla riga 80. E uscire con 1 se
   almeno una VM non è stata spenta, così `make` si ferma.
 
+  Per equità: `00-percorso.md:130` dice «`rete-spegni` chiede lo spegnimento e
+  torna subito, quindi controlla con `make rete-stato`». Il percorso quindi
+  avvisa di controllare, e chi lo fa vede gli stati rimasti. Il rilievo resta
+  perché il silenzio con `rc=0` è del comando, non del testo, e `make` non si
+  ferma.
+
 ## R07 — [minore] `rete-avvia` riprende una VM con lo stato salvato senza avvisare, e annuncia un boot che non c'è
 
 - **Dove:** `lab/networking/rete.sh:116-139` (`cmd_avvia`), righe 120 e 138
@@ -264,6 +280,14 @@ testo estratto.
   variabile esplicita tipo `RIPRENDI=1`); e stampare il messaggio della riga 138
   solo per le VM che sono partite da `poweroff` o `aborted`. Lo si può fare con
   le funzioni che il file ha già.
+
+  Il percorso ha già insegnato il concetto, e proprio con l'elenco che lascia
+  fuori questo comando: `00-percorso.md:132` — «Una VM chiusa con "Salva lo
+  stato" non è spenta: ripartirebbe con la memoria di quel momento, e
+  l'istantanea la conserverebbe. `rete-pronto`, `rete-istantanea` e `rete-crea`
+  la rifiutano…». L'elenco è esatto, e il buco è proprio nel comando che si usa
+  più spesso. Chi legge quella riga impara che il kit se ne accorge, e non si
+  aspetta che `rete-avvia` riprenda in silenzio.
 
 ## R08 — [minore] `rete-nat` su una VM in pausa lascia passare l'errore di VirtualBox
 
