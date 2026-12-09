@@ -375,3 +375,73 @@ testo estratto.
 - **Proposta:** in `SPOILER-guasto-01.md`, sezione 5 — un controllo di esistenza
   con il messaggio del kit (che parli del «banco», non della VM), e lo stesso
   trattamento di `paused` proposto in `R08`.
+
+## R11 — [minore] Il nome di un'istantanea viene confrontato come espressione regolare: un punto nel nome fa dire al kit cose false
+
+- **Dove:** tre posti con la stessa causa —
+  `lab/vm/lab.sh:137` (nel nuovo `cmd_clona`),
+  `lab/networking/rete.sh:28-33` (`istantanea_esiste`),
+  `lab/networking/crea-banco.sh:29-34` (`istantanea_esiste`)
+- **Livello:** simulatore
+- **Prova:** `log/T106.log`, sezione G. In tutti e tre i casi il nome richiesto
+  **non esiste**, ma il controllo dice che c'è, perché `.` nel pattern combacia
+  con il `-` del nome presente.
+
+  1. Esiste l'istantanea `pronto-1`; chiedo `NOME=pronto.1 make rete-istantanea`:
+
+     ```
+     'net-debian' ha già un'istantanea 'pronto.1'.
+     rc=1
+     ```
+
+     È falso: `pronto.1` non c'è. Il comando viene rifiutato e il messaggio
+     afferma una cosa che non è vera.
+
+  2. Stesso stato, `NOME=pronto.1 make rete-ripristina`:
+
+     ```
+     VBoxManage: error: Could not find a snapshot named 'pronto.1'
+     rc=1
+     ```
+
+     Il controllo di `rete.sh:230-233`, che esiste proprio per dare un messaggio
+     chiaro, viene scavalcato e l'errore grezzo passa all'utente.
+
+  3. Esiste `base-rete`; chiedo `ISTANTANEA=base.rete VM=cl4 SORGENTE=lab-arch make lab-clona`:
+
+     ```
+     VBoxManage: error: Could not find a snapshot named 'base.rete'
+     rc=1
+     ```
+
+     Qui il danno è un passo in più: `cmd_clona` crede che l'istantanea ci sia e
+     **salta la creazione** (righe 135-146), che era il suo compito.
+
+  Le prove della stessa sezione mostrano che con nomi senza metacaratteri tutto
+  funziona: `pronto-1` viene creato su tre VM, `lab-clona` crea `base-rete`
+  sulla sorgente e poi il clone (sezione C).
+- **Effetto:** basta un punto nel nome di un'istantanea, e `.`, `*`, `[`, `+`,
+  `?` fanno lo stesso. Nomi come `pronto.2`, `lezione.01` o `v1.0` sono
+  plausibili per chi si segna i punti di ripartenza, e il percorso non dice quali
+  caratteri evitare. Tutti e tre i fallimenti cadono dalla parte sicura — niente
+  si cancella e niente si sovrascrive — ma il kit smette di essere affidabile
+  proprio quando dice «ha già un'istantanea X»: quella frase può essere falsa.
+- **Proposta:** estrarre i nomi e confrontarli alla lettera, non come pattern.
+  Attenzione a non introdurre il problema che il commento di `cmd_clona`
+  (righe 131-133) già evita: `grep -q` chiude la pipe alla prima riga e con
+  `pipefail` farebbe fallire `VBoxManage`. Quindi prima in una variabile, poi il
+  confronto:
+
+  ```bash
+  istantanea_esiste() {
+    local nomi
+    nomi="$(VBoxManage snapshot "$1" list --machinereadable 2>/dev/null \
+            | sed -n 's/^SnapshotName\(-[0-9]*\)*="\(.*\)"$/\2/p' || true)"
+    grep -Fqx -- "$2" <<< "$nomi"
+  }
+  ```
+
+  `-F` spegne le espressioni regolari, `-x` vuole la riga intera, `--` protegge
+  un nome che comincia per `-`. La stessa sostituzione va nei tre punti.
+  L'alternativa — documentare quali caratteri non usare nei nomi — costa meno
+  codice ma lascia il messaggio falso in piedi, quindi scelgo la correzione.
