@@ -29,8 +29,8 @@ Preparazione all'esercizio PORTSCANNER del tutor: due VM che si vedono in rete e
 
 | # | Passo | Stato |
 |---|---|---|
-| 0 | La Debian minimal | ⏳ |
-| 1 | Due VM che si vedono | — |
+| 0 | La Debian minimal | ✅ |
+| 1 | Due VM che si vedono | ⏳ |
 | 2 | La verità di riferimento: cosa ascolta il target | — |
 | 3 | Una porta alla volta, a mano | — |
 | 4 | Una porta, in uno script che torna sempre | — |
@@ -89,55 +89,36 @@ Il tutor chiede come target una Debian minimal: `lab-rocky` farà la scansione, 
 
 **Domanda.** Dalla Rocky, a chi arriva una connessione verso `10.0.2.15`? Perché l'inoltro di porta che usi dal Mac non basta per far parlare le due VM fra loro?
 
-**Cosa serve.** Una seconda scheda per ogni VM, collegata alla stessa rete, con un indirizzo diverso ciascuna. La prima resta in NAT, per internet e per entrare dal Mac.
+**Cosa serve.** Una rete comune. Scelta: una **NAT Network** `labnet` al posto della NAT privata sulla scheda 1. Le VM si vedono, hanno internet e ricevono l'indirizzo dal DHCP; gli inoltri per `ssh` stanno sulla rete, non sulla VM. L'alternativa scartata era una seconda scheda in rete interna (`intnet`), con gli indirizzi scritti a mano.
 
-| VM | Scheda 2 | Indirizzo |
-|---|---|---|
-| `rock_clone` | rete interna `labnet` | `192.168.77.10/24` |
-| `deb_clone` | rete interna `labnet` | `192.168.77.20/24` |
+| VM | Scheda 1 | Indirizzo (DHCP) | `ssh` dal Mac |
+|---|---|---|---|
+| `rock_clone` | NAT Network `labnet` | `192.168.77.3` | porta 2225 |
+| `deb_clone` | NAT Network `labnet` | `192.168.77.4` | porta 2226 |
 
-> [!example]- Comandi sul Mac, a VM spente
-> Si spengono da dentro, con `poweroff`.
->
+> [!example]- Comandi sul Mac
 > ```sh
-> VBoxManage modifyvm rock_clone --nic2=intnet --intnet2=labnet
-> VBoxManage modifyvm deb_clone  --nic2=intnet --intnet2=labnet
-> VBoxManage showvminfo rock_clone --machinereadable | grep -E '^(nic|intnet)[12]='
+> VBoxManage natnetwork add --netname labnet --network "192.168.77.0/24" --enable --dhcp on
+> for v in rock_clone deb_clone; do          # a VM spente
+>     VBoxManage modifyvm "$v" --natpf1 delete ssh
+>     VBoxManage modifyvm "$v" --nic1=natnetwork --nat-network1=labnet
+> done
 > VM=rock_clone VMSTART=headless make start
 > VM=deb_clone  VMSTART=headless make start
+> grep -A1 'Lease mac' ~/Library/VirtualBox/labnet-Dhcpd.leases
+> VBoxManage natnetwork modify --netname labnet --port-forward-4 "rock-ssh:tcp:[127.0.0.1]:2225:[192.168.77.3]:22"
+> VBoxManage natnetwork modify --netname labnet --port-forward-4 "deb-ssh:tcp:[127.0.0.1]:2226:[192.168.77.4]:22"
 > ```
 >
-> - **`nic2`**: *network interface card*, la scheda di rete numero 2.
-> - **`intnet`**: *internal network*, una rete che esiste solo fra le VM che ne usano il nome. Il Mac non ne fa parte.
+> - **`natnetwork`**: un router NAT condiviso da più VM. VirtualBox prende `.1` per il router e `.3` per il DHCP, poi dà gli indirizzi alle VM.
+> - Gli indirizzi dati dal DHCP stanno nel file `labnet-Dhcpd.leases`, legati al MAC di ogni scheda (`macaddress1` in `showvminfo`).
+> - **`--port-forward-4`**: inoltro IPv4 sulla rete. A differenza di `natpf1` serve l'IP della VM, perché la rete ne ha più d'una.
 
-> [!example]- Comandi sulla Rocky
-> Prima `ip -br addr`: la scheda nuova dovrebbe chiamarsi `enp0s8`. Se ha un altro nome, usa quello.
->
-> ```sh
-> sudo nmcli connection add type ethernet ifname enp0s8 con-name labnet \
->     ipv4.method manual ipv4.addresses 192.168.77.10/24
-> sudo nmcli connection up labnet
-> ip -br addr
-> ```
->
-> - **`nmcli`**: *NetworkManager command line interface*. NetworkManager è il servizio che gestisce la rete su Rocky.
-> - **`manual`**: l'indirizzo lo scrivi tu. Su `labnet` nessuno lo distribuisce, perché non c'è un server DHCP.
+> [!warning] Trappole incontrate
+> - Rete creata come `labnet` e VM collegate a `labnat`: un cavo verso una rete inesistente. Si ricollega a caldo con `controlvm <vm> nic1 natnetwork labnet`.
+> - Una NAT Network è costruita come una rete interna con lo stesso nome: una seconda scheda `intnet` chiamata `labnet` finisce nella stessa rete e prende un indirizzo dal DHCP. Tolta con `modifyvm <vm> --nic2=none`.
 
-> [!example]- Comandi sulla Debian, come root
-> Prima `ip -br addr`, come sulla Rocky.
->
-> ```sh
-> printf 'auto enp0s8\niface enp0s8 inet static\n    address 192.168.77.20/24\n' \
->     > /etc/network/interfaces.d/labnet
-> ifup enp0s8
-> ip -br addr
-> ```
->
-> - **`ifupdown`**: il sistema di rete classico di Debian. Legge `/etc/network/interfaces`, che con `source /etc/network/interfaces.d/*` include i file di quella cartella.
-> - **`auto`**: la scheda si accende all'avvio. **`inet static`**: indirizzo IPv4 scritto a mano, come `manual` su Rocky.
-> - **`ifup`**: *interface up*, accende la scheda secondo il file.
-
-**Verifica.** `ping -c 2 192.168.77.20` dalla Rocky e `ping -c 2 192.168.77.10` dalla Debian.
+**Verifica.** `ping -c 2 192.168.77.4` dalla Rocky e `ping -c 2 192.168.77.3` dalla Debian.
 
 **Domanda.** Il ping riesce. Cosa sai adesso delle porte della Debian?
 
@@ -170,9 +151,9 @@ ss -tln      # sulla Debian, in un altro terminale
 Prima di ripetere un'azione mille volte conviene sapere cosa fa una volta sola. Dalla Rocky:
 
 ```sh
-nc 192.168.77.20 22
-nc 192.168.77.20 23
-nc 192.168.77.20 5300
+nc 192.168.77.4 22
+nc 192.168.77.4 23
+nc 192.168.77.4 5300
 ```
 
 Se un comando non torna, `Ctrl+C`.
@@ -262,7 +243,7 @@ La 7000 è in ascolto, quindi per il tuo script è aperta.
 
 ## 7. Chi non risponde
 
-**Esperimento.** Sulla rete `labnet` nessuno ha l'indirizzo `192.168.77.99`:
+**Esperimento.** Sulla rete `labnet` nessuno ha l'indirizzo `192.168.77.99` (controlla il file dei lease):
 
 ```sh
 time nc 192.168.77.99 80
@@ -344,7 +325,17 @@ Il target è una Debian minimal su richiesta del tutor, al posto di `lab-arch`.
 > **D3.** Al primo `ssh`, di chi è l'impronta e dove va?
 > **R.** Del server, in `known_hosts` del Mac. Rispondere `yes` è fidarsi al primo uso (TOFU). ✅
 
-- Cloni per il laboratorio, `rock_clone` e `deb_clone` (`VBoxManage clonevm … --register`). Ereditano disco, `authorized_keys`, la regola `ssh` (errore `A NAT rule of this name already exists`: si cancella e si ricrea, 2225 e 2226), le chiavi del server (`known by the following other names: [127.0.0.1]:2222`) e il nome host. Il MAC invece viene rigenerato. Da dentro si distinguono con l'hostname, da cambiare con `hostnamectl set-hostname` (su Debian anche la riga `127.0.1.1` di `/etc/hosts`).
+- Cloni per il laboratorio, `rock_clone` e `deb_clone` (`VBoxManage clonevm … --register`). Ereditano disco, `authorized_keys`, la regola `ssh` (errore `A NAT rule of this name already exists`: si cancella e si ricrea, 2225 e 2226), le chiavi del server (`known by the following other names: [127.0.0.1]:2222`) e il nome host. Il MAC invece viene rigenerato. Da dentro si distinguono con l'hostname, da cambiare con `hostnamectl set-hostname` (su Debian anche la riga `127.0.1.1` di `/etc/hosts`): ora `rock-clone` e `deb-clone`.
+
+### Passo 1 — Due VM che si vedono (2026-12-09)
+
+> **D4.** Dalla `rock_clone`, a chi arriva una connessione verso `10.0.2.15`?
+> **R.** A se stessa: ogni VM in NAT ha la sua rete privata. Neanche l'inoltro basta: va dal Mac alla VM, una porta alla volta. ✅
+
+> **D5.** Collegate le schede alla stessa rete interna, si pingano?
+> **R.** Non ancora: senza DHCP le schede non hanno indirizzo. ✅
+
+- Scelta mia: NAT Network al posto della seconda scheda `intnet`. Compromesso: niente indirizzi a mano, ma inoltri da rifare sulla rete e indirizzi dal DHCP (`.3` e `.4`, letti nel file dei lease). Trappole: `labnet`/`labnat`, e la scheda 2 `intnet` finita nella stessa rete. `ssh` su 2225 e 2226 senza password.
 
 ## Sintesi
 
