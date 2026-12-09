@@ -10,7 +10,7 @@ aliases:
 
 Preparazione all'esercizio PORTSCANNER del tutor: due VM che si vedono in rete e uno script Bash che dice quali porte TCP dell'altra sono in ascolto. Riferimenti: [[ss-porte|Leggere ss]], [[ip-addr|Leggere ip addr]], [[nat-port-forwarding|NAT e port forwarding]], [[condizioni-modelli|Condizioni, modelli e trappole]], `man nc`.
 
-**Come si lavora.** I passi 1 e 2 sono laboratorio e seguono la Modalità lezione: prima la domanda, poi i comandi nel riquadro chiuso. Dal passo 3 lo script è un esercizio da consegnare: qui ci sono solo esperimenti, indizi e prove, non la soluzione. Lo script e il resoconto vanno in `esercizi/track-extra/6/` (il numero è da confermare), partendo da `esercizi/TEMPLATE.md`.
+**Come si lavora.** I passi da 0 a 2 sono laboratorio e seguono la Modalità lezione: prima la domanda, poi i comandi nel riquadro chiuso. Dal passo 3 lo script è un esercizio da consegnare: qui ci sono solo esperimenti, indizi e prove, non la soluzione. Lo script e il resoconto vanno in `esercizi/track-extra/6/` (il numero è da confermare), partendo da `esercizi/TEMPLATE.md`.
 
 ## La consegna
 
@@ -29,6 +29,7 @@ Preparazione all'esercizio PORTSCANNER del tutor: due VM che si vedono in rete e
 
 | # | Passo | Stato |
 |---|---|---|
+| 0 | La Debian minimal | — |
 | 1 | Due VM che si vedono | — |
 | 2 | La verità di riferimento: cosa ascolta il target | — |
 | 3 | Una porta alla volta, a mano | — |
@@ -41,9 +42,50 @@ Preparazione all'esercizio PORTSCANNER del tutor: due VM che si vedono in rete e
 
 ---
 
+## 0. La Debian minimal
+
+Il tutor chiede come target una Debian minimal: `lab-rocky` farà la scansione, `lab-debian` sarà il target. *Minimal* vuol dire senza ambiente grafico e con il minimo di servizi: il solo server SSH, per entrarci dal Mac.
+
+**Domanda.** Perché per un target di scansione conviene una macchina con meno servizi possibile?
+
+> [!example]- Sul Mac: ISO, verifica e VM
+> La ISO *netinst* (amd64) e i file `SHA512SUMS` e `SHA512SUMS.sign` si scaricano da `https://www.debian.org/CD/netinst/`, in `~/Downloads`.
+>
+> ```sh
+> cd ~/Downloads
+> grep netinst SHA512SUMS
+> shasum -a 512 debian-13.*-amd64-netinst.iso
+> ```
+>
+> Le due somme devono coincidere. La firma di `SHA512SUMS` si verifica come per Arch, con `gpg --verify` e le chiavi da `https://www.debian.org/CD/verify`.
+>
+> ```sh
+> cd ~/github/DMGiulioRomano/formazione_sou
+> make doctor ISO=<nome della ISO scaricata>
+> make lab-crea VM=lab-debian ISO=<nome della ISO scaricata>
+> VM=lab-debian make start
+> ```
+>
+> `ISO` serve solo se il nome è diverso dal default in `lab/vm/config.sh`.
+
+**Scelte nell'installer.** Nome host `lab-debian`; utente `remoto`; partizionamento guidato, disco intero. In *Selezione del software* (`tasksel`) lascia solo **SSH server**: togli l'ambiente desktop e le *utilità di sistema standard*.
+
+> [!example]- Dopo il primo avvio: SSH dal Mac
+> `lab-rocky` usa la 2222 del Mac e `lab-arch` la 2223: per la Debian la 2224. A VM accesa:
+>
+> ```sh
+> VBoxManage controlvm lab-debian natpf1 "ssh,tcp,127.0.0.1,2224,,22"
+> ssh-copy-id -p 2224 remoto@127.0.0.1
+> ssh -p 2224 remoto@127.0.0.1
+> ```
+
+**Verifica.** Entri dal Mac con la chiave; nella VM, `systemctl list-units --type=service --state=running` mostra pochi servizi.
+
+---
+
 ## 1. Due VM che si vedono
 
-`lab-rocky` farà la scansione, `lab-arch` sarà il target. Oggi hanno una sola scheda ciascuna, in NAT, e tutte e due hanno l'indirizzo `10.0.2.15`.
+`lab-rocky` farà la scansione, `lab-debian` sarà il target. Oggi hanno una sola scheda ciascuna, in NAT, e tutte e due hanno l'indirizzo `10.0.2.15`.
 
 **Domanda.** Dalla Rocky, a chi arriva una connessione verso `10.0.2.15`? Perché l'inoltro di porta che usi dal Mac non basta per far parlare le due VM fra loro?
 
@@ -52,17 +94,17 @@ Preparazione all'esercizio PORTSCANNER del tutor: due VM che si vedono in rete e
 | VM | Scheda 2 | Indirizzo |
 |---|---|---|
 | `lab-rocky` | rete interna `labnet` | `192.168.77.10/24` |
-| `lab-arch` | rete interna `labnet` | `192.168.77.20/24` |
+| `lab-debian` | rete interna `labnet` | `192.168.77.20/24` |
 
 > [!example]- Comandi sul Mac, a VM spente
 > Si spengono da dentro, con `poweroff`.
 >
 > ```sh
 > VBoxManage modifyvm lab-rocky --nic2=intnet --intnet2=labnet
-> VBoxManage modifyvm lab-arch  --nic2=intnet --intnet2=labnet
+> VBoxManage modifyvm lab-debian --nic2=intnet --intnet2=labnet
 > VBoxManage showvminfo lab-rocky --machinereadable | grep -E '^(nic|intnet)[12]='
 > VM=lab-rocky VMSTART=headless make start
-> VM=lab-arch  VMSTART=headless make start
+> VM=lab-debian VMSTART=headless make start
 > ```
 >
 > - **`nic2`**: *network interface card*, la scheda di rete numero 2.
@@ -81,19 +123,23 @@ Preparazione all'esercizio PORTSCANNER del tutor: due VM che si vedono in rete e
 > - **`nmcli`**: *NetworkManager command line interface*. NetworkManager è il servizio che gestisce la rete su Rocky.
 > - **`manual`**: l'indirizzo lo scrivi tu. Su `labnet` nessuno lo distribuisce, perché non c'è un server DHCP.
 
-> [!example]- Comandi sulla Arch, come root
+> [!example]- Comandi sulla Debian, come root
+> Prima `ip -br addr`, come sulla Rocky.
+>
 > ```sh
-> printf '[Match]\nName=enp0s8\n\n[Network]\nAddress=192.168.77.20/24\n' \
->     > /etc/systemd/network/10-labnet.network
-> networkctl reload
+> printf 'auto enp0s8\niface enp0s8 inet static\n    address 192.168.77.20/24\n' \
+>     > /etc/network/interfaces.d/labnet
+> ifup enp0s8
 > ip -br addr
 > ```
 >
-> `20-wired.network`, creato durante l'installazione, vale per tutte le schede `en*`. `systemd-networkd` usa il primo file che corrisponde, in ordine alfabetico: per questo il nome nuovo inizia con `10`.
+> - **`ifupdown`**: il sistema di rete classico di Debian. Legge `/etc/network/interfaces`, che con `source /etc/network/interfaces.d/*` include i file di quella cartella.
+> - **`auto`**: la scheda si accende all'avvio. **`inet static`**: indirizzo IPv4 scritto a mano, come `manual` su Rocky.
+> - **`ifup`**: *interface up*, accende la scheda secondo il file.
 
-**Verifica.** `ping -c 2 192.168.77.20` dalla Rocky e `ping -c 2 192.168.77.10` dalla Arch.
+**Verifica.** `ping -c 2 192.168.77.20` dalla Rocky e `ping -c 2 192.168.77.10` dalla Debian.
 
-**Domanda.** Il ping riesce. Cosa sai adesso delle porte della Arch?
+**Domanda.** Il ping riesce. Cosa sai adesso delle porte della Debian?
 
 ---
 
@@ -101,11 +147,17 @@ Preparazione all'esercizio PORTSCANNER del tutor: due VM che si vedono in rete e
 
 Uno scanner si giudica confrontandolo con una risposta sicura, e quella la dà il target stesso.
 
+Una Debian minimal ascolta su pochissime porte. Per avere anche un servizio che risponde solo in locale, sulla Debian, come root, da lasciare acceso in un terminale:
+
 ```sh
-ss -tln      # sulla Arch
+systemd-socket-activate -l 127.0.0.1:5300 --accept cat
 ```
 
-**Domanda.** Prima di scansionare, completa la tabella con ciò che ti aspetti. Quali righe di `ss` la Rocky non potrà mai vedere, e cosa te lo dice? L'appunto [[ss-porte|Leggere ss]] ha un esempio della stessa macchina.
+```sh
+ss -tln      # sulla Debian, in un altro terminale
+```
+
+**Domanda.** Prima di scansionare, completa la tabella con ciò che ti aspetti. Quali righe di `ss` la Rocky non potrà mai vedere, e cosa te lo dice? L'appunto [[ss-porte|Leggere ss]] ha un esempio.
 
 | Porta | Indirizzo su cui ascolta | Visibile dalla Rocky? |
 |---|---|---|
@@ -120,7 +172,7 @@ Prima di ripetere un'azione mille volte conviene sapere cosa fa una volta sola. 
 ```sh
 nc 192.168.77.20 22
 nc 192.168.77.20 23
-nc 192.168.77.20 53
+nc 192.168.77.20 5300
 ```
 
 Se un comando non torna, `Ctrl+C`.
@@ -130,7 +182,7 @@ Se un comando non torna, `Ctrl+C`.
 **Domande.**
 
 1. Uno script non legge i messaggi come te. Cosa lascia `nc` quando finisce, che uno script possa usare? Cerca in fondo a `man nc`.
-2. La 53 è in ascolto sulla Arch. Perché dalla Rocky risponde come la 23?
+2. La 5300 è in ascolto sulla Debian. Perché dalla Rocky risponde come la 23?
 3. Qual è la «feature apposita» vietata dal tutor? Confronta `man nc` sulla Rocky, dove `nc` è `ncat` del progetto Nmap, con il [manuale della versione OpenBSD](https://man.openbsd.org/nc.1), alla voce *PORT SCANNING*.
 
 > [!warning] Da chiedere al tutor
@@ -142,7 +194,7 @@ Se un comando non torna, `Ctrl+C`.
 
 **Compito.** Uno script con host e porta scritti dentro, per ora: dice se quella porta è aperta o no. Deve finire da solo in entrambi i casi, senza che tu tocchi la tastiera.
 
-**Prove.** La 22 e la 23 del target. Poi il servizio muto, che accetta la connessione, non dice niente e non la chiude mai. Sulla Arch, da lasciare acceso in un terminale:
+**Prove.** La 22 e la 23 del target. Poi il servizio muto, che accetta la connessione, non dice niente e non la chiude mai. Sulla Debian, da lasciare acceso in un terminale:
 
 ```sh
 systemd-socket-activate -l 7000 --accept sleep 1000
@@ -230,9 +282,9 @@ Da lanciare sulla versione finale, annotando esito e codice. Il servizio muto de
 
 | Caso | Cosa deve succedere | Esito |
 |---|---|---|
-| Da 20 a 25 sulla Arch | Solo la 22 | |
+| Da 20 a 25 sulla Debian | Solo la 22 | |
 | Una porta sola (da 22 a 22) | La 22 | |
-| Da 50 a 60 sulla Arch | Niente: la 53 ascolta solo in locale | |
+| Da 5295 a 5305 sulla Debian | Niente: la 5300 ascolta solo in locale | |
 | Da 6998 a 7002, con il servizio muto | La 7000, e lo script finisce | |
 | `0`, `65536`, `70000` | Errore d'uso | |
 | `abc`, `-5`, `22x`, argomento vuoto | Errore d'uso | |
@@ -243,14 +295,14 @@ Da lanciare sulla versione finale, annotando esito e codice. Il servizio muto de
 | Host vuoto, `-h`, `nonesiste.invalid` | Errore, mai porte «aperte» | |
 | `192.168.77.99` | Finisce in un tempo ragionevole | |
 
-**La prova finale.** Scansiona la Arch da 1 a 10000 (qualche minuto) e confronta con la tabella del passo 2. Se c'è una differenza, sai spiegarla?
+**La prova finale.** Scansiona la Debian da 1 a 10000 (qualche minuto) e confronta con la tabella del passo 2. Se c'è una differenza, sai spiegarla?
 
 **Consegna.** `README.md` dal template: la consegna copiata, come si lancia, la rete fra le due VM, le prove, il resoconto scritto da te. Prima, `shellcheck` sullo script.
 
 **Dopo.**
 
 1. Cosa si scambiano le due macchine quando la porta è aperta, e cosa quando è chiusa? Cerca *three-way handshake* e `RST`.
-2. Il servizio sulla Arch si accorge della scansione? Guarda `journalctl -u sshd` sulla Arch.
+2. Il servizio sulla Debian si accorge della scansione? Guarda `journalctl -u ssh` sulla Debian.
 3. Perché con UDP lo stesso metodo non funzionerebbe?
 4. Le porte si provano una dopo l'altra. Cosa servirebbe per provarne cinquanta insieme? È il tema della [[20-processi-avanzati|lezione 20]].
 
@@ -258,15 +310,15 @@ Da lanciare sulla versione finale, annotando esito e codice. Il servizio muto de
 
 ## 9. Extra: il firewall in mezzo
 
-La Rocky ha `firewalld` attivo, la Arch no. Invertendo i ruoli, il target ha un guardiano.
+La Rocky ha `firewalld` attivo, la Debian minimal nessun firewall. Invertendo i ruoli, il target ha un guardiano.
 
-1. Sulla Arch, come root: `pacman -Syu openbsd-netcat`. È un altro `nc`, con opzioni in parte diverse: rileggi il suo `man` prima di portarci lo script.
+1. Sulla Debian, come root: `apt install netcat-openbsd`. È un altro `nc`, con opzioni in parte diverse: rileggi il suo `man` prima di portarci lo script.
 2. Sulla Rocky, da lasciare acceso: `nc -lk 8080`. In un altro terminale, `ss -tln`.
-3. Dalla Arch, a mano: la 22, la 8080 e la 8081 della Rocky.
+3. Dalla Debian, a mano: la 22, la 8080 e la 8081 della Rocky.
 
 **Domande.**
 
-1. `ss` dice che la 8080 è in ascolto. Cosa dice la Arch? Chi dei due ha ragione, e su quale domanda?
+1. `ss` dice che la 8080 è in ascolto. Cosa dice la Debian? Chi dei due ha ragione, e su quale domanda?
 2. Il messaggio è lo stesso di una porta chiusa su una macchina senza firewall?
 3. Scansiona venti porte di fila misurando il tempo di ciascuna. Le prime e le ultime ci mettono uguale? Guarda `sysctl net.ipv4.icmp_ratelimit` sulla Rocky.
 
