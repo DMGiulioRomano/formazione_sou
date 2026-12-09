@@ -327,7 +327,8 @@ testo estratto.
 
   `cmd_distruggi` è l'unico comando che agisce su VM senza passare da
   `scegli()`: cicla direttamente su `BANCO` (riga 301) e `QUALI` non viene né
-  usato né segnalato.
+  usato né segnalato. `QUALI` arriva davvero allo script: il `Makefile` lo
+  dichiara alla riga 30 e lo esporta alla riga 50, per tutti i target.
 
   La parte buona, confermata nella stessa prova: le tre VM di partenza e la
   rete `gestione` restano, come promette il commento alle righe 294-295. Nel

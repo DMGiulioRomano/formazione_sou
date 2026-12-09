@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T107 ⏳
+T108 ⏳
 
 ## Sospetti aperti
 
@@ -71,8 +71,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T104 `rete.sh`: istantanee, pronto, guasto, distruggi, dispatch | ✅ | R09 (distruggi ignora QUALI); istantanee, `pronto` a metà, traversal di `guasto` e VM di partenza dopo `distruggi` tutti corretti; sospetto S-01 | `log/T104.log`, `REPERTI.md` |
 | T105 `lab/networking/guasti/01.sh` | ✅ | shellcheck pulito; guasto idempotente e persistente dopo lo spegnimento; `rete-ripristina` lo annulla; R10 (nessun controllo prima di agire) | `log/T105.log`, `SPOILER-guasto-01.md` sez. 1 e 5 |
 | T106 `lab/vm/lab.sh` e `lab/vm/config.sh` | ✅ | shellcheck pulito; `VM_INDICATA` dal Makefile corretto in tutti e tre i casi; opzioni di `clonevm` e `snapshot take` confermate sul sorgente; R11 (nomi di istantanea trattati come regex, 3 punti) | `log/T106.log`, `REPERTI.md` |
-| T107 `Makefile` | ⏳ | | |
-| T108 `00-percorso.md`: topologia e preparazione | | da controllare in T108: il percorso dice che `rete-crea` aggiunge un'istantanea alle tre VM di partenza e che quell'istantanea non si può più cancellare finché vivono i cloni? | |
+| T107 `Makefile` | ✅ | nessun rilievo: 11 target, help e `rete.sh help` combaciano, `make rete-test` passa, `VM_INDICATA` corretto nei tre casi, `MAX_ACCESE` arriva anche senza `export` | `log/T107.log` |
+| T108 `00-percorso.md`: topologia e preparazione | ⏳ | da controllare in T108: il percorso dice che `rete-crea` aggiunge un'istantanea alle tre VM di partenza e che quell'istantanea non si può più cancellare finché vivono i cloni? | |
 | T109 `00-percorso.md`: mappa, lezioni, fonti | | | |
 | T110 `01-un-cavo.md`: testa e passi 1-4 | | | |
 | T111 `01-un-cavo.md`: passi 5-7 | | | |

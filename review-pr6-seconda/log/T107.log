@@ -1,0 +1,80 @@
+## A. make --version e make help
+GNU Make 4.3
+  [36mrete-crea         [0m Banco di networking: rete di gestione e tre cloni collegati
+  [36mrete-stato        [0m Stato, schede e istantanea delle VM del banco
+  [36mrete-avvia        [0m Accende il banco senza finestra (QUALI="<vm> ..." per alcune)
+  [36mrete-spegni       [0m Spegnimento ordinato del banco (QUALI come sopra)
+  [36mrete-nat          [0m Cavo NAT di una VM: NODO=<vm> CAVO=on|off
+  [36mrete-pronto       [0m Fine preparazione: NAT staccato a client e server, istantanea
+  [36mrete-istantanea   [0m Istantanea del banco: NOME=<nome> (QUALI come sopra)
+  [36mrete-ripristina   [0m Torna all'istantanea NOME (predefinita: pronto), a VM spente
+  [36mrete-guasto       [0m Prepara il guasto di una lezione: LEZIONE=<NN>
+  [36mrete-distruggi    [0m Cancella i cloni del banco
+  [36mrete-test         [0m Controlli statici del kit di rete (nessun effetto sulle VM)
+
+## B. make -n di ogni target rete-*
+rete-crea        lab/networking/rete.sh crea 
+rete-stato       lab/networking/rete.sh stato 
+rete-avvia       lab/networking/rete.sh avvia 
+rete-spegni      lab/networking/rete.sh spegni 
+rete-nat         lab/networking/rete.sh nat 
+rete-pronto      lab/networking/rete.sh pronto 
+rete-istantanea  lab/networking/rete.sh istantanea 
+rete-ripristina  lab/networking/rete.sh ripristina 
+rete-guasto      lab/networking/rete.sh guasto 
+rete-distruggi   lab/networking/rete.sh distruggi 
+rete-test        for f in lab/networking/*.sh lab/networking/guasti/*.sh; do bash -n "$f" || exit 1; done shellcheck -x lab/networking/*.sh lab/networking/guasti/*.sh lab/networking/rete.sh help > /dev/null echo "Kit 
+lab-clona        VM_INDICATA=no lab/vm/lab.sh clona 
+
+## C. make rete-test
+Kit di rete: controlli statici passati.
+rc=0
+
+## D. le variabili arrivano allo script? (riga di comando e ambiente)
+-- make rete-nat NODO=... CAVO=... (riga di comando) --
+net-arch: cavo NAT off
+rc=0
+-- NODO=... CAVO=... make rete-nat (ambiente) --
+net-arch: cavo NAT on
+rc=0
+-- MAX_ACCESE non e' nella lista export: arriva? --
+   da riga di comando:
+Con queste sarebbero 4 VM accese, il limite è 1.
+Accese ora:
+   da ambiente:
+Con queste sarebbero 4 VM accese, il limite è 1.
+Accese ora:
+-- QUALI arriva a rete-distruggi? (R09) --
+lab/networking/rete.sh distruggi
+
+## E. make rete-istantanea senza NOME, e con NOME dalla riga di comando
+Uso: NOME=<nome> make rete-istantanea   (per esempio NOME=prima-di-01)
+make: *** [Makefile:160: rete-istantanea] Error 1
+rc=0
+Istantanea 'prova' su: net-debian net-arch net-rocky
+rc=0
+
+## F. help: confronto fra make help e rete.sh help (nomi dei comandi)
+-- comandi in rete.sh help --
+crea
+stato
+avvia
+spegni
+nat
+pronto
+istantanea
+ripristina
+guasto
+distruggi
+-- target rete-* nel Makefile --
+crea
+stato
+avvia
+spegni
+nat
+pronto
+istantanea
+ripristina
+guasto
+distruggi
+test
