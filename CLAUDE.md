@@ -132,7 +132,18 @@ Queste regole valgono per `esercizi/`: è il lavoro che presento ai tutor, quind
 
 ## Report settimanali
 
-Scrivo io il resoconto grezzo, diviso per giorni, in `report/raw/AAAA-WNN.md` (creato con `make report-nuovo` dal template `report/raw/2026-WSS.md`). Quando chiedo di generare il report, scrivi la versione per temi in `report/AAAA-WNN.md`, con lo stesso nome del grezzo:
+### Il grezzo
+
+Il resoconto grezzo, diviso per giorni, lo scrivi tu in `report/raw/AAAA-WNN.md`. Se il file della settimana manca, crealo con `make report-nuovo` (dal template `report/raw/2026-WSS.md`) e compila la riga `Periodo:`.
+
+- **Quando:** alla fine di ogni attività (lezione, problema, ripasso, esercizio, laboratorio), senza che te lo chieda, sotto il giorno in cui è avvenuta.
+- **Cosa:** una riga che dice l'attività e il suo stato (iniziato, ripreso, concluso, sospeso), con il link al file se c'è; poi punti brevi su cosa ho capito, gli errori e cosa me li ha fatti capire, e un «da fare» finale. Lo stile è quello delle settimane già scritte.
+- **Fonti:** solo ciò che è successo: i diari delle lezioni, del ripasso e le conversazioni. Quello che non vedi (tutor, one2one, corsi, assenze) lo scrivi quando te lo dico.
+- Un giorno senza attività resta vuoto; festività e assenze le scrivi quando te le dico.
+
+### Il report per temi
+
+Quando chiedo di generare il report, scrivi la versione per temi in `report/AAAA-WNN.md`, con lo stesso nome del grezzo:
 
 - Intestazione: `# Resoconto settimanale` e la riga `Periodo:` copiata dal grezzo.
 - Sezioni, nell'ordine e solo se hanno contenuto: **Esercizi**, **Studio**, **Laboratorio** (VM, installazioni, repo, strumenti), **Note** (assenze, corsi obbligatori, difficoltà), **Prossima settimana**.
@@ -141,7 +152,7 @@ Scrivo io il resoconto grezzo, diviso per giorni, in `report/raw/AAAA-WNN.md` (c
 - Non aggiungere nulla che non sia nel grezzo.
 - Elenchi puntati brevi, circa 150-250 parole in tutto.
 
-Il grezzo è la fonte: non modificarlo. Se cambia, rigenera la versione per temi.
+Il grezzo è la fonte: mentre generi la versione per temi non modificarlo. Se cambia, rigenera la versione per temi.
 
 ## Modello ed effort
 
