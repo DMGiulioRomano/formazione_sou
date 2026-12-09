@@ -662,3 +662,37 @@ utile.
   `systemd.net-naming-scheme(7)` i pezzi `en`, `p<bus>` e `s<slot>` dei nomi
   prevedibili (verificato sulle pagine dei pacchetti, `log/T112b.log`
   sezione C).
+
+---
+
+## R16 — [minore] `rete-crea` con un clone salvato chiude con «spegnili e rilancia», ma il clone non è acceso e `rete-spegni` non lo tocca
+
+- **Dove:** `lab/networking/crea-banco.sh:257` (riga finale), con
+  `crea-banco.sh:150-152` (`spento`, ramo dello stato salvato) e
+  `lab/networking/rete.sh` `cmd_spegni`, che agisce solo sulle VM `running`
+- **Livello:** simulatore
+- **Prova:** `banco/prova-rete-crea.sh`, caso S4 (`log/T303.log` sez. S4): banco
+  creato, `net-arch` messa nello stato salvato, poi `make rete-crea`:
+
+  ```
+  == net-arch, clone di lab-arch ==
+    esiste già
+    'net-arch' ha lo stato salvato: la salto. Buttalo via e rilancia:
+      VBoxManage discardstate net-arch
+  ...
+  Alcuni cloni erano accesi e non sono stati toccati: spegnili e rilancia.
+  make: *** [Makefile:142: rete-crea] Error 1
+  ```
+
+  Seguendo l'ultima riga: `make rete-spegni` non stampa niente ed esce con 0
+  (è R06), e il nuovo `make rete-crea` si ferma allo stesso punto.
+- **Effetto:** due indicazioni in contraddizione nella stessa uscita. Quella
+  giusta (`discardstate`) è più in alto, in mezzo all'elenco dei cloni;
+  l'ultima, quella che si legge per prima, chiama «acceso» un clone che non lo
+  è e manda verso un comando che non fa nulla. Lo stesso vale per lo stato
+  `aborted-saved` e, con «Spegnila», per gli altri stati diversi da `running`
+  (una VM in pausa: T313). Non si perde niente, ma si gira a vuoto.
+- **Proposta:** riga finale neutra, che rimandi alle righe dei singoli cloni:
+  `echo "Alcuni cloni non sono stati toccati: fai quello che è scritto sopra per ciascuno e rilancia." >&2`.
+  L'alternativa è contare a parte accesi e salvati e dare due messaggi: più
+  preciso, ma ripete ciò che `spento` ha già detto. Scelgo la riga neutra.
