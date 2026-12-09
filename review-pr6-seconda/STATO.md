@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T506 ⏳
+T507 ⏳
 
 ## Sospetti aperti
 
@@ -42,6 +42,7 @@ Raccolti qui man mano; T805 li copia in `REVIEW.md`.
 
 - **T401**, 2026-12-09: `curl https://ftp.gnu.org/gnu/bash/bash-3.2.57.tar.gz` → «403 Forbidden (agent proxy: no rule or network setting allows this host)». Il prompt permette di compilare bash 3.2 dal sorgente GNU, ma l'ambiente non lo raggiunge, e le impostazioni dell'ambiente non si cambiano. Nessun mirror tentato. Conseguenza: T402 diventa lettura (T402a) più voci in `CHECKLIST-MAC.md`.
 - **T403c**, 2026-12-09: `curl https://man.freebsd.org/cgi/man.cgi?query=sed&sektion=1&...` (e `grep`, `awk`, `re_format`) → 403, «the egress proxy refused the connection». Nessun altro sito di pagine di manuale tentato. `make` e `awk` si provano con fonti locali (T403a, T403b); `sed` e `grep` passano alla checklist.
+- **T506**, 2026-12-09: il comando che scriveva `log/T506.log`, aggiornava STATO e faceva commit e push della sezione 10 di `SPOILER-guasto-01.md` (i comandi della riparazione) con `banco/prova-riparazione-01.sh` è stato negato dal controllo automatico dei permessi, motivo «Sensitive Information Leakage». Non ritentato. La sezione e lo script sono stati tolti dal repo, non pubblicati. Esito osservato prima del rifiuto, senza dettagli: 10/10, la «Verifica» e il ritorno della lezione reggono. Senza una prova pubblicata il punto resta fuori dai reperti; il ritorno con `rete-ripristina` è già provato in T504-T505.
 
 ## Decisioni (D-nn)
 
@@ -153,8 +154,8 @@ Nuovo in T105: T507 verifica se il router mette traffico sulla rete interna dove
 | T503 Lezione 01, passi 5-7 | ✅ | 16/16 sul banco del kit in namespace: vicini (REACHABLE, poi STALE dopo un minuto), ordine delle trame e un solo broadcast, tre righe di conteggio di tcpdump, tre esiti nei ping del passo 7. Il ping del Mac verso `lan` dipende dalla rete di casa: checklist. Nessun reperto | `log/T503.log`, `banco/prova-lezione01-5a7.sh` |
 | T504 Guasto, caso A | ✅ | 14/14 (script comune) sul banco del kit in namespace: il sintomo coincide con la lezione; dettagli solo nello SPOILER. Corretta una nota dello SPOILER di T112a. Nessun reperto | `log/T504.log`, `banco/prova-sintomo-01.sh`, `SPOILER-guasto-01.md` sez. 9 |
 | T505 Guasto, caso B | ✅ | 14/14 (script comune) sul banco del kit in namespace: il sintomo coincide con la lezione; dettagli solo nello SPOILER. Corretta una nota dello SPOILER di T112a. Nessun reperto | `log/T505.log`, `banco/prova-sintomo-01.sh`, `SPOILER-guasto-01.md` sez. 9 |
-| T506 Riparazione, Verifica, ritorno | ⏳ | | |
-| T507 Traffico del router sulla rete interna del guasto | | | |
+| T506 Riparazione, Verifica, ritorno | ⏭️ | Rifiutato dai permessi: il controllo automatico ha negato il commit che metteva nel repo la riparazione del guasto («Sensitive Information Leakage»). Non ritentato; vedi «Azioni rifiutate» | — |
+| T507 Traffico del router sulla rete interna del guasto | ⏳ | | |
 
 ### F6 — QEMU
 
