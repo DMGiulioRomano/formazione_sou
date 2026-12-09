@@ -15,6 +15,7 @@ Comandi solo del simulatore:
   VBoxManage _sim fail '<cmd> <sub>' <vm>   il prossimo comando così fallisce
   VBoxManage _sim hostonlyif <nome> <ip>    aggiunge una vecchia host-only adapter
   VBoxManage _sim guest <vm> <if> <cidr|-> indirizzo "permanente" dentro la VM
+  VBoxManage _sim inaccessible <vm>     la VM resta registrata ma senza nome (T302)
   VBoxManage _sim dump                  stampa lo stato
 """
 import json, os, sys, time, uuid, subprocess, copy, re
@@ -71,7 +72,8 @@ def new_vm(s, name, memory=2048, cpus=2):
 
 def find_vm(s, name):
     for v in s["vms"].values():
-        if v["name"] == name or v["uuid"] == name:
+        # T302: una VM inaccessibile non ha nome per VirtualBox (VBoxManageInfo.cpp:1136-1137)
+        if (v["name"] == name and not v.get("inaccessible")) or v["uuid"] == name:
             return v
     err("Could not find a registered machine named '%s'" % name,
         "code VBOX_E_OBJECT_NOT_FOUND (0x80bb0001), component VirtualBoxWrap, interface IVirtualBox, callee nsISupports")
@@ -336,6 +338,10 @@ def cmd_list(s, a):
     what = a[0]
     if what in ("vms", "runningvms"):
         for v in s["vms"].values():
+            if v.get("inaccessible"):
+                if what == "vms":
+                    print('"<inaccessible>" {%s}' % v["uuid"])
+                continue
             if what == "vms" or v["state"] in ("running", "paused"):
                 print('"%s" {%s}' % (v["name"], v["uuid"]))
     elif what == "hostonlynets":
@@ -357,6 +363,25 @@ def cmd_list(s, a):
         err("Unknown list '%s' (simulatore)" % what)
 
 def cmd_hostonlynet(s, a):
+    if a[0] == "modify":
+        # T302 (D-03): VBoxManageHostonly.cpp:434-458, stesse opzioni di add
+        o = {k: val for k, n, val in opts(a[1:])}
+        if not o.get("--name"):
+            err("Either --name or --id parameter must be specified")
+        h = s["hostonlynets"].get(o["--name"])
+        if h is None:
+            err("Could not find the host-only network '%s' (messaggio approssimato: VirtualBox "
+                "restituisce VBOX_E_OBJECT_NOT_FOUND)" % o["--name"],
+                "code VBOX_E_OBJECT_NOT_FOUND (0x80bb0001), component VirtualBoxWrap, interface IVirtualBox")
+        for k, f in (("--netmask", "mask"), ("--lower-ip", "lower"), ("--upper-ip", "upper")):
+            if o.get(k):
+                h[f] = o[k]
+        if "--enable" in o:
+            h["enabled"] = True
+        if "--disable" in o:
+            h["enabled"] = False
+        save(s)
+        return
     if a[0] != "add":
         err("Unknown sub-command '%s' (simulatore)" % a[0])
     o = {k: val for k, n, val in opts(a[1:])}
@@ -381,6 +406,25 @@ def disk_file(name):
     open(p, "w").close()
     return p
 
+# T302: albero dei dischi. Ogni disco ha un padre (differenziale) o nessuno (base).
+# Fonti: MachineImpl.cpp:10532-10579 (il disco base entra anche nel registro di
+# chi usa un suo figlio), MediumImpl.cpp:7867-7870 (un disco con figli non si
+# chiude), MachineImpl.cpp:4687-4812 (unregister prima, cancellazione poi).
+def new_medium(s, path, parent):
+    mid = str(uuid.uuid4())
+    s.setdefault("media", {})[mid] = {"path": path, "parent": parent}
+    return mid
+
+def children(s, mid):
+    return [k for k, m in s.get("media", {}).items() if m["parent"] == mid]
+
+def drop_medium(s, v, mid):
+    m = s["media"].pop(mid)
+    if os.path.exists(m["path"]):
+        os.remove(m["path"])
+    if m["path"] in v["disks"]:
+        v["disks"].remove(m["path"])
+
 def cmd_snapshot(s, a):
     v = find_vm(s, a[0]); sub = a[1]
     if sub == "list":
@@ -399,7 +443,11 @@ def cmd_snapshot(s, a):
             "conf": {k: copy.deepcopy(v[k]) for k in ("memory", "cpus", "nics", "storage", "guest")}})
         v["current"] = len(v["snapshots"]) - 1
         # il disco corrente diventa un differenziale nuovo
-        v["disks"].append(disk_file("%s-%s.vdi" % (v["uuid"], uuid.uuid4().hex[:8])))
+        p = disk_file("%s-%s.vdi" % (v["uuid"], uuid.uuid4().hex[:8]))
+        v["disks"].append(p)
+        if v.get("cur_disk"):
+            v["snapshots"][-1]["disk"] = v["cur_disk"]
+            v["cur_disk"] = new_medium(s, p, v["cur_disk"])
         save(s)
         print("0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%")
         print("Snapshot taken. UUID: %s" % v["snapshots"][-1]["uuid"])
@@ -416,6 +464,13 @@ def cmd_snapshot(s, a):
             v[k] = copy.deepcopy(val)
         v["current"] = i
         v["state"] = "saved" if sn["online"] else "poweroff"
+        if v.get("cur_disk") and sn.get("disk"):
+            old = v["cur_disk"]
+            p = disk_file("%s-%s.vdi" % (v["uuid"], uuid.uuid4().hex[:8]))
+            v["disks"].append(p)
+            v["cur_disk"] = new_medium(s, p, sn["disk"])
+            if not children(s, old) and all(x.get("disk") != old for x in v["snapshots"]):
+                drop_medium(s, v, old)
         save(s)
         print("Restoring snapshot '%s' (%s)" % (sn["name"], sn["uuid"]))
         print("0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%")
@@ -466,7 +521,13 @@ def cmd_clonevm(s, a):
         v[k] = copy.deepcopy(conf[k])
     for nic in v["nics"].values():  # senza keepallmacs: MAC nuovi
         nic["mac"] = newmac()
-    v["disks"].append(disk_file("%s-clone.vdi" % v["uuid"]))
+    p = disk_file("%s-clone.vdi" % v["uuid"])
+    v["disks"].append(p)
+    if o.get("--options") == "link" and o.get("--snapshot"):
+        par = src["snapshots"][i].get("disk")
+    else:
+        par = None
+    v["cur_disk"] = new_medium(s, p, par)
     s["vms"][v["uuid"]] = v
     save(s)
     print("0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%")
@@ -530,12 +591,38 @@ def cmd_unregistervm(s, a):
     if v["state"] in ("running", "paused") or time.time() < v.get("locked_until", 0):
         err("Cannot unregister the machine '%s' while it is locked" % v["name"],
             "code VBOX_E_INVALID_OBJECT_STATE (0x80bb0007), component MachineWrap, interface IMachine, callee nsISupports")
-    if "--delete" in a or "--delete-all" in a:
-        for p in v["disks"]:
-            if os.path.exists(p):
-                os.remove(p)
-        print("0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%")
+    if not v.get("cur_disk"):
+        # stato vecchio senza albero dei dischi: comportamento di prima
+        if "--delete" in a or "--delete-all" in a:
+            for p in v["disks"]:
+                if os.path.exists(p):
+                    os.remove(p)
+            print("0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%")
+        del s["vms"][v["uuid"]]
+        save(s)
+        return
+    # VirtualBox: prima la deregistrazione (Machine::unregister), poi DeleteConfig
     del s["vms"][v["uuid"]]
+    save(s)
+    if not ("--delete" in a or "--delete-all" in a):
+        return
+    # ordine di MachineImpl.cpp:4742-4760: i dischi correnti, poi quelli delle
+    # istantanee dalla più giovane alla radice
+    order = [v["cur_disk"]] + [x["disk"] for x in reversed(v["snapshots"]) if x.get("disk")]
+    for mid in order:
+        if mid not in s["media"]:
+            continue
+        k = children(s, mid)
+        if k:
+            save(s)
+            sys.stdout.write("0%...\n")
+            sys.stderr.write("VBoxManage: error: Cannot close medium '%s' because it has %d child media\n"
+                             % (s["media"][mid]["path"], len(k)))
+            sys.stderr.write("VBoxManage: error: Details: code VBOX_E_OBJECT_IN_USE (0x80bb000c), component MediumWrap, interface IMedium\n")
+            sys.stderr.write("VBoxManage: error: Machine delete failed (messaggio approssimato: ordine e forma da verificare sul Mac)\n")
+            sys.exit(1)
+        drop_medium(s, v, mid)
+    print("0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%")
     save(s)
 
 def cmd_sim(s, a):
@@ -566,7 +653,9 @@ def cmd_sim(s, a):
                 v["nics"]["1"]["fwd"].append("http,tcp,127.0.0.1,8080,,80")
             if iso:
                 v["storage"][1]["medium"] = iso
-            v["disks"].append(disk_file("%s-base.vdi" % name))
+            p = disk_file("%s-base.vdi" % name)
+            v["disks"].append(p)
+            v["cur_disk"] = new_medium(s, p, None)
             s["vms"][v["uuid"]] = v
         save(s)
     elif sub == "state":
@@ -574,6 +663,8 @@ def cmd_sim(s, a):
         if a[2] in ("poweroff", "aborted", "saved"):
             net_down(v)
         save(s)
+    elif sub == "inaccessible":
+        v = find_vm(s, a[1]); v["inaccessible"] = True; save(s)
     elif sub == "fail":
         s["fail"].append({"cmd": a[1], "vm": a[2]}); save(s)
     elif sub == "hostonlyif":

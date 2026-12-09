@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T302 ⏳
+T303 ⏳
 
 ## Sospetti aperti
 
@@ -99,8 +99,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
 | T301 Formati del simulatore confrontati con F2 | ✅ | formati letti dal kit fedeli al sorgente, autoverifica 35/35; 4 differenze che non toccano il kit; 3 mancanze per T302 (`hostonlynet modify`, VM inaccessibile, dischi dei cloni collegati); corretta una riga di `banco/formati.md` | `log/T301.log` |
-| T302 Estensioni del simulatore | ⏳ | da fare: le tre di `log/T301.log` sez. C | |
-| T303 `rete-crea` | | | |
+| T302 Estensioni del simulatore | ✅ | tre estensioni fatte e provate (40/40, collaudo 2/2, `rete-crea` pulito): albero dei dischi, `hostonlynet modify`, VM inaccessibile. Il sorgente corregge l'ipotesi di T201: cancellare una VM di partenza con un clone collegato non rende il clone inaccessibile, ma ferma la cancellazione a metà | `log/T302.log`, `banco/test-sim.sh` |
+| T303 `rete-crea` | ⏳ | | |
 | T304 `rete-stato`, `rete-avvia`, `rete-spegni`, `MAX_ACCESE` | | | |
 | T305 `rete-nat` | | | |
 | T306 `rete-pronto` | | | |
@@ -109,7 +109,7 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T309 `rete-distruggi` e le VM fuori dal banco | | | |
 | T310 `lab-clona` | | | |
 | T311 Le correzioni di `7e01a60` (R01-R06) | | | |
-| T312 `lab-distruggi` su una VM con un clone collegato appeso | | nuovo, da T104/T201: la VM inaccessibile perde il nome in `list vms` e il kit la dice «non registrata» | |
+| T312 `lab-distruggi` su una VM con un clone collegato appeso | | nuovo, da T104/T201, riformulato in T302: `unregistervm --delete` deregistra la VM di partenza e si ferma sul disco con figli (`log/T302.log` sez. A). Da provare: cosa vede lo studente, cosa resta, se `lab-crea` o `rete-crea` ripartono. La VM inaccessibile resta un caso a parte (`_sim inaccessible`) | |
 | T313 `rete-avvia` e `rete-spegni` con una VM in pausa | | nuovo, da T201: `cmd_avvia` guarda solo `running`, e con `set -e` il primo `startvm` fallito ferma il ciclo | |
 
 ### F4 — macOS
