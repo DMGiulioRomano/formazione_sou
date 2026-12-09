@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T309 ⏳
+T310 ⏳
 
 ## Sospetti aperti
 
@@ -25,7 +25,9 @@ Raccolti qui man mano; T805 li copia in `REVIEW.md`.
   VirtualBox, se il processo della VM possa tenere il lock oltre il secondo
   dopo la fine del power down, cioè se quell'attesa fissa basti sempre. Se non
   basta, `rete-distruggi` si ferma a metà: alcuni cloni cancellati, gli altri
-  no. Voce in `CHECKLIST-MAC.md`.
+  no. Voce in `CHECKLIST-MAC.md`. Effetto simulato in T309 (`log/T309.log`
+  sez. E): il banco resta a metà con l'errore di VirtualBox, e un rilancio
+  dopo qualche secondo finisce il lavoro.
 
 ## Decisioni (D-nn)
 
@@ -106,8 +108,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T306 `rete-pronto` | ✅ | nessun reperto, 16/16: rifiuti con VM accesa o salvata, caso normale, rilancio, istantanea fallita a metà; i comandi `delete` stampati funzionano | `log/T306.log`, `banco/prova-rete-pronto.sh` |
 | T307 `rete-istantanea` e `rete-ripristina` | ✅ | 19/19; R17 (dopo un `take` fallito a metà il rilancio rifiuta il nome senza rimedio, `rete-pronto` invece lo stampa); proposta collaudata in `banco/proposta-r17.sh`. Il resto come promesso | `log/T307.log`, `banco/prova-rete-istantanea.sh`, `REPERTI.md` |
 | T308 `rete-guasto` | ✅ | nessun reperto nuovo, 14/14, prova neutra: argomenti, una sola modifica idempotente, annullata dal ripristino, uguale a VM accese; R10 confermato | `log/T308.log`, `banco/prova-rete-guasto.sh`, `SPOILER-guasto-01.md` sez. 8 |
-| T309 `rete-distruggi` e le VM fuori dal banco | ⏳ | | |
-| T310 `lab-clona` | | | |
+| T309 `rete-distruggi` e le VM fuori dal banco | ✅ | nessun reperto nuovo, 13/13: cloni in ogni stato cancellati con i loro dischi, VM di partenza, `base-rete` e `gestione` intatte, `rete-crea` riparte; R09 confermato; effetto di S-01 simulato e recuperabile con un rilancio | `log/T309.log`, `banco/prova-rete-distruggi.sh` |
+| T310 `lab-clona` | ⏳ | | |
 | T311 Le correzioni di `7e01a60` (R01-R06) | | | |
 | T312 `lab-distruggi` su una VM con un clone collegato appeso | | nuovo, da T104/T201, riformulato in T302: `unregistervm --delete` deregistra la VM di partenza e si ferma sul disco con figli (`log/T302.log` sez. A). Da provare: cosa vede lo studente, cosa resta, se `lab-crea` o `rete-crea` ripartono. La VM inaccessibile resta un caso a parte (`_sim inaccessible`) | |
 | T313 `rete-avvia` e `rete-spegni` con una VM in pausa | | nuovo, da T201: `cmd_avvia` guarda solo `running`, e con `set -e` il primo `startvm` fallito ferma il ciclo | |

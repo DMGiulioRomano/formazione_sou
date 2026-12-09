@@ -1,0 +1,54 @@
+T309 — make rete-distruggi e le VM fuori dal banco, sul simulatore
+==================================================================
+
+Prova: banco/prova-rete-distruggi.sh (VBOXSIM_DIR=/var/tmp/review-pr6-v2/sim-t309,
+VBOXSIM_NETNS=0; la risposta alla domanda arriva sullo stdin). Uscite in
+/var/tmp/review-pr6-v2/t309/<caso>.txt. Risultato: ok=13 fail=0.
+
+A — senza banco
+---------------
+Risposta y: rc=0, nessuna «eliminata».
+
+B — risposta n o vuota
+----------------------
+«Annullato.», rc=0, i tre cloni restano.
+
+C — cloni in tre stati diversi, una VM fuori dal banco accesa
+-------------------------------------------------------------
+Router acceso, client in pausa, server salvato, lab-arch accesa; risposta y
+con QUALI=net-arch:
+- rc=0, tre righe «<vm> eliminata.»: QUALI ignorato (R09, confermato);
+- nessun clone rimasto: controlvm poweroff ferma anche la VM in pausa, e
+  per quella salvata l'errore di controlvm è ignorato (2>/dev/null || true)
+  e unregistervm la cancella;
+- lab-arch, lab-rocky, deb-base intatte, con base-rete; lab-arch ancora
+  accesa: rete-distruggi tocca solo i nomi di BANCO;
+- la rete gestione resta (come dice il commento di rete.sh:294-295);
+- i dischi dei cloni e delle loro istantanee (pronto, inizio-01) sono
+  cancellati: con l'albero dei dischi di T302, i dischi dei cloni sono foglie
+  e unregistervm --delete li toglie tutti (log/T205.log sez. D).
+
+D — rete-crea dopo rete-distruggi
+---------------------------------
+rc=0, tre cloni, e base-rete riusata (nessun «Snapshot taken»).
+
+E — se il lock restasse più di un secondo (S-01)
+------------------------------------------------
+Con il simulatore che tiene la VM bloccata 3 s dopo il poweroff
+(VBOXSIM_UNLOCK_DELAY=3) e il client acceso:
+
+  0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+  net-debian eliminata.
+  VBoxManage: error: Cannot unregister the machine 'net-arch' while it is locked
+  VBoxManage: error: Details: code VBOX_E_INVALID_OBJECT_STATE (0x80bb0007), ...
+  make: *** [Makefile:169: rete-distruggi] Error 1
+
+Banco a metà: router cancellato, client e server ancora registrati. Il
+rilancio dopo qualche secondo finisce il lavoro. Questo mostra l'effetto che
+S-01 teme, non che succeda: il tempo vero del lock resta da vedere sul Mac.
+L'effetto, se succede, si recupera con un rilancio: aggiunto a S-01.
+
+Esito
+-----
+Nessun reperto nuovo. R09 confermato; S-01 resta aperto, con l'effetto ora
+misurato e recuperabile.
