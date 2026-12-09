@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T112 ⏳
+T112a ⏳
 
 ## Sospetti aperti
 
@@ -76,7 +76,9 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T109 `00-percorso.md`: mappa, lezioni, fonti | ✅ | i 4 riferimenti al manuale 7.2.22 e i 3 fatti che il percorso gli attribuisce sono tutti corretti; 15 RFC giuste; R12 (due comandi del kit non documentati, nessuno smontaggio) | `log/T109.log`, `REPERTI.md` |
 | T110 `01-un-cavo.md`: testa e passi 1-4 | ✅ | nessun reperto: topologia coerente, 12 termini corretti, previsioni non anticipano, la trappola delle virgolette è voluta. 4 affermazioni delle Verifiche rimandate a T603/T605 | `log/T110.log` |
 | T111 `01-un-cavo.md`: passi 5-7 | ✅ | un reperto: R13 (`tcpdump -n -e` non scrive mai `Broadcast`). MAC della «Verifica» giusto, stati dei vicini e ordine delle trame confermati, tre esiti diversi nei quattro ping del passo 7. Due voci per la checklist del Mac | `log/T111.log`, `banco/prova-vicini.sh` |
-| T112 `01-un-cavo.md`: guasto, ritorno, «Da verificare», fonti | ⏳ | | |
+| T112 `01-un-cavo.md`: guasto, ritorno, «Da verificare», fonti | ✂️ | spezzato: quattro oggetti diversi, e la parte sul guasto vuole una prova in namespace. Vedi T112a e T112b | |
+| T112a `01-un-cavo.md`: la sezione del guasto (sintomo, compito, Verifica, indizi, «Dopo») | ⏳ | | |
+| T112b `01-un-cavo.md`: «Tornare allo stato di partenza», «Da verificare al primo giro», «Fonti» | | | |
 | T113 Confronto con `review-pr6/REPERTI.md` | | | |
 
 ### F2 — Sorgente e manuale
