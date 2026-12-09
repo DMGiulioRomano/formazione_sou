@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T401 ⏳
+T402a ⏳
 
 ## Sospetti aperti
 
@@ -28,6 +28,10 @@ Raccolti qui man mano; T805 li copia in `REVIEW.md`.
   no. Voce in `CHECKLIST-MAC.md`. Effetto simulato in T309 (`log/T309.log`
   sez. E): il banco resta a metà con l'errore di VirtualBox, e un rilancio
   dopo qualche secondo finisce il lavoro.
+
+## Azioni rifiutate
+
+- **T401**, 2026-12-09: `curl https://ftp.gnu.org/gnu/bash/bash-3.2.57.tar.gz` → «403 Forbidden (agent proxy: no rule or network setting allows this host)». Il prompt permette di compilare bash 3.2 dal sorgente GNU, ma l'ambiente non lo raggiunge, e le impostazioni dell'ambiente non si cambiano. Nessun mirror tentato. Conseguenza: T402 diventa lettura (T402a) più voci in `CHECKLIST-MAC.md`.
 
 ## Decisioni (D-nn)
 
@@ -118,8 +122,10 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T401 `bash` 3.2 compilata | ⏳ | | |
-| T402 Il kit sotto `bash` 3.2 | | da provare anche: `banco/proposta-r17.sh` e `banco/proposta-r19.diff` (array vuoti con `set -u`) | |
+| T401 `bash` 3.2 compilata | ⏭️ | Rifiutato dai permessi: il proxy dell'ambiente nega `ftp.gnu.org` («no rule or network setting allows this host», 403 al CONNECT). Non ritentato altrove, come chiede il prompt. Vedi «Azioni rifiutate» | — |
+| T402 Il kit sotto `bash` 3.2 | ✂️ | spezzato perché senza T401 non si può eseguire | |
+| T402a Costrutti del kit, delle prove e delle proposte che bash 3.2 non conosce: lettura, con `CHANGES` e `COMPAT` di bash (pacchetto `bash-doc`) | ⏳ | comprende `banco/proposta-r17.sh` e `banco/proposta-r19.diff` (array vuoti con `set -u`) | |
+| T402b Il kit eseguito sotto `bash` 3.2, sul simulatore | ⏭️ | dipende da T401, rifiutato; i punti non provati vanno in `CHECKLIST-MAC.md` | — |
 | T403 `sed`, `awk`, `grep`, `make` di macOS | | | |
 | T404 Percorsi con spazi e variabili vuote | | | |
 
