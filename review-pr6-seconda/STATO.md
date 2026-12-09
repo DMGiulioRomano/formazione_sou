@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T205 ⏳
+T206 ⏳
 
 ## Sospetti aperti
 
@@ -91,8 +91,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T202 `showvminfo --machinereadable` | ✅ | nessun reperto: le 9 chiavi lette dal kit esistono col formato atteso e non si traducono; stati brevi trattati bene (anche `gurumeditation`); R04 confermato sul sorgente | `log/T202.log` |
 | T203 `snapshot list/take/restore/delete` | ✅ | nessun reperto nuovo: sintassi, chiavi `SnapshotName-…` e stati ammessi da `restore` combaciano col kit; R14 confermato (ricerca per nome = prima nell'albero); il caso del `take` fallito a metà va a T307 | `log/T203.log`, `REPERTI.md` |
 | T204 `modifyvm` e `controlvm` | ✅ | nessun reperto: 8 opzioni di `modifyvm` e 4 sottocomandi di `controlvm` esistono con la sintassi usata, MAC validi, stati ammessi coerenti col kit; R08 confermato sul sorgente | `log/T204.log`, `SPOILER-guasto-01.md` sez. 7 |
-| T205 `hostonlynet`, `discardstate`, `clonevm`, `unregistervm --delete`, `startvm` | ⏳ | | |
-| T206 Sezioni del manuale citate dai testi | | | |
+| T205 `hostonlynet`, `discardstate`, `clonevm`, `unregistervm --delete`, `startvm` | ✅ | nessun reperto: sintassi giuste; il Mac prende l'indirizzo basso della rete di gestione (manuale §15.27.2.2, p. 379); `--delete` cancella istantanee e dischi del clone, non il padre né i supporti removibili | `log/T205.log` |
+| T206 Sezioni del manuale citate dai testi | ⏳ | | |
 
 ### F3 — Simulatore
 
