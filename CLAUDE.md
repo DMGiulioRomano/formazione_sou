@@ -154,6 +154,17 @@ Quando chiedo di generare il report, scrivi la versione per temi in `report/AAAA
 
 Il grezzo è la fonte: mentre generi la versione per temi non modificarlo. Se cambia, rigenera la versione per temi.
 
+### Il report del giorno e la mail del venerdì
+
+Quando chiedo il report del giorno, completa il grezzo con le attività di oggi. Se oggi è venerdì, genera poi anche il report per temi, senza che te lo chieda.
+
+Dopo il report per temi chiedimi se mandarlo per mail. Mandalo solo dopo un mio sì esplicito, mai di tua iniziativa:
+
+- **Destinatari:** sono in `CLAUDE.local.md`, che non va su git. Non scriverli in nessun file versionato, né nei messaggi di commit.
+- **Oggetto:** `Resoconto settimanale – AAAA-WNN`.
+- **Corpo:** il report per temi convertito in HTML con `pandoc`, senza l'intestazione `# Resoconto settimanale`, che è già nell'oggetto.
+- Invia con il connettore Gmail di claude.ai. In questo repo i connettori sono spenti da `.claude/settings.json` e riaccesi in `.claude/settings.local.json`.
+
 ## Modello ed effort
 
 Il modello è Opus 5.5. L'effort cambia con l'attività: quando ne inizio una, se l'effort attuale non è quello della tabella, chiedimi di cambiarlo (`/model`) prima di cominciare. Non chiederlo di nuovo se resto sulla stessa attività.
