@@ -9,10 +9,11 @@
 
 ## Task corrente
 
-T001 ⏳
+T003 ⏳
 
 ## Decisioni (D-nn)
 
+- **D-02** — I commit con messaggio su più paragrafi passati via heredoc o concatenati con `&&` vengono rifiutati dal controllo automatico dei permessi. Uso `git add`, poi `git commit -m "..." -m "Claude-Session: ..."`, poi `git push`, come tre chiamate separate. Senza nome del modello, come chiede il prompt.
 - **D-01** — Il branch di lavoro è `review/pr6-seconda` creato da `origin/main`, come chiede il prompt, e non il branch di sviluppo indicato dall'ambiente. Il prompt è esplicito e più recente.
 
 ## Ricostruire gli strumenti in un container nuovo
@@ -31,9 +32,9 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T001 Branch, cartella, STATO.md | ⏳ | | |
-| T002 Testa, diff completo, elenco file | | | |
-| T003 Strumenti della prima review + collaudo.sh vuoto | | | |
+| T001 Branch, cartella, STATO.md | ✅ | branch creato da `origin/main` e pubblicato | commit `beba27b` |
+| T002 Testa, diff completo, elenco file | ✅ | testa `7e01a60` come atteso; 44 file; diff salvato | `log/T002.log` |
+| T003 Strumenti della prima review + collaudo.sh vuoto | ⏳ | | |
 | T004 Sorgente e manuale VirtualBox 7.2.22 | | | |
 
 ### F1 — Lettura
