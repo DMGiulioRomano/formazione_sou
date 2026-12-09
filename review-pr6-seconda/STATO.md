@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T101 ⏳
+T102 ⏳
 
 ## Decisioni (D-nn)
 
@@ -48,8 +48,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T101 `lab/networking/config.sh` | ⏳ | | |
-| T102 `lab/networking/crea-banco.sh` | | | |
+| T101 `lab/networking/config.sh` | ✅ | shellcheck pulito; 3 rilievi di documentazione (R01-R03) | `log/T101.log`, `REPERTI.md` |
+| T102 `lab/networking/crea-banco.sh` | ⏳ | | |
 | T103 `rete.sh`: comuni, stato, avvia, spegni, nat | | | |
 | T104 `rete.sh`: istantanee, pronto, guasto, distruggi, dispatch | | | |
 | T105 `lab/networking/guasti/01.sh` | | | |
