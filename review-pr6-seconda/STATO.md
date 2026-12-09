@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T402a ⏳
+T403 ⏳
 
 ## Sospetti aperti
 
@@ -28,6 +28,15 @@ Raccolti qui man mano; T805 li copia in `REVIEW.md`.
   no. Voce in `CHECKLIST-MAC.md`. Effetto simulato in T309 (`log/T309.log`
   sez. E): il banco resta a metà con l'errore di VirtualBox, e un rilancio
   dopo qualche secondo finisce il lavoro.
+
+- **S-02** — Con `set -u`, bash 3.2 potrebbe trattare `${#a[@]}` di un
+  array vuoto come una variabile non impostata. COMPAT 54 lo dice solo per
+  `${a[@]}` e `${a[*]}` (fino alla 4.3); per la lunghezza non ho né una fonte
+  né una bash 3.2 (T401 ⏭️). Il kit usa `${#a[@]}` su array vuoti nel caso
+  normale: `crea-banco.sh:99`, a ogni `rete-crea` senza reti in conflitto, e
+  `rete.sh:122`, `:256-257`. Se il sospetto fosse vero, `rete-crea` si
+  fermerebbe sempre con «unbound variable» sotto `/bin/bash`. Voce in
+  `CHECKLIST-MAC.md` (`log/T402a.log`, punto 5).
 
 ## Azioni rifiutate
 
@@ -124,9 +133,9 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 |---|---|---|---|
 | T401 `bash` 3.2 compilata | ⏭️ | Rifiutato dai permessi: il proxy dell'ambiente nega `ftp.gnu.org` («no rule or network setting allows this host», 403 al CONNECT). Non ritentato altrove, come chiede il prompt. Vedi «Azioni rifiutate» | — |
 | T402 Il kit sotto `bash` 3.2 | ✂️ | spezzato perché senza T401 non si può eseguire | |
-| T402a Costrutti del kit, delle prove e delle proposte che bash 3.2 non conosce: lettura, con `CHANGES` e `COMPAT` di bash (pacchetto `bash-doc`) | ⏳ | comprende `banco/proposta-r17.sh` e `banco/proposta-r19.diff` (array vuoti con `set -u`) | |
+| T402a Costrutti del kit, delle prove e delle proposte che bash 3.2 non conosce: lettura, con `NEWS` e `COMPAT` di bash | ✅ | Nessun costrutto successivo alla 3.2; nessuna espansione di array vuoto (COMPAT 54), nessun `"$@"` (COMPAT 45), nessun errore lasciato a `set -e` su comandi composti (COMPAT 42, 46). Resta S-02. Proposta di R19 riscritta senza virgolette annidate e ricollaudata. Nessun reperto nuovo | `log/T402a.log`, `banco/proposta-r19.diff` |
 | T402b Il kit eseguito sotto `bash` 3.2, sul simulatore | ⏭️ | dipende da T401, rifiutato; i punti non provati vanno in `CHECKLIST-MAC.md` | — |
-| T403 `sed`, `awk`, `grep`, `make` di macOS | | | |
+| T403 `sed`, `awk`, `grep`, `make` di macOS | ⏳ | | |
 | T404 Percorsi con spazi e variabili vuote | | | |
 
 ### F5 — Namespace

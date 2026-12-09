@@ -58,3 +58,8 @@ con tutte e tre poweroff dopo il ritardo ACPI. Le 8 prove di prova-pausa.sh
 che descrivono il difetto, sulla copia, falliscono come devono.
 L'espansione "${da_riprendere[@]+...}" serve per bash 3.2 con set -u: da
 riprovare in T402.
+
+Aggiornamento in T402a: la proposta è stata riscritta senza il secondo array
+(la ripresa avviene dentro il case), per non dipendere da un'espansione con
+virgolette annidate non provabile su bash 3.2. Ricollaudata: vedi
+log/T402a.log, punto 6.
