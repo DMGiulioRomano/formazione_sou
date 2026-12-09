@@ -481,6 +481,21 @@ valore, non lo stato della VM.
   L'alternativa — documentare quali caratteri non usare nei nomi — costa meno
   codice ma lascia il messaggio falso in piedi, quindi scelgo la correzione.
 
+  **Aggiunta di T201: lo stesso vale per i nomi delle VM, in quattro punti.**
+  `vm_esiste` (`crea-banco.sh:17-21` e `rete.sh:12-16`) fa
+  `grep -q "^\"$1\" "`, e `lab/vm/lab.sh:82,130` e `crea-lab.sh:16`
+  confrontano allo stesso modo. Il sorgente di VirtualBox 7.2.22 stampa una
+  riga per VM come `"<nome>" {<uuid>}`
+  (`src/VBox/Frontends/VBoxManage/VBoxManageInfo.cpp:1198`), quindi
+  l'àncora e lo spazio fanno il loro lavoro; è il nome a restare
+  un'espressione regolare. `NODO=net.arch make rete-nat` passa il controllo di
+  esistenza e poi muore sull'errore grezzo di VirtualBox
+  («Could not find a registered machine named 'net.arch'») invece del
+  messaggio del kit. Conseguenza più piccola che per le istantanee — qui il
+  kit non afferma niente di falso, si limita a non intercettare l'errore — ma
+  la correzione è la stessa riga di `grep -Fqx`, sui nomi estratti con
+  `cut -d'"' -f2`.
+
 ## R12 — [documentazione] Due comandi del kit non compaiono in nessun testo: `rete-nat` e `rete-distruggi`; e nessun testo dice come si smonta il banco
 
 - **Dove:** `studio/lezioni/networking/00-percorso.md` — per il cavo NAT la
