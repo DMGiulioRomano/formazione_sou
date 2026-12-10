@@ -11,7 +11,8 @@ VirtualBox 7.2.22, bash e make di macOS.
   8 di documentazione. R13 è ritirato.
 - Il kit fa ciò che il percorso promette nel caso normale.
   `banco/collaudo.sh` rilancia tutte le prove ripetibili: da stato pulito
-  27 su 27, in 44 minuti, compresa la Rocky in QEMU (T806).
+  27 su 27, in 44 minuti, compresa la Rocky in QEMU (T806). Si può
+  rilanciare, anche sotto carico di CPU (T806b).
 - I difetti stanno ai bordi: VM in pausa o con lo stato salvato, comandi
   rilanciati dopo un fallimento a metà, variabili vuote, nomi con un punto.
 - Nella lezione 01 tre frasi non corrispondono a ciò che la Rocky mostra
