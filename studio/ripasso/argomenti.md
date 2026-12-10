@@ -76,15 +76,15 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Variabili senza virgolette dentro `[ ]` (argomenti nulli, numero di argomenti di `test`)
 - **Fonte:** [[02-decisioni]] P0, D1-D4
-- **Livello:** 1 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-11-24 ❌ lezione · 2026-11-24 ❌ lezione · 2026-12-03 ❌ settimanale · 2026-12-07 ✅ settimanale
-- **Forme usate:** crocette, `f=; [ -f $f ]` (2026-12-03); crocette, `v=; [ -n $v ]` (2026-12-07)
+- **Livello:** 2 · **Prossima:** 2027-01-09
+- **Esiti:** 2026-11-24 ❌ lezione · 2026-11-24 ❌ lezione · 2026-12-03 ❌ settimanale · 2026-12-07 ✅ settimanale · 2026-12-10 ✅ quotidiano
+- **Forme usate:** crocette, `f=; [ -f $f ]` (2026-12-03); crocette, `v=; [ -n $v ]` (2026-12-07); previsione e trova l'errore, `leggi.sh` con `[ -r $conf ]` senza argomenti (2026-12-10)
 
 ### Confronto lessicografico: `<` in `[ ]` e `[[ ]]`, `-lt`
 - **Fonte:** [[02-decisioni]] P0 D5; P2
-- **Livello:** 0 · **Prossima:** 2026-12-10
-- **Esiti:** 2026-11-24 ❌ lezione · 2026-11-27 ❌ lezione · 2026-12-03 ◐ settimanale
-- **Forme usate:** previsione, 80 e 100 con `<` in `[[ ]]`, `-lt` in `[ ]` e `<` in `[ ]` (2026-12-03)
+- **Livello:** 1 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-11-24 ❌ lezione · 2026-11-27 ❌ lezione · 2026-12-03 ◐ settimanale · 2026-12-10 ✅ quotidiano
+- **Forme usate:** previsione, 80 e 100 con `<` in `[[ ]]`, `-lt` in `[ ]` e `<` in `[ ]` (2026-12-03); trova l'errore, avviso disco con `[[ $uso > 90 ]]` su 8, 95, 100 (2026-12-10)
 
 ### Ottale e decimale: `-eq` in `[ ]`, `(( ))`, `-lt` in `[[ ]]`, `10#`
 - **Fonte:** [[02-decisioni]] P0 D6; P2
@@ -154,9 +154,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Il risultato su stdout, gli errori su stderr
 - **Fonte:** [[02-decisioni]] P2
-- **Livello:** 0 · **Prossima:** 2026-12-10
-- **Esiti:** 2026-11-27 ❌ lezione · 2026-12-03 ◐ settimanale
-- **Forme usate:** aperta, `stato-backup.sh` con `VECCHIO`, `CRITICO` e «non riesco a leggere», catturato con `$( )` e `2> /dev/null` (2026-12-03)
+- **Livello:** 0 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-11-27 ❌ lezione · 2026-12-03 ◐ settimanale · 2026-12-10 ◐ quotidiano
+- **Forme usate:** aperta, `stato-backup.sh` con `VECCHIO`, `CRITICO` e «non riesco a leggere», catturato con `$( )` e `2> /dev/null` (2026-12-03); trova l'errore, `conta.sh` su `/etc/shadow` catturato con `n=$( )` (2026-12-10)
 
 ### Parametro, variabile, valore
 - **Fonte:** [[02-decisioni]] P2 D14
@@ -510,9 +510,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### `ss -tln`: i socket TCP in ascolto, visti dal kernel della macchina stessa
 - **Fonte:** [[laboratorio-port-scanner]] P0 D1
-- **Livello:** 0 · **Prossima:** 2026-12-16
-- **Esiti:** 2026-12-09 ❌ lezione («non so cosa faccia `ss -tln`»)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-12-09 ❌ lezione («non so cosa faccia `ss -tln`») · 2026-12-10 ❌ quotidiano (`l` letto come *local*)
+- **Forme usate:** crocette, il significato di `-t`, `-l`, `-n` (2026-12-10)
 
 ### Port scanner e superficie d'attacco: perché un target con pochi servizi
 - **Fonte:** [[laboratorio-port-scanner]] P0 D1
@@ -522,6 +522,24 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Indirizzo di ascolto: `0.0.0.0` tutti, `127.0.0.1` solo locale, `[::]` IPv6
 - **Fonte:** [[laboratorio-port-scanner]] P2 D7, D8
-- **Livello:** 0 · **Prossima:** 2026-12-16
-- **Esiti:** 2026-12-09 ❌ lezione (previsto `sshd` solo su `192.168.77.4`; poi «nessuna riga visibile dalla Rocky», anche `0.0.0.0:22`)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-12-09 ❌ lezione (previsto `sshd` solo su `192.168.77.4`; poi «nessuna riga visibile dalla Rocky», anche `0.0.0.0:22`) · 2026-12-10 ❌ quotidiano («non so leggere `ss`»)
+- **Forme usate:** crocette, cosa vuol dire `0.0.0.0:22` (2026-12-10)
+
+### `ping` usa ICMP: dice che il kernel risponde, non quali porte sono aperte
+- **Fonte:** [[laboratorio-port-scanner]] P1 D6
+- **Livello:** 0 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-12-10 ❌ quotidiano («non so niente di reti»)
+- **Forme usate:** crocette, cosa sai dopo un ping riuscito (2026-12-10)
+
+### Somma di controllo: integrità sì, autenticità solo con la firma
+- **Fonte:** [[laboratorio-port-scanner]] P0
+- **Livello:** 1 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-10 ✅ quotidiano
+- **Forme usate:** crocette, `SHA512SUMS` dallo stesso server (2026-12-10)
+
+### Cosa eredita un clone di VirtualBox (disco, chiavi, nome host) e cosa no (il MAC)
+- **Fonte:** [[laboratorio-port-scanner]] P0
+- **Livello:** 1 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-10 ✅ quotidiano
+- **Forme usate:** crocette, cosa è diverso dopo `clonevm` (2026-12-10)
