@@ -109,7 +109,7 @@ network namespace, parte della Rocky (passi 2-6) in emulazione con una Rocky
    importante di quanto sembri: vedi `SPOILER-guasto-01.md` sezione 2, ultimo
    capoverso, e `log/T112a.log` sezione C. Un banco in network namespace con
    veth e bridge non mostra la riga di errore che `ping` stampa su una macchina
-   vera, cioè proprio il dettaglio su cui si regge una delle domande «Dopo».
+   vera: un dettaglio che la lezione usa (SPOILER, sezione 11).
    Voce per `CHECKLIST-MAC.md`.
 
 Nessun reperto da questa sezione: i cinque punti sono tutti aperti per motivi

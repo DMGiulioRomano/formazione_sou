@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T807 ⏳
+T806b ⏳
 
 ## Sospetti aperti
 
@@ -100,7 +100,7 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T110 `01-un-cavo.md`: testa e passi 1-4 | ✅ | nessun reperto: topologia coerente, 12 termini corretti, previsioni non anticipano, la trappola delle virgolette è voluta. 4 affermazioni delle Verifiche rimandate a T603/T605 | `log/T110.log` |
 | T111 `01-un-cavo.md`: passi 5-7 | ✅ | un reperto: R13 (`tcpdump -n -e` non scrive mai `Broadcast`). MAC della «Verifica» giusto, stati dei vicini e ordine delle trame confermati, tre esiti diversi nei quattro ping del passo 7. Due voci per la checklist del Mac | `log/T111.log`, `banco/prova-vicini.sh` |
 | T112 `01-un-cavo.md`: guasto, ritorno, «Da verificare», fonti | ✂️ | spezzato: quattro oggetti diversi, e la parte sul guasto vuole una prova in namespace. Vedi T112a e T112b | |
-| T112a `01-un-cavo.md`: la sezione del guasto (sintomo, compito, Verifica, indizi, «Dopo») | ✅ | nessun reperto nuovo: sintomo, «Verifica», i quattro indizi e le quattro domande «Dopo» provati, riferimento al manuale (§15.12.2.14, p. 313) corretto. Trovato un limite del livello 4 da riportare in `REVIEW.md` | `log/T112a.log`, `SPOILER-guasto-01.md` sez. 2-4, `banco/prova-vicini.sh` |
+| T112a `01-un-cavo.md`: la sezione del guasto (sintomo, compito, Verifica, indizi, «Dopo») | ✅ | nessun reperto nuovo: sintomo, «Verifica», i quattro indizi e le quattro domande «Dopo» provati, riferimento al manuale corretto (SPOILER sez. 3). Trovato un limite del livello 4 da riportare in `REVIEW.md` | `log/T112a.log`, `SPOILER-guasto-01.md` sez. 2-4, `banco/prova-vicini.sh` |
 | T112b `01-un-cavo.md`: «Tornare allo stato di partenza», «Da verificare al primo giro», «Fonti» | ✅ | R14 (istantanea con nome fisso, nessun modo di cancellarla nel kit) e R15 (fonte citata due volte). Le 4 affermazioni del ritorno sono vere (§5.7.2 p. 67), i 4 riferimenti al manuale esatti, i 5 punti aperti ben posti | `log/T112b.log`, `REPERTI.md` |
 | T113 Confronto con `review-pr6/REPERTI.md` | ✅ | dei 10 reperti della prima review 9 sono corretti e 1 a metà (è il mio R07). **R13 ritirato**: la frase sulla parola `Broadcast` è vera sulla Rocky, provata dalla prima review con il comando della lezione. Rimandi aggiunti in R07 e R08 | `log/T113.log`, `REPERTI.md` |
 | T114 Bonifica spoiler dei log già scritti (`T002.log`, `T105.log`) | ✅ | due fughe chiuse: il diff di `guasti/01.sh` in `T002.log` e le tabelle delle schede in `T105.log`, spostate in `SPOILER-guasto-01.md` sez. 6. Gli altri `srv` nei log sono topologia pubblica (router, lezione 03) | `log/T114.log`, `SPOILER-guasto-01.md` sez. 6 |
@@ -195,7 +195,8 @@ Nuovo in T105: T507 verifica se il router mette traffico sulla rete interna dove
 | T804 `CHECKLIST-MAC.md` | ✅ | 18 voci, dalla più rischiosa (S-02) | `CHECKLIST-MAC.md`, `log/T804.log` |
 | T805 `REVIEW.md` | ✅ | esito, reperti, confronto con la prima review, limiti, azioni rifiutate, sospetti; la riga del collaudo si completa in T806 | `REVIEW.md`, `log/T805.log` |
 | T806 `collaudo.sh` da stato pulito | ✅ | 27/27 in 44 minuti da stato pulito; tolto `banco/collaudo-correzioni.sh` | `log/T806.log` |
-| T807 Controllo spoiler | ⏳ | | |
+| T806b `collaudo.sh` rilanciabile: i resti delle prove in QEMU | ⏳ | | |
+| T807 Controllo spoiler | ✅ | sei fughe chiuse (log T112a, T112b, T507, T206 e STATO), avviso in testa a due script; dettagli spostati in SPOILER sez. 11 | `log/T807.log` |
 
 ### F9 — Pubblicazione
 

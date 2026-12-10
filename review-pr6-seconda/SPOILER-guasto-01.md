@@ -452,3 +452,43 @@ lezione accende solo client e server: rischio basso, nessun reperto.
 
 (La sezione 10 della prima stesura, con la riparazione, non è nel repo: vedi
 STATO, «Azioni rifiutate», T506.)
+
+## 11. Spostato da `log/T112a.log` (T807)
+
+Il controllo spoiler finale ha trovato in quel log tre passaggi che dicevano
+troppo. Eccoli, com'erano.
+
+**Sezione B, il banco e le verifiche.** (Le righe elencate sono undici, non
+dodici come diceva il testo.)
+
+Le prove stanno in `banco/prova-vicini.sh`, seconda parte: due namespace
+collegati da un bridge Linux che fa da switch, con i nomi di scheda e i MAC del
+banco; poi la porta di una delle due esce dal bridge, così le due schede
+restano `UP` e `LOWER_UP` ma le trame non arrivano più. Dodici verifiche, tutte
+passate:
+
+```
+ok      la portante resta su da entrambi i capi
+ok      da STALE il kernel passa a PROBE e poi a FAILED
+ok      le sonde unicast prima del primo FAILED sono tre
+ok      la prima sonda parte dopo delay_first_probe_time, non subito
+ok      dopo il primo FAILED il kernel riprova in broadcast, a gruppi di tre
+ok      la voce resta in tabella, irrisolta
+ok      ip neigh | grep 192.168.10.2 prende anche 192.168.10.200
+ok      ip neigh show 192.168.10.20 prende solo quella voce
+ok      rimesse sullo stesso switch, le due macchine si vedono di nuovo
+ok      subito dopo il ping la voce è in DELAY o REACHABLE
+ok      e qualche secondo dopo il vicino è REACHABLE dall'altro capo
+```
+
+**Sezione C, punto 2, la frase tolta.** «un banco così non mostra proprio la
+riga su cui si regge una delle domande "Dopo"». Anche `log/T112b.log`, punto 5,
+diceva «il dettaglio su cui si regge una delle domande "Dopo"»: tolto.
+
+**Sezione D, le due voci sugli indizi.**
+
+- `make rete-stato` stampa, per ogni VM, una riga per scheda con tipo, rete,
+  stato del cavo e MAC (`rete.sh:99-105`): l'informazione che l'ultimo indizio
+  chiede di cercare c'è davvero nel kit.
+- Il riferimento al manuale dell'ultimo indizio è corretto: §15.12.2.14 del
+  7.2.22, a p. 313. Dettagli in `SPOILER-guasto-01.md`, sezione 3.

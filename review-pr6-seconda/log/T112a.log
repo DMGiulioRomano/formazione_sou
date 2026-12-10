@@ -30,27 +30,12 @@ Due voci per `CHECKLIST-MAC.md` (T803).
 
 ## B. Cosa è stato provato, in forma neutra
 
-Le prove stanno in `banco/prova-vicini.sh`, seconda parte: due namespace
-collegati da un bridge Linux che fa da switch, con i nomi di scheda e i MAC del
-banco; poi la porta di una delle due esce dal bridge, così le due schede
-restano `UP` e `LOWER_UP` ma le trame non arrivano più. Dodici verifiche, tutte
-passate:
+Le prove stanno in `banco/prova-vicini.sh`, seconda parte: undici verifiche
+sulla tabella dei vicini e sulle trame, nello stato del guasto e dopo, tutte
+passate. Come il banco riproduce il guasto e l'elenco delle verifiche stanno
+in `SPOILER-guasto-01.md`, sezione 11 (spostati lì in T807).
 
-```
-ok      la portante resta su da entrambi i capi
-ok      da STALE il kernel passa a PROBE e poi a FAILED
-ok      le sonde unicast prima del primo FAILED sono tre
-ok      la prima sonda parte dopo delay_first_probe_time, non subito
-ok      dopo il primo FAILED il kernel riprova in broadcast, a gruppi di tre
-ok      la voce resta in tabella, irrisolta
-ok      ip neigh | grep 192.168.10.2 prende anche 192.168.10.200
-ok      ip neigh show 192.168.10.20 prende solo quella voce
-ok      rimesse sullo stesso switch, le due macchine si vedono di nuovo
-ok      subito dopo il ping la voce è in DELAY o REACHABLE
-ok      e qualche secondo dopo il vicino è REACHABLE dall'altro capo
-```
-
-Le ultime due riguardano la «Verifica» della sezione del guasto, che chiede la
+Le ultime due verifiche riguardano la «Verifica» della sezione del guasto, che chiede la
 voce dell'altra macchina in `REACHABLE` «qualche secondo dopo». La misura dice
 che quelle tre parole servono: appena usata, una voce già in tabella passa per
 `DELAY` e diventa `REACHABLE` solo dopo la sonda, cioè cinque secondi più
@@ -73,9 +58,9 @@ Conseguenze:
    tempi e per le trame sul cavo. Non vale per ciò che `ping` stampa quando il
    vicino non si risolve: lì serve una macchina vera.
 2. Vale anche per chi ha scritto la lezione: la riga 391 dice che il guasto è
-   stato collaudato in network namespace, e un banco così non mostra proprio la
-   riga su cui si regge una delle domande «Dopo». Per questo quella riga va
-   vista una volta sul Mac. Voce in `CHECKLIST-MAC.md`.
+   stato collaudato in network namespace, e un banco così non mostra tutto ciò
+   che `ping` stampa su una macchina vera. Va visto una volta sul Mac:
+   `CHECKLIST-MAC.md`, voce 13. Il dettaglio è nello SPOILER, sezione 11.
 
 ## D. Letto senza rilievi
 
@@ -93,9 +78,7 @@ Conseguenze:
   con il kit, dove quello script è davvero la soluzione.
 - Gli strumenti che gli indizi chiedono di usare sono installati su tutte e tre
   le VM dalla preparazione (`00-percorso.md:81,94,110`).
-- `make rete-stato` stampa, per ogni VM, una riga per scheda con tipo, rete,
-  stato del cavo e MAC (`rete.sh:99-105`): l'informazione che l'ultimo indizio
-  chiede di cercare c'è davvero nel kit.
-- Il riferimento al manuale dell'ultimo indizio è corretto: §15.12.2.14 del
-  7.2.22, a p. 313. Dettagli in `SPOILER-guasto-01.md`, sezione 3.
+- Gli indizi rimandano a strumenti del kit e a una sezione del manuale 7.2.22
+  che esistono e dicono ciò che gli indizi promettono. Dettagli nello SPOILER,
+  sezioni 3 e 11.
 - Previsioni con più domande: volute, `.claude/rules/networking.md:36`.

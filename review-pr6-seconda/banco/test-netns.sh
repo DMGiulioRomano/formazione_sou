@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # C03 — il simulatore comanda la rete in namespace (livello 3)
+# SPOILER: alcune prove cambiano la rete di una scheda come il guasto della
+# lezione 01. Non leggerle prima di aver fatto la lezione.
 set -uo pipefail
 B="$(cd "$(dirname "$0")" && pwd)"
 export PATH="$B/sim:$PATH" VBOXSIM_DIR=/var/tmp/review-pr6-v2/sim-c03 VBOXSIM_NETNS=1 VBOXSIM_LINKUP_DELAY=1

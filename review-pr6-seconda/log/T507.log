@@ -2,7 +2,7 @@ T507 — Lezione 01 con il router acceso: cosa vede tcpdump durante la caccia
 ===========================================================================
 
 Domanda (aperta in T108/T112a): se lo studente accende tutto il banco con
-`make rete-avvia` senza QUALI, il tcpdump suggerito dall'indizio 2 mostra
+`make rete-avvia` senza QUALI, il tcpdump della lezione mostra
 trame del router che non c'entrano e lo sviano?
 
 Prova: banco/prova-router-acceso.sh (VBOXSIM_DIR=/var/tmp/review-pr6-v2/sim-t507,
