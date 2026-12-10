@@ -134,3 +134,101 @@ documentazione), **da correggere** (almeno un reperto importante). Nessun file
   - `MAX_ACCESE` arriva a `rete.sh` anche senza `export`.
   - L'help di `rete-ripristina` (riga 162) non dice che legge `QUALI`.
 - **Giudizio:** ok con correzioni.
+
+## I testi
+
+### `studio/lezioni/networking/01-un-cavo.md` (421 righe nuove)
+
+- **Provato:**
+  - lettura passo per passo, termini, previsioni e fonti (T110-T112b);
+  - passi 1-7 e i due casi del guasto sul banco del kit in namespace
+    (T502-T505, T507);
+  - passi 2-6, riavvio e attesa della rete sulla Rocky 9.8 in QEMU
+    (T603-T604b);
+  - link Obsidian (T701).
+- **Reperti:**
+
+  | Reperto | Che cosa | Gravità |
+  |---|---|---|
+  | R23 | righe 123 e 170: `enp0s9` non resta sempre in `connecting` | minore |
+  | R22 | riga 210: `metric 102`, nello stato della lezione è 101 | documentazione |
+  | R14 | riga 40: istantanea a nome fisso, al secondo giro il kit rifiuta | documentazione |
+  | R21 | riga 421: link alla lezione 02, che non esiste | documentazione |
+  | R15 | riga 403: `ip-neighbour(8)` due volte | documentazione |
+
+  R13 è ritirato: la parola `Broadcast` della riga 260 compare davvero sulla
+  Rocky.
+- **Funziona come promesso:** topologia, MAC della «Verifica», stati dei vicini,
+  ordine delle trame, i tre esiti del passo 7, sintomo e «Verifica» del guasto.
+- **Note:**
+  - Riga 170: il kernel scrive `e1000: enp0s9 NIC Link is Up 1000 Mbps Full
+    Duplex, Flow Control: RX`. La lezione cita la riga senza la coda; un
+    `grep` la trova lo stesso.
+  - Se la Rocky è installata in italiano, `Wired connection 1` si chiama
+    «Connessione via cavo 1» (`log/T601.log`, sezione D). Voce della
+    checklist.
+- **Giudizio:** ok con correzioni. R23 e R22 sono le prime: lo studente le
+  incontra nella prima lezione e la lezione gli dice il contrario di ciò che
+  vede.
+
+### `studio/lezioni/networking/00-percorso.md` (249 righe nuove)
+
+- **Provato:**
+  - tabella delle schede sul sorgente (slot PCI 3/8/9/10), porte e indirizzi
+    contro il kit (T108);
+  - riferimenti al manuale 7.2.22 e RFC (T109, T206);
+  - il banco creato dal kit in namespace (T501);
+  - il riquadro di preparazione della Rocky su una 9.8 in QEMU (T602);
+  - Arch e Debian non provati: il proxy rifiuta le immagini (T605, T606).
+- **Reperti:**
+
+  | Reperto | Che cosa | Gravità |
+  |---|---|---|
+  | R12 | `rete-nat` e `rete-distruggi` non documentati, nessuno smontaggio | documentazione |
+  | R18 | nessun avviso di non distruggere le VM di partenza | minore |
+  | R21 | righe 151-163: dodici link a lezioni che non esistono | documentazione |
+  | R02 | riga 136: il DHCP di `gestione` attribuito a VirtualBox | documentazione |
+
+- **Note:**
+  - Riga 155: il link a `nss-utenti` ha l'alias «Le fonti degli utenti»,
+    diverso dal titolo della nota.
+  - Riga 138: «partendo da una 9.9 `dnf` installa solo i pacchetti nuovi». Da
+    una 9.8 aggiorna anche `nftables` e `python3-nftables`
+    (`log/T602.log`, riga 27). Il resto della riga è confermato sulla 9.8,
+    compreso «dopo un riavvio vince `gestione`» (T604a).
+- **Giudizio:** ok con correzioni.
+
+### `.claude/rules/networking.md` (43 righe nuove)
+
+- **Provato:** lettura contro `CLAUDE.md` e contro la lezione 01 (T703).
+- **Reperti:** nessuno. Non contraddice `CLAUDE.md`, e la lezione 01 la
+  rispetta: niente riparazione del guasto nel testo.
+- **Giudizio:** ok.
+
+### `CLAUDE.md` (1 riga cambiata)
+
+- **Provato:** lettura (T703). La riga aggiunta rimanda a
+  `.claude/rules/networking.md` per le lezioni di networking.
+- **Giudizio:** ok.
+
+### `README.md` (1 riga aggiunta)
+
+- **Provato:** lettura (T703).
+- **Nota:** la riga di `lab/networking/` parla di «comandi `make rete-*`» ma
+  non nomina `make rete-test`, che esiste (`Makefile:59`).
+- **Giudizio:** ok.
+
+### `studio/11-networking/mappa-networking.md`, `studio/00-home.md`, `studio/glossario.md`
+
+- **Provato:** link e alias (T701, T702); voci del glossario contro i riquadri
+  della lezione 01 (T702).
+- **Reperti:** nessuno. Area 11 coerente; le voci del glossario dicono le
+  stesse cose della lezione.
+- **Giudizio:** ok.
+
+### 28 lezioni di `studio/lezioni/scripting/` e `laboratorio-port-scanner.md`
+
+- **Provato:** il diff riga per riga (T704) e la risoluzione dei link (T701).
+- **Reperti:** nessuno. Le 29 righe cambiate sono tutte e sole
+  `[[00-percorso` → `[[scripting/00-percorso`; nessun link nudo rimasto.
+- **Giudizio:** ok.
