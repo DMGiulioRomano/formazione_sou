@@ -3,7 +3,10 @@
 # (R02-R05 sono provati in prova-rete-crea.sh S6, prova-rete-nat.sh A,
 #  prova-lab-clona.sh A, prova-rete-pronto.sh D.)
 # Uso: banco/prova-correzioni.sh   (una riga per prova e ok=N fail=M)
-set -uo pipefail
+# Niente pipefail: i controlli fanno «VBoxManage … | grep -q», e grep -q chiude
+# la pipe alla prima riga; sotto carico VBoxManage prende SIGPIPE e la pipe
+# fallirebbe anche con la riga trovata (T806b).
+set -u
 B="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export PATH="$B/sim:$PATH" VBOXSIM_DIR=/var/tmp/review-pr6-v2/sim-t311 VBOXSIM_NETNS=0 VBOXSIM_ACPI_DELAY=1
 PR="${PR:-/home/user/pr6}"

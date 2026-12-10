@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # T306 — make rete-pronto sul simulatore.
 # Uso: banco/prova-rete-pronto.sh   (una riga per prova e ok=N fail=M)
-set -uo pipefail
+# Niente pipefail: i controlli fanno «VBoxManage … | grep -q», e grep -q chiude
+# la pipe alla prima riga; sotto carico VBoxManage prende SIGPIPE e la pipe
+# fallirebbe anche con la riga trovata (T806b).
+set -u
 B="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export PATH="$B/sim:$PATH" VBOXSIM_DIR=/var/tmp/review-pr6-v2/sim-t306 VBOXSIM_NETNS=0 VBOXSIM_ACPI_DELAY=1
 PR="${PR:-/home/user/pr6}"
