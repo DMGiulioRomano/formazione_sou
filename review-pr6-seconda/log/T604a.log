@@ -1,0 +1,105 @@
+T604a — Rocky 9.8: avvio da «pronto» e riavvio dopo il passo 4
+==============================================================
+
+Prova: banco/prova-rocky-t604.sh, 11/12 al giro registrato qui. Il controllo che è fallito
+diceva «per 8 minuti enp0s9 resta connecting», cioè l'affermazione della lezione: i dati la
+smentiscono (sez. C, R23 in T604b). Dopo il giro il controllo registra il comportamento osservato.
+Il NAT resta staccato in tutti e due gli avvii (set_link nat off, come cableconnected1 off).
+
+A. Esito
+  ok   ripristino dell'istantanea «pronto»
+  ok   avvio da pronto: is-system-running = degraded
+  ok   avvio da pronto: l'unità fallita è NetworkManager-wait-online
+  ok   avvio da pronto: gestione attivo su enp0s8
+  ok   avvio da pronto: nessuna rotta default
+  FALLITO avvio da pronto: per 8 minuti enp0s9 resta «connecting (getting IP configuration)»
+  ok   passo 4 della lezione: profilo lan
+  ok   dopo il passo 4 e un riavvio: is-system-running = running
+  ok   dopo il riavvio: lan attivo su enp0s9
+  ok   dopo il riavvio: vince gestione su enp0s8
+  ok   dopo il riavvio: nessuna rotta default
+  nota: metriche dopo il passo 4: 192.168.10.0/24 dev enp0s9 metric 101 192.168.56.0/24 dev enp0s8 metric 100
+  nota: metriche dopo il riavvio: 192.168.10.0/24 dev enp0s9 metric 101 192.168.56.0/24 dev enp0s8 metric 100
+  ok   dopo il riavvio la rotta di lan non ha metric 102 (R22): 192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.20 metric 101 
+  ok=11 fail=1   (uscite in /var/tmp/review-pr6-v2/rocky/t604; la VM resta accesa)
+
+B. Avvio da pronto (pronto-stato.txt; ssh dopo 40 s)
+  degraded
+  ---
+  ● NetworkManager-wait-online.service loaded failed failed Network Manager Wait Online
+  ---
+  Startup finished in 4.987s (kernel) + 20.283s (initrd) + 2min 3.763s (userspace) = 2min 29.034s 
+  multi-user.target reached after 1min 28.558s in userspace.
+  ---
+  1min 361ms NetworkManager-wait-online.service
+     35.614s kdump.service
+     24.568s dev-disk-by\x2dpath-pci\x2d0000:00:0d.0\x2data\x2d1.0\x2dpart2.device
+     24.567s dev-sda2.device
+     24.567s dev-disk-by\x2dpath-pci\x2d0000:00:0d.0\x2data\x2d1\x2dpart2.device
+  ---
+  [   52.996996] net-rocky systemd[1]: Starting Network Manager Wait Online...
+  [  113.355830] net-rocky systemd[1]: NetworkManager-wait-online.service: Main process exited, code=exited, status=1/FAILURE
+  [  113.361864] net-rocky systemd[1]: NetworkManager-wait-online.service: Failed with result 'exit-code'.
+  [  113.362721] net-rocky systemd[1]: Failed to start Network Manager Wait Online.
+  ---
+  gestione:enp0s8:10
+  Wired connection 1:enp0s9:-999
+  lo:lo:0
+  ---
+  enp0s8:ethernet:connected:gestione
+  enp0s9:ethernet:connecting (getting IP configuration):Wired connection 1
+  lo:loopback:connected (externally):lo
+  enp0s3:ethernet:unavailable:
+  ---
+  192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.20 metric 100 
+
+C. enp0s9 ogni 30 s dalla fine dell'avvio
+    0s enp0s9:ethernet:connecting (getting IP configuration):Wired connection 1
+   30s enp0s9:ethernet:connecting (getting IP configuration):Wired connection 1
+   60s enp0s9:ethernet:connecting (getting IP configuration):Wired connection 1
+   90s enp0s9:ethernet:disconnected:
+  120s enp0s9:ethernet:disconnected:
+  150s enp0s9:ethernet:disconnected:
+  180s enp0s9:ethernet:disconnected:
+  210s enp0s9:ethernet:disconnected:
+  240s enp0s9:ethernet:disconnected:
+  270s enp0s9:ethernet:disconnected:
+  300s enp0s9:ethernet:disconnected:
+  330s enp0s9:ethernet:disconnected:
+  360s enp0s9:ethernet:connecting (getting IP configuration):Wired connection 1
+  390s enp0s9:ethernet:connecting (getting IP configuration):Wired connection 1
+  420s enp0s9:ethernet:connecting (getting IP configuration):Wired connection 1
+  450s enp0s9:ethernet:connecting (getting IP configuration):Wired connection 1
+  480s enp0s9:ethernet:connecting (getting IP configuration):Wired connection 1
+
+D. Passo 4, poi riavvio
+  ip route dopo il passo 4:
+    192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.20 metric 101 
+    192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.20 metric 100 
+  dopo il riavvio:
+    running
+    ---
+    ---
+    [   53.070375] net-rocky systemd[1]: Starting Network Manager Wait Online...
+    [   58.888397] net-rocky systemd[1]: Finished Network Manager Wait Online.
+    ---
+    gestione:enp0s8:10
+    lan:enp0s9:10
+    lo:lo:0
+    ---
+    192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.20 metric 101 
+    192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.20 metric 100 
+
+Confronto con 00-percorso.md e 01-un-cavo.md:
+- «All'avvio la Rocky aspetta la rete per circa un minuto e is-system-running risponde
+  degraded, per NetworkManager-wait-online.service» (00-percorso.md:105): vero, 60 s
+  (52.99 → 113.36 nel giornale), stato degraded, unica unità fallita.
+- «sparisce quando la lezione 01 dà alla scheda il suo profilo»: vero; dopo il passo 4 e un
+  riavvio wait-online finisce in 6 s e lo stato è running.
+- «dopo un riavvio vince gestione, e nessuna rotta default arriva da enp0s8» (00-percorso.md:138):
+  vero, gestione su enp0s8, nessuna default, con il NAT staccato.
+- Metriche: gestione 100, lan 101, prima e dopo il riavvio → R22.
+- Passo 2 della lezione (enp0s9 sempre «connecting» con «Wired connection 1»): falso dopo i
+  primi minuti → T604b, R23.
+
+Esito: R22 confermato dopo un riavvio; R23 da misurare in T604b.

@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T603 ⏳ (si chiude con R22 dopo T604a) e T604b ⏳
+T604b ⏳
 
 ## Sospetti aperti
 
@@ -166,9 +166,9 @@ Nuovo in T105: T507 verifica se il router mette traffico sulla rete interna dove
 |---|---|---|---|
 | T601 Rocky 9.8: immagine, avvio, nomi schede | ✅ | 8/8 con la 9.8 dalla ISO minimal (D-05): schede `enp0s3` ed `enp0s8` solo togliendo gli slot ACPI di QEMU (D-06); profilo dell'installer, `labnet` e il «Wired connection 1» automatico (solo in `/run`) come sul Mac. Da sorgente: in italiano il profilo automatico si chiama «Connessione via cavo N» (voce per la checklist). Nessun reperto | `log/T601.log`, `banco/prova-rocky-t601.sh`, `banco/rocky-qemu.sh`, `banco/seriale.py` |
 | T602 Rocky: preparazione del percorso | ✅ | 15/15: il riquadro della Rocky funziona sul clone di una 9.8; «Wired connection 1» su `enp0s9`, wait-online fallisce dopo 61 s e `degraded` come scritto; su `enp0s8` nessun profilo chiede DHCP, quindi il gateway di gestione non tocca la Rocky. Nota per PER-FILE: dalla 9.8 `dnf` aggiorna anche `nftables`. Nessun reperto | `log/T602.log`, `banco/prova-rocky-t602.sh` |
-| T603 Rocky: passi 2-6 | ⏳ | da provare: nome del profilo NM su `enp0s9`, righe `e1000:` del giornale, `metric` della rotta (`log/T110.log` sez. 5), la parola `Broadcast` di `tcpdump -n -e` (R13), `man -w tcpdump` e `man pcap-filter` (`log/T112b.log` sez. C) | |
+| T603 Rocky: passi 2-6 | ✅ | 23/23 sulla 9.8 dopo `rete-pronto`: schede, cavo, giornale `e1000:`, `noprefixroute`, ping, vicini, `Broadcast` di tcpdump (R13 resta ritirato), `man tcpdump` e `man pcap-filter` presenti. R22 [documentazione]: la rotta di `lan` ha `metric 101`, non 102; riapre F06 della prima review | `log/T603.log`, `banco/prova-rocky-t603.sh`, `REPERTI.md` |
 | T604 Rocky: riavvio e attesa della rete | ✂️ | diviso: l'attesa della rete ha mostrato che `enp0s9` non resta in `connecting` | — |
-| T604a Rocky: avvio da `pronto`, riavvio dopo il passo 4 | ⏳ | | |
+| T604a Rocky: avvio da `pronto`, riavvio dopo il passo 4 | ✅ | 11/12, il fallito è l'affermazione della lezione: wait-online fallisce dopo 60 s e `degraded` come scritto; dopo il passo 4 e un riavvio `running`, vince `gestione`, nessuna `default`; metriche 100/101 anche dopo il riavvio (R22). `enp0s9` passa da `connecting` a `disconnected` → T604b | `log/T604a.log`, `banco/prova-rocky-t604.sh` |
 | T604b Rocky: i tentativi di NetworkManager su `enp0s9` e il cavo staccato a scheda `disconnected` | ⏳ | | |
 | T605 Arch: tentativo | | da provare: `networkctl reload` basta su una scheda già in DHCP da `20-wired.network`? e cosa mostra `networkctl list` per `enp0s9` prima del passo 4 | |
 | T606 Debian: tentativo | | | |

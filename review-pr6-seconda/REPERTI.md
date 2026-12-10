@@ -946,3 +946,30 @@ non la `VM` vuota.
   completo (`[[networking/02-indirizzi-maschere|…]]`), che non diventa
   ambiguo ma crea comunque la nota vuota al clic, in un'altra cartella.
   Scelgo la prima: non lascia file vuoti.
+
+## R22 — [documentazione] La verifica del passo 4 promette `metric 102` sulla rotta di `lan` della Rocky; nello stato della lezione è `metric 101`
+
+- **Dove:** `studio/lezioni/networking/01-un-cavo.md:210` («Sulla Rocky la riga di
+  `192.168.10.0/24` finisce con `metric 102` … tienine conto nella risposta alla
+  previsione»).
+- **Livello:** 5 (QEMU TCG, Rocky 9.8 dalla ISO minimal, NetworkManager 1.54.3).
+- **Prova:** `log/T603.log` sez. D e `log/T604a.log`. Dopo `rete-pronto` il cavo NAT
+  è staccato: `enp0s3` non ha profilo attivo, `gestione` prende `metric 100` e `lan`,
+  aggiunto al passo 4, `metric 101`. Dopo un riavvio è lo stesso (100 e 101). Con il
+  NAT attaccato, nello stato di T602, le metriche erano altre ancora: `enp0s3` 100,
+  `labnet` 101, poi `gestione` 103. NetworkManager dà a ogni scheda Ethernet attiva
+  un numero diverso, a partire da 100, secondo quali schede sono attive e in che
+  ordine le ha attivate.
+- **Smentita tentata:** il `102` viene da una misura vera, ma in un altro stato. La
+  prima review (F06, `review-pr6/log/F06.log` righe 30-33) l'ha visto con `enp0s3`
+  collegato e una rotta `default` con `metric 100`, cioè con il cavo NAT attaccato. La
+  lezione 01 invece parte dopo `rete-pronto`, a NAT staccato. Per questo riapre la
+  conclusione «metrica 102» della prima review.
+- **Effetto:** lo studente confronta la riga con la verifica e trova un numero diverso
+  proprio nel dettaglio su cui la lezione gli chiede di riflettere. Può pensare di aver
+  sbagliato qualcosa al passo 4.
+- **Proposta:** non scrivere il numero. Per esempio: «Sulla Rocky la riga di
+  `192.168.10.0/24` finisce con `metric` e un numero, 101 se hai seguito il percorso:
+  NetworkManager dà a ogni scheda Ethernet attiva un numero diverso, da 100 in su».
+  In alternativa, solo «finisce con `metric` e un numero». Scelgo la prima: spiega la
+  differenza con la Arch, che è ciò che la previsione chiede.

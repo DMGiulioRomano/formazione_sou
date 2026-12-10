@@ -35,6 +35,9 @@ prova "T701 link Obsidian: mancano solo le 13 lezioni future (prova-link.py)" "c
 if [[ "${COLLAUDO_QEMU:-1}" == 1 ]]; then
 prova "T601 Rocky 9.8, la VM di partenza lab-rocky (prova-rocky-t601.sh)" "\"$B/prova-rocky-t601.sh\""
 prova "T602 Rocky 9.8, clone e preparazione (prova-rocky-t602.sh)" "\"$B/prova-rocky-t602.sh\""
+prova "T603 Rocky 9.8, lezione 01 passi 2-6, R22 (prova-rocky-t603.sh)" "\"$B/prova-rocky-t603.sh\""
+prova "T604a Rocky 9.8, avvio da pronto e riavvio, R22, R23 (prova-rocky-t604.sh)" "\"$B/prova-rocky-t604.sh\""
+prova "T604b Rocky 9.8, tentativi di NetworkManager su enp0s9, R23 (prova-rocky-t604b.sh)" "\"$B/prova-rocky-t604b.sh\""
 fi
 # --- fine ---
 printf '\nok=%d falliti=%d\n' "$ok" "$ko"
