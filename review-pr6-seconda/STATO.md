@@ -205,3 +205,4 @@ Nuovo in T105: T507 verifica se il router mette traffico sulla rete interna dove
 |---|---|---|---|
 | T901 Commento sulla PR 6 | ✅ | un solo commento, senza spoiler | [commento](https://github.com/DMGiulioRomano/formazione_sou/pull/6#issuecomment-7587073003), `log/T901.log` |
 | T902 Correzioni sul branch della PR (richiesta dopo T901) | ✅ | tre commit sul branch della PR (kit, config e Makefile, lezioni); `prova-correzioni-pr.sh` 21/21; link 236/0; nessuna regressione | `log/T902.log`, `banco/prova-correzioni-pr.sh` |
+| T903 Secondo commento sulla PR 6 (richiesto dopo T902) | ✅ | dice che le correzioni sono applicate e cosa resta aperto | [commento](https://github.com/DMGiulioRomano/formazione_sou/pull/6#issuecomment-7588316092), `log/T903.log` |
