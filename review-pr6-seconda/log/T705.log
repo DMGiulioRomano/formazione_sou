@@ -1,0 +1,27 @@
+T705 — Help del Makefile e di rete.sh; messaggi del kit e testi
+================================================================
+
+A. `make help` (righe rete-*) e `lab/networking/rete.sh help`, kit a 7e01a60
+   (output completo: eseguiti in /home/user/pr6).
+- Stessi 10 comandi, stesso ordine, stesse variabili (QUALI, NODO/CAVO, NOME, LEZIONE).
+  `rete-test` solo nel Makefile: è un target statico, non un comando di rete.sh. Coerente.
+- QUALI: lo leggono avvia, spegni, istantanea, ripristina (scegli, rete.sh:226) e nat no
+  (usa NODO). Entrambi gli help lo dicono per avvia, spegni, istantanea, non per ripristina.
+  La lezione 01 lo usa con ripristina (01-un-cavo.md:387) e funziona.
+  Senza QUALI, `NOME=inizio-01 make rete-ripristina` controlla prima tutte e tre le VM
+  (rete.sh:229-233) e si ferma su net-debian con «'net-debian' non ha un'istantanea
+  'inizio-01'» senza ripristinare nulla: messaggio chiaro. Nota per PER-FILE, non reperto.
+- stato e distruggi agiscono sempre su tutto il banco (BANCO); nessun help dice il contrario
+  (distruggi e QUALI: R09).
+
+B. Frasi dei testi che descrivono messaggi del kit
+- 00-percorso.md:74 «correggi gestione con il comando che rete-crea stampa»: crea-banco.sh:111-112
+  stampa `VBoxManage hostonlynet modify --name=gestione --netmask=… --lower-ip=… --upper-ip=…`. Vero.
+- 00-percorso.md:132 «rete-pronto, rete-istantanea e rete-crea la rifiutano e stampano …
+  VBoxManage discardstate <vm>»: pronto (tutte_spente, rete.sh:247 → avviso_salvata),
+  istantanea (rete.sh:215-221), crea (crea-banco.sh:152). Vero. ripristina accetta lo stato
+  salvato di proposito (rete.sh:67-69, 228): il testo non lo nomina, giusto.
+- L'esempio d'uso di rete-istantanea dice NOME=prima-di-01, la lezione usa inizio-01: solo un
+  esempio. Nota per PER-FILE.
+
+Esito: nessun reperto. Due note per PER-FILE.
