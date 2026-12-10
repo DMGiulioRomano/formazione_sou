@@ -42,7 +42,7 @@ trovate=0     # almeno una porta aperta
 risposto=0    # almeno una porta ha risposto (aperta o rifiutata)
 for (( porta = inizio; porta <= fine; porta++ )); do
     # Cattura lo stderr di nc e butta lo stdout: prima 2>&1, poi > /dev/null.
-    # LC_ALL per farmi rispondere secondo il locale in maniera corretta con lingua
+    # LC_ALL=C forza i messaggi di nc in inglese, così il confronto con "Connection refused" funziona anche su un sistema in italiano
     msg=$(LC_ALL=C timeout 3 nc -w 2 "$host" "$porta" < /dev/null 2>&1 > /dev/null)
     codice=$?
     if [ "$codice" -eq 0 ] || [ "$codice" -eq 124 ]; then echo "$porta aperta"
