@@ -1,0 +1,30 @@
+T701 — Link Obsidian nei file della PR
+=====================================
+
+Strumento: banco/prova-link.py (risoluzione per nome o percorso parziale, alias \| nelle tabelle, ancore #titolo, codice escluso).
+
+A. File .md toccati dalla PR (git diff --name-only origin/main...HEAD, testa 7e01a60):
+  MANCA   studio/lezioni/networking/00-percorso.md:151 [[02-indirizzi-maschere\|Indirizzi e maschere]]
+  MANCA   studio/lezioni/networking/00-percorso.md:152 [[03-router\|Il router]]
+  MANCA   studio/lezioni/networking/00-percorso.md:153 [[04-nat\|Il NAT fatto da te]]
+  MANCA   studio/lezioni/networking/00-percorso.md:154 [[05-dhcp\|DHCP]]
+  MANCA   studio/lezioni/networking/00-percorso.md:155 [[06-dns\|DNS]]
+  MANCA   studio/lezioni/networking/00-percorso.md:156 [[07-porte-tcp-udp\|Porte, TCP e UDP]]
+  MANCA   studio/lezioni/networking/00-percorso.md:158 [[08-firewall\|Il firewall]]
+  MANCA   studio/lezioni/networking/00-percorso.md:159 [[09-mtu\|MTU]]
+  MANCA   studio/lezioni/networking/00-percorso.md:160 [[10-ipv6\|IPv6]]
+  MANCA   studio/lezioni/networking/00-percorso.md:161 [[11-ssh-salti-tunnel\|SSH: salti e tunnel]]
+  MANCA   studio/lezioni/networking/00-percorso.md:162 [[12-rete-container\|La rete dei container]]
+  MANCA   studio/lezioni/networking/00-percorso.md:163 [[13-lunedi-mattina\|Lunedì mattina: non va niente]]
+  MANCA   studio/lezioni/networking/01-un-cavo.md:421 [[02-indirizzi-maschere|Lezione 02]]
+  link controllati: 249, problemi: 13
+
+B. File rinominati o cancellati dalla PR (link rimasti orfani altrove):
+  (nessuno)
+
+C. Tutti i .md del repo: oltre ai 13 di A, due link [[README|Ripasso]] in studio/ripasso/ (file non toccati dalla PR). Fuori perimetro.
+
+D. Il percorso di scripting è entrato con tutte le sue lezioni:
+  git show 37bf36a: 00-percorso.md linka 01-24, e la stessa commit contiene 01-24 e allenamenti.md.
+
+Esito: R21 [documentazione]. Nessun altro link rotto.

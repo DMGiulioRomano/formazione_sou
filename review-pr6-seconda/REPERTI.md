@@ -918,3 +918,31 @@ non la `VM` vuota.
   Alternativa: in `cmd_clona` rifiutare `VM=lab-test`. Più corta, ma
   vieterebbe anche un clone chiamato `lab-test` voluto davvero, e lascerebbe
   `VM_INDICATA` a dire una cosa falsa. Scelgo la riga del Makefile.
+
+## R21 — [documentazione] La mappa del percorso linka dodici lezioni che non esistono: un clic crea una nota vuota nella radice del vault, che poi fa ombra alla lezione vera
+
+- **Dove:** `studio/lezioni/networking/00-percorso.md:151-163` (lezioni 02-13
+  nella tabella «La mappa») e `studio/lezioni/networking/01-un-cavo.md:421`
+  (`[[02-indirizzi-maschere|Lezione 02]]`).
+- **Livello:** 1 (lettura; il comportamento di Obsidian non è provabile qui).
+  I link mancanti sono contati con `banco/prova-link.py`, livello 3.
+- **Prova:** `log/T701.log`. Su 249 link dei file `.md` della PR, 236 si
+  risolvono, compresi l'ancora `#Preparare le macchine` e gli alias `\|`
+  nelle tabelle. Mancano solo i 13 verso le lezioni 02-13. Il percorso di
+  scripting, per confronto, è entrato nel repo insieme a tutte le sue
+  lezioni (`37bf36a`): è la prima volta che una mappa linka lezioni future.
+- **Effetto:** in Obsidian un link non risolto si apre lo stesso, e il clic
+  crea una nota vuota con quel nome nella cartella predefinita per le note
+  nuove (di serie la radice del vault, `studio/`). Lo studente che esplora la
+  mappa trova una pagina bianca. Più avanti, quando la lezione 02 nasce in
+  `studio/lezioni/networking/`, esistono due note `02-indirizzi-maschere`, e i
+  link senza percorso diventano ambigui. La conseguenza dipende dalla regola
+  di Obsidian sui nomi doppi: non l'ho potuta provare. Riapre in parte la
+  conclusione «atteso» della prima review (A08).
+- **Proposta:** finché una lezione non esiste, il suo titolo nella mappa è
+  testo semplice, senza `[[ ]]`; il link si mette quando la lezione nasce,
+  come nel percorso di scripting. In `01-un-cavo.md:421` lo stesso: «Lezione
+  02 — Indirizzi e maschere» senza link. In alternativa, link con il percorso
+  completo (`[[networking/02-indirizzi-maschere|…]]`), che non diventa
+  ambiguo ma crea comunque la nota vuota al clic, in un'altra cartella.
+  Scelgo la prima: non lascia file vuoti.
