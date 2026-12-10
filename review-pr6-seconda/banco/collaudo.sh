@@ -54,6 +54,12 @@ prova "T603 Rocky 9.8, lezione 01 passi 2-6, R22 (prova-rocky-t603.sh)" "\"$B/pr
 prova "T604a Rocky 9.8, avvio da pronto e riavvio, R22, R23 (prova-rocky-t604.sh)" "\"$B/prova-rocky-t604.sh\""
 prova "T604b Rocky 9.8, tentativi di NetworkManager su enp0s9, R23 (prova-rocky-t604b.sh)" "\"$B/prova-rocky-t604b.sh\""
 fi
+# Le correzioni applicate al branch della PR (T902): solo con COLLAUDO_CORRETTO=1,
+# perché sulla testa 7e01a60 i difetti ci sono ancora. Sul branch corretto,
+# invece, le prove T3xx che verificano un difetto corretto falliscono: è atteso.
+if [[ "${COLLAUDO_CORRETTO:-0}" == 1 ]]; then
+prova "T902 le correzioni dei reperti sul branch della PR (prova-correzioni-pr.sh)" "\"$B/prova-correzioni-pr.sh\""
+fi
 pulisci_qemu
 # --- fine ---
 printf '\nok=%d falliti=%d\n' "$ok" "$ko"
