@@ -10,7 +10,7 @@ virtualbox.org). I riferimenti al manuale di VirtualBox sono solo in due file:
 |---|---|---|
 | 00-percorso.md:224 | cap. 9, 15.8 `clonevm`, 15.27 `hostonlynet`, 13.7.9 macOS | T109 sez. 1 (indice del manuale, pp. 294, 378, 262) |
 | 00-percorso.md:239-242 | macOS 13 per la 7.2 su Intel; host-only network al posto degli adapter; esempio `--nicN=hostonly`; limite 192.168.56.0/21 | T109 sez. 2 |
-| 01-un-cavo.md:361 | §15.12.2.14 (indizio) | T112a, SPOILER sez. 3 |
+| 01-un-cavo.md:361 | la sezione citata dall'indizio (numero nello SPOILER) | T112a, SPOILER sez. 3 |
 | 01-un-cavo.md:402 | §9.3 con tabella 6 (pp. 145-146), §9.8 (p. 153), §15.12.2.13-14 (p. 313) | T112b sez. C |
 
 Il kit (`lab/`, `Makefile`) non cita il manuale. `.claude/rules/networking.md:42`

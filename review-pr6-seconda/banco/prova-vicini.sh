@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPOILER: la seconda parte riproduce il guasto della lezione 01. Non leggerla
+# prima di aver fatto la lezione; il racconto è in SPOILER-guasto-01.md.
 # Prove ripetibili per i passi 5-7 della lezione 01 (T111), in network namespace.
 # Imita due VM sulla rete interna `lan`: stessi nomi di scheda, stessi MAC del banco.
 #   08:00:27:00:0a:03 = net-arch,  scheda 3   (config.sh: 080027 00 <id in hex> <scheda>)

@@ -1,0 +1,15 @@
+T807 — Controllo spoiler finale
+Ricerca su tutto review-pr6-seconda/ (escluso SPOILER-guasto-01.md) e sui messaggi di commit origin/main..HEAD, con parole sul meccanismo, sul luogo, sulla riparazione, sugli indizi e sulle domande «Dopo».
+Fughe trovate e chiuse:
+- log/T112a.log, sezione B: il modo in cui il banco riproduce il guasto e l'elenco delle verifiche, compresa quella che dice come si torna indietro → SPOILER sez. 11.
+- log/T112a.log, sezione C punto 2, e log/T112b.log punto 5: «il dettaglio su cui si regge una delle domande "Dopo"» → frase neutra, originale in SPOILER sez. 11.
+- log/T112a.log, sezione D: le due voci su che cosa chiede l'ultimo indizio → SPOILER sez. 11.
+- log/T507.log riga 5: quale indizio suggerisce tcpdump → «il tcpdump della lezione».
+- STATO.md riga 103 e log/T206.log riga 13: il numero della sezione del manuale citata dall'indizio → rimando allo SPOILER.
+- banco/prova-vicini.sh e banco/test-netns.sh: script che riproducono il meccanismo; aggiunto un avviso SPOILER in testa. Rilanciati dopo la modifica: 22/22 e 13/13.
+Lasciati, con il motivo:
+- log/T002.log: è il diff della PR (testo che lo studente ha già nelle lezioni); il diff di guasti/01.sh ne era già stato tolto in T114.
+- log/T112b.log riga 128: la tabella delle «Fonti» della lezione, copiata dal suo testo.
+- srv nei log T103, T303, T304, T501 e negli script: è la topologia pubblica del percorso (scheda 4 del router).
+- messaggi di commit: nessuna parola rivelatrice.
+Effetto collaterale trovato: test-netns.sh dava 12/13 perché le prove in QEMU lasciano il bridge vb-gestione con la stessa sottorete; senza il bridge 13/13. Lo stesso resto rompe prova-lezione01-1a4.sh (15/18, poi 18/18). Nuovo task T806b.
