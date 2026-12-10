@@ -29,6 +29,7 @@ prova "T501 banco in namespace contro 00-percorso.md (prova-banco-netns.sh)" "\"
 prova "T502 lezione 01, passi 1-4, in namespace (prova-lezione01-1a4.sh)" "\"$B/prova-lezione01-1a4.sh\""
 prova "T503 lezione 01, passi 5-7, in namespace, circa 90 s (prova-lezione01-5a7.sh)" "\"$B/prova-lezione01-5a7.sh\""
 prova "T504-T505 il sintomo della lezione 01, circa 3 min (prova-sintomo-01.sh)" "\"$B/prova-sintomo-01.sh\""
+prova "T507 router acceso durante la caccia (prova-router-acceso.sh)" "\"$B/prova-router-acceso.sh\""
 # --- fine ---
 printf '\nok=%d falliti=%d\n' "$ok" "$ko"
 [[ $ko -eq 0 ]]

@@ -425,3 +425,30 @@ cioè la scheda spostata su un altro bridge, compare: un errore per ping, da
 `192.168.10.10`. Il limite non è del livello 4 in generale. La voce della
 checklist su quella riga resta utile per il Mac, ma non è più motivata da un
 limite del collaudo: va riformulata in T804.
+
+## 10. Il router acceso durante la caccia (T507)
+
+Risponde al «Da verificare» della sezione 5: dopo il guasto il server sta
+su `srv`, dove c'è anche la scheda 4 del router. Se lo studente accende tutto
+il banco (`make rete-avvia` senza `QUALI`), il `tcpdump` sulla Rocky mostra
+traffico del router che svia?
+
+Prova: `banco/prova-router-acceso.sh`, 8/8, banco del kit in namespace,
+tutte le schede delle VM accese su (caso peggiore). Due situazioni: il router
+acceso prima del guasto; il router acceso dopo il guasto, mentre la Rocky
+ascolta. In entrambe, durante il `ping -c 15` della Arch, la Rocky non
+cattura nessuna trama, né con il filtro del passo 6 né senza filtro. Il
+router non ha indirizzi IPv4 su `enp0s10` (la preparazione non glieli dà),
+quindi non manda ARP né IPv4.
+
+Limite: il kernel del container non ha IPv6 (`/proc/sys/net/ipv6` manca),
+quindi le trame IPv6 di avvio di un'interfaccia (DAD, sollecitazioni di
+router, MLD) qui non esistono. Il filtro della lezione le esclude comunque:
+`tcpdump -d 'arp or icmp'` accetta solo ethertype 0x806 e 0x800 con
+protocollo 1, non 0x86dd. Senza filtro, sul Mac, il server potrebbe vedere le
+trame IPv6 di avvio del router se il router si accende durante la caccia e
+porta su `enp0s10` (con ifupdown una scheda non configurata resta giù). La
+lezione accende solo client e server: rischio basso, nessun reperto.
+
+(La sezione 10 della prima stesura, con la riparazione, non è nel repo: vedi
+STATO, «Azioni rifiutate», T506.)
