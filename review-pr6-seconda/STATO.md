@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-Nessuno: review finita.
+Nessuno: review finita; correzioni applicate al branch della PR (T902).
 
 ## Sospetti aperti
 
@@ -48,6 +48,7 @@ Raccolti qui man mano; T805 li copia in `REVIEW.md`.
 
 ## Decisioni (D-nn)
 
+- **D-07** — Dopo T901 l'utente ha chiesto di portare il lavoro sul branch della PR, «Tutte e due»: le correzioni a kit e lezioni e la cartella della review. È il contrario del vincolo iniziale («sul branch della PR non fai commit e non fai push») e del «il codice della PR non lo correggi tu»: vale la richiesta più recente ed esplicita. Conseguenze accettate dall'utente nella domanda: al merge la cartella `review-pr6-seconda/`, `SPOILER-guasto-01.md` compreso, finisce in `main`.
 - **D-06** — In QEMU, macchina `pc`, le schede prendono i nomi `ens3`, `ens8`, perché QEMU dà gli slot ACPI (`_SUN`) e udev li preferisce. VirtualBox non li dà, e le schede si chiamano `enp0s3`, `enp0s8`, `enp0s9` (lo confermano i comandi dei laboratori dell'utente, già fatti sul Mac). Tolgo gli slot con `-global PIIX4_PM.acpi-pci-hotplug-with-bridge-support=off` e `acpi-root-pci-hotplug=off`. L'installazione era già fatta con gli slot: il kickstart cercava `enp0s3` e l'installer ha scritto un profilo `ens3` con `autoconnect=false`. L'ho riportato a ciò che l'installer scrive su VirtualBox (id e `interface-name` `enp0s3`, autoconnect predefinito) invece di reinstallare: costa 40 minuti e cambia solo questo file. Base risultante: `rocky98-vbox.qcow2`.
 - **D-05** — Per F6 la Rocky è una 9.8 installata dalla ISO minimal con un kickstart che riproduce il laboratorio dell'utente, non la 9.9 da immagine cloud con cui la PR dice di aver provato: la VM del Mac è una 9.8 da ISO minimal (`00-percorso.md:242`), e cloud-init crea profili di rete diversi da quelli dell'installer.
 - **D-04** — Le prove che riguardano il guasto della lezione 01 (tempi, stati, risposte alle domande «Dopo») stanno in `SPOILER-guasto-01.md`, non in `log/<task>.log`. Il prompt chiede l'output delle prove nel log e, separatamente, che il guasto non sia raccontato altrove: la regola sullo spoiler è la più stretta e vince. Il log del task dice cosa è stato provato in forma neutra e rimanda alle sezioni dello SPOILER.
@@ -203,3 +204,4 @@ Nuovo in T105: T507 verifica se il router mette traffico sulla rete interna dove
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
 | T901 Commento sulla PR 6 | ✅ | un solo commento, senza spoiler | [commento](https://github.com/DMGiulioRomano/formazione_sou/pull/6#issuecomment-7587073003), `log/T901.log` |
+| T902 Correzioni sul branch della PR (richiesta dopo T901) | ✅ | tre commit sul branch della PR (kit, config e Makefile, lezioni); `prova-correzioni-pr.sh` 21/21; link 236/0; nessuna regressione | `log/T902.log`, `banco/prova-correzioni-pr.sh` |

@@ -27,6 +27,21 @@ correggere dopo, con quest'ordine:
 2. R19 con R06 e R07: `rete-avvia` e `rete-spegni`, usati a ogni sessione.
 3. Il resto, secondo `CORREZIONI.md`.
 
+## Dopo la review: le correzioni sul branch della PR
+
+Su richiesta dell'utente le correzioni di `CORREZIONI.md` sono state applicate
+al branch della PR, in tre commit sopra `7e01a60` (T902, `log/T902.log`):
+
+- kit: R04-R11, R16, R17, R19;
+- `config.sh` e `Makefile`: R01-R03, R20;
+- percorso e lezione 01: R02, R12, R14, R15, R18, R21-R23.
+
+`banco/prova-correzioni-pr.sh` verifica sul simulatore il comportamento
+corretto: 21 su 21. Restano aperti S-01 e S-02, da provare sul Mac.
+Sul branch corretto le prove T3xx che controllavano un difetto ora falliscono:
+è atteso, perché descrivono la testa `7e01a60`. `COLLAUDO_CORRETTO=1` aggiunge
+al collaudo la prova delle correzioni.
+
 ## I reperti
 
 | Reperto | Gravità | Dove | Livello |
