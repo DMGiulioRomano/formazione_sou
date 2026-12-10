@@ -46,7 +46,7 @@ grep -q '^labnet:enp0s8:' "$OUT/profili-dopo.txt"; esito $? "labnet attivo su en
 
 # 3. Riavvio: lo stato che rete-crea troverà nell'istantanea base-rete
 root 'systemctl poweroff' >/dev/null 2>&1 || true
-for _ in $(seq 1 120); do kill -0 "$(cat "$R/lab-rocky.pid")" 2>/dev/null || break; sleep 2; done
-! kill -0 "$(cat "$R/lab-rocky.pid")" 2>/dev/null; esito $? "lab-rocky spenta"
+for _ in $(seq 1 120); do kill -0 "$(cat "$R/lab-rocky.pid" 2>/dev/null)" 2>/dev/null || break; sleep 2; done
+! kill -0 "$(cat "$R/lab-rocky.pid" 2>/dev/null)" 2>/dev/null; esito $? "lab-rocky spenta"
 echo "ok=$ok fail=$ko"
 [ "$ko" -eq 0 ]
