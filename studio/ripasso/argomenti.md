@@ -521,15 +521,33 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Forme usate:** —
 
 ### Indirizzo di ascolto: `0.0.0.0` tutti, `127.0.0.1` solo locale, `[::]` IPv6
-- **Fonte:** [[laboratorio-port-scanner]] P2 D7, D8
-- **Livello:** 0 · **Prossima:** 2026-12-17
-- **Esiti:** 2026-12-09 ❌ lezione (previsto `sshd` solo su `192.168.77.4`; poi «nessuna riga visibile dalla Rocky», anche `0.0.0.0:22`) · 2026-12-10 ❌ quotidiano («non so leggere `ss`»)
+- **Fonte:** [[laboratorio-port-scanner]] P2 D7, D8; [[laboratorio-port-scanner-basi-rete]] D5
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-12-09 ❌ lezione (previsto `sshd` solo su `192.168.77.4`; poi «nessuna riga visibile dalla Rocky», anche `0.0.0.0:22`) · 2026-12-10 ❌ quotidiano («non so leggere `ss`») · 2026-12-10 ◐ lezione (perché `sshd` ha due socket sulla 22: prima «deve poter ricevere input»; con `inet`/`inet6` di `lo` arrivato a uno per IPv4 e uno per IPv6) · 2026-12-10 ✅ lezione (D9: da fuori solo la 22, non `127.0.0.1:5432`)
 - **Forme usate:** crocette, cosa vuol dire `0.0.0.0:22` (2026-12-10)
+
+### L'indirizzo IP appartiene all'interfaccia, non alla macchina; il loopback è un'interfaccia virtuale
+- **Fonte:** [[laboratorio-port-scanner-basi-rete]] D1
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-12-10 ◐ lezione (IP «della macchina», loopback come cosa «che fa la scheda»; con l'esempio Wi-Fi più cavo arrivato a un indirizzo per scheda)
+- **Forme usate:** —
+
+### Socket in ascolto: il programma chiede la porta al kernel (`socket`, `bind`, `listen`, `accept`)
+- **Fonte:** [[laboratorio-port-scanner-basi-rete]] D4
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-12-10 ◐ lezione (prima: il kernel «deve sapere a che porta corrisponde ogni numero», confuso con `/etc/services`)
+- **Forme usate:** —
+
+### Due `nc`: *traditional* vuole `-l -p PORTA`, senza porta il kernel ne sceglie una effimera
+- **Fonte:** [[laboratorio-port-scanner-basi-rete]] D6
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-12-10 ❌ lezione («non so» perché `nc -l 5300` ascoltava sulla 43147)
+- **Forme usate:** —
 
 ### `ping` usa ICMP: dice che il kernel risponde, non quali porte sono aperte
 - **Fonte:** [[laboratorio-port-scanner]] P1 D6
 - **Livello:** 0 · **Prossima:** 2026-12-17
-- **Esiti:** 2026-12-10 ❌ quotidiano («non so niente di reti»)
+- **Esiti:** 2026-12-10 ❌ quotidiano («non so niente di reti») · 2026-12-10 ✅ lezione ([[laboratorio-port-scanner-basi-rete]] D8: ping riuscito, la 23 resta da provare)
 - **Forme usate:** crocette, cosa sai dopo un ping riuscito (2026-12-10)
 
 ### Somma di controllo: integrità sì, autenticità solo con la firma
