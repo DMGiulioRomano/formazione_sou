@@ -22,7 +22,7 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 | Redirezione: chi la esegue e quando (la shell, prima del comando) | 3 | 02 P3; quotidiano 2026-12-07; `estrai.sh` 2026-12-07 |
 | Zero iniziale letto come ottale | 3 | 02 P0; 02 P2; quotidiano 2026-12-09 |
 | Subshell: `exit`, variabili e cartella corrente che si perdono | 5 | 13 P2; 02 P2 (due volte); settimanale 2026-12-03; settimanale 2026-12-07 |
-| Lavoro fermato (Ctrl+Z) creduto terminato | 2 | 25 P0; quotidiano 2026-12-04 |
+| Lavoro fermato (Ctrl+Z) creduto terminato | 3 | 25 P0; quotidiano 2026-12-04; `verifica.sh` del port scanner 2026-12-10 |
 
 ## Scripting
 
@@ -111,9 +111,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Forme usate:** crocette, quale riga dà un valore predefinito a `$2` (2026-12-03); crocette, `${x-A}` e `${x:-B}` con `x` vuota (2026-12-04)
 
 ### Redirezioni: `2>&1` sposta il canale 2, non scrive su stderr
-- **Fonte:** [[02-decisioni]] P1
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-11-26 ❌ lezione · 2026-12-03 ✅ settimanale · 2026-12-07 ❌ lezione (`echo … 2>&1` per scrivere su stderr in `estrai.sh`; non ricordava come mandare stdout su stderr)
+- **Fonte:** [[02-decisioni]] P1; [[laboratorio-port-scanner]] P3
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-11-26 ❌ lezione · 2026-12-03 ✅ settimanale · 2026-12-07 ❌ lezione (`echo … 2>&1` per scrivere su stderr in `estrai.sh`; non ricordava come mandare stdout su stderr) · 2026-12-10 ◐ lezione (`nc … 22 2>/dev/null` mostra ancora il banner: concluso «è stderr»; rileggendo quale canale aveva buttato, arrivato a stdout)
 - **Forme usate:** crocette, `echo … 2>&1` in uno script lanciato con `> out.txt 2> err.txt` (2026-12-03)
 
 ### Il codice di uscita di un `while`
@@ -542,6 +542,18 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Fonte:** [[laboratorio-port-scanner-basi-rete]] D6
 - **Livello:** 0 · **Prossima:** 2026-12-11
 - **Esiti:** 2026-12-10 ❌ lezione («non so» perché `nc -l 5300` ascoltava sulla 43147)
+- **Forme usate:** —
+
+### La «feature apposita» di `nc`: `-z` con un intervallo di porte (OpenBSD); `ncat` non fa scansioni
+- **Fonte:** [[laboratorio-port-scanner]] P3
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-12-10 ❌ lezione (risposta chiesta)
+- **Forme usate:** —
+
+### Uno script con `nc` che torna sempre: stdin da `/dev/null`, `timeout` (124), `-w` per la connessione
+- **Fonte:** [[laboratorio-port-scanner]] P4
+- **Livello:** 0 · **Prossima:** 2026-12-11
+- **Esiti:** 2026-12-10 ❌ lezione (soluzione chiesta)
 - **Forme usate:** —
 
 ### `ping` usa ICMP: dice che il kernel risponde, non quali porte sono aperte

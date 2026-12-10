@@ -10,7 +10,7 @@ aliases:
 
 Preparazione all'esercizio PORTSCANNER del tutor: due VM che si vedono in rete e uno script Bash che dice quali porte TCP dell'altra sono in ascolto. Riferimenti: [[ss-porte|Leggere ss]], [[ip-addr|Leggere ip addr]], [[nat-port-forwarding|NAT e port forwarding]], [[condizioni-modelli|Condizioni, modelli e trappole]], `man nc`.
 
-**Come si lavora.** I passi da 0 a 2 sono laboratorio e seguono la Modalità lezione: prima la domanda, poi i comandi nel riquadro chiuso. Dal passo 3 lo script è un esercizio da consegnare: qui ci sono solo esperimenti, indizi e prove, non la soluzione. Lo script e il resoconto vanno in `esercizi/track-extra/6/` (il numero è da confermare), partendo da `esercizi/TEMPLATE.md`.
+**Come si lavora.** I passi da 0 a 2 sono laboratorio e seguono la Modalità lezione: prima la domanda, poi i comandi nel riquadro chiuso. Dal passo 3 lo script è un esercizio da consegnare: qui ci sono solo esperimenti, indizi e prove, non la soluzione. Lo script e il resoconto vanno in `esercizi/track-extra/9/`, partendo da `esercizi/TEMPLATE.md`.
 
 ## La consegna
 
@@ -32,13 +32,13 @@ Preparazione all'esercizio PORTSCANNER del tutor: due VM che si vedono in rete e
 | 0 | La Debian minimal | ✅ |
 | 1 | Due VM che si vedono | ✅ |
 | 2 | La verità di riferimento: cosa ascolta il target | ✅ |
-| 3 | Una porta alla volta, a mano | — |
-| 4 | Una porta, in uno script che torna sempre | — |
-| 5 | Il ciclo | — |
-| 6 | Gli argomenti e la sanificazione | — |
-| 7 | Chi non risponde | — |
-| 8 | Le prove e la consegna | — |
-| 9 | Extra: il firewall in mezzo | — |
+| 3 | Una porta alla volta, a mano | ✅ |
+| 4 | Una porta, in uno script che torna sempre | ✅ |
+| 5 | Il ciclo | ✅ |
+| 6 | Gli argomenti e la sanificazione | ✅ |
+| 7 | Chi non risponde | ✅ |
+| 8 | Le prove e la consegna | ⏳ |
+| 9 | Extra: il firewall in mezzo | ✅ |
 
 ---
 
@@ -359,6 +359,73 @@ LISTEN  0  128        [::]:22        [::]:*
 | 22 | `0.0.0.0` | sì |
 | 5300 | `127.0.0.1` | no, solo loopback |
 | 22 | `[::]` | non da questa riga: IPv6 |
+
+Prima del passo 3: lezione [[laboratorio-port-scanner-basi-rete|Basi di rete per il port scanner]] (2026-12-10).
+
+### Passo 3 — Una porta alla volta, a mano (2026-12-10)
+
+- **22:** stampa `SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4`, non torna da solo, finisce con `Ctrl+C`.
+- Su quale canale? Esperimento con `2>/dev/null` e `1>/dev/null`: il banner resta col primo e sparisce col secondo. Prima conclusione «è stderr», letta al contrario; rileggendo quale canale avevo buttato: è stdout. ◐
+- **23:** `Ncat: Connection refused.` su stderr (sparisce con `2>/dev/null`), torna da solo. Canali diversi perché il banner della 22 lo scrive `sshd` della Debian e `nc` lo copia su stdout, mentre il rifiuto lo scrive `nc` stesso, come messaggio suo, su stderr. ✅
+- **5300:** prevista rifiutata, perché ascolta solo su `127.0.0.1`; confermato. Risponde come la 23 (domanda 2): per un pacchetto diretto a `192.168.77.4` nessun socket corrisponde, il kernel manda `RST`. ✅
+- Domanda 1: quello che uno script può usare è il codice di uscita (`man nc`, *EXIT CODE*): 0 connessione riuscita, 1 errore di rete (rifiutata, reset), 2 altri errori (opzione sbagliata). Verificato: 23 e 5300 escono con 1. ✅
+- Domanda 3: la feature vietata è la scansione fatta da `nc`: nella versione OpenBSD `-z` (*zero I/O*, connette senza mandare dati) con un intervallo di porte, `nc -z host 20-30` (voce *PORT SCANNING*). `ncat` della Rocky non accetta intervalli: per scansionare il progetto Nmap rimanda a `nmap`. Se la sua versione ha `-z` per una porta sola, è il caso dubbio del riquadro: da chiedere al tutor. ❌ risposta chiesta.
+
+### Passo 4 — Una porta, in uno script che torna sempre (2026-12-10)
+
+- Scomposizione mia: provare la porta, leggere il codice di uscita, evitare che resti appeso. ✅
+- Le idee: stdin da `/dev/null` (niente tastiera da aspettare), `timeout` per il servizio muto (codice 124 = connessione rimasta aperta), `-w` di `ncat` per il tempo di connessione, così 124 non si confonde con chi non risponde; output di `nc` buttato, il codice salvato subito.
+- Script `port-scanner.sh` scritto sulla Debian, copiato sulla Rocky (il target non deve scansionare se stesso, e lì `nc` è `nc.traditional`); tolti gli spazi iniziali, che spostavano il `#!` dal primo byte.
+- Prove dalla Rocky: 22 → codice 0, `aperta`, 0,05 s; 23 → codice 1, `chiusa`, 0,03 s; 7000 (servizio muto) → codice 124, `aperta`, 3,0 s. ✅
+
+### Passo 5 — Il ciclo (2026-12-10)
+
+- Rispetto al ciclo di ODD/EVEN cambiano solo gli estremi. ✅
+- Ciclo aritmetico `for (( PORT = INIZIO; PORT <= FINE; PORT++ ))`, che legge le variabili (le graffe `{$a..$b}` no: l'espansione delle graffe viene prima di quella delle variabili). Il ramo `else` sparisce: si stampano solo le aperte, e i messaggi di `nc` sono già buttati.
+- Prova 20-25 dalla Rocky: solo `22 aperta`, in 0,13 s. ✅ Il passo 4 è salvato in `/tmp/port-scanner.sh.passo4` sulla Rocky.
+
+### Passo 6 — Gli argomenti e la sanificazione (2026-12-10)
+
+| Cosa | La mia scelta |
+|---|---|
+| Come si scrive l'uso | `port-scanner.sh HOST [INIZIO FINE]` (nome del file da allineare) |
+| Se manca l'intervallo | da 1 a 1024, le porte privilegiate |
+| Codice con porte aperte | 0 |
+| Codice senza porte aperte | 1 |
+| Codice con uso sbagliato | 2, come `grep` |
+| stdout e stderr | porte aperte su stdout; errori e uso su stderr |
+
+- Due argomenti invece di `20-25`: più semplici da controllare. 1-1024 costa poco con le porte chiuse, molto con chi non risponde (passo 7); `nmap` di default prova le 1000 porte più usate.
+- Domanda 1: porte valide da 1 a 65535 (16 bit; la 0 vuol dire «scegline una»). Riuso i controlli di `od-ev.sh` sul numero, più il massimo; con due numeri anche INIZIO ≤ FINE, altrimenti il ciclo non gira e lo script direbbe «nessuna aperta». ✅
+- Domanda 2: i controlli prima del ciclo: con l'input sbagliato non parte nessuna prova, e gli argomenti non cambiano fra un giro e l'altro. ✅
+- Domanda 3: l'host non si giudica dalla forma: si chiede al sistema se il nome si risolve. ✅
+- Script sulla Rocky (backup del passo 5 in `/tmp/port-scanner.sh.passo5`). Controlli prima del ciclo: numero di argomenti (1 o 3), host non vuoto e che non comincia con `-` (altrimenti `nc` lo legge come opzione), host risolto dal sistema, porte con sole cifre, al massimo 5 cifre (contro l'overflow di `$(( ))`), 1-65535 in base 10, INIZIO ≤ FINE. Errori su stderr con codice 2.
+- Trappola trovata: `getent hosts 192.168.77.4` esce con 2, perché con un indirizzo fa la ricerca inversa (indirizzo → nome) e `.4` non ha nome. `getent ahosts` usa `getaddrinfo`, come `nc`: un indirizzo valido torna 0, `999.1.1.1` e `nonesiste.invalid` 2.
+- Prove dalla Rocky: `20 25` → `22 aperta`, 0; `23 23` → 1; `020 025` → 22, 0; un solo estremo, `25 20`, `0`, `70000`, `abc`, `18446744073709551617`, `-h`, host vuoto, `nonesiste.invalid`, nessun argomento → stderr e 2; senza intervallo 1-1024 → `22 aperta` in 19 s; `| wc -l` → 1. ✅
+
+### Passo 7 — Chi non risponde (2026-12-10)
+
+- `time nc 192.168.77.99 80` dalla Rocky: `Ncat: No route to host.`, codice 1, dopo 3,1 s. Stessa rete, quindi niente router: il kernel della Rocky chiede con ARP chi ha `.99`, nessuno risponde, dopo tre tentativi rinuncia (`EHOSTUNREACH`). Con la porta chiusa rispondeva il kernel della Debian con `RST`; qui non risponde nessuno, e il codice è lo stesso, 1.
+- Lo script su `192.168.77.99 20 25`: 9,2 s, nessuna riga, codice 1, cioè «nessuna porta aperta», come una macchina sana senza servizi.
+- Costo: circa 1,5 s per porta, 25 minuti per 1-1024; dietro un router o un firewall che scarta, fino al `-w 2` per porta. Troppo poco tempo fa sembrare chiusa una porta lenta, troppo moltiplica l'attesa.
+- Scelta: per ogni porta si guarda il motivo nello stderr di `nc` (`msg=$(LC_ALL=C … 2>&1 > /dev/null)`, l'ordine delle redirezioni conta). `Connection refused` vuol dire che la macchina c'è. Se nessuna porta ha risposto, né aperta né rifiutata: messaggio su stderr e codice **3**. Scartati il `ping` prima del ciclo (un firewall può bloccare ICMP) e lo stop al primo «No route to host» (una perdita di pacchetti scarterebbe un host vero).
+- Prove dalla Rocky: `.4 20 25` → 22, 0; `.4 23 23` e `.4 5300 5300` → 1; `.99 20 25` → «host non raggiungibile», 3, 9,3 s; uso sbagliato e host sconosciuto → 2; `| wc -l` → 1. ✅ Backup del passo 6 in `/tmp/port-scanner.sh.passo6`.
+
+### Passo 8 — Le prove e la consegna (2026-12-10)
+
+- Tabella delle prove tutta superata, con il servizio muto acceso: `20 25` → 22 (0); `22 22` → 22 (0); `5295 5305` → niente (1); `6998 7002` → 7000 in 3 s (0); `0`, `65536`, `70000`, `abc`, `-5`, `22x`, vuoto, `25 20`, `18446744073709551617`, argomenti mancanti o in più, host vuoto, `-h`, `nonesiste.invalid` → 2; `022` → 22 (0); `192.168.77.99` → 3 in 9 s. Intervallo rovesciato: scelto l'errore, non lo raddrizzo.
+- Prova finale 1-10000: `22 aperta` e `7000 aperta`, 196 s. Rispetto al passo 2: la 22 c'è, la 5300 non si vede da fuori (e ora non è più in ascolto), la 7000 è il servizio di prova.
+- `shellcheck` 0.10.0: nessun avviso.
+- Consegna in `esercizi/track-extra/9/`: `port-scanner.sh` e `README.md` con consegna, rete, uso, funzionamento e prove. Il resoconto è da scrivere.
+- Da fare: il resoconto; le domande «Dopo». `journalctl -u ssh` sulla Debian va letto da root (o dai gruppi `adm`, `systemd-journal`).
+
+### Passo 9 — Extra: il firewall in mezzo (2026-12-10)
+
+- `netcat-openbsd` non installato (serve root): prove a mano con `nc.traditional -v -w 2` dalla Debian verso la Rocky, dove `nc -lk 8080` ascoltava su `0.0.0.0` e `[::]`.
+- 22 → `open`, codice 0 (4,3 s, ma per la ricerca inversa del nome: con `-n` è istantaneo); 8080 e 8081 → `No route to host`, codice 1, subito.
+- Domanda 1: `ss` dice che sulla Rocky un programma ascolta sulla 8080; la Debian dice che non ci arriva. Hanno ragione tutti e due, su due domande diverse: «c'è un socket in ascolto?» e «si raggiunge dalla rete?». In mezzo c'è `firewalld`, zona `public`: passano solo `ssh`, `dhcpv6-client`, `cockpit`.
+- Domanda 2: no. Senza firewall la porta chiusa risponde `RST` («Connection refused»); qui il firewall rifiuta con un messaggio ICMP di divieto, e `nc` scrive «No route to host», come per un host assente. Per il mio script una porta filtrata conta come «nessuna risposta»: una macchina con tutte le porte filtrate risulterebbe «non raggiungibile» (codice 3) anche se accesa.
+- Domanda 3: venti porte filtrate di fila (9001-9020): le prime 6 rifiutate subito, poi circa una al secondo (1,0-1,7 s). `net.ipv4.icmp_ratelimit = 1000` ms: il kernel della Rocky manda al massimo un messaggio ICMP di errore al secondo per destinazione, dopo una piccola raffica; gli altri `SYN` restano senza risposta finché il cliente non li rimanda. Scansionare una macchina con firewall è lento per costruzione.
 
 ## Sintesi
 
