@@ -30,6 +30,7 @@ prova "T502 lezione 01, passi 1-4, in namespace (prova-lezione01-1a4.sh)" "\"$B/
 prova "T503 lezione 01, passi 5-7, in namespace, circa 90 s (prova-lezione01-5a7.sh)" "\"$B/prova-lezione01-5a7.sh\""
 prova "T504-T505 il sintomo della lezione 01, circa 3 min (prova-sintomo-01.sh)" "\"$B/prova-sintomo-01.sh\""
 prova "T507 router acceso durante la caccia (prova-router-acceso.sh)" "\"$B/prova-router-acceso.sh\""
+prova "T701 link Obsidian: mancano solo le 13 lezioni future (prova-link.py)" "cd /home/user/pr6 && git diff --name-only origin/main...7e01a60 > /var/tmp/review-pr6-v2/t701-file.txt && python3 -I \"$B/prova-link.py\" . /var/tmp/review-pr6-v2/t701-file.txt | tail -1 | grep -qx 'link controllati: 249, problemi: 13'"
 # --- fine ---
 printf '\nok=%d falliti=%d\n' "$ok" "$ko"
 [[ $ko -eq 0 ]]
