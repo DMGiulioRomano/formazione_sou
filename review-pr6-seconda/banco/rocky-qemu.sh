@@ -66,7 +66,9 @@ avvia() {
         -device ahci,id=ahci,addr=0xd \
         -drive "id=d0,file=$disco,if=none,format=qcow2" -device ide-hd,drive=d0,bus=ahci.0 \
         "${nic[@]}" \
-        -display none -serial "file:$R/$n.console.log" \
+        -display none \
+        -chardev "socket,id=s0,path=$R/$n.serial,server=on,wait=off,logfile=$R/$n.console.log" \
+        -serial chardev:s0 \
         -monitor "unix:$R/$n.mon,server,nowait" \
         -pidfile "$R/$n.pid" -daemonize
     echo "acceso $n ($forma), ssh su 127.0.0.1:$porta"
