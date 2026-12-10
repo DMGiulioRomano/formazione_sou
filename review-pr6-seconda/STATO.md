@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T601 ⏳
+T601 ⏳ (installazione in QEMU in corso) e, in parallelo, T701 ⏳
 
 ## Sospetti aperti
 
@@ -172,7 +172,7 @@ Nuovo in T105: T507 verifica se il router mette traffico sulla rete interna dove
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T701 Link Obsidian | | | |
+| T701 Link Obsidian | ⏳ | | |
 | T702 Mappa, home, glossario | | | |
 | T703 `CLAUDE.md`, regole, `README.md` | | | |
 | T704 28 lezioni di scripting + port-scanner | | | |
