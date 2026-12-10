@@ -34,6 +34,7 @@ prova "T701 link Obsidian: mancano solo le 13 lezioni future (prova-link.py)" "c
 # F6, lunghe (QEMU in TCG): servono i dischi di log/T601.log; COLLAUDO_QEMU=0 le salta
 if [[ "${COLLAUDO_QEMU:-1}" == 1 ]]; then
 prova "T601 Rocky 9.8, la VM di partenza lab-rocky (prova-rocky-t601.sh)" "\"$B/prova-rocky-t601.sh\""
+prova "T602 Rocky 9.8, clone e preparazione (prova-rocky-t602.sh)" "\"$B/prova-rocky-t602.sh\""
 fi
 # --- fine ---
 printf '\nok=%d falliti=%d\n' "$ok" "$ko"

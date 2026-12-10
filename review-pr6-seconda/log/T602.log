@@ -1,0 +1,145 @@
+T602 — Rocky 9.8: il clone net-rocky e la preparazione del percorso
+====================================================================
+
+Prova: banco/prova-rocky-t602.sh (15/15). Clone = disco differenziale sopra lab-rocky.qcow2
+(T601), come il clone collegato di rete-crea sopra base-rete; MAC del kit, slot 3/8/9.
+Rete di gestione: ponte vb-gestione con 192.168.56.1 (il Mac) e dnsmasq .2-.9 senza gateway.
+Differenze dichiarate: dnf passa dal proxy del container e da dl.rockylinux.org.
+Il primo giro aveva 14/15 per un errore del test (contava anche le righe di nmcli); corretto
+e rilanciato da capo. Uscite in /var/tmp/review-pr6-v2/rocky/t602-senza-router/.
+
+A. Esito
+  ok   ssh dal NAT sulla porta del server (ssh pronto dopo ~35s)
+  ok   il clone si chiama ancora lab-rocky
+  ok   schede: enp0s3 enp0s8 enp0s9
+  ok   labnet attivo su enp0s8 (la scheda di gestione)
+  ok   profilo creato da NetworkManager su enp0s9: «Wired connection 1»
+  ok   dnf passa dal proxy del container
+  ok   sudo hostnamectl hostname net-rocky
+  ok   sudo dnf install -y tcpdump traceroute bind-utils nmap-ncat nftables
+  ok   tcpdump, traceroute, dig, ncat, nft presenti
+  ok   sudo nmcli connection delete labnet: Connection 'labnet' (3aae19a0-0071-4b28-8d21-06c2b3bc34ee) successfully deleted.
+  ok   sudo nmcli connection add … gestione
+  ok   sudo nmcli connection up gestione
+  ok   enp0s8: enp0s8           UP             192.168.56.20/24 fe80::4964:d326:f417:13e7/64 
+  ok   dal ponte di gestione ping 192.168.56.20
+  ok   ssh remoto@192.168.56.20 risponde net-rocky
+  nota: dnf aggiorna anche: nftables python3-nftables
+  ok=15 fail=0   (uscite in /var/tmp/review-pr6-v2/rocky/t602-senza-router; la VM resta accesa)
+
+B. Primo avvio del clone, prima della preparazione (clone-prima.txt)
+  lab-rocky
+  lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+  enp0s3           UP             08:00:27:00:14:01 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+  enp0s8           UP             08:00:27:00:14:02 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+  enp0s9           UP             08:00:27:00:14:03 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+  ---
+  enp0s3:3b00f168-c8cb-4c0f-9f8d-acdd0726c6e1:enp0s3:802-3-ethernet:0
+  labnet:3aae19a0-0071-4b28-8d21-06c2b3bc34ee:enp0s8:802-3-ethernet:0
+  Wired connection 1:5c114268-9d84-3be5-9074-6f5c150943c1:enp0s9:802-3-ethernet:-999
+  lo:8e44b0ac-2755-4f7b-83b5-d268c7f1ecac:lo:loopback:0
+  ---
+  lo               UNKNOWN        127.0.0.1/8 ::1/128 
+  enp0s3           UP             10.0.2.15/24 fec0::a00:27ff:fe00:1401/64 fe80::a00:27ff:fe00:1401/64 
+  enp0s8           UP             192.168.77.10/24 fe80::cafc:bd83:4898:e648/64 
+  enp0s9           UP             fe80::c91c:b528:974e:bbb5/64 
+  ---
+  default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+  10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+  192.168.77.0/24 dev enp0s8 proto kernel scope link src 192.168.77.10 metric 101 
+
+C. dnf su una 9.8 (i repository «9» oggi danno i pacchetti della 9.9)
+  Installing:
+   bind-utils           x86_64     32:9.16.50-12.el9_9.1      appstream     206 k
+   nmap-ncat            x86_64     3:7.92-5.el9               appstream     222 k
+   tcpdump              x86_64     14:4.99.0-9.el9            appstream     542 k
+   traceroute           x86_64     3:2.1.1-1.el9              baseos         56 k
+  Upgrading:
+  Upgrading:
+   nftables             x86_64     1:1.0.9-9.el9_8            baseos        453 k
+   nftables             x86_64     1:1.0.9-9.el9_8            baseos        453 k
+   python3-nftables     x86_64     1:1.0.9-9.el9_8            baseos         43 k
+   python3-nftables     x86_64     1:1.0.9-9.el9_8            baseos         43 k
+  Installing dependencies:
+  Installing dependencies:
+   bind-libs            x86_64     32:9.16.50-12.el9_9.1      appstream     1.3 M
+   bind-libs            x86_64     32:9.16.50-12.el9_9.1      appstream     1.3 M
+   bind-license         noarch     32:9.16.50-12.el9_9.1      appstream      15 k
+   bind-license         noarch     32:9.16.50-12.el9_9.1      appstream      15 k
+   fstrm                x86_64     0.6.1-3.el9                appstream      27 k
+   fstrm                x86_64     0.6.1-3.el9                appstream      27 k
+   libibverbs           x86_64     61.0-3.el9                 baseos        463 k
+   libibverbs           x86_64     61.0-3.el9                 baseos        463 k
+   libmaxminddb         x86_64     1.5.2-4.el9                appstream      32 k
+   libmaxminddb         x86_64     1.5.2-4.el9                appstream      32 k
+   libpcap              x86_64     14:1.10.0-4.el9_9.2        baseos        171 k
+   libpcap              x86_64     14:1.10.0-4.el9_9.2        baseos        171 k
+   libuv                x86_64     1:1.42.0-2.el9_4           appstream     146 k
+   libuv                x86_64     1:1.42.0-2.el9_4           appstream     146 k
+   protobuf-c           x86_64     1.3.3-13.el9               baseos         34 k
+   protobuf-c           x86_64     1.3.3-13.el9               baseos         34 k
+  
+  pacchetti nuovi o aggiornati:
+    bind-libs-9.16.50-12.el9_9.1
+    bind-license-9.16.50-12.el9_9.1
+    bind-utils-9.16.50-12.el9_9.1
+    fstrm-0.6.1-3.el9
+    gpg-pubkey-350d275d-6279464b
+    libibverbs-61.0-3.el9
+    libmaxminddb-1.5.2-4.el9
+    libpcap-1.10.0-4.el9_9.2
+    libuv-1.42.0-2.el9_4
+    nftables-1.0.9-9.el9_8
+    nmap-ncat-7.92-5.el9
+    protobuf-c-1.3.3-13.el9
+    python3-nftables-1.0.9-9.el9_8
+    tcpdump-4.99.0-9.el9
+    traceroute-2.1.1-1.el9
+  versioni sostituite:
+    nftables-1.0.9-6.el9_7
+    python3-nftables-1.0.9-6.el9_7
+
+D. Profili dopo «nmcli connection delete labnet» (3 s dopo)
+  enp0s3:enp0s3:802-3-ethernet
+  Wired connection 1:enp0s9:802-3-ethernet
+  lo:lo:loopback
+
+E. Dopo il riquadro (clone-dopo.txt)
+  enp0s3:enp0s3:802-3-ethernet:0
+  gestione:enp0s8:802-3-ethernet:10
+  Wired connection 1:enp0s9:802-3-ethernet:-999
+  lo:lo:loopback:0
+  ---
+  default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+  10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+  192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.20 metric 103 
+  ---
+  degraded
+  ---
+  GENERAL.STATE:                          70 (connecting (getting IP configuration))
+
+F. DHCP della rete di gestione (dnsmasq.log): nessuna richiesta
+  richieste: 0
+
+Confronto con 00-percorso.md, riquadro della Rocky e testo che lo segue:
+- Pacchetti: si trovano tutti. Partendo da una 9.8, oltre ai pacchetti nuovi e alle
+  dipendenze, dnf aggiorna nftables e python3-nftables (già installati dalla ISO minimal,
+  1.0.9-6.el9_7 → 1.0.9-9.el9_8). Il testo (riga 138) parla di una 9.9, dove questo non
+  succede: affermazione vera per la 9.9, incompleta per la VM del Mac. Nota per PER-FILE.
+- «nmcli connection delete labnet»: sul clone labnet esiste (viene dal port scanner) e la
+  cancellazione riesce; il testo prevede anche il caso in cui manca. Vero.
+- «NetworkManager può anche aver creato da solo un profilo Wired connection per la scheda
+  nuova»: sì, «Wired connection 1» su enp0s9, priorità -999, solo in /run. Dopo la
+  cancellazione di labnet NetworkManager non ne crea uno per enp0s8 (sez. D).
+- gestione su enp0s8 con 192.168.56.20/24, metric 103; il «Mac» la raggiunge con ping e ssh.
+- «All'avvio la Rocky aspetta la rete per circa un minuto e is-system-running risponde
+  degraded, per NetworkManager-wait-online.service»: vero già al primo avvio del clone, con il
+  NAT attaccato (primo giro della prova, systemctl status alle 11:52:31 e 11:53:32): wait-online
+  fallisce dopo 61 s (status=1/FAILURE); stato degraded anche nel secondo giro (sez. E);
+  enp0s9 resta in «connecting (getting IP configuration)» anche dopo 4 minuti.
+- Il gateway della rete di gestione («Da verificare al primo giro», 00-percorso.md:136): per la
+  Rocky non conta. Nessun profilo chiede l'indirizzo in DHCP su enp0s8: prima labnet (fisso),
+  poi gestione (fisso); nessuna richiesta DHCP arriva a dnsmasq (sez. F). La variante «router»
+  della prova non serve.
+
+Esito: nessun reperto. Una nota per PER-FILE (nftables aggiornato partendo da una 9.8).
