@@ -1,0 +1,8 @@
+T803 — PER-FILE.md, testi e contorno
+Copertura: 7 file del kit (T802) + 01-un-cavo, 00-percorso, rules/networking, CLAUDE.md, README.md, mappa-networking, 00-home, glossario + 28 file di scripting (27 lezioni e allenamenti) + laboratorio-port-scanner = 44 file, come git diff --stat origin/main...7e01a60.
+Righe controllate al commit 7e01a60:
+- 00-percorso.md:155 alias «Le fonti degli utenti» per nss-utenti;
+- 00-percorso.md:138 «partendo da una 9.9 dnf installa solo i pacchetti nuovi»; log/T602.log riga 27: sulla 9.8 aggiorna anche nftables e python3-nftables;
+- 01-un-cavo.md:170 riga del driver citata senza «, Flow Control: RX» (log/T603.log righe 67 e 69, giornale e1000 sulla 9.8);
+- README.md:14 nomina «make rete-*» senza rete-test; Makefile:59 dichiara rete-test.
+Gravità copiate dalle intestazioni di REPERTI.md.
