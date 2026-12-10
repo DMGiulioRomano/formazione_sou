@@ -41,7 +41,7 @@ Due server nuovi, montati nello stesso armadio, non si vedono. Prima di sospetta
 > QUALI="net-arch net-rocky" make rete-avvia
 > ```
 >
-> A VM spente l'istantanea salva solo dischi e configurazione, non la RAM. È il punto a cui tornare se qualcosa resta storto. Se `rete-stato` mostra VM accese, prima `make rete-spegni`, e ricontrolla: lo spegnimento richiede qualche secondo.
+> A VM spente l'istantanea salva solo dischi e configurazione, non la RAM. È il punto a cui tornare se qualcosa resta storto. Se `rete-stato` mostra VM accese, prima `make rete-spegni`, e ricontrolla: lo spegnimento richiede qualche secondo. Se `inizio-01` c'è già da un giro precedente, `rete-istantanea` la rifiuta e stampa i comandi per toglierla: toglila e rilancia, oppure salta la riga e riparti da quella vecchia.
 
 Poi apri tre terminali: il Mac; la Arch con `ssh remoto@192.168.56.10`, e `su -` per i comandi da root; la Rocky con `ssh remoto@192.168.56.20`, dove i comandi da root passano da `sudo`.
 
@@ -120,7 +120,7 @@ Poi apri tre terminali: il Mac; la Arch con `ssh remoto@192.168.56.10`, e `su -`
 > `networkctl` e `nmcli` mostrano le stesse schede viste dal servizio che le gestisce: `systemd-networkd` sulla Arch, NetworkManager sulla Rocky.
 
 > [!check]- Verifica
-> L'ultimo byte di ogni MAC è il numero della scheda: `01` per `enp0s3`, `03` per `enp0s9`. Il penultimo è `0a` sulla Arch e `14` sulla Rocky. Se le schede non si chiamano da `enp0s3` a `enp0s9`, annota i nomi veri e usali al posto di quelli della lezione. Sulla Rocky, `nmcli device` mostra `enp0s9` in `connecting (getting IP configuration)` con il profilo `Wired connection 1`: NetworkManager chiede un indirizzo in DHCP, e su `lan` nessuno glielo dà. Il passo 4 cambia le cose.
+> L'ultimo byte di ogni MAC è il numero della scheda: `01` per `enp0s3`, `03` per `enp0s9`. Il penultimo è `0a` sulla Arch e `14` sulla Rocky. Se le schede non si chiamano da `enp0s3` a `enp0s9`, annota i nomi veri e usali al posto di quelli della lezione. Sulla Rocky, `nmcli device` mostra `enp0s9` in `connecting (getting IP configuration)` con il profilo `Wired connection 1` («Connessione via cavo 1» se la Rocky è in italiano), oppure `disconnected` senza profilo: NetworkManager chiede un indirizzo in DHCP, e su `lan` nessuno glielo dà; dopo quattro tentativi di circa 45 secondi smette per cinque minuti, poi riprova. Il passo 4 cambia le cose.
 
 ---
 
@@ -207,7 +207,7 @@ Poi apri tre terminali: il Mac; la Arch con `ssh remoto@192.168.56.10`, e `su -`
 > ```
 
 > [!check]- Verifica
-> `ip -br addr show enp0s9` mostra `192.168.10.10/24` sulla Arch e `192.168.10.20/24` sulla Rocky. In `ip route`, su tutte e due, non c'è una riga `default`. Sulla Rocky la riga di `192.168.10.0/24` finisce con `metric 102`, e `ip addr show enp0s9` mostra l'indirizzo con `noprefixroute`: tienine conto nella risposta alla previsione.
+> `ip -br addr show enp0s9` mostra `192.168.10.10/24` sulla Arch e `192.168.10.20/24` sulla Rocky. In `ip route`, su tutte e due, non c'è una riga `default`. Sulla Rocky la riga di `192.168.10.0/24` finisce con `metric` e un numero, 101 se hai seguito il percorso: NetworkManager dà a ogni scheda Ethernet attiva un numero diverso, da 100 in su, e `ip addr show enp0s9` mostra l'indirizzo con `noprefixroute`: tienine conto nella risposta alla previsione.
 
 ---
 
@@ -400,7 +400,7 @@ Ho collaudato i comandi dei passi 2-7 e il guasto in network namespace: due macc
 ## Fonti
 
 - *VirtualBox 7.2 User Guide*: §9.3, «Introduction to Networking Modes», con la tabella 6 (pp. 145-146); §9.8, «Internal Networking» (p. 153); §15.12.2.13-14, `controlvm … setlinkstateN` e `nicN` (p. 313).
-- Pagine di manuale: `ip-link(8)`, `ip-neighbour(8)`, `ip-monitor(8)`, `ip-neighbour(8)` per i nomi degli stati (`nud`), `arp(7)` per i loro tempi, `tcpdump(1)`, `pcap-filter(7)`, `systemd.net-naming-scheme(7)` per i nomi `en`, `p`, `s`.
+- Pagine di manuale: `ip-link(8)`, `ip-monitor(8)`, `ip-neighbour(8)` per i nomi degli stati (`nud`), `arp(7)` per i loro tempi, `tcpdump(1)`, `pcap-filter(7)`, `systemd.net-naming-scheme(7)` per i nomi `en`, `p`, `s`.
 - ArchWiki, «Network configuration», §3, «Network interfaces»: nomi prevedibili, `ip link`, il flag `UP`. ArchWiki, «systemd-networkd», §3.3, «Wired adapter using a static IP».
 - Documentazione Rocky Linux, «Network Configuration»: `nmcli`, `ip addr`.
 - RFC 826, *An Ethernet Address Resolution Protocol* (1982). RFC 4861, §7.3, per gli stati di NUD.
@@ -418,4 +418,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-→ [[02-indirizzi-maschere|Lezione 02]] · ↑ [[networking/00-percorso|Il percorso]] · [[mappa-networking|Networking]]
+→ Lezione 02 — Indirizzi e maschere (in preparazione) · ↑ [[networking/00-percorso|Il percorso]] · [[mappa-networking|Networking]]

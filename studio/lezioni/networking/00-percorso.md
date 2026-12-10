@@ -45,7 +45,7 @@ Il Mac ha 8 GB di RAM e 2 core: si accendono al massimo tre VM insieme, tutte se
 
 - **`gestione`**: una rete *host-only* di VirtualBox, che comprende anche il Mac. Serve solo per entrare con SSH e non ha gateway: un guasto sulle reti di lavoro non ti chiude fuori.
 - **`lan`** e **`srv`**: reti interne (*intnet*), che esistono solo fra le VM. Sono le reti delle lezioni: i loro indirizzi li configuri tu.
-- **NAT**: il client e il server hanno la scheda 1 come le VM di partenza, ma con il cavo virtuale staccato. Si riattacca solo per installare pacchetti, così l'unica strada verso internet passa dal router.
+- **NAT**: il client e il server hanno la scheda 1 come le VM di partenza, ma con il cavo virtuale staccato. Si riattacca solo per installare pacchetti, così l'unica strada verso internet passa dal router: `NODO=net-arch CAVO=on make rete-nat` lo riattacca, `CAVO=off` lo stacca; a VM accesa il cambio è immediato.
 
 ### Preparare le macchine
 
@@ -72,6 +72,9 @@ Durante l'installazione: nome della macchina `deb-base`, dominio vuoto. **Lascia
 > `rete-crea` fa un'istantanea `base-rete` di `lab-arch`, `lab-rocky` e `deb-base`, crea la rete `gestione` e i tre cloni, e collega le schede come nella tabella. Si può rilanciare: ciò che c'è già non si ricrea, e le schede dei cloni spenti tornano come nella tabella. Dopo il passo 4, con l'istantanea `pronto`, un rilancio non tocca più i cloni. Il cavo NAT, per ora, è attaccato a tutti.
 >
 > Prima di creare `gestione`, `rete-crea` guarda le reti host-only che ci sono già. Si ferma se un'altra rete copre `192.168.56.0`, anche con una maschera più larga, o se `gestione` esiste con un intervallo diverso: con due reti sovrapposte il Mac non sa da quale interfaccia raggiungere le VM, e con un intervallo più ampio il DHCP può dare a un'altra VM un indirizzo del banco. Gli indirizzi del banco sono scritti nelle lezioni, quindi a spostarsi è l'altra rete: togli quella che non usi più con `VBoxManage hostonlynet remove --name=<nome>`, oppure correggi `gestione` con il comando che `rete-crea` stampa.
+
+> [!warning] I cloni dipendono dalle VM di partenza
+> I cloni sono collegati: dipendono dall'istantanea `base-rete` delle VM di partenza. Finché il banco esiste non distruggere `lab-arch`, `lab-rocky` e `deb-base`, e non toglierne `base-rete`: prima `make rete-distruggi`.
 
 **3. Dentro ogni clone.** Entri dal NAT, ognuno sulla sua porta del Mac. Dai alla macchina il suo nome, installi gli strumenti delle lezioni e un indirizzo fisso sulla scheda di gestione.
 
@@ -129,17 +132,32 @@ Durante l'installazione: nome della macchina `deb-base`, dominio vuoto. **Lascia
 >
 > `rete-pronto` vuole le VM spente: `rete-spegni` chiede lo spegnimento e torna subito, quindi controlla con `make rete-stato`. Poi stacca il cavo NAT del client e del server e fa l'istantanea `pronto`. Da qui in avanti si entra dalla rete di gestione.
 >
-> Una VM chiusa con «Salva lo stato» non è spenta: ripartirebbe con la memoria di quel momento, e l'istantanea la conserverebbe. `rete-pronto`, `rete-istantanea` e `rete-crea` la rifiutano e stampano il comando che butta via lo stato salvato, `VBoxManage discardstate <vm>`.
+> Una VM chiusa con «Salva lo stato» non è spenta: ripartirebbe con la memoria di quel momento, e l'istantanea la conserverebbe. `rete-pronto`, `rete-istantanea`, `rete-crea` e `rete-avvia` la rifiutano e stampano il comando che butta via lo stato salvato, `VBoxManage discardstate <vm>`.
 
 **Verifica.** Dal Mac rispondono `192.168.56.10`, `.20` e `.30`. Nel client e nel server `ip route` non mostra una rotta `default`: né il NAT, staccato, né la rete di gestione danno un'uscita.
 
-**Da verificare al primo giro.** Che il DHCP di VirtualBox sulla rete `gestione` non consegni un gateway. Che la quarta scheda si chiami `enp0s10` (`ip -br link`). Quale servizio gestisce la rete su Debian. I nomi dei pacchetti di Arch e Debian, se uno non si trova. Sulla Arch, se `systemd-networkd-wait-online` fa aspettare l'avvio come sulla Rocky, per via di `20-wired.network` su `enp0s9`.
+**Da verificare al primo giro.** Che il DHCP della rete `gestione` (lo fa il framework `vmnet` di macOS, non VirtualBox) non consegni un gateway. Che la quarta scheda si chiami `enp0s10` (`ip -br link`). Quale servizio gestisce la rete su Debian. I nomi dei pacchetti di Arch e Debian, se uno non si trova. Sulla Arch, se `systemd-networkd-wait-online` fa aspettare l'avvio come sulla Rocky, per via di `20-wired.network` su `enp0s9`.
 
 Già provato in emulazione, con una Rocky 9.9 da immagine cloud e le schede negli slot di VirtualBox: le schede si chiamano `enp0s3`, `enp0s8` ed `enp0s9`; i pacchetti della Rocky si trovano tutti; partendo da una 9.9 `dnf` installa solo i pacchetti nuovi e le loro dipendenze; `nmcli connection delete labnet` senza il profilo esce con un errore e non cambia niente; dopo un riavvio vince `gestione`, e nessuna rotta `default` arriva da `enp0s8`. Da confermare sul Mac.
 
 ### Tornare allo stato di partenza
 
 Ogni lezione dice in testa da quale stato parte e, in fondo, come tornarci. Il guasto si toglie con i comandi della lezione, così impari anche la riparazione. Le configurazioni rese permanenti restano per la lezione dopo. Se qualcosa resta storto, si riparte dall'istantanea fatta all'inizio della lezione.
+
+### Smontare il banco
+
+Quando il banco non serve più, nell'ordine:
+
+> [!example]- Sul Mac
+> ```sh
+> make rete-distruggi
+> VBoxManage snapshot lab-arch delete base-rete
+> VBoxManage snapshot lab-rocky delete base-rete
+> VBoxManage snapshot deb-base delete base-rete
+> VBoxManage hostonlynet remove --name=gestione
+> ```
+>
+> Prima i cloni, poi l'istantanea da cui nascono: finché esiste un clone collegato, l'istantanea della sua VM di partenza non si tocca.
 
 ## La mappa
 
@@ -148,19 +166,19 @@ Ogni lezione dice in testa da quale stato parte e, in fondo, come tornarci. Il g
 | Ordine | # | Lezione | Il caso pratico | Topologia | Prerequisiti | Stato |
 |---|---|---|---|---|---|---|
 | 1 | 01 | [[01-un-cavo\|Due macchine, un cavo]] | Due server nuovi nello stesso armadio non si vedono | `arch` ─ `lan` ─ `rocky` | [[laboratorio-vm-headless-ssh\|VM senza interfaccia]], [[ip-addr\|Leggere ip addr]] | — |
-| 2 | 02 | [[02-indirizzi-maschere\|Indirizzi e maschere]] | Il server nuovo risponde a tutti, tranne a uno | come la 01 | 01; consigliato [[14-aritmetica\|Scripting 14]], problema 1 | — |
-| 3 | 03 | [[03-router\|Il router]] | Due reti in filiale: i pacchetti partono e non tornano | base, senza NAT | 02; [[27-rotte-ping\|Scripting 27]], problema 0 | — |
-| 4 | 04 | [[04-nat\|Il NAT fatto da te]] | L'ufficio esce su internet con un solo indirizzo | base | 03; [[nat-port-forwarding\|NAT e inoltro di porta]] | — |
-| 5 | 05 | [[05-dhcp\|DHCP]] | Il portatile clonato prende l'indirizzo di un altro | base più `arch2`; `rocky` spenta | 04 | — |
-| 6 | 06 | [[06-dns\|DNS]] | Con l'indirizzo il sito si apre, con il nome no | base | 05; [[nss-utenti\|Le fonti degli utenti]] | — |
-| 7 | 07 | [[07-porte-tcp-udp\|Porte, TCP e UDP]] | Il servizio è acceso, ma da fuori non risponde | base | 06; [[ss-porte\|Leggere ss]] | — |
+| 2 | 02 | Indirizzi e maschere | Il server nuovo risponde a tutti, tranne a uno | come la 01 | 01; consigliato [[14-aritmetica\|Scripting 14]], problema 1 | — |
+| 3 | 03 | Il router | Due reti in filiale: i pacchetti partono e non tornano | base, senza NAT | 02; [[27-rotte-ping\|Scripting 27]], problema 0 | — |
+| 4 | 04 | Il NAT fatto da te | L'ufficio esce su internet con un solo indirizzo | base | 03; [[nat-port-forwarding\|NAT e inoltro di porta]] | — |
+| 5 | 05 | DHCP | Il portatile clonato prende l'indirizzo di un altro | base più `arch2`; `rocky` spenta | 04 | — |
+| 6 | 06 | DNS | Con l'indirizzo il sito si apre, con il nome no | base | 05; [[nss-utenti\|Le fonti degli utenti]] | — |
+| 7 | 07 | Porte, TCP e UDP | Il servizio è acceso, ma da fuori non risponde | base | 06; [[ss-porte\|Leggere ss]] | — |
 | 8 | — | [[laboratorio-port-scanner\|Port scanner con nc]] | L'esercizio del tutor: cosa è raggiungibile? | la sua: `lab-rocky` e `lab-arch` su `labnet` | 07 | — |
-| 9 | 08 | [[08-firewall\|Il firewall]] | Chiudere tutto tranne web e SSH, senza chiudersi fuori | base | 07, port scanner | — |
-| 10 | 09 | [[09-mtu\|MTU]] | SSH entra, ma la copia di un file grande si blocca | base, `srv` con MTU più piccola | 08 | — |
-| 11 | 10 | [[10-ipv6\|IPv6]] | Il server ha un indirizzo che nessuno ha configurato | base, anche in IPv6 | 08 | — |
-| 12 | 11 | [[11-ssh-salti-tunnel\|SSH: salti e tunnel]] | Il database ascolta solo in locale e il firewall non si tocca | Mac ─ `debian` ─ `rocky` | 08; [[ssh\|Come funziona SSH]] | — |
-| 13 | 12 | [[12-rete-container\|La rete dei container]] | Il container parte, ma non esce su internet | solo `debian`, con namespace | 04; [[namespaces-cgroups\|Namespaces e cgroups]] | — |
-| 14 | 13 | [[13-lunedi-mattina\|Lunedì mattina: non va niente]] | Più guasti insieme, e nessuno sa quali | base | tutte; [[27-rotte-ping\|Scripting 27]], problema 3 | — |
+| 9 | 08 | Il firewall | Chiudere tutto tranne web e SSH, senza chiudersi fuori | base | 07, port scanner | — |
+| 10 | 09 | MTU | SSH entra, ma la copia di un file grande si blocca | base, `srv` con MTU più piccola | 08 | — |
+| 11 | 10 | IPv6 | Il server ha un indirizzo che nessuno ha configurato | base, anche in IPv6 | 08 | — |
+| 12 | 11 | SSH: salti e tunnel | Il database ascolta solo in locale e il firewall non si tocca | Mac ─ `debian` ─ `rocky` | 08; [[ssh\|Come funziona SSH]] | — |
+| 13 | 12 | La rete dei container | Il container parte, ma non esce su internet | solo `debian`, con namespace | 04; [[namespaces-cgroups\|Namespaces e cgroups]] | — |
+| 14 | 13 | Lunedì mattina: non va niente | Più guasti insieme, e nessuno sa quali | base | tutte; [[27-rotte-ping\|Scripting 27]], problema 3 | — |
 
 ## Le lezioni
 
