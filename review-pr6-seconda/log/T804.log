@@ -1,0 +1,10 @@
+T804 — CHECKLIST-MAC.md
+18 voci (limite 20), ordinate per rischio: prima ciò che può fermare il kit (S-02, nomi delle schede, S-01), poi la lezione 01, poi Arch e Debian non provate, poi i casi rari.
+Fonti delle voci: STATO.md (S-01, S-02, T403c, T605, T606), log/T102.log sez. H, T111.log sez. E, T112a.log sez. B, T112b.log, T403b.log, T402a.log punto 5, T503.log, T601.log sez. D, T604a/T604b, REPERTI R02 R03 R22 R23.
+Controlli:
+- rete.sh:122 e crea-banco.sh:99 usano ${#a[@]} su array vuoti; gli script partono con #!/usr/bin/env bash e set -euo pipefail.
+- rete.sh:103 è l'unico sed -E del kit (colonna delle reti di rete-stato).
+- sintassi di hostonlynet add dal manuale 7.2.22 (UserManual.txt riga 18640).
+- route -n get: 01-un-cavo.md:305-306 e 316.
+Voci lasciate fuori: i messaggi di DeleteConfig (T302, T312), perché la prova distrugge una VM; tcpdump «Broadcast» e pcap-filter, già confermati sulla 9.8 (T603); NetworkManager-wait-online, confermato in QEMU (T602, T604a).
+Spoiler: la voce 13 parla della sezione del guasto senza dire che cosa cambia né dove.
