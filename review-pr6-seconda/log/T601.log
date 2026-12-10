@@ -19,6 +19,20 @@ A. Immagine e installazione
   Lingua en_US: quella del Mac non è scritta nel laboratorio (vedi sez. D).
 - QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20), TCG (questo container non ha KVM), macchina pc (i440fx, come il chipset PIIX3
   di VirtualBox), schede e1000 = Intel 82540EM, la PRO/1000 MT Desktop di VirtualBox.
+- Comando dell'installazione (da /var/tmp/review-pr6-v2/rocky, circa 39 minuti):
+    genisoimage -quiet -V OEMDRV -o oemdrv.iso oemdrv      # oemdrv/ks.cfg = il kickstart sotto
+    qemu-img create -f qcow2 lab-rocky.qcow2 20G
+    qemu-system-x86_64 -machine pc -accel tcg,thread=multi -cpu max -smp 4 -m 3072 \
+      -device ahci,id=ahci,addr=0xd \
+      -drive id=d0,file=lab-rocky.qcow2,if=none,format=qcow2 -device ide-hd,drive=d0,bus=ahci.0 \
+      -drive id=cd0,file=Rocky-9.8-x86_64-minimal.iso,if=none,media=cdrom,readonly=on -device ide-cd,drive=cd0,bus=ahci.1 \
+      -drive id=cd1,file=oemdrv.iso,if=none,media=cdrom,readonly=on -device ide-cd,drive=cd1,bus=ahci.2 \
+      -netdev user,id=n1 -device e1000,netdev=n1,addr=0x3,mac=08:00:27:aa:bb:01 \
+      -kernel vmlinuz -initrd initrd.img \
+      -append "inst.stage2=hd:LABEL=Rocky-9-8-x86_64-dvd inst.ks=hd:LABEL=OEMDRV:/ks.cfg inst.text console=ttyS0,115200 inst.notmux" \
+      -display none -serial file:install.log -no-reboot
+    poi: mv lab-rocky.qcow2 rocky98-installata.qcow2 (sola lettura).
+  Esito sulla seriale: «Installation complete», poi «reboot: Power down» a 2329 s.
 - Kickstart:
     # Replica dell'installazione di lab-rocky (laboratorio-installazione-rocky.md):
     # ISO minimal 9.8, una scheda NAT, utente remoto amministratore.
@@ -62,3 +76,66 @@ B. Primo avvio: i nomi delle schede (D-06)
 - Non è un reperto della PR: riguarda solo l'emulatore. Lo annoto perché la PR dice di aver
   provato «con le schede negli slot di VirtualBox» (00-percorso.md:138): con la macchina `pc`
   di QEMU predefinita quei nomi non escono.
+
+C. La VM di partenza lab-rocky (banco/prova-rocky-t601.sh, 8/8)
+   Disposizione «base»: scheda 1 NAT nello slot 3, scheda 2 su labnet nello slot 8.
+   ok   ssh entra come remoto dal NAT (ssh pronto dopo ~30s)
+   ok   Rocky 9.8: Rocky Linux release 9.8 (Blue Onyx)
+   ok   schede negli slot 3 e 8: enp0s3 enp0s8
+   ok   l'installer ha creato il profilo «enp0s3»
+   ok   hostnamectl hostname lab-rocky
+   ok   profilo labnet su enp0s8 (laboratorio port scanner)
+   ok   labnet attivo su enp0s8
+   ok   lab-rocky spenta
+   ok=8 fail=0
+   -- release.txt
+      Rocky Linux release 9.8 (Blue Onyx)
+      5.14.0-687.10.1.el9_8.0.1.x86_64
+   -- link-base.txt
+      lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+      enp0s3           UP             08:00:27:aa:bb:01 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+      enp0s8           UP             08:00:27:aa:bb:02 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+   -- profili-prima.txt
+      enp0s3:enp0s3:802-3-ethernet
+      Wired connection 1:enp0s8:802-3-ethernet
+      lo:lo:loopback
+   -- file-profili-prima.txt
+      enp0s3.nmconnection
+   -- labnet.txt
+      Connection 'labnet' (3aae19a0-0071-4b28-8d21-06c2b3bc34ee) successfully added.
+      Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/4)
+   -- profili-dopo.txt
+      enp0s3:enp0s3:802-3-ethernet
+      labnet:enp0s8:802-3-ethernet
+      lo:lo:loopback
+      Wired connection 1::802-3-ethernet
+      ---
+      /etc/NetworkManager/system-connections/:
+      enp0s3.nmconnection
+      labnet.nmconnection
+      
+      /run/NetworkManager/system-connections/:
+      lo.nmconnection
+      Wired connection 1.nmconnection
+      ---
+      lo               UNKNOWN        127.0.0.1/8 ::1/128 
+      enp0s3           UP             10.0.2.15/24 fec0::a00:27ff:feaa:bb01/64 fe80::a00:27ff:feaa:bb01/64 
+      enp0s8           UP             192.168.77.10/24 fe80::cafc:bd83:4898:e648/64 
+
+   Osservazioni:
+   - All'avvio con la scheda 2 nuova NetworkManager crea da solo «Wired connection 1» su
+     enp0s8, solo in memoria (/run/NetworkManager/system-connections). Quando labnet prende la
+     scheda, il profilo resta senza scheda; sta in /run, che non sopravvive allo spegnimento. È lo stato che il clone eredita
+     dall'istantanea base-rete: in /etc ci sono solo enp0s3 e labnet.
+   - Nome della macchina dopo il passo 8: lab-rocky.
+
+D. Lingua e nome del profilo automatico (livello 2, pacchetti della ISO)
+   NetworkManager-libnm-1.54.3-2.el9 (/Minimal/Packages/n/ della ISO), file
+   usr/share/locale/it/LC_MESSAGES/NetworkManager.mo:
+     msgid "Wired connection %d"  →  msgstr "Connessione via cavo %d"
+   Se sul Mac la Rocky è stata installata in italiano, il profilo automatico si chiama
+   «Connessione via cavo N», non «Wired connection N» come scrive 00-percorso.md:103.
+   Con la lingua inglese dell'installazione qui non si può vedere (le traduzioni non installate
+   vengono escluse). Voce per la checklist: `nmcli connection show` sulla Rocky.
+
+Esito: T601 ✅, nessun reperto. Base per T602: /var/tmp/review-pr6-v2/rocky/lab-rocky.qcow2 (spenta).
