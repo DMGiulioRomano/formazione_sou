@@ -29,8 +29,13 @@ A() { ip netns exec arch-t603 "$@"; }
 
 # rete-pronto per la Rocky: spenta, cavo NAT staccato, istantanea
 "$Q" spegni "$D" >/dev/null 2>&1 || true
-qemu-img snapshot -d pronto "$D" 2>/dev/null || true
-qemu-img snapshot -c pronto "$D"; esito $? "istantanea «pronto» del disco di net-rocky"
+# Al primo giro l'istantanea nasce dallo stato lasciato da T602; ai giri
+# successivi si torna a quella, come fa rete-ripristina.
+if qemu-img snapshot -l "$D" | grep -qw pronto; then
+    qemu-img snapshot -a pronto "$D"; esito $? "ripristino dell'istantanea «pronto» di net-rocky"
+else
+    qemu-img snapshot -c pronto "$D"; esito $? "istantanea «pronto» del disco di net-rocky"
+fi
 pkill -f 'dnsmasq.*vb-gestione' 2>/dev/null || true   # dopo la preparazione il DHCP non serve
 "$Q" avvia "$D" clone 2220 >/dev/null
 "$Q" mon "$D" 'set_link nat off' >/dev/null           # cableconnected1 off
@@ -84,7 +89,10 @@ vm 'ip -br addr show enp0s9; echo ---; ip route; echo ---; ip addr show enp0s9; 
 grep -q '^enp0s9 .*192.168.10.20/24' "$OUT/passo4.txt"; esito $? "passo 4: enp0s9 192.168.10.20/24"
 ! grep -q '^default' "$OUT/passo4.txt"; esito $? "passo 4: nessuna rotta default"
 grep -E '^192.168.10.0/24 ' "$OUT/passo4.txt" > "$OUT/passo4-rotta.txt"
-grep -q 'metric 102 *$' "$OUT/passo4-rotta.txt"; esito $? "passo 4: la rotta di lan finisce con metric 102: $(cat "$OUT/passo4-rotta.txt")"
+# La lezione scrive «metric 102»; dopo rete-pronto il NAT è staccato e la
+# metrica è un'altra (R22): la prova registra il valore osservato.
+grep -q 'metric 101 *$' "$OUT/passo4-rotta.txt"; esito $? "passo 4 (R22): la rotta di lan finisce con metric 101, non 102: $(cat "$OUT/passo4-rotta.txt")"
+grep -E '^192.168.56.0/24 ' "$OUT/passo4.txt" > "$OUT/passo4-rotta-gestione.txt"
 grep -q 'inet 192.168.10.20/24 .*noprefixroute' "$OUT/passo4.txt"; esito $? "passo 4: l'indirizzo ha noprefixroute"
 
 # Passo 5 — Il primo ping e i vicini
@@ -104,7 +112,8 @@ A ip neigh flush dev enp0s9
 A ping -c 2 192.168.10.20 > "$OUT/passo6-ping.txt" 2>&1
 wait "$tpid" 2>/dev/null
 grep -E '^[0-9]{2}:' "$OUT/passo6-tcpdump.txt" > "$OUT/passo6-righe.txt"
-grep -q 'ff:ff:ff:ff:ff:ff' "$OUT/passo6-righe.txt"; esito $? "passo 6: c'è la richiesta ARP in broadcast"
+grep -q '08:00:27:00:0a:03 > Broadcast, ethertype ARP' "$OUT/passo6-righe.txt"; esito $? "passo 6: richiesta ARP verso «Broadcast» (la parola, come dice la lezione alla riga 260)"
+! grep -q 'ff:ff:ff:ff:ff:ff' "$OUT/passo6-righe.txt"; esito $? "passo 6: nessuna riga con ff:ff:ff:ff:ff:ff"
 grep -q 'ICMP echo request' "$OUT/passo6-righe.txt" && grep -q 'ICMP echo reply' "$OUT/passo6-righe.txt"; esito $? "passo 6: echo request e reply"
 grep -q 'packets captured' "$OUT/passo6-tcpdump.txt"; esito $? "passo 6: alla fine le righe di conteggio"
 grep -o -w 'Broadcast' "$OUT/passo6-righe.txt" | head -1 > "$OUT/passo6-broadcast.txt"
