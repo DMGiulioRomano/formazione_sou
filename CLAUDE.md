@@ -165,6 +165,14 @@ Dopo il report per temi chiedimi se mandarlo per mail. Mandalo solo dopo un mio 
 - **Corpo:** il report per temi convertito in HTML con `pandoc`, senza l'intestazione `# Resoconto settimanale`, che è già nell'oggetto.
 - Invia con il connettore Gmail di claude.ai. In questo repo i connettori sono spenti da `.claude/settings.json` e riaccesi in `.claude/settings.local.json`.
 
+## Mail
+
+Valgono per ogni mail o bozza che scrivi per me, compresa quella del report:
+
+- **Apertura:** un saluto formale secondo l'ora, «Buongiorno» o «Buonasera».
+- **Chiusura:** sempre «Cordiali saluti».
+- **Firma:** sempre la firma Sourcesense configurata in Gmail (`includeSignature`), senza aggiungere il nome a mano.
+
 ## Modello ed effort
 
 Il modello è Opus 5.5. L'effort cambia con l'attività: quando ne inizio una, se l'effort attuale non è quello della tabella, chiedimi di cambiarlo (`/model`) prima di cominciare. Non chiederlo di nuovo se resto sulla stessa attività.
