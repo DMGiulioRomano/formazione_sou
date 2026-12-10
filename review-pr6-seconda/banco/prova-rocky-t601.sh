@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # T601 — Rocky 9.8 dalla ISO minimal: la VM di partenza lab-rocky in QEMU.
 #
-# Prerequisito: rocky98-installata.qcow2, prodotto dal kickstart
-# /var/tmp/review-pr6-v2/rocky/oemdrv/ks.cfg (log/T601.log, sez. A).
+# Prerequisito: rocky98-vbox.qcow2 = rocky98-installata.qcow2 (kickstart
+# /var/tmp/review-pr6-v2/rocky/oemdrv/ks.cfg) con il profilo dell'installer
+# riportato al nome che ha su VirtualBox (log/T601.log, sez. B; D-06).
 # Questa prova crea sopra di essa lab-rocky.qcow2 e rifà sulla VM ciò che
 # l'utente ha fatto nei laboratori prima della PR:
 #   - laboratorio-installazione-rocky, passo 8: hostnamectl hostname lab-rocky
@@ -19,12 +20,12 @@ esito() { if [ "$1" = 0 ]; then echo "ok   $2"; ok=$((ok+1)); else echo "FALLITO
 vm() { "$Q" ssh "$P" "$@"; }
 root() { "$Q" root "$P" "$1"; }
 
-[ -f "$R/rocky98-installata.qcow2" ] || { echo "manca rocky98-installata.qcow2" >&2; exit 2; }
+[ -f "$R/rocky98-vbox.qcow2" ] || { echo "manca rocky98-vbox.qcow2" >&2; exit 2; }
 "$Q" spegni "$R/lab-rocky.qcow2" >/dev/null 2>&1 || true
 rm -f "$R/lab-rocky.qcow2"
-qemu-img create -q -f qcow2 -F qcow2 -b "$R/rocky98-installata.qcow2" "$R/lab-rocky.qcow2"
+qemu-img create -q -f qcow2 -F qcow2 -b "$R/rocky98-vbox.qcow2" "$R/lab-rocky.qcow2"
 
-# 1. Primo avvio dopo l'installazione: una sola scheda, NAT
+# 1. Avvio con la scheda 2 su labnet già aggiunta (laboratorio port scanner)
 "$Q" avvia "$R/lab-rocky.qcow2" base "$P" >/dev/null
 "$Q" aspetta "$P" 900 > "$OUT/attesa1.txt"; esito $? "ssh entra come remoto dal NAT ($(cat "$OUT/attesa1.txt"))"
 vm 'cat /etc/rocky-release; uname -r' > "$OUT/release.txt"

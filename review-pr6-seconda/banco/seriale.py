@@ -24,7 +24,7 @@ if not leggi(tmax, rb'login: $|login:\s*$|\$ $'): print('nessun prompt'); sys.ex
 if re.search(rb'login:\s*$', buf[-200:]):
     manda(user); leggi(30, rb'Password:\s*$'); manda(pw); leggi(60, rb'\$ $')
 buf = b''
-manda("stty -echo; export TERM=dumb; echo ===INIZIO===; " + cmd + "; echo ===FINE===")
+manda("stty -echo; export TERM=dumb; echo ===INI\"\"ZIO===; " + cmd + "; echo ===FI\"\"NE===")
 leggi(tmax, rb'===FINE===\r?\n')
 txt = buf.decode(errors='replace')
 m = re.search(r'===INIZIO===\r?\n(.*)===FINE===', txt, re.S)
