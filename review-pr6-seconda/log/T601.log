@@ -1,0 +1,44 @@
+T601 — Rocky 9.8 dalla ISO minimal: immagine, avvio, nomi delle schede
+======================================================================
+
+Decisione (D-05): la VM del Mac è una Rocky 9.8 installata dalla ISO minimal
+(laboratorio-installazione-rocky.md:10, 00-percorso.md:242), non la 9.9 da immagine
+cloud su cui la PR dice di aver provato (00-percorso.md:138, 01-un-cavo.md:392).
+Rifaccio quindi l'installazione dalla ISO minimal 9.8, come sul Mac, invece di
+riusare l'immagine cloud: cloud-init crea profili di rete diversi da quelli di
+Anaconda, ed è proprio ciò che la lezione 01 tocca. Costo: un'installazione in TCG.
+
+A. Immagine e installazione
+- ISO: https://dl.rockylinux.org/vault/rocky/9.8/isos/x86_64/Rocky-9.8-x86_64-minimal.iso
+  sha256 d338032cd1cdd41c67139f2f71b4c832c8e4a21943106519db9c7137df7a63d4 = quello del file CHECKSUM del vault.
+  (Il CHECKSUM dichiara 1480048640 byte, il file ne ha 2755067904: l'hash coincide, la riga dei byte del vault è sbagliata.)
+- Installazione automatica con kickstart (disco OEMDRV), che riproduce le scelte del
+  laboratorio: una sola scheda NAT nello slot 3, disco SATA da 20 GB su AHCI nello slot 0xd
+  come in VirtualBox, partizionamento automatico (LVM, xfs), ambiente «Minimal Install»,
+  utente remoto nel gruppo wheel, nome localhost.localdomain (il passo 8 lo cambia dopo).
+  Lingua en_US: quella del Mac non è scritta nel laboratorio (vedi sez. D).
+- QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20), TCG (questo container non ha KVM), macchina pc (i440fx, come il chipset PIIX3
+  di VirtualBox), schede e1000 = Intel 82540EM, la PRO/1000 MT Desktop di VirtualBox.
+- Kickstart:
+    # Replica dell'installazione di lab-rocky (laboratorio-installazione-rocky.md):
+    # ISO minimal 9.8, una scheda NAT, utente remoto amministratore.
+    text
+    cdrom
+    lang en_US.UTF-8
+    keyboard us
+    timezone Europe/Rome --utc
+    network --bootproto=dhcp --device=enp0s3 --onboot=yes --activate --hostname=localhost.localdomain
+    rootpw --lock
+    user --name=remoto --groups=wheel --password=remoto --plaintext
+    sshkey --username=remoto "<chiave pubblica di prova, id_t6.pub>"
+    ignoredisk --only-use=sda
+    zerombr
+    clearpart --all --initlabel
+    autopart
+    bootloader --location=mbr --boot-drive=sda
+    firstboot --disable
+    selinux --enforcing
+    poweroff
+    %packages
+    @^minimal-environment
+    %end
