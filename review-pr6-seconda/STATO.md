@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T806b ⏳
+T901 ⏳
 
 ## Sospetti aperti
 
@@ -195,11 +195,11 @@ Nuovo in T105: T507 verifica se il router mette traffico sulla rete interna dove
 | T804 `CHECKLIST-MAC.md` | ✅ | 18 voci, dalla più rischiosa (S-02) | `CHECKLIST-MAC.md`, `log/T804.log` |
 | T805 `REVIEW.md` | ✅ | esito, reperti, confronto con la prima review, limiti, azioni rifiutate, sospetti; la riga del collaudo si completa in T806 | `REVIEW.md`, `log/T805.log` |
 | T806 `collaudo.sh` da stato pulito | ✅ | 27/27 in 44 minuti da stato pulito; tolto `banco/collaudo-correzioni.sh` | `log/T806.log` |
-| T806b `collaudo.sh` rilanciabile: i resti delle prove in QEMU | ⏳ | | |
+| T806b `collaudo.sh` rilanciabile: i resti delle prove in QEMU | ✅ | due difetti degli strumenti, non della PR: bridge lasciati da QEMU (pulizia in `collaudo.sh`) e SIGPIPE con `pipefail` negli aiutanti (10 script); 22/22 sotto carico | `log/T806b.log` |
 | T807 Controllo spoiler | ✅ | sei fughe chiuse (log T112a, T112b, T507, T206 e STATO), avviso in testa a due script; dettagli spostati in SPOILER sez. 11 | `log/T807.log` |
 
 ### F9 — Pubblicazione
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T901 Commento sulla PR 6 | | | |
+| T901 Commento sulla PR 6 | ⏳ | | |
