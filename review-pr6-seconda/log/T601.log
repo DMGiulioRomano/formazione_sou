@@ -42,3 +42,23 @@ A. Immagine e installazione
     %packages
     @^minimal-environment
     %end
+
+B. Primo avvio: i nomi delle schede (D-06)
+- Primo avvio in QEMU con la macchina `pc` così com'è: SSH dal NAT non risponde dopo 900 s.
+  `info usernet` mostra i SYN verso 10.0.2.15:22 senza risposta. Dalla console seriale
+  (banco/seriale.py):
+    ens3   UP   (nessun indirizzo)
+    ens8   UP   fe80::…/64
+    profili: Wired connection 1 su ens8 (creato da NetworkManager); ens3 senza profilo attivo
+    /etc/NetworkManager/system-connections/ens3.nmconnection:
+      id=ens3, interface-name=ens3, autoconnect=false, ipv4 auto, ipv6 auto (eui64)
+- Causa: QEMU dà gli slot ACPI (_SUN), udev chiama le schede ens<slot>; il kickstart chiedeva
+  enp0s3, che non esisteva, e l'installer ha scritto per ens3 un profilo spento all'avvio.
+  VirtualBox non dà gli slot: lì le schede sono enp0s3, enp0s8, enp0s9.
+- Correzione dell'emulazione: -global PIIX4_PM.acpi-pci-hotplug-with-bridge-support=off e
+  -global PIIX4_PM.acpi-root-pci-hotplug=off (banco/rocky-qemu.sh). Il profilo dell'installer
+  è riportato a ciò che scrive su VirtualBox con `--onboot=yes`: file enp0s3.nmconnection,
+  id e interface-name enp0s3, riga autoconnect=false tolta, stesso uuid. Base: rocky98-vbox.qcow2.
+- Non è un reperto della PR: riguarda solo l'emulatore. Lo annoto perché la PR dice di aver
+  provato «con le schede negli slot di VirtualBox» (00-percorso.md:138): con la macchina `pc`
+  di QEMU predefinita quei nomi non escono.

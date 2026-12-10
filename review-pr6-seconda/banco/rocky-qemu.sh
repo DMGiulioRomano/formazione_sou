@@ -62,7 +62,11 @@ avvia() {
                   -device "e1000,netdev=n3,addr=0x9,mac=08:00:27:00:14:03") ;;
         *) echo "forma sconosciuta: $forma" >&2; exit 2 ;;
     esac
+    # Niente slot ACPI (_SUN): con gli slot udev chiamerebbe le schede ens3,
+    # ens8, ens9; VirtualBox non li dà, e le schede si chiamano enp0s3 ecc.
     qemu-system-x86_64 -machine pc -accel tcg,thread=multi -cpu max -smp 2 -m 1024 \
+        -global PIIX4_PM.acpi-pci-hotplug-with-bridge-support=off \
+        -global PIIX4_PM.acpi-root-pci-hotplug=off \
         -device ahci,id=ahci,addr=0xd \
         -drive "id=d0,file=$disco,if=none,format=qcow2" -device ide-hd,drive=d0,bus=ahci.0 \
         "${nic[@]}" \
