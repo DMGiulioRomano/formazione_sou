@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T801 ⏳
+T802 ⏳
 
 ## Sospetti aperti
 
@@ -189,8 +189,8 @@ Nuovo in T105: T507 verifica se il router mette traffico sulla rete interna dove
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T801 `CORREZIONI.md` | ⏳ | | |
-| T802 `PER-FILE.md`: kit | | | |
+| T801 `CORREZIONI.md` | ✅ | 22 reperti su 22, diff controllati sul codice | `CORREZIONI.md`, `log/T801.log` |
+| T802 `PER-FILE.md`: kit | ⏳ | | |
 | T803 `PER-FILE.md`: testi e contorno | | | |
 | T804 `CHECKLIST-MAC.md` | | | |
 | T805 `REVIEW.md` | | | |
