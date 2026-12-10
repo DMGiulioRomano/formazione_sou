@@ -48,7 +48,7 @@ dnsmasq --interface=vb-gestione --bind-interfaces --port=0 --no-resolv \
 "$Q" aspetta "$P" 900 > "$OUT/attesa1.txt"; esito $? "ssh dal NAT sulla porta del server ($(cat "$OUT/attesa1.txt"))"
 vm 'hostname; ip -br link; echo ---; nmcli -t -f NAME,UUID,DEVICE,TYPE,AUTOCONNECT-PRIORITY connection show; echo ---; ip -br addr; echo ---; ip route' > "$OUT/clone-prima.txt" 2>&1
 grep -q '^lab-rocky$' "$OUT/clone-prima.txt"; esito $? "il clone si chiama ancora lab-rocky"
-awk '/^enp/{print $1}' "$OUT/clone-prima.txt" | paste -sd' ' > "$OUT/nomi.txt"
+awk 'NR>1 && /^---/{exit} /^enp/{print $1}' "$OUT/clone-prima.txt" | paste -sd' ' > "$OUT/nomi.txt"
 [ "$(cat "$OUT/nomi.txt")" = "enp0s3 enp0s8 enp0s9" ]; esito $? "schede: $(cat "$OUT/nomi.txt")"
 grep -q '^labnet:.*:enp0s8:' "$OUT/clone-prima.txt"; esito $? "labnet attivo su enp0s8 (la scheda di gestione)"
 grep -E '^[^:]+:[^:]+:enp0s9:' "$OUT/clone-prima.txt" | cut -d: -f1 > "$OUT/profilo-enp0s9.txt"
@@ -65,12 +65,12 @@ esito $? "dnf passa dal proxy del container"
 
 # 2. Il riquadro della Rocky, comando per comando, come remoto con sudo
 root 'hostnamectl hostname net-rocky'; esito $? "sudo hostnamectl hostname net-rocky"
-root 'rpm -qa --qf "%{NAME}-%{VERSION}-%{RELEASE}\n" | sort' > "$OUT/rpm-prima.txt"
+root 'rpm -qa --qf "%{NAME}-%{VERSION}-%{RELEASE}\n" | LC_ALL=C sort' > "$OUT/rpm-prima.txt"
 root 'dnf install -y tcpdump traceroute bind-utils nmap-ncat nftables' > "$OUT/dnf.txt" 2>&1
 esito $? "sudo dnf install -y tcpdump traceroute bind-utils nmap-ncat nftables"
-root 'rpm -qa --qf "%{NAME}-%{VERSION}-%{RELEASE}\n" | sort' > "$OUT/rpm-dopo.txt"
-comm -13 "$OUT/rpm-prima.txt" "$OUT/rpm-dopo.txt" > "$OUT/rpm-nuovi.txt"
-comm -23 "$OUT/rpm-prima.txt" "$OUT/rpm-dopo.txt" > "$OUT/rpm-tolti.txt"
+root 'rpm -qa --qf "%{NAME}-%{VERSION}-%{RELEASE}\n" | LC_ALL=C sort' > "$OUT/rpm-dopo.txt"
+LC_ALL=C comm -13 "$OUT/rpm-prima.txt" "$OUT/rpm-dopo.txt" > "$OUT/rpm-nuovi.txt"
+LC_ALL=C comm -23 "$OUT/rpm-prima.txt" "$OUT/rpm-dopo.txt" > "$OUT/rpm-tolti.txt"
 sed -n '/^Installing:/,/^Transaction Summary/p;/^Upgrading:/,/^Transaction Summary/p' "$OUT/dnf.txt" > "$OUT/dnf-transazione.txt"
 root 'command -v tcpdump traceroute dig ncat nft' > "$OUT/comandi.txt" 2>&1
 [ "$(wc -l < "$OUT/comandi.txt")" -eq 5 ]; esito $? "tcpdump, traceroute, dig, ncat, nft presenti"
@@ -88,5 +88,6 @@ vm 'nmcli -t -f NAME,DEVICE,TYPE,AUTOCONNECT-PRIORITY connection show; echo ---;
 ping -c 2 -W 2 192.168.56.20 > "$OUT/ping-gestione.txt" 2>&1; esito $? "dal ponte di gestione ping 192.168.56.20"
 ssh -i "$R/id_t6" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o BatchMode=yes remoto@192.168.56.20 hostname > "$OUT/ssh-gestione.txt" 2>&1
 grep -qx net-rocky "$OUT/ssh-gestione.txt"; esito $? "ssh remoto@192.168.56.20 risponde net-rocky"
+grep -q '^Upgrading:' "$OUT/dnf.txt" && echo "nota: dnf aggiorna anche: $(sed -n '/^Upgrading:/,/^[A-Z]/p' "$OUT/dnf.txt" | awk 'NF>3 && $1!="Upgrading:"{print $1}' | paste -sd' ')"
 echo "ok=$ok fail=$ko   (uscite in $OUT; la VM resta accesa)"
 [ "$ko" -eq 0 ]
