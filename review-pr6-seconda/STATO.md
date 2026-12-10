@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T901 ⏳
+Nessuno: review finita.
 
 ## Sospetti aperti
 
@@ -202,4 +202,4 @@ Nuovo in T105: T507 verifica se il router mette traffico sulla rete interna dove
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T901 Commento sulla PR 6 | ⏳ | | |
+| T901 Commento sulla PR 6 | ✅ | un solo commento, senza spoiler | [commento](https://github.com/DMGiulioRomano/formazione_sou/pull/6#issuecomment-7587073003), `log/T901.log` |
