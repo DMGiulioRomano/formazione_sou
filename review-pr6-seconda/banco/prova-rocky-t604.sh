@@ -55,8 +55,11 @@ for i in $(seq 0 16); do
     printf '%3ss %s\n' $((i*30)) "$(vm 'nmcli -t device | grep ^enp0s9' 2>&1)"
     [ "$i" = 16 ] || sleep 30
 done > "$OUT/pronto-enp0s9-nel-tempo.txt"
-! grep -v ':connecting (getting IP configuration):Wired connection 1' "$OUT/pronto-enp0s9-nel-tempo.txt" | grep -q .
-esito $? "avvio da pronto: per 8 minuti enp0s9 resta «connecting (getting IP configuration)»"
+# La lezione (passo 2) lo dà sempre in «connecting» con «Wired connection 1»;
+# NetworkManager invece smette dopo qualche tentativo e poi riprova (R23, T604b).
+grep -q ':connecting (getting IP configuration):Wired connection 1' "$OUT/pronto-enp0s9-nel-tempo.txt" &&
+grep -q ':disconnected:$' "$OUT/pronto-enp0s9-nel-tempo.txt"
+esito $? "avvio da pronto (R23): in 8 minuti enp0s9 passa da «connecting» a «disconnected» senza profilo, e viceversa"
 
 # 2. Il passo 4 della lezione, poi un riavvio
 root 'nmcli connection add type ethernet ifname enp0s9 con-name lan ipv4.method manual ipv4.addresses 192.168.10.20/24 connection.autoconnect-priority 10 && nmcli connection up lan' > "$OUT/passo4.txt" 2>&1
