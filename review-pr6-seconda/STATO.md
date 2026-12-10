@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T606 ⏳
+T801 ⏳
 
 ## Sospetti aperti
 
@@ -44,6 +44,7 @@ Raccolti qui man mano; T805 li copia in `REVIEW.md`.
 - **T403c**, 2026-12-09: `curl https://man.freebsd.org/cgi/man.cgi?query=sed&sektion=1&...` (e `grep`, `awk`, `re_format`) → 403, «the egress proxy refused the connection». Nessun altro sito di pagine di manuale tentato. `make` e `awk` si provano con fonti locali (T403a, T403b); `sed` e `grep` passano alla checklist.
 - **T506**, 2026-12-09: il comando che scriveva `log/T506.log`, aggiornava STATO e faceva commit e push della sezione 10 di `SPOILER-guasto-01.md` (i comandi della riparazione) con `banco/prova-riparazione-01.sh` è stato negato dal controllo automatico dei permessi, motivo «Sensitive Information Leakage». Non ritentato. La sezione e lo script sono stati tolti dal repo, non pubblicati. Esito osservato prima del rifiuto, senza dettagli: 10/10, la «Verifica» e il ritorno della lezione reggono. Senza una prova pubblicata il punto resta fuori dai reperti; il ritorno con `rete-ripristina` è già provato in T504-T505.
 - **T605**, 2026-12-10: `curl https://geo.mirror.pkgbuild.com/images/latest/` (immagini ufficiali di Arch per VM) → «connect_rejected, HTTP 403 (this session's network settings don't allow this host)». Non ritentato su altri mirror: il proxy chiede di non cercare la stessa cosa altrove. Anche i pacchetti di `pacman` verrebbero da mirror di Arch. Le domande su `networkctl reload`, `networkctl list` e `systemd-networkd-wait-online` vanno in `CHECKLIST-MAC.md`.
+- **T606**, 2026-12-10: `curl https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/` (ISO netinst di Debian 13, quella di `lab/vm/config.sh:23`) → «connect_rejected, HTTP 403». Non ritentato altrove. La Debian della lezione 01 è solo il router, che la lezione non accende; le domande del percorso su Debian (`/etc/network/interfaces`, `sudo` e `/etc/hosts`) vanno in `CHECKLIST-MAC.md`.
 
 ## Decisioni (D-nn)
 
@@ -172,7 +173,7 @@ Nuovo in T105: T507 verifica se il router mette traffico sulla rete interna dove
 | T604a Rocky: avvio da `pronto`, riavvio dopo il passo 4 | ✅ | 11/12, il fallito è l'affermazione della lezione: wait-online fallisce dopo 60 s e `degraded` come scritto; dopo il passo 4 e un riavvio `running`, vince `gestione`, nessuna `default`; metriche 100/101 anche dopo il riavvio (R22). `enp0s9` passa da `connecting` a `disconnected` → T604b | `log/T604a.log`, `banco/prova-rocky-t604.sh` |
 | T604b Rocky: i tentativi di NetworkManager su `enp0s9` e il cavo staccato a scheda `disconnected` | ✅ | 5/5: quattro tentativi DHCP di circa 46 s, poi `disconnected` senza profilo per 5 minuti; il riattacco del cavo sblocca subito (il passo 3 resta vero). R23 [minore]: il passo 2 promette sempre `connecting` | `log/T604b.log`, `banco/prova-rocky-t604b.sh`, `REPERTI.md` |
 | T605 Arch: tentativo | ⏭️ | Rifiutato dal proxy: l'host delle immagini di Arch non è permesso (403). Non ritentato altrove; vedi «Azioni rifiutate». Domande in `CHECKLIST-MAC.md`: `networkctl reload` su una scheda già in DHCP da `20-wired.network`, `networkctl list` per `enp0s9` prima del passo 4, attesa di `systemd-networkd-wait-online` | — |
-| T606 Debian: tentativo | ⏳ | | |
+| T606 Debian: tentativo | ⏭️ | Rifiutato dal proxy: l'host delle ISO di Debian non è permesso (403). Non ritentato altrove; vedi «Azioni rifiutate» | — |
 
 ### F7 — Contorno e coerenza
 
@@ -188,7 +189,7 @@ Nuovo in T105: T507 verifica se il router mette traffico sulla rete interna dove
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T801 `CORREZIONI.md` | | | |
+| T801 `CORREZIONI.md` | ⏳ | | |
 | T802 `PER-FILE.md`: kit | | | |
 | T803 `PER-FILE.md`: testi e contorno | | | |
 | T804 `CHECKLIST-MAC.md` | | | |
