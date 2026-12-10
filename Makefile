@@ -89,7 +89,7 @@ lab-dischi:  ## Crea e attacca i dischi alla VM
 	@$(SCRIPTS)/lab.sh dischi
 
 lab-clona:  ## Clone collegato: VM=<nuova> SORGENTE=<vm> [ISTANTANEA=<nome>]
-	@VM_INDICATA=$(if $(filter command% environment%,$(origin VM)),si,no) $(SCRIPTS)/lab.sh clona
+	@VM_INDICATA=$(if $(and $(filter command% environment%,$(origin VM)),$(strip $(VM))),si,no) $(SCRIPTS)/lab.sh clona
 
 lab-stato:  ## Stato rapido della VM
 	@$(SCRIPTS)/lab.sh stato
@@ -159,13 +159,13 @@ rete-pronto:  ## Fine preparazione: NAT staccato a client e server, istantanea
 rete-istantanea:  ## Istantanea del banco: NOME=<nome> (QUALI come sopra)
 	@$(RETE)/rete.sh istantanea
 
-rete-ripristina:  ## Torna all'istantanea NOME (predefinita: pronto), a VM spente
+rete-ripristina:  ## Torna all'istantanea NOME (predefinita: pronto), a VM spente (QUALI come sopra)
 	@$(RETE)/rete.sh ripristina
 
 rete-guasto:  ## Prepara il guasto di una lezione: LEZIONE=<NN>
 	@$(RETE)/rete.sh guasto
 
-rete-distruggi:  ## Cancella i cloni del banco
+rete-distruggi:  ## Cancella i cloni del banco (QUALI come sopra)
 	@$(RETE)/rete.sh distruggi
 
 rete-test:  ## Controlli statici del kit di rete (nessun effetto sulle VM)

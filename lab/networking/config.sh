@@ -56,10 +56,14 @@ MAX_ACCESE="${MAX_ACCESE:-3}"
 # Rete host-only di gestione: Mac e VM, solo per entrare con SSH.
 # Su macOS VirtualBox usa le "host-only network" (hostonlynet), non le
 # vecchie "host-only adapter". Il Mac prende l'indirizzo più basso
-# dell'intervallo; il DHCP di VirtualBox dà gli altri, fino al più alto
-# compreso. Gli indirizzi fissi delle VM (.10, .20, .30) stanno fuori
-# dall'intervallo del DHCP. Tutto resta dentro 192.168.56.0/21, l'unico
-# intervallo che VirtualBox accetta senza /etc/vbox/networks.conf.
+# dell'intervallo; il servizio DHCP del framework vmnet di macOS (non
+# VirtualBox) dà gli altri, fino al più alto compreso. L'intervallo si
+# cambia solo con "VBoxManage hostonlynet modify", non con
+# "VBoxManage dhcpserver". Gli indirizzi fissi delle VM (.10, .20, .30)
+# stanno fuori dall'intervallo del DHCP. Tutto resta dentro
+# 192.168.56.0/21: VirtualBox lo impone alle host-only adapter, senza
+# /etc/vbox/networks.conf, non alle host-only network; restarci dentro
+# evita la domanda (00-percorso.md, «Da sapere sulle fonti»).
 GESTIONE="${GESTIONE:-gestione}"
 GESTIONE_RETE="${GESTIONE_RETE:-192.168.56}"
 GESTIONE_MASCHERA="${GESTIONE_MASCHERA:-255.255.255.0}"
@@ -74,7 +78,7 @@ SRV="${SRV:-srv}"
 # schede (nel registro IEEE è intestato a PCS Systemtechnik GmbH).
 # Un MAC del banco è 08:00:27:00:<numero della VM>:<numero della scheda>,
 # per esempio 08:00:27:00:0a:03 per la scheda 3 di net-arch.
-MAC_PREFISSO="080027"
+MAC_PREFISSO="${MAC_PREFISSO:-080027}"
 
 # ─────────────────────────────────────────────────────────────
 # Parametri dei comandi di rete.sh, passati da make
