@@ -8,6 +8,21 @@ prova() { # prova "nome" "comando"
   if eval "$2" >/dev/null 2>&1; then printf 'ok      %s\n' "$1"; ok=$((ok+1))
   else printf 'FALLITO %s\n' "$1"; ko=$((ko+1)); fi
 }
+# Le prove in QEMU lasciano una VM accesa, dnsmasq e i bridge vb-*: vb-gestione
+# ha la sottorete 192.168.56.0/24 delle prove in namespace e ne ruba la rotta.
+# Si ripulisce prima e dopo, così il collaudo si può rilanciare (T806b).
+pulisci_qemu() {
+  local p l
+  for p in /var/tmp/review-pr6-v2/rocky/*.pid; do
+    [[ -e "$p" ]] && "$B/rocky-qemu.sh" spegni "${p%.pid}.qcow2" >/dev/null 2>&1
+  done
+  pkill -f '^dnsmasq .*vb-gestione' 2>/dev/null   # ancorato: non colpisce le shell che citano il pattern
+  for l in $(ip -o link show 2>/dev/null | awk -F': ' '{print $2}' | sed 's/@.*//' | grep -E '^(vb-|t-(lab|net)-rocky-)'); do
+    ip link del "$l" 2>/dev/null
+  done
+  return 0
+}
+pulisci_qemu
 # --- prove ---
 prova "T003 autoverifica del simulatore (test-sim.sh)" "VBOXSIM_DIR=/var/tmp/review-pr6-v2/sim-test VBOXSIM_NETNS=0 \"$B/test-sim.sh\""
 prova "T111+T112a vicini, ARP, tcpdump e vicino irraggiungibile (prova-vicini.sh)" "\"$B/prova-vicini.sh\""
@@ -39,6 +54,7 @@ prova "T603 Rocky 9.8, lezione 01 passi 2-6, R22 (prova-rocky-t603.sh)" "\"$B/pr
 prova "T604a Rocky 9.8, avvio da pronto e riavvio, R22, R23 (prova-rocky-t604.sh)" "\"$B/prova-rocky-t604.sh\""
 prova "T604b Rocky 9.8, tentativi di NetworkManager su enp0s9, R23 (prova-rocky-t604b.sh)" "\"$B/prova-rocky-t604b.sh\""
 fi
+pulisci_qemu
 # --- fine ---
 printf '\nok=%d falliti=%d\n' "$ok" "$ko"
 [[ $ko -eq 0 ]]
