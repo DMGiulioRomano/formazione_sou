@@ -15,10 +15,12 @@ source "$SCRIPT_DIR/config.sh"
 # Il clone lo fa lab/vm, non questo script
 LAB="$SCRIPT_DIR/../vm/lab.sh"
 
+# I nomi si confrontano alla lettera (grep -F -x): un punto nel nome non
+# deve valere «un carattere qualsiasi».
 vm_esiste() {
-  local vms
-  vms="$(VBoxManage list vms)"
-  grep -q "^\"$1\" " <<< "$vms"
+  local nomi
+  nomi="$(VBoxManage list vms | cut -d'"' -f2)"
+  grep -Fqx -- "$1" <<< "$nomi"
 }
 
 stato_vm() {
@@ -27,10 +29,11 @@ stato_vm() {
 }
 
 istantanea_esiste() {
-  local snaps
+  local nomi
   # Senza istantanee "snapshot list" esce con un errore: vuol dire "no"
-  snaps="$(VBoxManage snapshot "$1" list --machinereadable 2>/dev/null || true)"
-  grep -qE "^SnapshotName(-[0-9]+)*=\"$2\"\$" <<< "$snaps"
+  nomi="$(VBoxManage snapshot "$1" list --machinereadable 2>/dev/null \
+          | sed -n 's/^SnapshotName\(-[0-9]*\)*="\(.*\)"$/\2/p' || true)"
+  grep -Fqx -- "$2" <<< "$nomi"
 }
 
 # MAC della scheda $2 della VM numero $1, senza i due punti
@@ -45,13 +48,15 @@ mancanti=0
 for base in "$CLIENT_BASE" "$SERVER_BASE" "$ROUTER_BASE"; do
   if ! vm_esiste "$base"; then
     echo "Manca la VM di partenza '$base'." >&2
+    if [[ "$base" == "$ROUTER_BASE" ]]; then
+      echo "  si installa con: VM=$base make lab-crea" >&2
+    else
+      echo "  è una VM del laboratorio port scanner (studio/lezioni/laboratorio-port-scanner.md)" >&2
+    fi
     mancanti=1
   fi
 done
-if (( mancanti )); then
-  echo "Debian si installa con: VM=$ROUTER_BASE make lab-crea" >&2
-  exit 1
-fi
+(( mancanti == 0 )) || exit 1
 
 # ─────────────────────────────────────────────────────────────
 # 2. La rete host-only di gestione
@@ -189,7 +194,9 @@ schede_comuni() {
              | sed -n 's/^Forwarding([0-9]*)="\([^,]*\),.*$/\1/p')"
   while IFS= read -r regola; do
     [[ -n "$regola" ]] || continue
-    VBoxManage modifyvm "$vm" --natpf1 delete "$regola" < /dev/null
+    # showvminfo non dice su quale scheda NAT sta la regola: se non è
+    # sulla 1, lì non c'è niente da togliere
+    VBoxManage modifyvm "$vm" --natpf1 delete "$regola" < /dev/null || true
   done <<< "$inoltri"
   VBoxManage modifyvm "$vm" --nic1 nat --cable-connected1 on \
     --mac-address1 "$(mac "$id" 1)" \
@@ -254,7 +261,7 @@ printf '  %-12s %-10s %-25s %s\n' \
   "$SERVER" "$SERVER_RAM" "127.0.0.1:$SERVER_PORTA" "$GESTIONE_RETE.$SERVER_ID"
 echo
 if (( saltate )); then
-  echo "Alcuni cloni erano accesi e non sono stati toccati: spegnili e rilancia." >&2
+  echo "Alcuni cloni non sono stati toccati: fai quello che è scritto sopra per ciascuno e rilancia." >&2
   exit 1
 fi
 echo "Prossimo passo: make rete-avvia, poi la preparazione dentro ogni clone"

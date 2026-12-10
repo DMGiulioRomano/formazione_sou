@@ -9,10 +9,12 @@ source "$SCRIPT_DIR/config.sh"
 # Funzioni comuni
 # ─────────────────────────────────────────────────────────────
 
+# I nomi si confrontano alla lettera (grep -F -x): un punto nel nome non
+# deve valere «un carattere qualsiasi».
 vm_esiste() {
-  local vms
-  vms="$(VBoxManage list vms)"
-  grep -q "^\"$1\" " <<< "$vms"
+  local nomi
+  nomi="$(VBoxManage list vms | cut -d'"' -f2)"
+  grep -Fqx -- "$1" <<< "$nomi"
 }
 
 stato_vm() {
@@ -26,10 +28,11 @@ campo() {
 }
 
 istantanea_esiste() {
-  local snaps
+  local nomi
   # Senza istantanee "snapshot list" esce con un errore: vuol dire "no"
-  snaps="$(VBoxManage snapshot "$1" list --machinereadable 2>/dev/null || true)"
-  grep -qE "^SnapshotName(-[0-9]+)*=\"$2\"\$" <<< "$snaps"
+  nomi="$(VBoxManage snapshot "$1" list --machinereadable 2>/dev/null \
+          | sed -n 's/^SnapshotName\(-[0-9]*\)*="\(.*\)"$/\2/p' || true)"
+  grep -Fqx -- "$2" <<< "$nomi"
 }
 
 # Le VM su cui agire: QUALI, oppure tutto il banco. Il risultato va
@@ -114,14 +117,25 @@ cmd_stato() {
 # Accensione, senza superare MAX_ACCESE VM accese in tutto
 # ─────────────────────────────────────────────────────────────
 cmd_avvia() {
-  local v accese da_accendere=()
+  local v accese da_accendere=() rc=0
   scegli
   for v in "${scelte[@]}"; do
-    [[ "$(stato_vm "$v")" == "running" ]] || da_accendere+=("$v")
+    case "$(stato_vm "$v")" in
+      running) ;;
+      paused)
+        # Già contata fra le accese: basta riprenderla
+        VBoxManage controlvm "$v" resume
+        echo "$v: era in pausa, ripresa" ;;
+      saved|aborted-saved)
+        # Ripartirebbe dalla RAM salvata, non da un avvio pulito
+        avviso_salvata "$v"
+        rc=1 ;;
+      *) da_accendere+=("$v") ;;
+    esac
   done
   if (( ${#da_accendere[@]} == 0 )); then
-    echo "Già accese: ${scelte[*]}"
-    return 0
+    (( rc == 0 )) && echo "Già accese: ${scelte[*]}"
+    return "$rc"
   fi
 
   accese="$(VBoxManage list runningvms | grep -c '^"' || true)"
@@ -136,20 +150,36 @@ cmd_avvia() {
     VBoxManage startvm "$v" --type "$RETE_VMSTART"
   done
   echo "startvm torna prima della fine del boot: SSH risponde qualche secondo dopo."
+  return "$rc"
 }
 
 # ─────────────────────────────────────────────────────────────
 # Spegnimento ordinato: il pulsante ACPI, come in lab/vm
 # ─────────────────────────────────────────────────────────────
 cmd_spegni() {
-  local v
+  local v stato rc=0
   scegli
   for v in "${scelte[@]}"; do
-    if [[ "$(stato_vm "$v")" == "running" ]]; then
-      VBoxManage controlvm "$v" acpipowerbutton
-      echo "$v: spegnimento chiesto"
-    fi
+    stato="$(stato_vm "$v")"
+    case "$stato" in
+      running)
+        VBoxManage controlvm "$v" acpipowerbutton
+        echo "$v: spegnimento chiesto" ;;
+      paused)
+        # In pausa il sistema della VM non vede il pulsante: prima riprenderla
+        VBoxManage controlvm "$v" resume
+        VBoxManage controlvm "$v" acpipowerbutton
+        echo "$v: era in pausa, ripresa e spegnimento chiesto" ;;
+      poweroff|aborted) ;;
+      saved|aborted-saved)
+        avviso_salvata "$v"
+        rc=1 ;;
+      *)
+        echo "'$v' è '$stato': riprova fra qualche secondo, poi controlla con make rete-stato" >&2
+        rc=1 ;;
+    esac
   done
+  return "$rc"
 }
 
 # ─────────────────────────────────────────────────────────────
@@ -171,7 +201,9 @@ cmd_nat() {
     return 1
   fi
   # A VM accesa si stacca il cavo; a VM spenta si cambia la configurazione
-  if [[ "$(stato_vm "$NODO")" == "running" ]]; then
+  local stato
+  stato="$(stato_vm "$NODO")"
+  if [[ "$stato" == "running" || "$stato" == "paused" ]]; then
     VBoxManage controlvm "$NODO" setlinkstate1 "$CAVO"
   else
     VBoxManage modifyvm "$NODO" --cable-connected1 "$CAVO"
@@ -184,14 +216,20 @@ cmd_nat() {
 # ─────────────────────────────────────────────────────────────
 
 # Nessuna VM scelta deve avere già un'istantanea con questo nome
+# Se c'è già, dice su quali VM e come toglierla (per esempio dopo un
+# tentativo fallito a metà).
 nome_libero() {
-  local v
+  local v con=""
   for v in "${scelte[@]}"; do
-    if istantanea_esiste "$v" "$1"; then
-      echo "'$v' ha già un'istantanea '$1'." >&2
-      return 1
-    fi
+    istantanea_esiste "$v" "$1" && con="$con $v"
   done
+  [[ -z "$con" ]] && return 0
+  echo "Un'istantanea '$1' c'è già su:$con." >&2
+  echo "Se è di un tentativo fallito, toglila e rilancia:" >&2
+  for v in $con; do
+    echo "  VBoxManage snapshot $v delete $1" >&2
+  done
+  return 1
 }
 
 # Un'istantanea di ogni VM scelta. A VM accesa salva anche la RAM:
@@ -207,7 +245,7 @@ fai_istantanea() {
 
 cmd_istantanea() {
   if [[ -z "$NOME" ]]; then
-    echo "Uso: NOME=<nome> make rete-istantanea   (per esempio NOME=prima-di-01)" >&2
+    echo "Uso: NOME=<nome> make rete-istantanea   (per esempio NOME=inizio-01)" >&2
     return 1
   fi
   local v ok=0
@@ -296,9 +334,12 @@ cmd_guasto() {
 # ─────────────────────────────────────────────────────────────
 cmd_distruggi() {
   local v ans
-  read -r -p "Cancellare ${BANCO[*]} e i loro dischi? [y/N] " ans
+  # Senza QUALI tutto il banco, anche se un clone manca già; con QUALI
+  # solo le VM indicate, che devono esistere
+  if [[ -n "$QUALI" ]]; then scegli; else scelte=("${BANCO[@]}"); fi
+  read -r -p "Cancellare ${scelte[*]} e i loro dischi? [y/N] " ans
   [[ "$ans" == "y" || "$ans" == "Y" ]] || { echo "Annullato."; return 0; }
-  for v in "${BANCO[@]}"; do
+  for v in "${scelte[@]}"; do
     if vm_esiste "$v"; then
       VBoxManage controlvm "$v" poweroff 2>/dev/null || true
       sleep 1
@@ -323,9 +364,9 @@ Comandi:
   nat         Cavo NAT di una VM: NODO=<vm> CAVO=on|off
   pronto      Stacca il NAT a client e server e fa l'istantanea '$ISTANTANEA_PRONTO'
   istantanea  Istantanea NOME=<nome> delle VM (QUALI come sopra)
-  ripristina  Torna all'istantanea NOME (predefinita '$ISTANTANEA_PRONTO'), a VM spente
+  ripristina  Torna all'istantanea NOME (predefinita '$ISTANTANEA_PRONTO'), a VM spente (QUALI come sopra)
   guasto      Prepara il guasto della lezione LEZIONE=<NN>
-  distruggi   Cancella i cloni del banco
+  distruggi   Cancella i cloni del banco (QUALI come sopra)
 EOF
 }
 
