@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T604b ⏳
+T605 ⏳
 
 ## Sospetti aperti
 
@@ -169,8 +169,8 @@ Nuovo in T105: T507 verifica se il router mette traffico sulla rete interna dove
 | T603 Rocky: passi 2-6 | ✅ | 23/23 sulla 9.8 dopo `rete-pronto`: schede, cavo, giornale `e1000:`, `noprefixroute`, ping, vicini, `Broadcast` di tcpdump (R13 resta ritirato), `man tcpdump` e `man pcap-filter` presenti. R22 [documentazione]: la rotta di `lan` ha `metric 101`, non 102; riapre F06 della prima review | `log/T603.log`, `banco/prova-rocky-t603.sh`, `REPERTI.md` |
 | T604 Rocky: riavvio e attesa della rete | ✂️ | diviso: l'attesa della rete ha mostrato che `enp0s9` non resta in `connecting` | — |
 | T604a Rocky: avvio da `pronto`, riavvio dopo il passo 4 | ✅ | 11/12, il fallito è l'affermazione della lezione: wait-online fallisce dopo 60 s e `degraded` come scritto; dopo il passo 4 e un riavvio `running`, vince `gestione`, nessuna `default`; metriche 100/101 anche dopo il riavvio (R22). `enp0s9` passa da `connecting` a `disconnected` → T604b | `log/T604a.log`, `banco/prova-rocky-t604.sh` |
-| T604b Rocky: i tentativi di NetworkManager su `enp0s9` e il cavo staccato a scheda `disconnected` | ⏳ | | |
-| T605 Arch: tentativo | | da provare: `networkctl reload` basta su una scheda già in DHCP da `20-wired.network`? e cosa mostra `networkctl list` per `enp0s9` prima del passo 4 | |
+| T604b Rocky: i tentativi di NetworkManager su `enp0s9` e il cavo staccato a scheda `disconnected` | ✅ | 5/5: quattro tentativi DHCP di circa 46 s, poi `disconnected` senza profilo per 5 minuti; il riattacco del cavo sblocca subito (il passo 3 resta vero). R23 [minore]: il passo 2 promette sempre `connecting` | `log/T604b.log`, `banco/prova-rocky-t604b.sh`, `REPERTI.md` |
+| T605 Arch: tentativo | ⏳ | da provare: `networkctl reload` basta su una scheda già in DHCP da `20-wired.network`? e cosa mostra `networkctl list` per `enp0s9` prima del passo 4 | |
 | T606 Debian: tentativo | | | |
 
 ### F7 — Contorno e coerenza

@@ -973,3 +973,38 @@ non la `VM` vuota.
   NetworkManager dà a ogni scheda Ethernet attiva un numero diverso, da 100 in su».
   In alternativa, solo «finisce con `metric` e un numero». Scelgo la prima: spiega la
   differenza con la Arch, che è ciò che la previsione chiede.
+
+## R23 — [minore] Il passo 2 promette `enp0s9` in `connecting` con `Wired connection 1`, ma dopo circa tre minuti dall'avvio la Rocky la mostra `disconnected`, senza profilo, per cinque minuti
+
+- **Dove:** `studio/lezioni/networking/01-un-cavo.md:123` («Sulla Rocky, `nmcli device`
+  mostra `enp0s9` in `connecting (getting IP configuration)` con il profilo `Wired
+  connection 1`»). Lo stesso stato è dato per scontato dalla verifica del passo 3
+  (`:170`).
+- **Livello:** 5 (QEMU TCG, Rocky 9.8 dalla ISO minimal, NetworkManager 1.54.3).
+- **Prova:** `log/T604b.log` (giornale di NetworkManager con i tempi) e `log/T604a.log`
+  sez. C (campioni ogni 30 s). Su `lan` nessuno risponde al DHCP. Ogni tentativo del
+  profilo automatico fallisce dopo circa 46 s (`ip-config -> failed`, motivo
+  `ip-config-unavailable`). Dopo il quarto (`connection.autoconnect-retries` predefinito,
+  -1 = 4) NetworkManager non riattiva il profilo: `enp0s9` resta `disconnected`, con la
+  colonna CONNECTION vuota, finché non passano 5 minuti o non cambia la portante. Misurato
+  dall'avvio di NetworkManager: circa 185 s di `connecting`, poi circa 300 s di
+  `disconnected`, poi altri quattro tentativi, e così via. Uno stacco e riattacco del cavo
+  sblocca subito i tentativi (a 254 s nel giornale): quindi la verifica del passo 3
+  («al riattacco riattiva il profilo e ricomincia a chiedere l'indirizzo») resta vera.
+- **Smentita tentata:** in T603, con il passo 2 lanciato meno di un minuto dopo
+  l'accensione, la lezione ha ragione. In T604a, con il primo campione dopo la fine
+  dell'avvio (circa 2 minuti e mezzo di uptime in TCG), `enp0s9` è `disconnected` dal
+  quarto campione all'undicesimo (da 90 a 330 s). Sul Mac l'avvio è più rapido, ma il
+  conto parte dall'avvio di NetworkManager: chi accende le VM, entra, fa il passo 1 e
+  risponde alla previsione del passo 2 arriva facilmente oltre i tre minuti.
+- **Effetto:** nel passo in cui si confronta ciò che vede il sistema con ciò che ci si
+  aspetta, lo studente trova `disconnected` e nessun profilo. Può pensare che il profilo
+  automatico non ci sia, o che qualcosa sia andato storto nella preparazione.
+- **Proposta:** descrivere entrambi gli stati e il perché, per esempio: «Sulla Rocky,
+  `nmcli device` mostra `enp0s9` in `connecting (getting IP configuration)` con il profilo
+  `Wired connection 1`, oppure `disconnected` senza profilo: NetworkManager chiede un
+  indirizzo in DHCP su `lan`, dove nessuno lo dà; dopo quattro tentativi di circa 45
+  secondi smette per cinque minuti, poi riprova. Il passo 4 cambia le cose.» Alternativa:
+  aggiungere al percorso, nella preparazione della Rocky, `ipv4.method disabled` o
+  `autoconnect no` per il profilo automatico. La scarto: toglierebbe il «degraded» che il
+  percorso spiega e il comportamento che il passo 3 fa osservare.
