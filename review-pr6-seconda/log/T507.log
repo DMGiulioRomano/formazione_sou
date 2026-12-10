@@ -1,0 +1,27 @@
+T507 — Lezione 01 con il router acceso: cosa vede tcpdump durante la caccia
+===========================================================================
+
+Domanda (aperta in T108/T112a): se lo studente accende tutto il banco con
+`make rete-avvia` senza QUALI, il tcpdump suggerito dall'indizio 2 mostra
+trame del router che non c'entrano e lo sviano?
+
+Prova: banco/prova-router-acceso.sh (VBOXSIM_DIR=/var/tmp/review-pr6-v2/sim-t507,
+VBOXSIM_NETNS=1, root). Banco del kit in namespace, guasto della lezione,
+tcpdump sulla Rocky con il filtro del passo 6 e senza filtro, mentre la Arch
+fa il ping del «Sintomo»; il router acceso prima e dopo il guasto. Dettagli
+in SPOILER-guasto-01.md, sezione 10. Uscite in /var/tmp/review-pr6-v2/t507/.
+  ok   tutto il banco acceso: tre VM
+  ok   rete-guasto con tre VM accese: rc=0
+  ok   con il filtro del passo 6 (arp or icmp) la Rocky non cattura nulla
+  ok   senza filtro: tutte le trame catturate sono IPv6 (registrate per lo SPOILER)
+  ok   router acceso dopo il guasto: rc=0
+  ok   router acceso dopo il guasto: con il filtro del passo 6 nulla
+  ok   router acceso dopo il guasto: senza filtro solo IPv6 (registrate per lo SPOILER)
+  ok   il filtro «arp or icmp» lascia passare solo ARP e IPv4 con protocollo ICMP, non IPv6
+  ok=8 fail=0
+
+Limite: il kernel di questo container non ha IPv6; il filtro del passo 6,
+compilato con `tcpdump -d 'arp or icmp'`, accetta solo ARP e ICMP su IPv4,
+quindi esclude in ogni caso le trame IPv6.
+
+Esito: nessuna trama che svii, con il filtro della lezione. Nessun reperto.

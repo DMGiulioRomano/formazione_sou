@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T507 ⏳
+T601 ⏳
 
 ## Sospetti aperti
 
@@ -155,13 +155,13 @@ Nuovo in T105: T507 verifica se il router mette traffico sulla rete interna dove
 | T504 Guasto, caso A | ✅ | 14/14 (script comune) sul banco del kit in namespace: il sintomo coincide con la lezione; dettagli solo nello SPOILER. Corretta una nota dello SPOILER di T112a. Nessun reperto | `log/T504.log`, `banco/prova-sintomo-01.sh`, `SPOILER-guasto-01.md` sez. 9 |
 | T505 Guasto, caso B | ✅ | 14/14 (script comune) sul banco del kit in namespace: il sintomo coincide con la lezione; dettagli solo nello SPOILER. Corretta una nota dello SPOILER di T112a. Nessun reperto | `log/T505.log`, `banco/prova-sintomo-01.sh`, `SPOILER-guasto-01.md` sez. 9 |
 | T506 Riparazione, Verifica, ritorno | ⏭️ | Rifiutato dai permessi: il controllo automatico ha negato il commit che metteva nel repo la riparazione del guasto («Sensitive Information Leakage»). Non ritentato; vedi «Azioni rifiutate» | — |
-| T507 Traffico del router sulla rete interna del guasto | ⏳ | | |
+| T507 Traffico del router sulla rete interna del guasto | ✅ | 8/8: con tutto il banco acceso, nessuna trama del router nella cattura della Rocky, con il filtro della lezione e senza. IPv6 non provabile qui (kernel senza IPv6), ma il filtro della lezione lo esclude (`tcpdump -d`). Nessun reperto | `log/T507.log`, `banco/prova-router-acceso.sh`, `SPOILER-guasto-01.md` sez. 10 |
 
 ### F6 — QEMU
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T601 Rocky 9.9: immagine, avvio, nomi schede | | | |
+| T601 Rocky 9.9: immagine, avvio, nomi schede | ⏳ | | |
 | T602 Rocky: preparazione del percorso | | | |
 | T603 Rocky: passi 2-6 | | da provare: nome del profilo NM su `enp0s9`, righe `e1000:` del giornale, `metric` della rotta (`log/T110.log` sez. 5), la parola `Broadcast` di `tcpdump -n -e` (R13), `man -w tcpdump` e `man pcap-filter` (`log/T112b.log` sez. C) | |
 | T604 Rocky: riavvio e attesa della rete | | | |
