@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # C02 — autoverifica del simulatore contro banco/formati.md (livello 2, senza namespace)
-set -uo pipefail
+# Niente pipefail: i controlli fanno «VBoxManage … | grep -q», e grep -q chiude
+# la pipe alla prima riga; sotto carico VBoxManage prende SIGPIPE e la pipe
+# fallirebbe anche con la riga trovata (T806b).
+set -u
 B="$(cd "$(dirname "$0")" && pwd)"
 export PATH="$B/sim:$PATH" VBOXSIM_DIR=/var/tmp/review-pr6-v2/sim-test VBOXSIM_NETNS=0
 ok=0; ko=0

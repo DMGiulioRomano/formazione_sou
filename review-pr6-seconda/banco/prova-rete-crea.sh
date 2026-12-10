@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # T303 — make rete-crea sul simulatore: primo giro, rilanci, casi di rifiuto.
 # Uso: banco/prova-rete-crea.sh   (stampa una riga per prova e ok=N fail=M)
-set -uo pipefail
+# Niente pipefail: i controlli fanno «VBoxManage … | grep -q», e grep -q chiude
+# la pipe alla prima riga; sotto carico VBoxManage prende SIGPIPE e la pipe
+# fallirebbe anche con la riga trovata (T806b).
+set -u
 B="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export PATH="$B/sim:$PATH" VBOXSIM_DIR=/var/tmp/review-pr6-v2/sim-t303 VBOXSIM_NETNS=0
 PR="${PR:-/home/user/pr6}"

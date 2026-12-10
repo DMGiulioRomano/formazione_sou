@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # T305 — make rete-nat sul simulatore, con le VM accese in network namespace.
 # Uso: banco/prova-rete-nat.sh   (una riga per prova e ok=N fail=M; serve root)
-set -uo pipefail
+# Niente pipefail: i controlli fanno «VBoxManage … | grep -q», e grep -q chiude
+# la pipe alla prima riga; sotto carico VBoxManage prende SIGPIPE e la pipe
+# fallirebbe anche con la riga trovata (T806b).
+set -u
 B="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export PATH="$B/sim:$PATH" VBOXSIM_DIR=/var/tmp/review-pr6-v2/sim-t305 VBOXSIM_NETNS=1 VBOXSIM_ACPI_DELAY=1
 PR="${PR:-/home/user/pr6}"
