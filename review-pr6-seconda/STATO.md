@@ -9,7 +9,7 @@
 
 ## Task corrente
 
-T601 ⏳ (installazione in QEMU in corso)
+T601 ⏳ (installazione in QEMU in corso) e, in parallelo, T705 ⏳
 
 ## Sospetti aperti
 
@@ -176,7 +176,7 @@ Nuovo in T105: T507 verifica se il router mette traffico sulla rete interna dove
 | T702 Mappa, home, glossario | ✅ | nessun reperto: area 11, link e alias coerenti; voci del glossario uguali ai riquadri della lezione 01. Nota per PER-FILE: `00-percorso.md:155` dà a `nss-utenti` un alias diverso dal titolo | `log/T702.log` |
 | T703 `CLAUDE.md`, regole, `README.md` | ✅ | nessun reperto: la regola di networking non contraddice `CLAUDE.md` e la lezione 01 la rispetta (niente riparazione nel testo); `rete-test` esiste. Nota per PER-FILE: il README non nomina `rete-test` | `log/T703.log` |
 | T704 28 lezioni di scripting + port-scanner | ✅ | nessun reperto: 29 righe cambiate, tutte e sole `[[00-percorso` → `[[scripting/00-percorso`; nessun link nudo rimasto | `log/T704.log` |
-| T705 Help Makefile vs `rete.sh help`; messaggi vs testi | | | |
+| T705 Help Makefile vs `rete.sh help`; messaggi vs testi | ⏳ | | |
 
 ### F8 — Sintesi
 
