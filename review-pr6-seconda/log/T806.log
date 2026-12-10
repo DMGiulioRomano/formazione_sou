@@ -1,0 +1,37 @@
+T806 — collaudo.sh da stato pulito
+Stato di partenza (ore 11:42 UTC): VM net-rocky spenta; cancellati in /var/tmp/review-pr6-v2 tutte le cartelle sim-* e tNNN, «con spazi», t701-file.txt, e in rocky/ i dischi derivati lab-rocky e net-rocky con i loro file e le cartelle t60*; tolti i bridge vb-* e le tap t-*; nessun namespace rimasto. Restano solo ISO, kernel, initrd, kickstart, chiave, dischi di base rocky98-*, sorgenti e manuali.
+Tolto banco/collaudo-correzioni.sh (residuo della prima review, non usato da collaudo.sh).
+
+Uscita di banco/collaudo.sh:
+ok      T003 autoverifica del simulatore (test-sim.sh)
+ok      T111+T112a vicini, ARP, tcpdump e vicino irraggiungibile (prova-vicini.sh)
+ok      T303 make rete-crea: primo giro, rilanci, rifiuti (prova-rete-crea.sh)
+ok      T304 rete-stato, rete-avvia, rete-spegni, MAX_ACCESE (prova-rete-vita.sh)
+ok      T305 rete-nat, con il cavo visto dentro la VM (prova-rete-nat.sh)
+ok      T306 rete-pronto, anche fallito a metà (prova-rete-pronto.sh)
+ok      T307 rete-istantanea e rete-ripristina (prova-rete-istantanea.sh)
+ok      T308 rete-guasto, in forma neutra (prova-rete-guasto.sh)
+ok      T309 rete-distruggi e le VM fuori dal banco (prova-rete-distruggi.sh)
+ok      T310 lab-clona (prova-lab-clona.sh)
+ok      T311 correzioni di 7e01a60: conflitti di rete e VM salvate (prova-correzioni.sh)
+ok      T312 lab-distruggi con il banco in piedi (prova-lab-distruggi.sh)
+ok      T313 rete-avvia e rete-spegni con una VM in pausa (prova-pausa.sh)
+ok      T403a ricette rete-* senza .SHELLFLAGS, come make 3.81 (prova-make-shellflags.sh)
+ok      T403b awk del kit con original-awk (prova-awk.sh)
+ok      T404 percorsi con spazi e variabili vuote (prova-vuote.sh)
+ok      T501 banco in namespace contro 00-percorso.md (prova-banco-netns.sh)
+ok      T502 lezione 01, passi 1-4, in namespace (prova-lezione01-1a4.sh)
+ok      T503 lezione 01, passi 5-7, in namespace, circa 90 s (prova-lezione01-5a7.sh)
+ok      T504-T505 il sintomo della lezione 01, circa 3 min (prova-sintomo-01.sh)
+ok      T507 router acceso durante la caccia (prova-router-acceso.sh)
+ok      T701 link Obsidian: mancano solo le 13 lezioni future (prova-link.py)
+ok      T601 Rocky 9.8, la VM di partenza lab-rocky (prova-rocky-t601.sh)
+ok      T602 Rocky 9.8, clone e preparazione (prova-rocky-t602.sh)
+ok      T603 Rocky 9.8, lezione 01 passi 2-6, R22 (prova-rocky-t603.sh)
+ok      T604a Rocky 9.8, avvio da pronto e riavvio, R22, R23 (prova-rocky-t604.sh)
+ok      T604b Rocky 9.8, tentativi di NetworkManager su enp0s9, R23 (prova-rocky-t604b.sh)
+
+ok=27 falliti=0
+rc=0
+Durata: 43 min 57 s (time: 131 s user, 27 s system).
+Dopo il collaudo: spenta la VM net-rocky lasciata accesa da prova-rocky-t604b.sh.
