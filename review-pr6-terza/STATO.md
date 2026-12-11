@@ -10,7 +10,7 @@
 
 ## Task corrente
 
-T803 (collaudo finale sulla testa in corso), poi T804 e T901.
+T901 (commento sulla PR).
 
 ## Sospetti aperti
 
@@ -94,7 +94,7 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 |---|---|---|---|
 | T801 `CHECKLIST-MAC.md` | ✅ | 18 voci; tolte le voci chiuse (nome italiano del profilo, R03), aggiornate le righe; nuove: `sed` BRE di R11 (2), `QUALI` di `distruggi` dopo T02 (5); R22 e R23 con i valori visti in QEMU | `CHECKLIST-MAC.md` |
 | T802 `REVIEW.md` | ✅ | verdetto: non si unisce così; si unisce dopo un commit di correzione (`banco/proposte.diff`, collaudato) e le voci 1-2 della checklist. Motivo: T02 [importante], regressione di R09. Proposta per la cartella della seconda review: toglierla e merge «squash», scelta dell'utente | `REVIEW.md` |
-| T803 `banco/collaudo.sh` da stato pulito | ⏳ | | |
+| T803 `banco/collaudo.sh` da stato pulito | ✅ | «COLLAUDO OK» su `pr` (31 fallite, tutte attese: 7 reperti di questa review, 24 difetti corretti della seconda) e su `proposte`; QEMU a parte in T105b | `log/T803.log`, `banco/attesi/` |
 | T804 Controllo spoiler | ✅ | nessuna rivelazione in file, messaggi di commit e testo del commento: le sole occorrenze sono la topologia già pubblica nella lezione e i titoli delle sezioni dello SPOILER della seconda review | `log/T804.log` |
 
 ### F9 — Pubblicazione

@@ -1,0 +1,50 @@
+T803 — banco/collaudo.sh da stato pulito
+Due giri, ognuno dopo aver tolto i resti di QEMU (link vb-*, dnsmasq, .pid).
+
+A. banco/collaudo.sh pr (testa 6502079)
+---------------------------------------
+kit: pr (/var/tmp/review-pr6-v3/pr, 6502079, proposte: no)
+prova-terza: ok=18 fail=4
+prova-stuck: ok=1 fail=1
+prova-s01: ok=2 fail=2
+prova-testi: ok=6 fail=0
+prova-correzioni-pr: ok=21 fail=0
+prova-vicini: ok=23 falliti=0
+prova-rete-crea: ok=49 fail=3
+prova-rete-vita: ok=23 fail=0
+prova-rete-nat: ok=12 fail=2
+prova-rete-pronto: ok=16 fail=0
+prova-rete-istantanea: ok=18 fail=1
+prova-rete-guasto: ok=13 fail=1
+prova-rete-distruggi: ok=8 fail=5
+prova-lab-clona: ok=11 fail=0
+prova-correzioni: ok=7 fail=1
+prova-lab-distruggi: ok=8 fail=1
+prova-pausa: ok=1 fail=8
+prova-make-shellflags: ok=17 fail=0
+prova-awk: ok=12 fail=0
+prova-vuote: ok=13 fail=2
+prova-banco-netns: ok=20 fail=0
+prova-lezione01-1a4: ok=18 fail=0
+prova-lezione01-5a7: ok=16 fail=0
+prova-sintomo-01: ok=14 fail=0
+prova-router-acceso: ok=8 fail=0
+COLLAUDO OK: fallite 31, tutte attese
+rc=0
+
+Le 31 fallite: 7 delle prove di questa review (T01, T02, T03, T07), 24 delle
+prove della seconda review su difetti ora corretti (log/T106.log). Elenco in
+banco/attesi/pr.txt.
+
+B. banco/collaudo.sh proposte (6502079 + banco/proposte.diff)
+-------------------------------------------------------------
+Giro in T108 (uscita completa in log/T108.log, sez. C). Al primo confronto
+era diversa una sola riga, la verifica R05 di prova-correzioni-pr.sh, che cerca
+alla lettera il testo cambiato da T01: aggiunta a banco/attesi/proposte.txt con
+il motivo. Confronto rifatto sulle stesse uscite:
+  diff attesi/proposte.txt fallite.txt -> nessuna differenza («COLLAUDO OK»).
+
+C. Non nel collaudo predefinito
+-------------------------------
+Le prove sulla Rocky in QEMU (COLLAUDO_QEMU=1): lanciate a parte in T105b,
+tutte ok. Vogliono il disco di D-04 e circa 45 minuti in TCG.
