@@ -1,0 +1,117 @@
+# T104 — 9254a06: config.sh e Makefile (R01-R03, R20)
+
+## A. Diff
+diff --git a/Makefile b/Makefile
+index a9bcb4e..76e65be 100644
+--- a/Makefile
++++ b/Makefile
+@@ -89,7 +89,7 @@ lab-dischi:  ## Crea e attacca i dischi alla VM
+ 	@$(SCRIPTS)/lab.sh dischi
+ 
+ lab-clona:  ## Clone collegato: VM=<nuova> SORGENTE=<vm> [ISTANTANEA=<nome>]
+-	@VM_INDICATA=$(if $(filter command% environment%,$(origin VM)),si,no) $(SCRIPTS)/lab.sh clona
++	@VM_INDICATA=$(if $(and $(filter command% environment%,$(origin VM)),$(strip $(VM))),si,no) $(SCRIPTS)/lab.sh clona
+ 
+ lab-stato:  ## Stato rapido della VM
+ 	@$(SCRIPTS)/lab.sh stato
+@@ -159,13 +159,13 @@ rete-pronto:  ## Fine preparazione: NAT staccato a client e server, istantanea
+ rete-istantanea:  ## Istantanea del banco: NOME=<nome> (QUALI come sopra)
+ 	@$(RETE)/rete.sh istantanea
+ 
+-rete-ripristina:  ## Torna all'istantanea NOME (predefinita: pronto), a VM spente
++rete-ripristina:  ## Torna all'istantanea NOME (predefinita: pronto), a VM spente (QUALI come sopra)
+ 	@$(RETE)/rete.sh ripristina
+ 
+ rete-guasto:  ## Prepara il guasto di una lezione: LEZIONE=<NN>
+ 	@$(RETE)/rete.sh guasto
+ 
+-rete-distruggi:  ## Cancella i cloni del banco
++rete-distruggi:  ## Cancella i cloni del banco (QUALI come sopra)
+ 	@$(RETE)/rete.sh distruggi
+ 
+ rete-test:  ## Controlli statici del kit di rete (nessun effetto sulle VM)
+diff --git a/lab/networking/config.sh b/lab/networking/config.sh
+index 1a9b2b3..73d73e1 100644
+--- a/lab/networking/config.sh
++++ b/lab/networking/config.sh
+@@ -56,10 +56,14 @@ MAX_ACCESE="${MAX_ACCESE:-3}"
+ # Rete host-only di gestione: Mac e VM, solo per entrare con SSH.
+ # Su macOS VirtualBox usa le "host-only network" (hostonlynet), non le
+ # vecchie "host-only adapter". Il Mac prende l'indirizzo più basso
+-# dell'intervallo; il DHCP di VirtualBox dà gli altri, fino al più alto
+-# compreso. Gli indirizzi fissi delle VM (.10, .20, .30) stanno fuori
+-# dall'intervallo del DHCP. Tutto resta dentro 192.168.56.0/21, l'unico
+-# intervallo che VirtualBox accetta senza /etc/vbox/networks.conf.
++# dell'intervallo; il servizio DHCP del framework vmnet di macOS (non
++# VirtualBox) dà gli altri, fino al più alto compreso. L'intervallo si
++# cambia solo con "VBoxManage hostonlynet modify", non con
++# "VBoxManage dhcpserver". Gli indirizzi fissi delle VM (.10, .20, .30)
++# stanno fuori dall'intervallo del DHCP. Tutto resta dentro
++# 192.168.56.0/21: VirtualBox lo impone alle host-only adapter, senza
++# /etc/vbox/networks.conf, non alle host-only network; restarci dentro
++# evita la domanda (00-percorso.md, «Da sapere sulle fonti»).
+ GESTIONE="${GESTIONE:-gestione}"
+ GESTIONE_RETE="${GESTIONE_RETE:-192.168.56}"
+ GESTIONE_MASCHERA="${GESTIONE_MASCHERA:-255.255.255.0}"
+@@ -74,7 +78,7 @@ SRV="${SRV:-srv}"
+ # schede (nel registro IEEE è intestato a PCS Systemtechnik GmbH).
+ # Un MAC del banco è 08:00:27:00:<numero della VM>:<numero della scheda>,
+ # per esempio 08:00:27:00:0a:03 per la scheda 3 di net-arch.
+-MAC_PREFISSO="080027"
++MAC_PREFISSO="${MAC_PREFISSO:-080027}"
+ 
+ # ─────────────────────────────────────────────────────────────
+ # Parametri dei comandi di rete.sh, passati da make
+
+## B. R01 — MAC_PREFISSO
+prova-correzioni-pr.sh: «R01 MAC_PREFISSO da ambiente» e «R01 senza ambiente resta 080027», ok. Il commento di testa (config.sh:7) ora è vero per tutte le variabili. Corretto.
+
+## C. R02 — il DHCP di gestione (sorgente 7.2.22)
+src/src/VBox/Main/src-client/ConsoleImplConfigCommon.cpp:
+  +1:            case NetworkAttachmentType_HostOnlyNetwork:
+  +3:                Bstr bstrId, bstrNetMask, bstrLowerIP, bstrUpperIP;
+  +9:                    LogRel(("NetworkAttachmentType_HostOnlyNetwork: FindByName failed, hrc (0x%x)\n", hrc));
+  +14:                hrc = network->COMGETTER(NetworkMask)(bstrNetMask.asOutParam());                 H();
+  +15:                hrc = network->COMGETTER(LowerIP)(bstrLowerIP.asOutParam());                     H();
+  +16:                hrc = network->COMGETTER(UpperIP)(bstrUpperIP.asOutParam());                     H();
+  +19:                    InsertConfigString(pLunL0, "Driver", "VMNet");
+  +25:                    InsertConfigString(pCfg, "NetworkMask", bstrNetMask);
+  +26:                    InsertConfigString(pCfg, "LowerIP", bstrLowerIP);
+  +27:                    InsertConfigString(pCfg, "UpperIP", bstrUpperIP);
+  +29:                    networkName.setNull(); // We do not want DHCP server on our network!
+src/src/VBox/Devices/Network/DrvVMNet.m:
+          xpc_dictionary_set_string(interface_desc, vmnet_subnet_mask_key, pThis->szNetworkMask);
+          xpc_dictionary_set_string(interface_desc, vmnet_start_address_key, pThis->szLowerIP);
+          xpc_dictionary_set_string(interface_desc, vmnet_end_address_key, pThis->szUpperIP);
+Il commento nuovo (config.sh:59-62) attribuisce il DHCP a vmnet e dice che l'intervallo si cambia con hostonlynet modify. Corretto.
+
+## D. R03 — il /21
+HostOnlyNetworkImpl.cpp:229-239 salva LowerIP senza controlli; il vincolo /21 è di VBoxNetAdpCtl (seconda review, R03).
+Il commento nuovo (config.sh:63-66) lo attribuisce alle host-only adapter e rimanda a «Da sapere sulle fonti»:
+253:### Da sapere sulle fonti
+La sezione esiste. Corretto.
+
+## E. R20 — lab-clona con VM vuota
+GNU Make 3.81 ha $(and …) (NEWS di GNU Make, versione 3.81):
+  106:   - $(and ...) provides a short-circuiting AND conditional: each
+  107-     argument is expanded.  The first false (empty) argument is
+  108-     returned; no further arguments are expanded.  Expands to the last
+Prove (prova-terza.sh, sez. E):
+--- e1: 6502079 rc=2, 7e01a60 rc=0
+    7e01a60: Machine has been successfully cloned as " "
+    6502079: Manca VM, il nome del clone: VM=<nome> SORGENTE=<vm> make lab-clona
+--- e2: 6502079 rc=2, 7e01a60 rc=0
+    7e01a60: Machine has been successfully cloned as "lab-test"
+    6502079: Manca VM, il nome del clone: VM=<nome> SORGENTE=<vm> make lab-clona
+--- e3: 6502079 rc=2, 7e01a60 rc=2
+    7e01a60: make: *** [Makefile:92: lab-clona] Error 1
+    6502079: Manca VM, il nome del clone: VM=<nome> SORGENTE=<vm> make lab-clona
+E3 su 7e01a60 fallisce solo per il controllo «nessun lab-test», lasciato da E2: il comportamento di E3 è già giusto lì.
+Su 7e01a60 «VM= » (solo spazi) crea una VM di nome ' '. Corretto.
+
+## F. Help e commenti di QUALI
+make help e rete.sh help dicono «(QUALI come sopra)» per ripristina e distruggi. Ma config.sh:87-88:
+  # VM su cui agire; vuoto = tutte quelle del banco (avvia, spegni,
+  # istantanea, ripristina)
+  QUALI="${QUALI:-}"
+non nomina distruggi. Reperto T04 [documentazione].

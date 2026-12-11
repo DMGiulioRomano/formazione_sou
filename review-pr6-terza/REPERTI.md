@@ -134,3 +134,17 @@ Livelli di prova: 1 lettura; 2 sorgente o manuale di VirtualBox 7.2.22;
   Alternativa: fare direttamente `controlvm poweroff`. La scarto: `rete-spegni`
   promette uno spegnimento ordinato, e lo studente deve sapere che quella VM è
   stata spenta di colpo.
+
+## T04 — [documentazione] Il commento di `QUALI` in `config.sh` non nomina `distruggi`, che ora la legge
+
+- **Dove:** `lab/networking/config.sh:87-88`.
+- **Livello:** 1 (lettura).
+- **Prova:** `log/T104.log`, sez. F. Il commit `9254a06` aggiunge «(QUALI come
+  sopra)» all'help di `rete-ripristina` e `rete-distruggi` (`Makefile:162`,
+  `:168`; `rete.sh:367`, `:369`), ma il commento resta «vuoto = tutte quelle
+  del banco (avvia, spegni, istantanea, ripristina)».
+- **Effetto:** chi legge `config.sh` per sapere quali comandi agiscono su
+  `QUALI` non trova il più distruttivo. Si somma a T02.
+- **Proposta:** `# VM su cui agire; vuoto = tutte quelle del banco (avvia,
+  spegni, istantanea, ripristina, distruggi). Solo VM del banco.` La seconda
+  frase vale se si accetta la proposta di T02.
