@@ -1,6 +1,10 @@
 # Verifiche fallite attese con banco/proposte.diff applicato (banco/collaudo.sh proposte).
 # Le prove di questa review passano tutte. Restano le verifiche della seconda review
 # che controllavano un difetto ora corretto, come sulla testa (log/T106.log).
+# La proposta di T01 cambia di proposito il messaggio che questa verifica della seconda
+# review cerca alla lettera («laboratorio port scanner»): il rimando nuovo è provato in
+# prova-terza.sh H1.
+prova-correzioni-pr: R05 manca lab-arch: rimanda al port scanner, non a Debian
 prova-correzioni: R06 a metà (R07): rete-avvia la riprende senza avviso
 prova-lab-distruggi: A2 e consiglia di installare Debian (R05)
 prova-pausa: A1 rifiuto per il limite: la VM in pausa è contata due volte (1+3=4)

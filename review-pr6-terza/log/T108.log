@@ -1,0 +1,71 @@
+T108 — Proposte collaudate su una copia della testa (banco/proposte.diff)
+Comando: banco/collaudo.sh proposte
+Crea il worktree /var/tmp/review-pr6-v3/proposte-collaudo da 6502079, applica
+banco/proposte.diff con git apply e lancia tutte le prove: le quattro di questa
+review, prova-correzioni-pr.sh e le 20 della seconda review.
+
+A. Che cosa contiene la proposta
+--------------------------------
+ lab/networking/config.sh                 |  2 +-
+ lab/networking/crea-banco.sh             |  5 ++++-
+ lab/networking/rete.sh                   | 32 ++++++++++++++++++++++++++++++--
+ studio/lezioni/networking/00-percorso.md |  6 +++---
+ studio/lezioni/networking/01-un-cavo.md  |  2 +-
+ 5 files changed, 39 insertions(+), 8 deletions(-)
+  T01 crea-banco.sh: per lab-arch e lab-rocky mancanti, il laboratorio d'installazione
+  T02 rete.sh cmd_distruggi: con QUALI, solo VM del banco
+  T03 rete.sh cmd_spegni: ramo gurumeditation, consiglia controlvm poweroff
+  T04 config.sh: il commento di QUALI nomina distruggi
+  T05 00-percorso.md: il port scanner di main (righe 92, 106, 175)
+  T06 01-un-cavo.md:44: il comando per tornare a inizio-01 a VM spente
+  T07 rete.sh: attendi_sblocco al posto di sleep 1
+
+B. Controlli statici sulla copia
+--------------------------------
+Kit di rete: controlli statici passati.
+shellcheck: nessun avviso
+
+C. Esiti
+--------
+kit: proposte (/var/tmp/review-pr6-v3/proposte-collaudo, 6502079, proposte: applicate)
+prova-terza: ok=22 fail=0
+prova-stuck: ok=2 fail=0
+prova-s01: ok=4 fail=0
+prova-testi: ok=6 fail=0
+prova-correzioni-pr: ok=20 fail=1
+prova-vicini: ok=23 falliti=0
+prova-rete-crea: ok=49 fail=3
+prova-rete-vita: ok=23 fail=0
+prova-rete-nat: ok=12 fail=2
+prova-rete-pronto: ok=16 fail=0
+prova-rete-istantanea: ok=18 fail=1
+prova-rete-guasto: ok=13 fail=1
+prova-rete-distruggi: ok=8 fail=5
+prova-lab-clona: ok=11 fail=0
+prova-correzioni: ok=7 fail=1
+prova-lab-distruggi: ok=8 fail=1
+prova-pausa: ok=1 fail=8
+prova-make-shellflags: ok=17 fail=0
+prova-awk: ok=12 fail=0
+prova-vuote: ok=13 fail=2
+prova-banco-netns: ok=20 fail=0
+prova-lezione01-1a4: ok=18 fail=0
+prova-lezione01-5a7: ok=16 fail=0
+prova-sintomo-01: ok=14 fail=0
+prova-router-acceso: ok=8 fail=0
+
+Verifiche fallite: le stesse 24 della testa nelle prove della seconda review
+(difetti corretti, log/T106.log), più una:
+  prova-correzioni-pr: R05 manca lab-arch: rimanda al port scanner, non a Debian
+La verifica cerca alla lettera «laboratorio port scanner», il testo che T01
+sostituisce di proposito. Il rimando nuovo è provato da prova-terza.sh H1 (ok).
+Le prove di questa review: 34 verifiche, tutte ok.
+Con questa fallita aggiunta a banco/attesi/proposte.txt, il collaudo esce con
+«COLLAUDO OK» (confronto rifatto sulle uscite in /var/tmp/review-pr6-v3/collaudo/proposte).
+
+D. Le stesse prove di questa review sulla testa, per confronto
+-------------------------------------------------------------
+prova-terza  ok=18 fail=4  (A1, A2, A2 rete-crea: T02; H1 messaggio: T01)
+prova-stuck  ok=1  fail=1  (S1: T03)
+prova-s01    ok=2  fail=2  (3 s e 12 s: T07)
+prova-testi  ok=6  fail=0
