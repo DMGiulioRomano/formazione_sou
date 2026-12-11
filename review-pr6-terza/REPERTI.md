@@ -65,7 +65,8 @@ Livelli di prova: 1 lettura; 2 sorgente o manuale di VirtualBox 7.2.22;
   Su `7e01a60` gli stessi comandi cancellano solo i cloni del banco: `QUALI` è
   ignorata, `rock_clone` e `lab-arch` restano (A1-A3 ok).
 - **Smentita tentata:** la domanda `[y/N]` stampa i nomi, e con `n` non si
-  cancella niente (A4 ok). Ma il nome sbagliato è quello che l'utente ha
+  cancella niente (A4 ok, provato su `net-arch`: con la
+  proposta `rock_clone` è rifiutata prima della domanda). Ma il nome sbagliato è quello che l'utente ha
   scritto: `lab-arch` per `net-arch` è un errore di una parola, e la domanda
   glielo ripete. `rete-nat` ha già il controllo che manca qui
   (`rete.sh:194-198`, «Solo le VM del banco: un nome sbagliato non deve

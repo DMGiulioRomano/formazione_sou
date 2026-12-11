@@ -93,8 +93,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
 | T801 `CHECKLIST-MAC.md` | ⏳ | | |
-| T802 `REVIEW.md` | | | |
-| T803 `banco/collaudo.sh` da stato pulito | | | |
+| T802 `REVIEW.md` | ⏳ | | |
+| T803 `banco/collaudo.sh` da stato pulito | ⏳ | | |
 | T804 Controllo spoiler | | | |
 
 ### F9 — Pubblicazione
