@@ -52,9 +52,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### I permessi sono metadati dell'inode
 - **Fonte:** [[01-primo-script]] D27
-- **Livello:** 0 · **Prossima:** 2026-12-11
-- **Esiti:** 2026-11-12 ❌ lezione · 2026-12-04 ◐ quotidiano
-- **Forme usate:** previsione, `ln a b`, `chmod 600 a`, `mv a c`: permessi di `b` e `c` (2026-12-04)
+- **Livello:** 0 · **Prossima:** 2026-12-18
+- **Esiti:** 2026-11-12 ❌ lezione · 2026-12-04 ◐ quotidiano · 2026-12-11 ◐ quotidiano (prima «resta `f`, manca la ricorsione», poi «contano i permessi di `f`»; con «il nome sta nella cartella» arrivato a `d` scrivibile, `0`, `ls` vuoto)
+- **Forme usate:** previsione, `ln a b`, `chmod 600 a`, `mv a c`: permessi di `b` e `c` (2026-12-04); previsione, `rm -f d/f` con `f` a 444 e `d` scrivibile (2026-12-11)
 
 ### `"$@"` e `"$*"`: i confini fra argomenti
 - **Fonte:** [[01-primo-script]] P2, D21
@@ -70,9 +70,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### `df -h` e `df -H`: potenze di 1024 e di 1000
 - **Fonte:** [[01-primo-script]] P1
-- **Livello:** 0 · **Prossima:** 2026-12-11
-- **Esiti:** 2026-11-12 ❌ lezione · 2026-12-04 ◐ quotidiano
-- **Forme usate:** aperta, il disco da 500 GB che `df -h` mostra da 466G (2026-12-04)
+- **Livello:** 1 · **Prossima:** 2026-12-25
+- **Esiti:** 2026-11-12 ❌ lezione · 2026-12-04 ◐ quotidiano · 2026-12-11 ✅ quotidiano
+- **Forme usate:** aperta, il disco da 500 GB che `df -h` mostra da 466G (2026-12-04); confronto, quale fra `df -h` e `df -H` mostra il numero più grande (2026-12-11)
 
 ### Variabili senza virgolette dentro `[ ]` (argomenti nulli, numero di argomenti di `test`)
 - **Fonte:** [[02-decisioni]] P0, D1-D4
@@ -160,9 +160,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Parametro, variabile, valore
 - **Fonte:** [[02-decisioni]] P2 D14
-- **Livello:** 0 · **Prossima:** 2026-12-11
-- **Esiti:** 2026-11-27 ◐ lezione · 2026-12-04 ◐ mensile
-- **Forme usate:** aperta, «`$1` è una variabile, gli do un valore con `1=ciao`», e cos'è `$?` (2026-12-04)
+- **Livello:** 1 · **Prossima:** 2026-12-25
+- **Esiti:** 2026-11-27 ◐ lezione · 2026-12-04 ◐ mensile · 2026-12-11 ✅ quotidiano
+- **Forme usate:** aperta, «`$1` è una variabile, gli do un valore con `1=ciao`», e cos'è `$?` (2026-12-04); trova l'errore fra `nome=ciao`, `1=ciao`, `set --`, `${1:-vuoto}` (2026-12-11)
 
 ### `read`: l'ultimo nome prende il resto, `-r` e le barre rovesciate
 - **Fonte:** [[02-decisioni]] P2
@@ -208,15 +208,15 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Ctrl+Z ferma, non termina (`T`, `SIGTSTP`, `SIGCONT`)
 - **Fonte:** [[25-processi-dal-vivo]] P0 D4
-- **Livello:** 1 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-03 ❌ lezione · 2026-12-04 ❌ quotidiano · 2026-12-07 ✅ settimanale
-- **Forme usate:** crocette, `gzip grande.log` fermato e ritrovato dopo dieci minuti (2026-12-04); crocette, lettera di `STAT` in `ps` per un `sleep` fermato (2026-12-07)
+- **Livello:** 0 · **Prossima:** 2026-12-18
+- **Esiti:** 2026-12-03 ❌ lezione · 2026-12-04 ❌ quotidiano · 2026-12-07 ✅ settimanale · 2026-12-10 ❌ lezione (`Ctrl+Z` durante `verifica.sh` del port scanner, poi `Ctrl+C` al prompt) · 2026-12-11 ◐ quotidiano (prima «in background», come se girasse; con la lettera di `STAT` arrivato a fermato)
+- **Forme usate:** crocette, `gzip grande.log` fermato e ritrovato dopo dieci minuti (2026-12-04); crocette, lettera di `STAT` in `ps` per un `sleep` fermato (2026-12-07); aperta, perché `Ctrl+C` al prompt non raggiunge la prova fermata di `verifica.sh` (2026-12-11)
 
 ### Testo e codice di uscita: `$( )`, `$?`, il comando a sinistra di `||`
 - **Fonte:** [[02-decisioni]] P3
-- **Livello:** 1 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-12-03 ❌ lezione (`[ "$(gzip -d …)" == 0 ]`) · 2026-12-03 ❌ lezione (`$? || { … }`) · 2026-12-04 ✅ quotidiano · 2026-12-07 ◐ settimanale
-- **Forme usate:** crocette, quale riga stampa `fallito` solo se `gzip` fallisce (2026-12-04); previsione, `r=$(./s.sh 2> /dev/null); echo "[$r] $?"` con uno script che scrive su stdout e stderr ed esce con 2 (2026-12-07)
+- **Livello:** 1 · **Prossima:** 2026-12-18
+- **Esiti:** 2026-12-03 ❌ lezione (`[ "$(gzip -d …)" == 0 ]`) · 2026-12-03 ❌ lezione (`$? || { … }`) · 2026-12-04 ✅ quotidiano · 2026-12-07 ◐ settimanale · 2026-12-11 ◐ quotidiano (prima «exit status di errore», senza numero né perché; poi `1`, «`$( )` passa il codice di `nc`»)
+- **Forme usate:** crocette, quale riga stampa `fallito` solo se `gzip` fallisce (2026-12-04); previsione, `r=$(./s.sh 2> /dev/null); echo "[$r] $?"` con uno script che scrive su stdout e stderr ed esce con 2 (2026-12-07); previsione, `r=$(nc 192.168.77.4 23 2>&1); echo "[$r] $?"` sulla porta chiusa (2026-12-11)
 
 ### Il codice di uscita di uno script: l'ultimo comando, `if` falso senza `else`
 - **Fonte:** [[02-decisioni]] P3
@@ -538,11 +538,17 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Esiti:** 2026-12-10 ◐ lezione (prima: il kernel «deve sapere a che porta corrisponde ogni numero», confuso con `/etc/services`)
 - **Forme usate:** —
 
+### Socket e descrittore: l'oggetto nel kernel e il numero del processo (`socket:[ino]`)
+- **Fonte:** [[laboratorio-port-scanner-basi-rete]] passo 3
+- **Livello:** 0 · **Prossima:** 2026-12-18
+- **Esiti:** 2026-12-11 ◐ quotidiano (prima «il socket è IP più porta»; poi «il numero li unisce», confondendo il descrittore 3 con l'inode 5630; con `ino:` arrivato a tabella del processo e inode)
+- **Forme usate:** aperta, `/proc/PID/fd` con `socket:[5630]` e `ss -tlne` con `ino:5630` (2026-12-11)
+
 ### Due `nc`: *traditional* vuole `-l -p PORTA`, senza porta il kernel ne sceglie una effimera
 - **Fonte:** [[laboratorio-port-scanner-basi-rete]] D6
-- **Livello:** 0 · **Prossima:** 2026-12-11
-- **Esiti:** 2026-12-10 ❌ lezione («non so» perché `nc -l 5300` ascoltava sulla 43147)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2026-12-25
+- **Esiti:** 2026-12-10 ❌ lezione («non so» perché `nc -l 5300` ascoltava sulla 43147) · 2026-12-11 ✅ quotidiano
+- **Forme usate:** crocette, perché `nc -l 5300` ascolta sulla 43147 (2026-12-11)
 
 ### La «feature apposita» di `nc`: `-z` con un intervallo di porte (OpenBSD); `ncat` non fa scansioni
 - **Fonte:** [[laboratorio-port-scanner]] P3
@@ -552,9 +558,27 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Uno script con `nc` che torna sempre: stdin da `/dev/null`, `timeout` (124), `-w` per la connessione
 - **Fonte:** [[laboratorio-port-scanner]] P4
-- **Livello:** 0 · **Prossima:** 2026-12-11
-- **Esiti:** 2026-12-10 ❌ lezione (soluzione chiesta)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-18
+- **Esiti:** 2026-12-10 ❌ lezione (soluzione chiesta) · 2026-12-11 ❌ quotidiano (124 letto come «host inesistente») · 2026-12-11 ◐ quotidiano (aperta: detto cosa sono i tre pezzi, non cosa riparano; «all'infinito» per il `SYN` senza risposta, poi con il conto 127 s; «non so» sul servizio muto, arrivato con le due parti che non chiudono)
+- **Forme usate:** crocette, cosa vuol dire il codice 124 di `timeout 3 nc -w 2` (2026-12-11); aperta, quale caso ripara ciascuno di `< /dev/null`, `-w 2`, `timeout 3` (2026-12-11)
+
+### Porta chiusa: risponde il kernel del target con `RST` («Connection refused»)
+- **Fonte:** [[laboratorio-port-scanner-basi-rete]] D7
+- **Livello:** 1 · **Prossima:** 2026-12-25
+- **Esiti:** 2026-12-11 ✅ quotidiano
+- **Forme usate:** crocette, chi risponde a `nc` sulla 23 chiusa (2026-12-11)
+
+### `getent hosts` con un indirizzo cerca il nome; `getent ahosts` accetta l'indirizzo
+- **Fonte:** [[laboratorio-port-scanner]] P5
+- **Livello:** 0 · **Prossima:** 2026-12-18
+- **Esiti:** 2026-12-11 ❌ quotidiano («non so»)
+- **Forme usate:** crocette, `hosts` fallisce e `ahosts` riesce su `192.168.77.4` (2026-12-11)
+
+### Firewall che rifiuta: ICMP *host prohibited*, mostrato come «No route to host»
+- **Fonte:** [[laboratorio-port-scanner]] extra firewall
+- **Livello:** 0 · **Prossima:** 2026-12-18
+- **Esiti:** 2026-12-11 ❌ quotidiano («non so»)
+- **Forme usate:** crocette, 8080 in ascolto sulla Rocky e «No route to host» dalla Debian (2026-12-11)
 
 ### `ping` usa ICMP: dice che il kernel risponde, non quali porte sono aperte
 - **Fonte:** [[laboratorio-port-scanner]] P1 D6
