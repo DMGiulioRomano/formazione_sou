@@ -39,9 +39,8 @@ t "A2 QUALI=lab-arch (VM di partenza) + y: lab-arch resta registrata" 'esiste la
 t "A2 QUALI=lab-arch + y: rete-crea riparte dopo" 'm a3 rete-crea; [[ $(rc a3) == 0 ]]'
 mostra a3
 nuovo; m a5 rete-crea
-VBoxManage clonevm lab-rocky --name rock_clone --register >/dev/null 2>&1
-d a4 n QUALI=rock_clone
-t "A4 con n non si cancella niente" 'esiste rock_clone && [[ $(rc a4) == 0 ]]'
+d a4 n QUALI=net-arch
+t "A4 QUALI=net-arch (del banco) + n: non si cancella niente" 'esiste net-arch && [[ $(rc a4) == 0 ]]'
 
 # ── B. R04 ai bordi: regole su due schede NAT, rilancio ────────────────
 # Il simulatore vieta lo stesso nome su due schede; VirtualBox no
@@ -95,6 +94,14 @@ t "G1 c.4 con c-4 presente: il clone si fa" '[[ $(rc g1) == 0 ]] && esiste c.4'
 m g3 lab-clona VM=c3 SORGENTE=lab-arch ISTANTANEA=base-rete
 m g2 lab-clona VM=c5 SORGENTE=lab-arch ISTANTANEA=base.rete
 t "G2 ISTANTANEA=base.rete con base-rete presente: nasce base.rete" '[[ $(rc g2) == 0 ]] && VBoxManage snapshot lab-arch list --machinereadable | grep -Eq "^SnapshotName(-[0-9]+)*=\"base[.]rete\"$"'
+
+# ── H. T01: il messaggio per una VM di partenza mancante ───────────────
+# Dopo il merge con main il port scanner non usa più lab-arch: il messaggio
+# deve portare a un file che crea quella VM.
+nuovo; VBoxManage unregistervm lab-arch >/dev/null 2>&1; m h1 rete-crea
+mostra h1
+t "H1 lab-arch mancante: rete-crea si ferma" '[[ $(rc h1) != 0 ]]'
+t "H1 il messaggio porta a laboratorio-installazione-arch.md" 'grep -Fq laboratorio-installazione-arch.md "$OUT/h1.txt"'
 
 # ── F. Controlli statici ───────────────────────────────────────────────
 m f1 rete-test

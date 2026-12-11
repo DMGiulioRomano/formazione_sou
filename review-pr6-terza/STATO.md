@@ -66,7 +66,7 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T105a `0918cf4`: lettura e simulatore (R02, R12, R14, R15, R18, R21) | ✅ | R02, R12, R15, R18, R21 corretti (R12 anche sul sorgente: `SnapshotImpl.cpp:3736-3740`, manuale §15.27.2.4; link 238/0 dopo il merge); R14 incompleto: T06 [documentazione]; dopo il merge con `main` il percorso descrive il port scanner di prima: T05 [documentazione] | `log/T105a.log`, `banco/prova-testi.sh`, `REPERTI.md` |
 | T105b `0918cf4`: R22 e R23 sulla Rocky 9.8 in QEMU | | | |
 | T106 Regressioni: le prove della seconda review su `7e01a60` e su `6502079` a confronto | ⏳ | | |
-| T107 `VERIFICA-CORREZIONI.md` | | | |
+| T107 `VERIFICA-CORREZIONI.md` | ⏳ | | |
 | T108 Proposte collaudate su una copia della testa (`banco/proposte.diff`) | ⏳ | | |
 
 ### F2 — Il resto della PR
