@@ -1,0 +1,70 @@
+# T103 — da9f32e: guasti/01.sh (R10) e lab.sh (R11)
+
+Il diff di guasti/01.sh è letto, ma non si riporta qui: è la soluzione della lezione 01.
+Si riportano solo i controlli aggiunti, in forma neutra.
+
+## A. R10 — controlli prima di agire
+- Esistenza: il nome della VM toccata si confronta con 'list vms' alla lettera (grep -Fqx). Se manca: «Il banco non c'è ancora: prima make rete-crea, poi make rete-ripristina.»
+- Stato: due rami (VM accesa o in pausa / VM spenta o aborted); ogni altro stato: «Il banco non è pronto: …».
+- Nessun messaggio nomina una VM (prova-terza.sh sez. D, controllo ! grep net-).
+
+Prove (banco/prova-terza.sh, sez. D; prova-correzioni-pr.sh, R10):
+--- stato saved, 6502079 rc=2
+    Il banco non è pronto: controlla con make rete-stato, spegni o accendi le VM e rilancia.
+    make: *** [Makefile:166: rete-guasto] Error 1
+--- stato saved, 7e01a60 rc=0: 1 righe, con l'errore di VirtualBox (non riportato: nomina la VM)
+--- stato aborted-saved, 6502079 rc=2
+    Il banco non è pronto: controlla con make rete-stato, spegni o accendi le VM e rilancia.
+    make: *** [Makefile:166: rete-guasto] Error 1
+--- stato aborted-saved, 7e01a60 rc=0: 1 righe, con l'errore di VirtualBox (non riportato: nomina la VM)
+--- stato starting, 6502079 rc=2
+    Il banco non è pronto: controlla con make rete-stato, spegni o accendi le VM e rilancia.
+    make: *** [Makefile:166: rete-guasto] Error 1
+--- stato starting, 7e01a60 rc=0: 1 righe, con l'errore di VirtualBox (non riportato: nomina la VM)
+
+Sorgente: il ramo «in pausa» è ammesso da VirtualBox 7.2.22. I riferimenti sono in SPOILER-guasto-01.md, sez. 1,
+perché dicono che cosa tocca il guasto.
+Esito: corretto.
+
+## B. R11 in lab.sh
+diff --git a/lab/vm/lab.sh b/lab/vm/lab.sh
+index cc3f941..bc9310b 100755
+--- a/lab/vm/lab.sh
++++ b/lab/vm/lab.sh
+@@ -127,8 +127,9 @@ cmd_clona() {
+     return 1
+   fi
+ 
+-  vms="$(VBoxManage list vms)"
+-  if grep -q "^\"$VM\" " <<< "$vms"; then
++  # I nomi si confrontano alla lettera: un punto non vale «un carattere qualsiasi»
++  vms="$(VBoxManage list vms | cut -d'"' -f2)"
++  if grep -Fqx -- "$VM" <<< "$vms"; then
+     echo "Esiste già una VM '$VM', salto."
+     return 0
+   fi
+@@ -136,8 +137,9 @@ cmd_clona() {
+   # Senza istantanee "snapshot list" esce con un errore: non è un guasto.
+   # L'uscita si legge da una variabile e non da una pipe, così un grep
+   # che si ferma alla prima riga non fa fallire VBoxManage con pipefail.
+-  snaps="$(VBoxManage snapshot "$SORGENTE" list --machinereadable 2>/dev/null || true)"
+-  if ! grep -qE "^SnapshotName(-[0-9]+)*=\"$ISTANTANEA\"\$" <<< "$snaps"; then
++  snaps="$(VBoxManage snapshot "$SORGENTE" list --machinereadable 2>/dev/null \
++           | sed -n 's/^SnapshotName\(-[0-9]*\)*="\(.*\)"$/\2/p' || true)"
++  if ! grep -Fqx -- "$ISTANTANEA" <<< "$snaps"; then
+     # A VM accesa l'istantanea salverebbe anche la RAM
+     state="$(sed -n 's/^VMState="\(.*\)"$/\1/p' <<< "$info")"
+     if [[ "$state" != "poweroff" && "$state" != "aborted" ]]; then
+Prove (prova-terza.sh, sez. G): G1 c.4 con c-4 presente, G2 ISTANTANEA=base.rete con base-rete presente.
+6502079: G1 ok, G2 ok. 7e01a60: G1 FAIL («Esiste già una VM 'c.4'»), G2 FAIL (riusa base-rete).
+--- g1, 7e01a60
+    Esiste già una VM 'c.4', salto.
+--- g2, 7e01a60
+    VBoxManage: error: Could not find a snapshot named 'base.rete'
+    make: *** [Makefile:92: lab-clona] Error 1
+R11 in rete.sh e crea-banco.sh: prova-correzioni-pr.sh (NOME=pronto.1, NODO=net.arch), ok.
+
+## C. Da provare sul Mac
+istantanea_esiste (rete.sh, crea-banco.sh) e lab.sh usano ora il BRE «s/^SnapshotName\(-[0-9]*\)*="\(.*\)"$/\2/p»: gruppo ripetuto con *, poi \2.
+È POSIX, ma il sed di macOS non è stato eseguito qui (T403c della seconda review). Voce in CHECKLIST-MAC.md.
+Esito: corretto, con una verifica sul Mac.

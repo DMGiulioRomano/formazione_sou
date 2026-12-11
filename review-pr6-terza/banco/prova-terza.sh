@@ -87,6 +87,15 @@ t "E2 VM vuota da ambiente: rifiuto" '[[ $(rc e2) == 2 ]] && ! esiste lab-test'
 (cd "$PR" && env -u VM SORGENTE=lab-arch make lab-clona) > "$OUT/e3.txt" 2>&1 < /dev/null; echo $? > "$OUT/e3.rc"
 t "E3 VM non data: rifiuto" '[[ $(rc e3) == 2 ]] && ! esiste lab-test'
 
+# ── G. R11 in lab.sh: un punto nel nome non è un carattere qualsiasi ─
+nuovo
+m g0 lab-clona VM=c-4 SORGENTE=lab-arch
+m g1 lab-clona VM=c.4 SORGENTE=lab-arch
+t "G1 c.4 con c-4 presente: il clone si fa" '[[ $(rc g1) == 0 ]] && esiste c.4'
+m g3 lab-clona VM=c3 SORGENTE=lab-arch ISTANTANEA=base-rete
+m g2 lab-clona VM=c5 SORGENTE=lab-arch ISTANTANEA=base.rete
+t "G2 ISTANTANEA=base.rete con base-rete presente: nasce base.rete" '[[ $(rc g2) == 0 ]] && VBoxManage snapshot lab-arch list --machinereadable | grep -Eq "^SnapshotName(-[0-9]+)*=\"base[.]rete\"$"'
+
 # ── F. Controlli statici ───────────────────────────────────────────────
 m f1 rete-test
 t "F1 make rete-test passa" '[[ $(rc f1) == 0 ]]'

@@ -10,7 +10,7 @@
 
 ## Task corrente
 
-T103.
+T104.
 
 ## Sospetti aperti
 
@@ -23,6 +23,7 @@ T103.
 ## Decisioni (D-nn)
 
 - **D-01** — Il branch di lavoro è `review/pr6-terza` da `origin/main`, come chiede il prompt, e non il branch di sviluppo indicato dall'ambiente. Il prompt è esplicito.
+- **D-06** — Le prove che riguardano il guasto della lezione 01 stanno in `SPOILER-guasto-01.md`, come nella seconda review (D-04 della seconda): il log del task dice che cosa è stato provato in forma neutra e rimanda alla sezione.
 - **D-05** — Per S-02 avevo scelto un'immagine di distribuzione (`centos:5`) invece del sorgente di bash: il prompt permette le immagini delle distribuzioni e vieta di riprendere il sorgente rifiutato su un altro host. Il controllo dei permessi l'ha negata (vedi «Azioni rifiutate»): la leggo come la stessa cosa su un altro host e non tento altre immagini con bash 3.2.
 - **D-04** — La Rocky 9.8 in QEMU si reinstalla dalla ISO minimal con gli slot ACPI già tolti, invece di riprendere il disco della seconda review con il profilo corretto a mano (D-06 della seconda): il disco non c'è in questo container, e così il profilo di `enp0s3` lo scrive l'installer come su VirtualBox. Costo: circa 40 minuti in background.
 - **D-03** — Gli script della seconda review girano invariati da un worktree di `origin/review/pr6-seconda` (`/var/tmp/review-pr6-v3/seconda`). Scrivono in `/var/tmp/review-pr6-v2`, che qui è un link simbolico a `/var/tmp/review-pr6-v3/v2`: tutto resta in v3 senza modificarli. Il kit provato si sceglie con `PR=`.
@@ -57,8 +58,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 |---|---|---|---|
 | T101 `da9f32e`: `crea-banco.sh` (R04, R05, R16) | ✅ | R04 e R16 corretti (simulatore, e lettura di `NATEngineImpl.cpp` per il nome uguale su due schede, che il simulatore non ammette); R05 corretto alla base della PR, incompleto dopo il merge con `main`: T01 [minore] | `log/T101.log`, `banco/prova-terza.sh`, `REPERTI.md` |
 | T102 `da9f32e`: `rete.sh` (R06-R09, R17, R19) | ✅ | R06, R07, R08, R17, R19 corretti; R09 corretto per le VM del banco ma con una regressione: T02 [importante], `QUALI` fuori dal banco fa cancellare VM dell'utente; T03 [minore], consiglio senza uscita per una VM in `gurumeditation`. Costrutti nuovi sicuri con bash 3.2 (COMPAT 42, 46, 54) | `log/T102.log`, `banco/prova-terza.sh`, `banco/prova-stuck.sh`, `REPERTI.md` |
-| T103 `da9f32e`: `guasti/01.sh` (R10) e `lab.sh` (R11) | ⏳ | | |
-| T104 `9254a06`: `config.sh` e `Makefile` (R01-R03, R20) | | | |
+| T103 `da9f32e`: `guasti/01.sh` (R10) e `lab.sh` (R11) | ✅ | R10 corretto (simulatore; il ramo «in pausa» confermato sul sorgente, riferimenti nello SPOILER sez. 1); R11 in `lab.sh` corretto (G1, G2 ok su `6502079`, falliscono su `7e01a60`). Il `sed` nuovo va provato sul Mac. Nessun reperto | `log/T103.log`, `banco/prova-terza.sh`, `SPOILER-guasto-01.md` sez. 1 |
+| T104 `9254a06`: `config.sh` e `Makefile` (R01-R03, R20) | ⏳ | | |
 | T105 `0918cf4`: percorso e lezione 01 (R02, R12, R14, R15, R18, R21-R23) | | | |
 | T106 Regressioni: le prove della seconda review su `7e01a60` e su `6502079` a confronto | | | |
 | T107 `VERIFICA-CORREZIONI.md` | | | |
