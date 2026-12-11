@@ -538,6 +538,12 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Esiti:** 2026-12-10 ◐ lezione (prima: il kernel «deve sapere a che porta corrisponde ogni numero», confuso con `/etc/services`)
 - **Forme usate:** —
 
+### Sottorete: prefisso, maschera, rete (AND) e broadcast (bit host a 1)
+- **Fonte:** [[14-aritmetica]] P1 D19
+- **Livello:** 0 · **Prossima:** 2026-12-18
+- **Esiti:** 2026-12-11 ❌ lezione (perché la rete di `192.168.10.37/22` è `192.168.8.0`: «non ho ancora studiato reti», lezione al volo)
+- **Forme usate:** —
+
 ### Socket e descrittore: l'oggetto nel kernel e il numero del processo (`socket:[ino]`)
 - **Fonte:** [[laboratorio-port-scanner-basi-rete]] passo 3
 - **Livello:** 0 · **Prossima:** 2026-12-18

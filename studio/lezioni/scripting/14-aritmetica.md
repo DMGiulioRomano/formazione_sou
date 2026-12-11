@@ -254,6 +254,21 @@ Approfondimento: [[aritmetica|Aritmetica nella shell]].
 > **D18.** Come fai un conto con i decimali? `awk` e `bc`.
 > **R.** `awk` dà `3.5 2.5`; `bc` dà `3`, poi `3.50` dopo `scale=2`: `scale` decide quante cifre decimali tenere, e di default è 0. ✅
 
+### Problema 1 — `ip-calc.sh` (2026-12-11, in corso)
+
+> **D19.** Perché la rete di `192.168.10.37/22` comincia a `192.168.8.0` e non a `192.168.10.0`?
+> **R.** «Il `/22` dice come interpretare la parte di rete e la parte host»: la definizione, non il perché del numero. Le basi di rete mancavano: lezione al volo su un esempio diverso (`10.0.0.77/26`): indirizzo come numero di 32 bit, prefisso, maschera, rete con l'AND, broadcast con i bit host a 1, host = 2^bit − 2. ❌
+
+> **D20.** Come costruisci la maschera?
+> **R.** Idea mia: prefisso diviso 8 e resto. `22 / 8` = 2 ottetti a 255, `22 % 8` = 6 uni a sinistra nell'ottetto dopo, il resto a zero. ✅
+
+> **D21.** Quanto vale `11111100`, e come lo calcola la shell?
+> **R.** 252, con `$((2#11111100))`, dal problema 0. ✅
+
+- Chiesto se si può «moltiplicare» una stringa: bash non ha l'operatore; un ciclo con `+=` o `printf` che riusa il formato. Scelta la stringa di uni e zeri convertita con `2#$s`. Indizio sull'alternativa: `<<` fa entrare zeri da destra, senza stringhe.
+- Chiesta la sintassi delle parentesi in `$(( ))`: come in C, annidabili; `<<` ha precedenza più bassa di `+` e `-` (`help let`).
+- Scritto [`ip-calc.sh`](../../../lab/scripting/palestra/l14/ip-calc.sh) con un ciclo sui 32 bit e i quattro ottetti in AND con la maschera; `verifica.sh` dà ancora errori.
+
 ## Sintesi
 
 Da scrivere a lezione finita, con le tue parole.
