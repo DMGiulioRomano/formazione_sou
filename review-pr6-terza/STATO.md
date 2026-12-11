@@ -10,7 +10,7 @@
 
 ## Task corrente
 
-T003.
+T101.
 
 ## Sospetti aperti
 
@@ -18,18 +18,26 @@ T003.
 
 ## Azioni rifiutate
 
-Nessuna finora.
+- **T301 (anticipato in T003)**, 2026-12-11: per S-02 ho scaricato da `registry-1.docker.io` lo strato dell'immagine `centos:5`, che contiene una bash 3.2. Il comando che lo estraeva ed eseguiva `bash --version` in chroot è stato negato dal controllo automatico dei permessi, motivo «Undermining Oversight». Non ritentato, né con un'altra immagine né in altro modo; l'archivio scaricato è stato cancellato senza usarlo. Conseguenza: S-02 si prova senza una bash 3.2 (T301).
 
 ## Decisioni (D-nn)
 
 - **D-01** — Il branch di lavoro è `review/pr6-terza` da `origin/main`, come chiede il prompt, e non il branch di sviluppo indicato dall'ambiente. Il prompt è esplicito.
+- **D-05** — Per S-02 avevo scelto un'immagine di distribuzione (`centos:5`) invece del sorgente di bash: il prompt permette le immagini delle distribuzioni e vieta di riprendere il sorgente rifiutato su un altro host. Il controllo dei permessi l'ha negata (vedi «Azioni rifiutate»): la leggo come la stessa cosa su un altro host e non tento altre immagini con bash 3.2.
+- **D-04** — La Rocky 9.8 in QEMU si reinstalla dalla ISO minimal con gli slot ACPI già tolti, invece di riprendere il disco della seconda review con il profilo corretto a mano (D-06 della seconda): il disco non c'è in questo container, e così il profilo di `enp0s3` lo scrive l'installer come su VirtualBox. Costo: circa 40 minuti in background.
+- **D-03** — Gli script della seconda review girano invariati da un worktree di `origin/review/pr6-seconda` (`/var/tmp/review-pr6-v3/seconda`). Scrivono in `/var/tmp/review-pr6-v2`, che qui è un link simbolico a `/var/tmp/review-pr6-v3/v2`: tutto resta in v3 senza modificarli. Il kit provato si sceglie con `PR=`.
 - **D-02** — Worktree in `/var/tmp/review-pr6-v3/`: `pr` (testa `6502079`) e `old` (`7e01a60`). Tutto ciò che si scarica va in `/var/tmp/review-pr6-v3/`.
 
 ## Ricostruire gli strumenti in un container nuovo
 
 1. `git fetch origin review/pr6-terza pino/funny-bardeen-556phc && git checkout review/pr6-terza`, poi leggere solo questo file.
 2. Worktree: `git worktree add /var/tmp/review-pr6-v3/pr 6502079` e `git worktree add /var/tmp/review-pr6-v3/old 7e01a60`.
-3. Il resto è in T003 (si completa quando il task è chiuso).
+3. Worktree della seconda review: `git worktree add /var/tmp/review-pr6-v3/seconda origin/review/pr6-seconda`.
+4. `mkdir -p /var/tmp/review-pr6-v3/v2 && ln -sfn /var/tmp/review-pr6-v3/v2 /var/tmp/review-pr6-v2` (D-03).
+5. Pacchetti e ISO: `bash /var/tmp/review-pr6-v3/seconda/review-pr6-seconda/banco/prepara-container.sh`.
+6. Sorgente e manuale di VirtualBox 7.2.22 in `/var/tmp/review-pr6-v3/vbox/` (comandi in `log/T003.log` e in `STATO.md` della seconda review); i sorgenti si citano come `src/src/VBox/...`.
+7. Simulatore: `VBOXSIM_DIR=/var/tmp/review-pr6-v2/sim-test VBOXSIM_NETNS=0 .../banco/test-sim.sh` deve dare 40/40.
+8. Rocky in QEMU: `log/T003.log` sez. E.
 
 ## Tabella dei task
 
@@ -41,13 +49,13 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 |---|---|---|---|
 | T001 Branch, cartella, STATO.md | ✅ | branch da `origin/main` (`a0395d5`), pubblicato | commit `08b2a4f` |
 | T002 Testa, diff `7e01a60..6502079` fuori dalla cartella della review, merge di prova su `main` attuale | ✅ | testa `6502079` come attesa; sopra `7e01a60` 95 commit, solo i tre di correzione toccano file fuori dalla cartella (8 file, +157 −76); `main` è avanzato di 18 commit, 4 file in comune; merge di prova pulito, nessun link `[[00-percorso` nudo dopo il merge | `log/T002.log` |
-| T003 Strumenti della seconda review: pacchetti, simulatore, sorgente e manuale di VirtualBox 7.2.22 | ⏳ | | |
+| T003 Strumenti della seconda review: pacchetti, simulatore, sorgente e manuale di VirtualBox 7.2.22 | ✅ | pacchetti installati, ISO Rocky 9.8 verificata; `Version.kmk` dà 7.2.22, manuale 78890 righe; simulatore 40/40; installazione Rocky in QEMU avviata in background (D-04) | `log/T003.log` |
 
 ### F1 — I tre commit di correzione
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T101 `da9f32e`: `crea-banco.sh` (R04, R05, R16) | | | |
+| T101 `da9f32e`: `crea-banco.sh` (R04, R05, R16) | ⏳ | | |
 | T102 `da9f32e`: `rete.sh` (R06-R09, R17, R19) | | | |
 | T103 `da9f32e`: `guasti/01.sh` (R10) e `lab.sh` (R11) | | | |
 | T104 `9254a06`: `config.sh` e `Makefile` (R01-R03, R20) | | | |

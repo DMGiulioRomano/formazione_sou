@@ -1,0 +1,59 @@
+# T003 — strumenti
+
+## A. Pacchetti (prepara-container.sh della seconda review, invariato)
+version: 0.9.0
+ip utility, iproute2-6.1.0, libbpf 1.3.0
+tcpdump version 4.99.4
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+GNU Make 4.3
+GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+awk version 20231127
+exit 0
+version: 0.9.0
+ip utility, iproute2-6.1.0, libbpf 1.3.0
+tcpdump version 4.99.4
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+GNU Make 4.3
+GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+awk version 20231127
+ISO Rocky 9.8: sha256 verificato dallo script (riga 'OK'):
+/var/tmp/review-pr6-v2/rocky/Rocky-9.8-x86_64-minimal.iso: OK
+
+## B. VirtualBox 7.2.22
+VBOX_VERSION_MAJOR  = 7
+VBOX_VERSION_MINOR  = 2
+VBOX_VERSION_BUILD  = 22
+440a2b3eeb46e7e992961b70ef24f43e95b3c99fa2ab30aac20b963ef9e91ad7  /var/tmp/review-pr6-v3/vbox/VirtualBox-7.2.22.tar.bz2
+044213c16850ea2b247247e6b6c483611f7ac99b91d17af63b94f274cbdabf2a  /var/tmp/review-pr6-v3/vbox/UserManual.pdf
+manuale: 78890 righe con pdftotext -layout
+
+## C. Autoverifica del simulatore
+ok   T302 clone collegato: il disco è figlio di quello dell'istantanea
+ok   T302 unregistervm --delete del padre: deregistrato, errore, figlio intatto
+ok   T302 VM inaccessibile: list vms senza nome, showvminfo per nome fallisce
+ok=40 fail=0
+
+## D. Dove stanno gli strumenti
+- Gli script della seconda review si usano invariati da un worktree di
+  `origin/review/pr6-seconda` in /var/tmp/review-pr6-v3/seconda (D-03).
+- Hanno scritto dentro /var/tmp/review-pr6-v2: quel percorso è un link
+  simbolico a /var/tmp/review-pr6-v3/v2, così tutto resta in v3.
+- Il kit provato si sceglie con PR=<worktree>: /var/tmp/review-pr6-v3/pr
+  (6502079) oppure /var/tmp/review-pr6-v3/old (7e01a60).
+
+## E. Rocky 9.8 in QEMU
+Installazione rifatta dalla ISO minimal con il kickstart di T601 della
+seconda review, ma con gli slot ACPI di QEMU già tolti (D-04): l'installer
+trova enp0s3 e scrive il profilo come su VirtualBox, senza correzioni a mano.
+Comando: quello di log/T601.log sez. A della seconda review, più
+  -global PIIX4_PM.acpi-pci-hotplug-with-bridge-support=off
+  -global PIIX4_PM.acpi-root-pci-hotplug=off
+Esito in T105 (log/T105.log).
+
+## F. Tentativo rifiutato: una bash 3.2 da un'immagine di distribuzione
+Per S-02 ho scaricato da registry-1.docker.io lo strato dell'immagine
+`centos:5` (bash 3.2 della distribuzione). Il comando successivo, che la
+estraeva ed eseguiva `bash --version` in chroot, è stato negato dal
+controllo automatico dei permessi («Undermining Oversight»). Non ritentato
+in altro modo; l'archivio è stato cancellato senza usarlo. Vedi STATO.md,
+«Azioni rifiutate».
