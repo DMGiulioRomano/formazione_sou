@@ -1,0 +1,152 @@
+# T002 — testa, diff fuori dalla cartella della review, merge di prova
+
+## A. Testa
+head=6502079a6a9ac80e89c92a1d11b194733b7c9328 ref=pino/funny-bardeen-556phc base=main state=open mergeable=true commits=102 changed_files=163
+
+## B. Commit sopra 7e01a60
+95
+0918cf4 networking: percorso e lezione 01 dalla seconda review (R02, R12, R14, R15, R18, R21-R23)
+9254a06 networking: config.sh e Makefile dalla seconda review (R01-R03, R20)
+da9f32e networking: correzioni del kit dalla seconda review (R04-R11, R16, R17, R19)
+Commit sopra 7e01a60 che toccano file fuori da review-pr6-seconda/: sopra. Gli altri toccano solo la cartella:
+  0918cf4c6f8e91f618ba8b415b6ce50fe9a381c1 tocca 2 file fuori
+  9254a0614644fb08e7766e7a98988c92a02505c2 tocca 2 file fuori
+  da9f32e6e2482c66a7fbc670f575f9cb6af30fdf tocca 4 file fuori
+
+## C. Diff 7e01a60..6502079 fuori dalla cartella (stat)
+ Makefile                                 |  6 +--
+ lab/networking/config.sh                 | 14 +++--
+ lab/networking/crea-banco.sh             | 31 ++++++-----
+ lab/networking/guasti/01.sh              | 21 +++++---
+ lab/networking/rete.sh                   | 93 +++++++++++++++++++++++---------
+ lab/vm/lab.sh                            | 10 ++--
+ studio/lezioni/networking/00-percorso.md | 48 +++++++++++------
+ studio/lezioni/networking/01-un-cavo.md  | 10 ++--
+ 8 files changed, 157 insertions(+), 76 deletions(-)
+
+## D. File della PR rispetto a main (merge-base)
+ 44 files changed, 1739 insertions(+), 34 deletions(-)
+    119 review-pr6-seconda/*
+      1 studio/lezioni/scripting/allenamenti.md
+      1 studio/lezioni/scripting/27-rotte-ping.md
+      1 studio/lezioni/scripting/26-memoria-dischi.md
+      1 studio/lezioni/scripting/25-processi-dal-vivo.md
+      1 studio/lezioni/scripting/24-progetto-finale-2.md
+      1 studio/lezioni/scripting/23-shell-interattiva.md
+      1 studio/lezioni/scripting/22-sicurezza-portabilita.md
+      1 studio/lezioni/scripting/21-rete.md
+      1 studio/lezioni/scripting/20-processi-avanzati.md
+      1 studio/lezioni/scripting/19-debug-test.md
+      1 studio/lezioni/scripting/18-redirezioni.md
+      1 studio/lezioni/scripting/17-regex.md
+      1 studio/lezioni/scripting/16-array.md
+      1 studio/lezioni/scripting/15-stringhe.md
+      1 studio/lezioni/scripting/14-aritmetica.md
+      1 studio/lezioni/scripting/13-espansioni.md
+      1 studio/lezioni/scripting/12-processi-pipe-subshell.md
+      1 studio/lezioni/scripting/11-progetto-finale.md
+      1 studio/lezioni/scripting/10-automazione.md
+      1 studio/lezioni/scripting/09-processi-segnali.md
+      1 studio/lezioni/scripting/08-backup.md
+      1 studio/lezioni/scripting/07-utenti-permessi.md
+      1 studio/lezioni/scripting/06-robustezza.md
+      1 studio/lezioni/scripting/05-sed-awk.md
+      1 studio/lezioni/scripting/04-testo-come-dati.md
+      1 studio/lezioni/scripting/03-cicli-e-nomi.md
+      1 studio/lezioni/scripting/02-decisioni.md
+      1 studio/lezioni/scripting/01-primo-script.md
+      1 studio/lezioni/networking/01-un-cavo.md
+      1 studio/lezioni/networking/00-percorso.md
+      1 studio/lezioni/laboratorio-port-scanner.md
+      1 studio/glossario.md
+      1 studio/11-networking/mappa-networking.md
+      1 studio/00-home.md
+      1 lab/vm/lab.sh
+      1 lab/vm/config.sh
+      1 lab/networking/rete.sh
+      1 lab/networking/guasti/01.sh
+      1 lab/networking/crea-banco.sh
+      1 lab/networking/config.sh
+      1 README.md
+      1 Makefile
+      1 CLAUDE.md
+      1 .claude/rules/networking.md
+
+## E. main avanzato
+merge-base: ce0e565ed65216e811021cd05676bc302f9a5aea
+a0395d5 docs(claude): regole per le mail, saluto formale, cordiali saluti e firma Sourcesense
+a020ec0 docs(report): grezzo W50, giovedì con verifica ed es. 9
+9f743e3 docs(esercizi): es. 9, commento su LC_ALL corretto
+3bc576e feat(esercizi): es. 9 track extra PORTSCANNER, script, verifica e README
+983403e docs(lezioni): basi di rete per il port scanner, passi 1-5 e sintesi
+716f276 docs(ripasso): quotidiano del 2026-12-10
+cd82792 docs(claude): report del giorno e mail del venerdì con il connettore Gmail
+4b7a540 docs(report): grezzo W50, mercoledì con il laboratorio port scanner
+437f746 docs(lezioni): port scanner, passo 2 concluso
+f64c350 docs(lezioni): port scanner, passo 1 concluso
+11db784 docs(lezioni): port scanner, passo 1 con la NAT Network labnet
+181dc04 docs(lezioni): port scanner, passo 0 con i cloni rock_clone e deb_clone
+205b482 docs(lezioni): port scanner, target Debian minimal al posto di Arch
+32cf49f docs(ripasso): quotidiano del 9 dicembre, grezzo W50 con lunedì e festa
+120e692 docs(claude): il grezzo del report lo scrive Claude
+e8e08db docs(lezioni): scripting 14, problema 0 previsioni e appunto sull'aritmetica
+6cea461 docs(ripasso): quotidiano e settimanale del 7 dicembre, estrai.sh ripreso con file
+2f695d2 .
+file toccati da main dopo il merge-base:
+.gitignore
+CLAUDE.md
+esercizi/track-extra/9/README.md
+esercizi/track-extra/9/port-scanner.sh
+esercizi/track-extra/9/verifica.sh
+lab/scripting/palestra/l02/estrai.sh
+report/raw/2026-W50.md
+studio/01-hardware-boot/kernel.md
+studio/05-shell/aritmetica.md
+studio/05-shell/file-descriptor.md
+studio/05-shell/mappa-shell.md
+studio/lezioni/laboratorio-port-scanner-basi-rete.md
+studio/lezioni/laboratorio-port-scanner.md
+studio/lezioni/scripting/00-percorso.md
+studio/lezioni/scripting/02-decisioni.md
+studio/lezioni/scripting/14-aritmetica.md
+studio/ripasso/2026-12.md
+studio/ripasso/argomenti.md
+
+## F. Merge di prova (in un worktree temporaneo, non pubblicato)
+ create mode 100644 studio/11-networking/mappa-networking.md
+ create mode 100644 studio/lezioni/networking/00-percorso.md
+ create mode 100644 studio/lezioni/networking/01-un-cavo.md
+esito merge: 0
+
+## G. Link bare [[00-percorso dopo il merge (fuori dalla cartella della review)
+conteggio: 0
+
+file 00-percorso.md nel vault:
+studio/lezioni/networking/00-percorso.md
+studio/lezioni/scripting/00-percorso.md
+
+## H. CLAUDE.md: che cosa aggiunge la PR al CLAUDE.md di main dopo il merge
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 88ed1a2..def5518 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -17,7 +17,7 @@ Il metodo è in `studio/ripasso/README.md`: leggilo prima di ogni ripasso.
+ 
+ ## Modalità lezione
+ 
+-Queste regole valgono quando seguo o riprendo una lezione (`studio/lezioni/`) o chiedo di studiare un argomento. Per script, Makefile, lab e report lavora normalmente; per `esercizi/` vale la sezione «Esercizi dei tutor». Per le lezioni in `studio/lezioni/scripting/` vale la «Modalità problema», che in caso di conflitto prevale. Lo stesso vale per la «Modalità percorso», nelle lezioni che la dichiarano.
++Queste regole valgono quando seguo o riprendo una lezione (`studio/lezioni/`) o chiedo di studiare un argomento. Per script, Makefile, lab e report lavora normalmente; per `esercizi/` vale la sezione «Esercizi dei tutor». Per le lezioni in `studio/lezioni/scripting/` vale la «Modalità problema», che in caso di conflitto prevale. Lo stesso vale per la «Modalità percorso», nelle lezioni che la dichiarano. Per le lezioni in `studio/lezioni/networking/` leggi prima `.claude/rules/networking.md`, che in caso di conflitto prevale.
+ 
+ ### Svolgimento
+ 
+
+## I. Altri file toccati da entrambi: diff merge vs main
+### studio/lezioni/laboratorio-port-scanner.md
+-↑ [[00-home|Home]] · [[mappa-comandi|Comandi]] · [[00-percorso|Scripting — Il percorso]]
++↑ [[00-home|Home]] · [[mappa-comandi|Comandi]] · [[scripting/00-percorso|Scripting — Il percorso]]
+### studio/lezioni/scripting/02-decisioni.md
+-← [[13-espansioni|Lezione 13]] · ↑ [[00-percorso|Il percorso]] · → [[14-aritmetica|Lezione 14]]
++← [[13-espansioni|Lezione 13]] · ↑ [[scripting/00-percorso|Il percorso]] · → [[14-aritmetica|Lezione 14]]
+### studio/lezioni/scripting/14-aritmetica.md
+-← [[02-decisioni|Lezione 02]] · ↑ [[00-percorso|Il percorso]] · → [[03-cicli-e-nomi|Lezione 03]]
++← [[02-decisioni|Lezione 02]] · ↑ [[scripting/00-percorso|Il percorso]] · → [[03-cicli-e-nomi|Lezione 03]]

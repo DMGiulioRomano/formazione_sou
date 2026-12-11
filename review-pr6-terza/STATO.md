@@ -10,7 +10,7 @@
 
 ## Task corrente
 
-T001.
+T003.
 
 ## Sospetti aperti
 
@@ -39,9 +39,9 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T001 Branch, cartella, STATO.md | ⏳ | | |
-| T002 Testa, diff `7e01a60..6502079` fuori dalla cartella della review, merge di prova su `main` attuale | | | |
-| T003 Strumenti della seconda review: pacchetti, simulatore, sorgente e manuale di VirtualBox 7.2.22 | | | |
+| T001 Branch, cartella, STATO.md | ✅ | branch da `origin/main` (`a0395d5`), pubblicato | commit `08b2a4f` |
+| T002 Testa, diff `7e01a60..6502079` fuori dalla cartella della review, merge di prova su `main` attuale | ✅ | testa `6502079` come attesa; sopra `7e01a60` 95 commit, solo i tre di correzione toccano file fuori dalla cartella (8 file, +157 −76); `main` è avanzato di 18 commit, 4 file in comune; merge di prova pulito, nessun link `[[00-percorso` nudo dopo il merge | `log/T002.log` |
+| T003 Strumenti della seconda review: pacchetti, simulatore, sorgente e manuale di VirtualBox 7.2.22 | ⏳ | | |
 
 ### F1 — I tre commit di correzione
 
