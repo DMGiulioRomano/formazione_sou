@@ -102,3 +102,4 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
 | T901 Un solo commento sulla PR 6 | ✅ | pubblicato, testa ancora `6502079`: commento 7617990142 | `log/T901-commento.md` |
+| T902 Su richiesta dell'utente: correzioni applicate alla PR (`860077e`, `banco/proposte.diff` senza modifiche), cartella `review-pr6-seconda/` tolta (`ac222d7`), commento aggiornato | ✅ | testa `ac222d7`, 44 file, unibile senza conflitti; sull'albero del commit le prove di questa review passano, `rete-test` e `shellcheck` puliti; contenuto della cartella identico su `review/pr6-seconda`; il commento 7617990142 riporta il verdetto nuovo: si unisce dopo le voci 1-2 della checklist, con merge «squash». I file della review descrivono `6502079` | `log/T901-commento.md` |

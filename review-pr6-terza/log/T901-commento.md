@@ -1,10 +1,18 @@
-## Terza review della PR 6 — testa `6502079`
+## Terza review della PR 6 — testa recensita `6502079`
 
-**Verdetto: non si unisce così. Si unisce dopo un commit di correzione e le prime due voci della checklist per il Mac.**
+> **Aggiornamento (testa `ac222d7`):** le correzioni proposte sono applicate e la cartella della seconda review è tolta dalla PR. Dettagli nella sezione «Correzioni applicate».
 
-- **Perché:** la correzione di R09 apre una regressione (T02, importante). `QUALI=lab-arch make rete-distruggi`, con un «y», deregistra una VM di partenza e `rete-crea` non riparte più; con il nome di una VM qualsiasi, `rete-distruggi` la cancella con i dischi. Prima della correzione gli stessi comandi cancellavano solo i cloni.
-- **Che cosa basta:** un commit come [`banco/proposte.diff`](https://github.com/DMGiulioRomano/formazione_sou/blob/review/pr6-terza/review-pr6-terza/banco/proposte.diff) (5 file, +39 −8), che corregge tutti i reperti T01-T07. Collaudato su una copia della testa: le 34 verifiche di questa review passano, `make rete-test` e `shellcheck` sono puliti; nelle prove della seconda review nessuna fallita nuova, salvo una che cerca alla lettera il messaggio che T01 cambia di proposito.
-- **Per il Mac:** voci 1 e 2 di `CHECKLIST-MAC.md` prima del primo `rete-crea` (bash 3.2 con array vuoti, sospetto S-02; `sed` di macOS sulla correzione di R11).
+**Verdetto: si unisce dopo le prime due voci della checklist per il Mac, con un merge «squash».** Sulla testa recensita (`6502079`) il verdetto era «non si unisce così»: le correzioni applicate in `860077e` chiudono il motivo.
+
+- **Perché non si univa:** la correzione di R09 apriva una regressione (T02, importante). `QUALI=lab-arch make rete-distruggi`, con un «y», deregistrava una VM di partenza e `rete-crea` non ripartiva più; con il nome di una VM qualsiasi, `rete-distruggi` la cancellava con i dischi.
+- **Per il Mac, prima del primo `rete-crea`:** voci 1 e 2 di `CHECKLIST-MAC.md` (bash 3.2 con array vuoti, sospetto S-02; `sed` di macOS sulla correzione di R11).
+- **Merge «squash»:** i commit vecchi del branch contengono ancora `review-pr6-seconda/` e il suo `SPOILER-guasto-01.md`. Con lo squash in `main` entra un solo commit, senza la review.
+
+### Correzioni applicate
+
+- **`860077e` — correzioni T01-T07:** è [`banco/proposte.diff`](https://github.com/DMGiulioRomano/formazione_sou/blob/review/pr6-terza/review-pr6-terza/banco/proposte.diff) senza modifiche (5 file, +39 −8). Il risultato è identico, file per file, alla copia collaudata. Sull'albero del commit: le 34 verifiche di questa review passano, `make rete-test` e `shellcheck` sono puliti. Nelle prove della seconda review nessuna fallita nuova, salvo una che cerca alla lettera il messaggio che T01 cambia di proposito.
+- **`ac222d7` — tolta `review-pr6-seconda/`:** prima ho controllato che il contenuto fosse identico sul branch `review/pr6-seconda`, dove resta; nessun file fuori dalla cartella la citava. Dopo il commit `make rete-test` passa; la PR tocca 44 file e GitHub la dà unibile senza conflitti.
+- La riga 8 della mappa del percorso (T05) descrive il port scanner di `main`: torna coerente dopo il merge, perché il branch della PR ha ancora la versione precedente di quel laboratorio.
 
 ### Le correzioni della seconda review
 
@@ -25,18 +33,18 @@
 | T05 | documentazione | `00-percorso.md:175` | con `main` attuale, il percorso descrive il port scanner di prima |
 | T06 | documentazione | `01-un-cavo.md:44` | al secondo giro la lezione non dà il comando per tornare allo stato di partenza |
 
-T01 e T05 nascono dal merge con `main`, che è avanzato dopo la seconda review.
+I numeri di riga sono quelli di `6502079`. Tutti e sette sono corretti in `860077e`. T01 e T05 nascono dal merge con `main`, che è avanzato dopo la seconda review.
 
 ### La cartella `review-pr6-seconda/`
 
-È 119 dei 163 file della PR. In `main` metterebbe `SPOILER-guasto-01.md` nell'albero di lavoro, contro `CLAUDE.md:109` («le soluzioni non vanno mai nel repo»), che ammette come eccezione solo gli script dei guasti. Proposta: un commit che toglie la cartella, poi merge «squash»; la review resta su `review/pr6-seconda`. Alternativa: merge normale, se conta la storia commit per commit (lo SPOILER resterebbe nella storia). La scelta è dell'utente.
+Era 119 dei 163 file della PR. In `main` avrebbe messo `SPOILER-guasto-01.md` nell'albero di lavoro, contro `CLAUDE.md:109` («le soluzioni non vanno mai nel repo»), che ammette come eccezione solo gli script dei guasti. Tolta in `ac222d7`: la review resta su `review/pr6-seconda`.
 
 ### Limiti e azioni rifiutate
 
 - Non eseguiti: VirtualBox, macOS, bash 3.2, Arch, Debian. Il resto è provato su sorgente e manuale di VirtualBox 7.2.22, simulatore, namespace di rete e Rocky 9.8 in QEMU.
 - Rifiutata dal controllo automatico dei permessi: eseguire in chroot la bash 3.2 di un'immagine `centos:5`. Non ritentata. S-02 resta aperto.
 
-Tutto il materiale, con prove ripetibili (`banco/collaudo.sh`) e log per task, è sul branch [`review/pr6-terza`](https://github.com/DMGiulioRomano/formazione_sou/tree/review/pr6-terza/review-pr6-terza): `REVIEW.md`, `REPERTI.md`, `VERIFICA-CORREZIONI.md`, `CHECKLIST-MAC.md`.
+I file della review descrivono la testa `6502079`. Tutto il materiale, con prove ripetibili (`banco/collaudo.sh`) e log per task, è sul branch [`review/pr6-terza`](https://github.com/DMGiulioRomano/formazione_sou/tree/review/pr6-terza/review-pr6-terza): `REVIEW.md`, `REPERTI.md`, `VERIFICA-CORREZIONI.md`, `CHECKLIST-MAC.md`.
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_
