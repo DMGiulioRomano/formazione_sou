@@ -41,7 +41,7 @@ Due server nuovi, montati nello stesso armadio, non si vedono. Prima di sospetta
 > QUALI="net-arch net-rocky" make rete-avvia
 > ```
 >
-> A VM spente l'istantanea salva solo dischi e configurazione, non la RAM. È il punto a cui tornare se qualcosa resta storto. Se `rete-stato` mostra VM accese, prima `make rete-spegni`, e ricontrolla: lo spegnimento richiede qualche secondo. Se `inizio-01` c'è già da un giro precedente, `rete-istantanea` la rifiuta e stampa i comandi per toglierla: toglila e rilancia, oppure salta la riga e riparti da quella vecchia.
+> A VM spente l'istantanea salva solo dischi e configurazione, non la RAM. È il punto a cui tornare se qualcosa resta storto. Se `rete-stato` mostra VM accese, prima `make rete-spegni`, e ricontrolla: lo spegnimento richiede qualche secondo. Se `inizio-01` c'è già da un giro precedente, `rete-istantanea` la rifiuta: salta la riga e torna a quella, a VM spente, con `QUALI="net-arch net-rocky" NOME=inizio-01 make rete-ripristina`.
 
 Poi apri tre terminali: il Mac; la Arch con `ssh remoto@192.168.56.10`, e `su -` per i comandi da root; la Rocky con `ssh remoto@192.168.56.20`, dove i comandi da root passano da `sudo`.
 

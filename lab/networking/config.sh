@@ -85,7 +85,7 @@ MAC_PREFISSO="${MAC_PREFISSO:-080027}"
 # ─────────────────────────────────────────────────────────────
 
 # VM su cui agire; vuoto = tutte quelle del banco (avvia, spegni,
-# istantanea, ripristina)
+# istantanea, ripristina, distruggi). Solo VM del banco.
 QUALI="${QUALI:-}"
 # rete.sh nat: la VM e lo stato del cavo NAT, on oppure off
 NODO="${NODO:-}"

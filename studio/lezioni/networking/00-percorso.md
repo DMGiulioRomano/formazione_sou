@@ -89,7 +89,7 @@ Durante l'installazione: nome della macchina `deb-base`, dominio vuoto. **Lascia
 > ip -br addr show enp0s8
 > ```
 >
-> `dig` sta nel pacchetto `bind`, `ncat` in `nmap`. `10-labnet.network` viene dal [[laboratorio-port-scanner|port scanner]]: nel clone metterebbe su `enp0s8` un indirizzo di `labnet`. Il file nuovo inizia con `10` perché `20-wired.network`, che vale per tutte le schede `en*`, viene dopo in ordine alfabetico.
+> `dig` sta nel pacchetto `bind`, `ncat` in `nmap`. `10-labnet.network`, se c'è, viene da una versione precedente del [[laboratorio-port-scanner|port scanner]]: nel clone metterebbe su `enp0s8` un indirizzo di `labnet`. Il file nuovo inizia con `10` perché `20-wired.network`, che vale per tutte le schede `en*`, viene dopo in ordine alfabetico.
 
 > [!example]- Sulla Rocky: `ssh -p 2220 remoto@127.0.0.1`
 > ```sh
@@ -103,7 +103,7 @@ Durante l'installazione: nome della macchina `deb-base`, dominio vuoto. **Lascia
 > ip -br addr show enp0s8
 > ```
 >
-> Il profilo `labnet` viene dal port scanner e userebbe la stessa scheda: se `nmcli` risponde che non esiste, va bene così. NetworkManager può anche aver creato da solo un profilo «Wired connection» per la scheda nuova. La priorità fa vincere `gestione` anche dopo un riavvio.
+> Il profilo `labnet`, se c'è, viene da una versione precedente del port scanner e userebbe la stessa scheda: se `nmcli` risponde che non esiste, va bene così. NetworkManager può anche aver creato da solo un profilo «Wired connection» per la scheda nuova. La priorità fa vincere `gestione` anche dopo un riavvio.
 >
 > Fino al passo 4 della lezione 01, `enp0s9` non ha un indirizzo: NetworkManager lo chiede in DHCP su `lan`, dove nessuno lo distribuisce. All'avvio, quindi, la Rocky aspetta la rete per circa un minuto e `systemctl is-system-running` risponde `degraded`, per `NetworkManager-wait-online.service`. È atteso, e SSH entra lo stesso; sparisce quando la lezione 01 dà alla scheda il suo profilo.
 
@@ -172,7 +172,7 @@ Quando il banco non serve più, nell'ordine:
 | 5 | 05 | DHCP | Il portatile clonato prende l'indirizzo di un altro | base più `arch2`; `rocky` spenta | 04 | — |
 | 6 | 06 | DNS | Con l'indirizzo il sito si apre, con il nome no | base | 05; [[nss-utenti\|Le fonti degli utenti]] | — |
 | 7 | 07 | Porte, TCP e UDP | Il servizio è acceso, ma da fuori non risponde | base | 06; [[ss-porte\|Leggere ss]] | — |
-| 8 | — | [[laboratorio-port-scanner\|Port scanner con nc]] | L'esercizio del tutor: cosa è raggiungibile? | la sua: `lab-rocky` e `lab-arch` su `labnet` | 07 | — |
+| 8 | — | [[laboratorio-port-scanner\|Port scanner con nc]] | L'esercizio del tutor: cosa è raggiungibile? | la sua: `rock_clone` e `deb_clone` su `labnet` | 07 | — |
 | 9 | 08 | Il firewall | Chiudere tutto tranne web e SSH, senza chiudersi fuori | base | 07, port scanner | — |
 | 10 | 09 | MTU | SSH entra, ma la copia di un file grande si blocca | base, `srv` con MTU più piccola | 08 | — |
 | 11 | 10 | IPv6 | Il server ha un indirizzo che nessuno ha configurato | base, anche in IPv6 | 08 | — |

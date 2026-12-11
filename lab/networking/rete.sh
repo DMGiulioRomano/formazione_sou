@@ -174,6 +174,9 @@ cmd_spegni() {
       saved|aborted-saved)
         avviso_salvata "$v"
         rc=1 ;;
+      gurumeditation)
+        echo "'$v' è bloccata (gurumeditation): spegnila con VBoxManage controlvm $v poweroff" >&2
+        rc=1 ;;
       *)
         echo "'$v' è '$stato': riprova fra qualche secondo, poi controlla con make rete-stato" >&2
         rc=1 ;;
@@ -332,17 +335,42 @@ cmd_guasto() {
 # Distruzione dei cloni. Le VM di partenza, la loro istantanea e la
 # rete di gestione restano.
 # ─────────────────────────────────────────────────────────────
+# controlvm poweroff torna quando la VM è spenta, ma il processo della VM
+# chiude la sessione un po' dopo, e fino ad allora unregistervm la rifiuta.
+# showvminfo stampa SessionName finché la sessione è aperta.
+attendi_sblocco() {
+  local secondi=0 info
+  while (( secondi < 10 )); do
+    info="$(VBoxManage showvminfo "$1" --machinereadable)"
+    grep -q '^SessionName=' <<< "$info" || return 0
+    sleep 1
+    secondi=$(( secondi + 1 ))
+  done
+  echo "'$1' è ancora in uso dopo 10 secondi: rilancia make rete-distruggi" >&2
+  return 1
+}
+
 cmd_distruggi() {
   local v ans
   # Senza QUALI tutto il banco, anche se un clone manca già; con QUALI
   # solo le VM indicate, che devono esistere
-  if [[ -n "$QUALI" ]]; then scegli; else scelte=("${BANCO[@]}"); fi
+  if [[ -n "$QUALI" ]]; then
+    scegli
+    for v in "${scelte[@]}"; do
+      if [[ " ${BANCO[*]} " != *" $v "* ]]; then
+        echo "'$v' non è una VM del banco: ${BANCO[*]}" >&2
+        return 1
+      fi
+    done
+  else
+    scelte=("${BANCO[@]}")
+  fi
   read -r -p "Cancellare ${scelte[*]} e i loro dischi? [y/N] " ans
   [[ "$ans" == "y" || "$ans" == "Y" ]] || { echo "Annullato."; return 0; }
   for v in "${scelte[@]}"; do
     if vm_esiste "$v"; then
       VBoxManage controlvm "$v" poweroff 2>/dev/null || true
-      sleep 1
+      attendi_sblocco "$v"
       VBoxManage unregistervm "$v" --delete
       echo "$v eliminata."
     fi

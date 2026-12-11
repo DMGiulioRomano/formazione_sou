@@ -51,7 +51,10 @@ for base in "$CLIENT_BASE" "$SERVER_BASE" "$ROUTER_BASE"; do
     if [[ "$base" == "$ROUTER_BASE" ]]; then
       echo "  si installa con: VM=$base make lab-crea" >&2
     else
-      echo "  è una VM del laboratorio port scanner (studio/lezioni/laboratorio-port-scanner.md)" >&2
+      case "$base" in
+        "$CLIENT_BASE") echo "  si crea con studio/lezioni/laboratorio-installazione-arch.md" >&2 ;;
+        "$SERVER_BASE") echo "  si crea con studio/lezioni/laboratorio-installazione-rocky.md" >&2 ;;
+      esac
     fi
     mancanti=1
   fi
