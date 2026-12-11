@@ -101,4 +101,4 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T901 Un solo commento sulla PR 6 | | | |
+| T901 Un solo commento sulla PR 6 | ⏳ | | |
