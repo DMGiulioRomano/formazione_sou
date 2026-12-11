@@ -1,0 +1,136 @@
+# T101 — da9f32e, crea-banco.sh: R04, R05, R16
+
+Prove: banco/prova-terza.sh (simulatore), PR=6502079 e PR=7e01a60; prova-correzioni-pr.sh della seconda review rilanciata su 6502079: 21/21.
+
+## A. Diff letto riga per riga
+diff --git a/lab/networking/crea-banco.sh b/lab/networking/crea-banco.sh
+index 250d950..55dea51 100755
+--- a/lab/networking/crea-banco.sh
++++ b/lab/networking/crea-banco.sh
+@@ -15,10 +15,12 @@ source "$SCRIPT_DIR/config.sh"
+ # Il clone lo fa lab/vm, non questo script
+ LAB="$SCRIPT_DIR/../vm/lab.sh"
+ 
++# I nomi si confrontano alla lettera (grep -F -x): un punto nel nome non
++# deve valere «un carattere qualsiasi».
+ vm_esiste() {
+-  local vms
+-  vms="$(VBoxManage list vms)"
+-  grep -q "^\"$1\" " <<< "$vms"
++  local nomi
++  nomi="$(VBoxManage list vms | cut -d'"' -f2)"
++  grep -Fqx -- "$1" <<< "$nomi"
+ }
+ 
+ stato_vm() {
+@@ -27,10 +29,11 @@ stato_vm() {
+ }
+ 
+ istantanea_esiste() {
+-  local snaps
++  local nomi
+   # Senza istantanee "snapshot list" esce con un errore: vuol dire "no"
+-  snaps="$(VBoxManage snapshot "$1" list --machinereadable 2>/dev/null || true)"
+-  grep -qE "^SnapshotName(-[0-9]+)*=\"$2\"\$" <<< "$snaps"
++  nomi="$(VBoxManage snapshot "$1" list --machinereadable 2>/dev/null \
++          | sed -n 's/^SnapshotName\(-[0-9]*\)*="\(.*\)"$/\2/p' || true)"
++  grep -Fqx -- "$2" <<< "$nomi"
+ }
+ 
+ # MAC della scheda $2 della VM numero $1, senza i due punti
+@@ -45,13 +48,15 @@ mancanti=0
+ for base in "$CLIENT_BASE" "$SERVER_BASE" "$ROUTER_BASE"; do
+   if ! vm_esiste "$base"; then
+     echo "Manca la VM di partenza '$base'." >&2
++    if [[ "$base" == "$ROUTER_BASE" ]]; then
++      echo "  si installa con: VM=$base make lab-crea" >&2
++    else
++      echo "  è una VM del laboratorio port scanner (studio/lezioni/laboratorio-port-scanner.md)" >&2
++    fi
+     mancanti=1
+   fi
+ done
+-if (( mancanti )); then
+-  echo "Debian si installa con: VM=$ROUTER_BASE make lab-crea" >&2
+-  exit 1
+-fi
++(( mancanti == 0 )) || exit 1
+ 
+ # ─────────────────────────────────────────────────────────────
+ # 2. La rete host-only di gestione
+@@ -189,7 +194,9 @@ schede_comuni() {
+              | sed -n 's/^Forwarding([0-9]*)="\([^,]*\),.*$/\1/p')"
+   while IFS= read -r regola; do
+     [[ -n "$regola" ]] || continue
+-    VBoxManage modifyvm "$vm" --natpf1 delete "$regola" < /dev/null
++    # showvminfo non dice su quale scheda NAT sta la regola: se non è
++    # sulla 1, lì non c'è niente da togliere
++    VBoxManage modifyvm "$vm" --natpf1 delete "$regola" < /dev/null || true
+   done <<< "$inoltri"
+   VBoxManage modifyvm "$vm" --nic1 nat --cable-connected1 on \
+     --mac-address1 "$(mac "$id" 1)" \
+@@ -254,7 +261,7 @@ printf '  %-12s %-10s %-25s %s\n' \
+   "$SERVER" "$SERVER_RAM" "127.0.0.1:$SERVER_PORTA" "$GESTIONE_RETE.$SERVER_ID"
+ echo
+ if (( saltate )); then
+-  echo "Alcuni cloni erano accesi e non sono stati toccati: spegnili e rilancia." >&2
++  echo "Alcuni cloni non sono stati toccati: fai quello che è scritto sopra per ciascuno e rilancia." >&2
+   exit 1
+ fi
+ echo "Prossimo passo: make rete-avvia, poi la preparazione dentro ogni clone"
+
+## B. R04 — regole NAT su altre schede
+6502079: B1 ok, B2 ok (rilancio). 7e01a60: B1 e B2 FAIL (il difetto di R04).
+Forwarding del clone dopo B1, testa 6502079:
+  Forwarding(0)="ssh,tcp,127.0.0.1,2230,,22"   (stampato dalla prova)
+
+Caso del nome uguale su due schede: il simulatore lo vieta, VirtualBox no.
+  src/src/VBox/Main/src-server/NATEngineImpl.cpp:312-318: il controllo «A NAT rule of this name already exists»
+  scorre mData->m->mapRules, cioè le regole della sola scheda (un NATEngine per scheda).
+Lettura: con 'web' sulle schede 1 e 2, showvminfo stampa due righe 'web'; la prima delete sulla 1 riesce,
+la seconda fallisce e '|| true' la ignora. Corretto.
+Altri errori di 'natpf1 delete' (VM bloccata) restano nascosti, ma il modifyvm successivo fallisce con set -e: nessun effetto silenzioso.
+
+## C. R16 — riga finale
+C2 (clone in pausa) e C3 (seguendo la riga del clone il rilancio finisce): ok su 6502079, FAIL su 7e01a60.
+    == Rete di gestione ==
+      'gestione' esiste già
+    
+    == net-debian, clone di deb-base ==
+      esiste già
+    
+    == net-arch, clone di lab-arch ==
+      esiste già
+      'net-arch' è 'paused': la salto. Spegnila e rilancia.
+    
+    == net-rocky, clone di lab-rocky ==
+      esiste già
+    
+    == Il banco ==
+      VM           RAM (MB)   SSH per la preparazione   gestione
+      net-debian   512        127.0.0.1:2230            192.168.56.30
+      net-arch     512        127.0.0.1:2210            192.168.56.10
+      net-rocky    1024       127.0.0.1:2220            192.168.56.20
+    
+    Alcuni cloni non sono stati toccati: fai quello che è scritto sopra per ciascuno e rilancia.
+    make: *** [Makefile:142: rete-crea] Error 1
+
+Ogni ramo che mette saltate=1 passa da spento(), che stampa sempre una riga per il clone (crea-banco.sh:149-162): la riga neutra rimanda sempre a qualcosa.
+
+## D. R05 — VM di partenza mancante
+Sulla base della PR (ce0e565) il laboratorio port scanner usava lab-rocky e lab-arch:
+46:`lab-rocky` farà la scansione, `lab-arch` sarà il target. Oggi hanno una sola scheda ciascuna, in NAT, e tutte e due hanno l'indirizzo `10.0.2.15`.
+Su main attuale (a0395d5) no: target Debian, cloni rock_clone e deb_clone:
+47:Il tutor chiede come target una Debian minimal: `lab-rocky` farà la scansione, `lab-debian` sarà il target. *Minimal* vuol dire senza ambiente grafico e con il minimo di servizi: il solo server SSH, per entrarci dal Mac.
+88:`rock_clone` farà la scansione, `deb_clone` sarà il target: sono i cloni di `lab-rocky` e `lab-debian` (passo 0), così gli originali restano puliti. Oggi hanno una sola scheda ciascuna, in NAT, e tutte e due hanno l'indirizzo `10.0.2.15`.
+314:Il target è una Debian minimal su richiesta del tutor, al posto di `lab-arch`.
+Dove nasce lab-arch, su main:
+origin/main:studio/lezioni/laboratorio-installazione-arch.md:56:VM_OSTYPE=ArchLinux_64 ISO=archlinux-2026.10.01-x86_64.iso VM=lab-arch make lab-crea
+Dove nasce lab-rocky, su main:
+origin/main:studio/lezioni/laboratorio-installazione-rocky.md
+
+Messaggio di 6502079 con lab-arch mancante (prova-correzioni-pr.sh, R05):
+    Manca la VM di partenza 'lab-arch'.
+      è una VM del laboratorio port scanner (studio/lezioni/laboratorio-port-scanner.md)
+    make: *** [Makefile:142: rete-crea] Error 1
+Esito: corretto rispetto a R05 (non suggerisce più Debian), ma dopo il merge con main il rimando per lab-arch porta a un laboratorio che non la crea né la usa più. Reperto T01.
