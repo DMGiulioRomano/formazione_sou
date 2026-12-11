@@ -10,7 +10,7 @@
 
 ## Task corrente
 
-T801 (checklist), poi T802-T804 e T901.
+T802 (REVIEW.md), poi T803, T804 e T901.
 
 ## Sospetti aperti
 
@@ -92,7 +92,7 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T801 `CHECKLIST-MAC.md` | ⏳ | | |
+| T801 `CHECKLIST-MAC.md` | ✅ | 18 voci; tolte le voci chiuse (nome italiano del profilo, R03), aggiornate le righe; nuove: `sed` BRE di R11 (2), `QUALI` di `distruggi` dopo T02 (5); R22 e R23 con i valori visti in QEMU | `CHECKLIST-MAC.md` |
 | T802 `REVIEW.md` | ⏳ | | |
 | T803 `banco/collaudo.sh` da stato pulito | ⏳ | | |
 | T804 Controllo spoiler | | | |

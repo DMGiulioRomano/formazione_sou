@@ -129,10 +129,12 @@ lezione 01: le voci sulla lezione si fanno mentre la segui o dopo.
    nmcli -f DEVICE,STATE,CONNECTION device
    ```
 
-   - **Atteso dalla lezione:** `connecting (getting IP configuration)` con
-     il profilo automatico, oppure `disconnected` senza profilo.
-   - **Se esce un terzo stato:** annotarlo; la riga 123 della lezione va
-     estesa.
+   - **Atteso:** `connecting (getting IP configuration)` con il profilo
+     automatico, oppure `disconnected` senza profilo, come dice la riga 123.
+     In QEMU i tentativi durano circa 46 s, quattro di fila, poi cinque minuti
+     di pausa (`log/T105b.log`).
+   - **Se esce un terzo stato, o resta sempre lo stesso:** annotarlo; la riga
+     123 della lezione va adattata a VirtualBox.
 
 10. **Il `metric` della rotta di `lan` sulla Rocky (R22).** Dopo il passo 4:
 
@@ -140,8 +142,10 @@ lezione 01: le voci sulla lezione si fanno mentre la segui o dopo.
     ip route
     ```
 
-    - **Atteso dalla lezione:** il valore scritto alla riga 210.
-    - **Se è un altro:** annotarlo; la riga va corretta.
+    - **Atteso:** `192.168.10.0/24 … metric 101`, con `gestione` a 100, come
+      dice la riga 210; in QEMU anche dopo un riavvio.
+    - **Se è un altro:** la riga lo prevede («101 se hai seguito il
+      percorso»); annotarlo comunque, per capire quale scheda ha preso 100.
 
 11. **La rotta del Mac verso le due reti.** Prima del passo 7:
 
