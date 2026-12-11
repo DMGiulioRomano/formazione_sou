@@ -10,7 +10,7 @@
 
 ## Task corrente
 
-T901 (commento sulla PR).
+Nessuno: review conclusa.
 
 ## Sospetti aperti
 
@@ -101,4 +101,4 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T901 Un solo commento sulla PR 6 | ⏳ | | |
+| T901 Un solo commento sulla PR 6 | ✅ | pubblicato, testa ancora `6502079`: commento 7617990142 | `log/T901-commento.md` |
