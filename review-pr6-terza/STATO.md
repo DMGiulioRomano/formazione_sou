@@ -10,7 +10,7 @@
 
 ## Task corrente
 
-T105.
+T106 (T105b aspetta l'installazione della Rocky).
 
 ## Sospetti aperti
 
@@ -60,8 +60,10 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T102 `da9f32e`: `rete.sh` (R06-R09, R17, R19) | ✅ | R06, R07, R08, R17, R19 corretti; R09 corretto per le VM del banco ma con una regressione: T02 [importante], `QUALI` fuori dal banco fa cancellare VM dell'utente; T03 [minore], consiglio senza uscita per una VM in `gurumeditation`. Costrutti nuovi sicuri con bash 3.2 (COMPAT 42, 46, 54) | `log/T102.log`, `banco/prova-terza.sh`, `banco/prova-stuck.sh`, `REPERTI.md` |
 | T103 `da9f32e`: `guasti/01.sh` (R10) e `lab.sh` (R11) | ✅ | R10 corretto (simulatore; il ramo «in pausa» confermato sul sorgente, riferimenti nello SPOILER sez. 1); R11 in `lab.sh` corretto (G1, G2 ok su `6502079`, falliscono su `7e01a60`). Il `sed` nuovo va provato sul Mac. Nessun reperto | `log/T103.log`, `banco/prova-terza.sh`, `SPOILER-guasto-01.md` sez. 1 |
 | T104 `9254a06`: `config.sh` e `Makefile` (R01-R03, R20) | ✅ | R01, R02, R03 e R20 corretti: R02 e R03 riletti sul sorgente 7.2.22, `$(and)` presente in GNU Make 3.81 (NEWS), R20 provato (E1-E3; su `7e01a60` `VM= ` creava una VM di nome ` `). T04 [documentazione]: il commento di `QUALI` non nomina `distruggi` | `log/T104.log`, `banco/prova-terza.sh`, `REPERTI.md` |
-| T105 `0918cf4`: percorso e lezione 01 (R02, R12, R14, R15, R18, R21-R23) | ⏳ | | |
-| T106 Regressioni: le prove della seconda review su `7e01a60` e su `6502079` a confronto | | | |
+| T105 `0918cf4`: percorso e lezione 01 (R02, R12, R14, R15, R18, R21-R23) | ✂️ | spezzato: R22 e R23 vogliono la Rocky in QEMU, che si sta installando | |
+| T105a `0918cf4`: lettura e simulatore (R02, R12, R14, R15, R18, R21) | ✅ | R02, R12, R15, R18, R21 corretti (R12 anche sul sorgente: `SnapshotImpl.cpp:3736-3740`, manuale §15.27.2.4; link 238/0 dopo il merge); R14 incompleto: T06 [documentazione]; dopo il merge con `main` il percorso descrive il port scanner di prima: T05 [documentazione] | `log/T105a.log`, `banco/prova-testi.sh`, `REPERTI.md` |
+| T105b `0918cf4`: R22 e R23 sulla Rocky 9.8 in QEMU | | | |
+| T106 Regressioni: le prove della seconda review su `7e01a60` e su `6502079` a confronto | ⏳ | | |
 | T107 `VERIFICA-CORREZIONI.md` | | | |
 | T108 Proposte collaudate su una copia della testa (`banco/proposte.diff`) | | | |
 

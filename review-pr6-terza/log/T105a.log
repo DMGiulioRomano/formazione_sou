@@ -1,0 +1,185 @@
+# T105a — 0918cf4: percorso e lezione 01, lettura e simulatore
+
+## A. Diff (word-diff)
+diff --git a/studio/lezioni/networking/00-percorso.md b/studio/lezioni/networking/00-percorso.md
+index ef35ab2..31fd21b 100644
+--- a/studio/lezioni/networking/00-percorso.md
++++ b/studio/lezioni/networking/00-percorso.md
+@@ -45,7 +45,7 @@ Il Mac ha 8 GB di RAM e 2 core: si accendono al massimo tre VM insieme, tutte se
+
+- **`gestione`**: una rete *host-only* di VirtualBox, che comprende anche il Mac. Serve solo per entrare con SSH e non ha gateway: un guasto sulle reti di lavoro non ti chiude fuori.
+- **`lan`** e **`srv`**: reti interne (*intnet*), che esistono solo fra le VM. Sono le reti delle lezioni: i loro indirizzi li configuri tu.
+- **NAT**: il client e il server hanno la scheda 1 come le VM di partenza, ma con il cavo virtuale staccato. Si riattacca solo per installare pacchetti, così l'unica strada verso internet passa dal [-router.-]{+router: `NODO=net-arch CAVO=on make rete-nat` lo riattacca, `CAVO=off` lo stacca; a VM accesa il cambio è immediato.+}
+
+### Preparare le macchine
+
+@@ -73,6 +73,9 @@ Durante l'installazione: nome della macchina `deb-base`, dominio vuoto. **Lascia
+>
+> Prima di creare `gestione`, `rete-crea` guarda le reti host-only che ci sono già. Si ferma se un'altra rete copre `192.168.56.0`, anche con una maschera più larga, o se `gestione` esiste con un intervallo diverso: con due reti sovrapposte il Mac non sa da quale interfaccia raggiungere le VM, e con un intervallo più ampio il DHCP può dare a un'altra VM un indirizzo del banco. Gli indirizzi del banco sono scritti nelle lezioni, quindi a spostarsi è l'altra rete: togli quella che non usi più con `VBoxManage hostonlynet remove --name=<nome>`, oppure correggi `gestione` con il comando che `rete-crea` stampa.
+
+{+> [!warning] I cloni dipendono dalle VM di partenza+}
+{+> I cloni sono collegati: dipendono dall'istantanea `base-rete` delle VM di partenza. Finché il banco esiste non distruggere `lab-arch`, `lab-rocky` e `deb-base`, e non toglierne `base-rete`: prima `make rete-distruggi`.+}
+
+**3. Dentro ogni clone.** Entri dal NAT, ognuno sulla sua porta del Mac. Dai alla macchina il suo nome, installi gli strumenti delle lezioni e un indirizzo fisso sulla scheda di gestione.
+
+> [!example]- Sulla Arch: `ssh -p 2210 remoto@127.0.0.1`, poi come root
+@@ -129,11 +132,11 @@ Durante l'installazione: nome della macchina `deb-base`, dominio vuoto. **Lascia
+>
+> `rete-pronto` vuole le VM spente: `rete-spegni` chiede lo spegnimento e torna subito, quindi controlla con `make rete-stato`. Poi stacca il cavo NAT del client e del server e fa l'istantanea `pronto`. Da qui in avanti si entra dalla rete di gestione.
+>
+> Una VM chiusa con «Salva lo stato» non è spenta: ripartirebbe con la memoria di quel momento, e l'istantanea la conserverebbe. `rete-pronto`, [-`rete-istantanea` e-]{+`rete-istantanea`,+} `rete-crea` {+e `rete-avvia`+} la rifiutano e stampano il comando che butta via lo stato salvato, `VBoxManage discardstate <vm>`.
+
+**Verifica.** Dal Mac rispondono `192.168.56.10`, `.20` e `.30`. Nel client e nel server `ip route` non mostra una rotta `default`: né il NAT, staccato, né la rete di gestione danno un'uscita.
+
+**Da verificare al primo giro.** Che il DHCP [-di VirtualBox sulla-]{+della+} rete `gestione` {+(lo fa il framework `vmnet` di macOS, non VirtualBox)+} non consegni un gateway. Che la quarta scheda si chiami `enp0s10` (`ip -br link`). Quale servizio gestisce la rete su Debian. I nomi dei pacchetti di Arch e Debian, se uno non si trova. Sulla Arch, se `systemd-networkd-wait-online` fa aspettare l'avvio come sulla Rocky, per via di `20-wired.network` su `enp0s9`.
+
+Già provato in emulazione, con una Rocky 9.9 da immagine cloud e le schede negli slot di VirtualBox: le schede si chiamano `enp0s3`, `enp0s8` ed `enp0s9`; i pacchetti della Rocky si trovano tutti; partendo da una 9.9 `dnf` installa solo i pacchetti nuovi e le loro dipendenze; `nmcli connection delete labnet` senza il profilo esce con un errore e non cambia niente; dopo un riavvio vince `gestione`, e nessuna rotta `default` arriva da `enp0s8`. Da confermare sul Mac.
+
+@@ -141,6 +144,21 @@ Già provato in emulazione, con una Rocky 9.9 da immagine cloud e le schede negl
+
+Ogni lezione dice in testa da quale stato parte e, in fondo, come tornarci. Il guasto si toglie con i comandi della lezione, così impari anche la riparazione. Le configurazioni rese permanenti restano per la lezione dopo. Se qualcosa resta storto, si riparte dall'istantanea fatta all'inizio della lezione.
+
+{+### Smontare il banco+}
+
+{+Quando il banco non serve più, nell'ordine:+}
+
+{+> [!example]- Sul Mac+}
+{+> ```sh+}
+{+> make rete-distruggi+}
+{+> VBoxManage snapshot lab-arch delete base-rete+}
+{+> VBoxManage snapshot lab-rocky delete base-rete+}
+{+> VBoxManage snapshot deb-base delete base-rete+}
+{+> VBoxManage hostonlynet remove --name=gestione+}
+{+> ```+}
+{+>+}
+{+> Prima i cloni, poi l'istantanea da cui nascono: finché esiste un clone collegato, l'istantanea della sua VM di partenza non si tocca.+}
+
+## La mappa
+
+**Base** è la topologia completa del disegno: `arch` ─ `lan` ─ `debian` ─ `srv` ─ `rocky`, con l'uscita NAT sul router.
+@@ -148,19 +166,19 @@ Ogni lezione dice in testa da quale stato parte e, in fondo, come tornarci. Il g
+| Ordine | # | Lezione | Il caso pratico | Topologia | Prerequisiti | Stato |
+|---|---|---|---|---|---|---|
+| 1 | 01 | [[01-un-cavo\|Due macchine, un cavo]] | Due server nuovi nello stesso armadio non si vedono | `arch` ─ `lan` ─ `rocky` | [[laboratorio-vm-headless-ssh\|VM senza interfaccia]], [[ip-addr\|Leggere ip addr]] | — |
+| 2 | 02 | [-[[02-indirizzi-maschere\|Indirizzi-]{+Indirizzi+} e [-maschere]]-]{+maschere+} | Il server nuovo risponde a tutti, tranne a uno | come la 01 | 01; consigliato [[14-aritmetica\|Scripting 14]], problema 1 | — |
+| 3 | 03 | [-[[03-router\|Il router]]-]{+Il router+} | Due reti in filiale: i pacchetti partono e non tornano | base, senza NAT | 02; [[27-rotte-ping\|Scripting 27]], problema 0 | — |
+| 4 | 04 | [-[[04-nat\|Il-]{+Il+} NAT fatto da [-te]]-]{+te+} | L'ufficio esce su internet con un solo indirizzo | base | 03; [[nat-port-forwarding\|NAT e inoltro di porta]] | — |
+| 5 | 05 | [-[[05-dhcp\|DHCP]]-]{+DHCP+} | Il portatile clonato prende l'indirizzo di un altro | base più `arch2`; `rocky` spenta | 04 | — |
+| 6 | 06 | [-[[06-dns\|DNS]]-]{+DNS+} | Con l'indirizzo il sito si apre, con il nome no | base | 05; [[nss-utenti\|Le fonti degli utenti]] | — |
+| 7 | 07 | [-[[07-porte-tcp-udp\|Porte,-]{+Porte,+} TCP e [-UDP]]-]{+UDP+} | Il servizio è acceso, ma da fuori non risponde | base | 06; [[ss-porte\|Leggere ss]] | — |
+| 8 | — | [[laboratorio-port-scanner\|Port scanner con nc]] | L'esercizio del tutor: cosa è raggiungibile? | la sua: `lab-rocky` e `lab-arch` su `labnet` | 07 | — |
+| 9 | 08 | [-[[08-firewall\|Il firewall]]-]{+Il firewall+} | Chiudere tutto tranne web e SSH, senza chiudersi fuori | base | 07, port scanner | — |
+| 10 | 09 | [-[[09-mtu\|MTU]]-]{+MTU+} | SSH entra, ma la copia di un file grande si blocca | base, `srv` con MTU più piccola | 08 | — |
+| 11 | 10 | [-[[10-ipv6\|IPv6]]-]{+IPv6+} | Il server ha un indirizzo che nessuno ha configurato | base, anche in IPv6 | 08 | — |
+| 12 | 11 | [-[[11-ssh-salti-tunnel\|SSH:-]{+SSH:+} salti e [-tunnel]]-]{+tunnel+} | Il database ascolta solo in locale e il firewall non si tocca | Mac ─ `debian` ─ `rocky` | 08; [[ssh\|Come funziona SSH]] | — |
+| 13 | 12 | [-[[12-rete-container\|La-]{+La+} rete dei [-container]]-]{+container+} | Il container parte, ma non esce su internet | solo `debian`, con namespace | 04; [[namespaces-cgroups\|Namespaces e cgroups]] | — |
+| 14 | 13 | [-[[13-lunedi-mattina\|Lunedì-]{+Lunedì+} mattina: non va [-niente]]-]{+niente+} | Più guasti insieme, e nessuno sa quali | base | tutte; [[27-rotte-ping\|Scripting 27]], problema 3 | — |
+
+## Le lezioni
+
+diff --git a/studio/lezioni/networking/01-un-cavo.md b/studio/lezioni/networking/01-un-cavo.md
+index d7c6315..b8bf603 100644
+--- a/studio/lezioni/networking/01-un-cavo.md
++++ b/studio/lezioni/networking/01-un-cavo.md
+@@ -41,7 +41,7 @@ Due server nuovi, montati nello stesso armadio, non si vedono. Prima di sospetta
+> QUALI="net-arch net-rocky" make rete-avvia
+> ```
+>
+> A VM spente l'istantanea salva solo dischi e configurazione, non la RAM. È il punto a cui tornare se qualcosa resta storto. Se `rete-stato` mostra VM accese, prima `make rete-spegni`, e ricontrolla: lo spegnimento richiede qualche secondo. {+Se `inizio-01` c'è già da un giro precedente, `rete-istantanea` la rifiuta e stampa i comandi per toglierla: toglila e rilancia, oppure salta la riga e riparti da quella vecchia.+}
+
+Poi apri tre terminali: il Mac; la Arch con `ssh remoto@192.168.56.10`, e `su -` per i comandi da root; la Rocky con `ssh remoto@192.168.56.20`, dove i comandi da root passano da `sudo`.
+
+@@ -120,7 +120,7 @@ Poi apri tre terminali: il Mac; la Arch con `ssh remoto@192.168.56.10`, e `su -`
+> `networkctl` e `nmcli` mostrano le stesse schede viste dal servizio che le gestisce: `systemd-networkd` sulla Arch, NetworkManager sulla Rocky.
+
+> [!check]- Verifica
+> L'ultimo byte di ogni MAC è il numero della scheda: `01` per `enp0s3`, `03` per `enp0s9`. Il penultimo è `0a` sulla Arch e `14` sulla Rocky. Se le schede non si chiamano da `enp0s3` a `enp0s9`, annota i nomi veri e usali al posto di quelli della lezione. Sulla Rocky, `nmcli device` mostra `enp0s9` in `connecting (getting IP configuration)` con il profilo `Wired connection [-1`:-]{+1` («Connessione via cavo 1» se la Rocky è in italiano), oppure `disconnected` senza profilo:+} NetworkManager chiede un indirizzo in DHCP, e su `lan` nessuno glielo [-dà.-]{+dà; dopo quattro tentativi di circa 45 secondi smette per cinque minuti, poi riprova.+} Il passo 4 cambia le cose.
+
+---
+
+@@ -207,7 +207,7 @@ Poi apri tre terminali: il Mac; la Arch con `ssh remoto@192.168.56.10`, e `su -`
+> ```
+
+> [!check]- Verifica
+> `ip -br addr show enp0s9` mostra `192.168.10.10/24` sulla Arch e `192.168.10.20/24` sulla Rocky. In `ip route`, su tutte e due, non c'è una riga `default`. Sulla Rocky la riga di `192.168.10.0/24` finisce con [-`metric 102`,-]{+`metric` e un numero, 101 se hai seguito il percorso: NetworkManager dà a ogni scheda Ethernet attiva un numero diverso, da 100 in su,+} e `ip addr show enp0s9` mostra l'indirizzo con `noprefixroute`: tienine conto nella risposta alla previsione.
+
+---
+
+@@ -400,7 +400,7 @@ Ho collaudato i comandi dei passi 2-7 e il guasto in network namespace: due macc
+## Fonti
+
+- *VirtualBox 7.2 User Guide*: §9.3, «Introduction to Networking Modes», con la tabella 6 (pp. 145-146); §9.8, «Internal Networking» (p. 153); §15.12.2.13-14, `controlvm … setlinkstateN` e `nicN` (p. 313).
+- Pagine di manuale: `ip-link(8)`,[-`ip-neighbour(8)`,-] `ip-monitor(8)`, `ip-neighbour(8)` per i nomi degli stati (`nud`), `arp(7)` per i loro tempi, `tcpdump(1)`, `pcap-filter(7)`, `systemd.net-naming-scheme(7)` per i nomi `en`, `p`, `s`.
+- ArchWiki, «Network configuration», §3, «Network interfaces»: nomi prevedibili, `ip link`, il flag `UP`. ArchWiki, «systemd-networkd», §3.3, «Wired adapter using a static IP».
+- Documentazione Rocky Linux, «Network Configuration»: `nmcli`, `ip addr`.
+- RFC 826, *An Ethernet Address Resolution Protocol* (1982). RFC 4861, §7.3, per gli stati di NUD.
+@@ -418,4 +418,4 @@ Da scrivere a lezione finita, con le tue parole.
+
+---
+
+→ [-[[02-indirizzi-maschere|Lezione 02]]-]{+Lezione 02 — Indirizzi e maschere (in preparazione)+} · ↑ [[networking/00-percorso|Il percorso]] · [[mappa-networking|Networking]]
+
+## B. Prove sul simulatore (banco/prova-testi.sh)
+kit: /var/tmp/review-pr6-v3/pr (6502079)
+ok   R12 smontaggio nell'ordine del percorso: rete-distruggi e i tre snapshot delete escono con 0
+ok   R12 restano le VM di partenza, senza base-rete
+--- g5 (rc=2)
+    Un'istantanea 'inizio-01' c'è già su: net-arch net-rocky.
+    Se è di un tentativo fallito, toglila e rilancia:
+      VBoxManage snapshot net-arch delete inizio-01
+      VBoxManage snapshot net-rocky delete inizio-01
+    make: *** [Makefile:160: rete-istantanea] Error 1
+ok   R14 al secondo giro rete-istantanea rifiuta e stampa i comandi
+ok   R14 opzione 1: la nuova inizio-01 si fa
+    cavo NAT di net-arch nella nuova inizio-01: on (in «pronto» è off)
+ok   R14 opzione 1: la nuova inizio-01 non è lo «Stato di partenza» della lezione
+ok   R14 con make rete-ripristina (pronto) prima, si riparte dallo stato giusto
+
+ok=6 fail=0
+
+kit: /var/tmp/review-pr6-v3/old (7e01a60)
+ok   R12 smontaggio nell'ordine del percorso: rete-distruggi e i tre snapshot delete escono con 0
+ok   R12 restano le VM di partenza, senza base-rete
+--- g5 (rc=2)
+    'net-arch' ha già un'istantanea 'inizio-01'.
+    make: *** [Makefile:160: rete-istantanea] Error 1
+FAIL R14 al secondo giro rete-istantanea rifiuta e stampa i comandi
+ok   R14 opzione 1: la nuova inizio-01 si fa
+    cavo NAT di net-arch nella nuova inizio-01: on (in «pronto» è off)
+ok   R14 opzione 1: la nuova inizio-01 non è lo «Stato di partenza» della lezione
+ok   R14 con make rete-ripristina (pronto) prima, si riparte dallo stato giusto
+
+ok=5 fail=1
+
+## C. R12 sul sorgente e sul manuale (ciò che il simulatore non modella)
+- «Prima i cloni, poi l'istantanea»: src/src/VBox/Main/src-server/SnapshotImpl.cpp:3736-3740, la cancellazione di un'istantanea non fonde un disco con più di un figlio:
+    
+        /* not going multi-merge as it's too expensive */
+        if (aHD->i_getChildren().size() > 1)
+            return setError(E_FAIL,
+                            tr("Hard disk '%s' has more than one child hard disk (%d)"),
+  Il disco di base-rete ha per figli il disco corrente della VM di partenza e quello del clone collegato: finché il clone esiste, la delete fallisce.
+- «VBoxManage hostonlynet remove --name=gestione»: manuale §15.27.2.4, p. 379; VBoxManageHostonly.cpp:537.
+- «NODO=net-arch CAVO=on make rete-nat … a VM accesa il cambio è immediato»: rete.sh:203-210 (setlinkstate1 a VM accesa); provato dalla seconda review (T305) e da prova-correzioni-pr.sh (R08).
+Esito R12: corretto.
+
+## D. R14
+La riga nuova (01-un-cavo.md:44) dà due strade. «Toglila e rilancia» fa la nuova inizio-01 dallo stato attuale: al secondo giro non è lo
+«Stato di partenza» della lezione (01-un-cavo.md:33, l'istantanea pronto). Prova: R14 opzione 1, il cavo NAT di net-arch resta on.
+«Salta la riga e riparti da quella vecchia» non dice come si riparte: serve rete-ripristina con NOME=inizio-01, a VM spente.
+Esito R14: incompleto. Reperto T06.
+
+## E. R15, R18, R21, R02
+- R15: ip-neighbour(8) compare una volta sola nelle Fonti (01-un-cavo.md:403). Corretto.
+- R18: riquadro «I cloni dipendono dalle VM di partenza» (00-percorso.md:76-77). Corretto come proposto; il controllo nel codice era stato rimandato dalla seconda review. T02 apre un'altra strada verso lo stato di R18.
+- R02: 00-percorso.md:139 attribuisce il DHCP a vmnet. Corretto.
+- R21: link della PR dopo il merge con main (prova-link.py della seconda review, su un merge di prova):
+    link controllati: 238, problemi: 0
+  Su tutto studio/ restano 2 link ambigui [[README|Ripasso]] in studio/ripasso/: sono già in main (ce0e565), fuori dalla PR. Corretto.
+
+## F. Dopo il merge con main: il port scanner descritto nel percorso
+  00-percorso.md:92: > `dig` sta nel pacchetto `bind`, `ncat` in `nmap`. `10-labnet.network` viene dal [[laboratorio-port-scanner|port scanner]]: nel clone metterebbe su `enp0s8` un indirizzo di `labnet`. Il file nuovo inizia con `10` perché
+  00-percorso.md:106: > Il profilo `labnet` viene dal port scanner e userebbe la stessa scheda: se `nmcli` risponde che non esiste, va bene così. NetworkManager può anche aver creato da solo un profilo «Wired connection» per la scheda nuo
+  00-percorso.md:175: | 8 | — | [[laboratorio-port-scanner\|Port scanner con nc]] | L'esercizio del tutor: cosa è raggiungibile? | la sua: `lab-rocky` e `lab-arch` su `labnet` | 07 | — |
+Su main il port scanner usa i cloni rock_clone e deb_clone, di lab-rocky e lab-debian, su una NAT Network labnet (laboratorio-port-scanner.md:88, :96-97, :314).
+Le righe 92 e 106 restano innocue (rm -f; «se nmcli risponde che non esiste, va bene così»). La riga 175 descrive una topologia che non c'è più. Reperto T05.

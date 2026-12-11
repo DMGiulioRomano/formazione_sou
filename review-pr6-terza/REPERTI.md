@@ -148,3 +148,53 @@ Livelli di prova: 1 lettura; 2 sorgente o manuale di VirtualBox 7.2.22;
 - **Proposta:** `# VM su cui agire; vuoto = tutte quelle del banco (avvia,
   spegni, istantanea, ripristina, distruggi). Solo VM del banco.` La seconda
   frase vale se si accetta la proposta di T02.
+
+## T05 — [documentazione] Con `main` attuale, il percorso descrive il port scanner di prima
+
+- **Dove:** `studio/lezioni/networking/00-percorso.md:175` (riga 8 della mappa),
+  e in forma più lieve `:92` e `:106`.
+- **Livello:** 1 (lettura del merge di prova).
+- **Prova:** `log/T105a.log`, sez. F. La riga 175 dà al port scanner la
+  topologia «la sua: `lab-rocky` e `lab-arch` su `labnet`». Su `main` il
+  laboratorio usa i cloni `rock_clone` e `deb_clone`, di `lab-rocky` e
+  `lab-debian`, su una NAT Network `labnet` (`laboratorio-port-scanner.md:88`,
+  `:96-97`, `:314`). Le righe 92 e 106 spiegano che `10-labnet.network` e il
+  profilo `labnet` «vengono dal port scanner»: con i cloni, le VM di partenza
+  non li hanno più.
+- **Smentita tentata:** i comandi della preparazione reggono lo stesso:
+  `rm -f` non fallisce, e la riga 106 dice già che un `nmcli` senza profilo va
+  bene. Il merge è pulito. Il difetto è solo nel testo, e nasce da `main`, non
+  dai commit della PR.
+- **Effetto:** la mappa presenta come parte del percorso una topologia che lo
+  studente non ha. Chi segue il rimando cerca `lab-arch` nel port scanner (si
+  somma a T01).
+- **Proposta:** riga 175: «la sua: `rock_clone` e `deb_clone` su `labnet`»;
+  righe 92 e 106: «se c'è, viene da una versione precedente del port scanner».
+  Alternativa: lasciare il testo e aggiornarlo dopo il merge, con T01. Scelgo
+  di correggere prima del merge: sono tre righe.
+
+## T06 — [documentazione] Il secondo giro della lezione 01 non torna allo stato di partenza (R14 incompleto)
+
+- **Dove:** `studio/lezioni/networking/01-un-cavo.md:44`, con lo «Stato di
+  partenza» di `:33` (l'istantanea `pronto`).
+- **Livello:** 3 (simulatore).
+- **Prova:** `banco/prova-testi.sh`, `log/T105a.log` sez. B e D. Dopo un primo
+  giro (qui: cavo NAT di `net-arch` riattaccato), la riga «Prima di
+  cominciare» rifiuta e stampa i `delete`. Seguendo «toglila e rilancia», la
+  nuova `inizio-01` nasce dallo stato attuale: cavo NAT `on`, mentre in `pronto`
+  è `off`. «Salta la riga e riparti da quella vecchia» non dice con quale
+  comando. Con `make rete-ripristina` prima (torna a `pronto`) lo stato è
+  quello giusto.
+- **Smentita tentata:** al primo giro lo stato attuale è `pronto` (lo lascia
+  `rete-pronto`), e il problema non c'è. Al secondo giro la lezione 01 è già
+  stata fatta, quindi lo stato attuale contiene almeno gli indirizzi del passo
+  4 (`01-un-cavo.md:375`, «restano: la lezione 02 parte da qui»).
+- **Effetto:** chi rifà la lezione e sceglie «toglila e rilancia» parte con gli
+  indirizzi di `lan` già messi: il passo 4 e la previsione del passo 5 non
+  mostrano più ciò che la lezione descrive.
+- **Proposta:** «Se `inizio-01` c'è già da un giro precedente, `rete-istantanea`
+  la rifiuta: salta la riga e torna a quella con
+  `QUALI="net-arch net-rocky" NOME=inizio-01 make rete-ripristina`, a VM
+  spente.» Alternativa: `make rete-ripristina` (torna a `pronto`) prima della
+  riga, poi togliere e rifare `inizio-01`. Più comandi per lo stesso stato:
+  scelgo la prima.
