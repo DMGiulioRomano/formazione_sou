@@ -198,3 +198,57 @@ Livelli di prova: 1 lettura; 2 sorgente o manuale di VirtualBox 7.2.22;
   spente.» Alternativa: `make rete-ripristina` (torna a `pronto`) prima della
   riga, poi togliere e rifare `inizio-01`. Più comandi per lo stesso stato:
   scelgo la prima.
+
+## T07 — [minore] `rete-distruggi` si affida a un secondo fisso fra lo spegnimento e la cancellazione, ma VirtualBox sblocca la VM in modo asincrono (chiude il sospetto S-01)
+
+- **Dove:** `lab/networking/rete.sh:344-346`.
+- **Livello:** 2 (sorgente) per la corsa; 3 (simulatore) per l'effetto e la proposta.
+- **Prova:** `log/T302.log`.
+  - `controlvm poweroff` aspetta solo il progress di `Console::PowerDown`
+    (`VBoxManageControlVM.cpp:598-605`). Il progress si completa in
+    `EndPoweringDown`, alla fine del thread di spegnimento (`ConsoleImpl.cpp`,
+    `i_powerDownThreadTask`).
+  - Lo sblocco lo fa il processo della VM: `VBoxHeadless` riceve l'evento di
+    stato (`VBoxHeadless.cpp:222-228`), esce dal ciclo, toglie tre listener e
+    solo dopo chiama `UnlockMachine` (`:1607-1651`). Lo stato `Unlocked` arriva
+    in `SessionMachine::uninit` (`MachineImpl.cpp:12917`).
+  - `Machine::unregister` rifiuta finché lo stato non è `Unlocked`
+    (`MachineImpl.cpp:4695-4698`).
+
+  Sul simulatore, con lo sblocco 3 secondi dopo lo spegnimento
+  (`banco/prova-s01.sh`):
+
+  ```
+  VBoxManage: error: Cannot unregister the machine 'net-debian' while it is locked
+  make: *** [Makefile:169: rete-distruggi] Error 1
+  ```
+- **Smentita tentata:** di solito lo sblocco segue di poco lo spegnimento, e un
+  secondo basta. Ma nessuna riga del sorgente lo garantisce, e la durata sul
+  Mac (8 GB, tre VM) non si misura qui: resta in `CHECKLIST-MAC.md`. Se il
+  secondo non basta, il banco resta a metà e un rilancio finisce il lavoro
+  (lo dice già la seconda review, T309): il danno è piccolo.
+- **Effetto:** `make rete-distruggi` può fermarsi a metà con l'errore di
+  VirtualBox, senza dire che basta rilanciare.
+- **Proposta:** aspettare lo sblocco invece di un tempo fisso.
+  `showvminfo --machinereadable` stampa `SessionName` solo finché la sessione
+  è aperta (`VBoxManageInfo.cpp:2461-2468`):
+
+  ```bash
+  attendi_sblocco() {
+    local secondi=0 info
+    while (( secondi < 10 )); do
+      info="$(VBoxManage showvminfo "$1" --machinereadable)"
+      grep -q '^SessionName=' <<< "$info" || return 0
+      sleep 1
+      secondi=$(( secondi + 1 ))
+    done
+    echo "'$1' è ancora in uso dopo 10 secondi: rilancia make rete-distruggi" >&2
+    return 1
+  }
+  ```
+
+  e `attendi_sblocco "$v"` al posto di `sleep 1`. Collaudata sul simulatore
+  (sblocco dopo 0, 3 e 12 secondi: `log/T302.log`, sez. D). Alternativa:
+  ritentare `unregistervm` più volte. La scarto: un `unregistervm --delete`
+  fallito per un altro motivo (R18) lascerebbe la VM deregistrata, e il
+  tentativo dopo fallirebbe con un errore diverso.

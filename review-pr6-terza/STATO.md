@@ -14,7 +14,8 @@ T106 (T105b aspetta l'installazione della Rocky).
 
 ## Sospetti aperti
 
-- **S-01** e **S-02**: ereditati dalla seconda review, da chiudere in F3.
+- **S-01** — chiuso in T302: diventa il reperto T07 (la corsa c'è nel sorgente). Resta da misurare sul Mac quanto dura (checklist).
+- **S-02** — aperto (T301). Con `set -u`, bash 3.2 potrebbe trattare `${#a[@]}` di un array vuoto come variabile non impostata. Il kit lo usa nel caso normale: `crea-banco.sh:104` a ogni `rete-crea`, `rete.sh:136` e `:294-295`. Nessuna fonte ammessa lo chiude; la prova con una bash 3.2 reale è stata rifiutata. Se il Mac usa una bash di Homebrew (prima nel PATH), non si pone.
 
 ## Azioni rifiutate
 
@@ -77,8 +78,8 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T301 S-02: `${#a[@]}` di un array vuoto con `set -u` in bash 3.2 | | | |
-| T302 S-01: lock della VM dopo `controlvm poweroff` | | | |
+| T301 S-02: `${#a[@]}` di un array vuoto con `set -u` in bash 3.2 | ✅ | resta aperto: la bash 3.2 da un'immagine di distribuzione è stata rifiutata, e NEWS e COMPAT non ne parlano. Verificato che le correzioni non aggiungono espansioni `"${a[@]}"` vuote (COMPAT 54). Nuovo per la checklist: con `#!/usr/bin/env bash` sul Mac gira la prima bash del PATH | `log/T301.log` |
+| T302 S-01: lock della VM dopo `controlvm poweroff` | ✅ | chiuso come reperto T07 [minore]: nel sorgente lo sblocco della sessione è asincrono rispetto al ritorno di `poweroff`; proposta con `SessionName` collaudata sul simulatore esteso (0, 3, 12 s); la durata reale resta in checklist | `log/T302.log`, `banco/prova-s01.sh`, `banco/sim/VBoxManage`, `REPERTI.md` |
 
 ### F4 — La cartella della seconda review dentro la PR
 

@@ -1,0 +1,92 @@
+# T302 — S-01: lock della VM dopo controlvm poweroff (sorgente 7.2.22)
+
+## A. Chi aspetta che cosa
+1. VBoxManage controlvm poweroff aspetta il progress di Console::PowerDown e basta:
+             else if (!strcmp(a->argv[1], "poweroff"))
+             {
+                 setCurrentSubcommand(HELP_SCOPE_CONTROLVM_POWEROFF);
+                 ComPtr<IProgress> progress;
+                 CHECK_ERROR_BREAK(console, PowerDown(progress.asOutParam()));
+     
+                 hrc = showProgress(progress);
+                 CHECK_PROGRESS_ERROR(progress, (ControlVM::tr("Failed to power off machine.")));
+2. Nel processo della VM, il thread di spegnimento chiama i_powerDown (che porta la macchina a PoweredOff) e poi EndPoweringDown,
+   che completa il progress (src-client/ConsoleImpl.cpp, i_powerDownThreadTask):
+     
+             /* complete the operation */
+             that->mControl->EndPoweringDown(S_OK, Bstr().raw());
+     
+   e SessionMachine::endPoweringDown chiama notifyComplete (src-server/MachineImpl.cpp, righe ~13379-13393).
+3. VBoxHeadless riceve l'evento OnStateChanged e, per uno stato < Running, chiede di uscire dal ciclo (VBoxHeadless.cpp:214-228):
+                     /* Terminate any event wait operation if the machine has been
+                      * PoweredDown/Saved/Aborted. */
+                     if (machineState < MachineState_Running && !m_fIgnorePowerOffEvents)
+                     {
+                         g_fTerminateFE = true;
+                         gEventQ->interruptEventQueueProcessing();
+                     }
+   Poi, nel thread principale: tre UnregisterListener e solo alla fine session->UnlockMachine() (VBoxHeadless.cpp:1607-1651).
+4. Session::i_unlockMachine: Console::uninit, poi OnSessionEnd (stato Unlocking), poi rilascio del token; MachineToken::abandon
+   chiama uninit, e SessionMachine::uninit mette SessionState_Unlocked (MachineImpl.cpp:12917).
+5. Machine::unregister rifiuta finché lo stato non è Unlocked:
+         if (mData->mSession.mState != SessionState_Unlocked)
+             return setError(VBOX_E_INVALID_OBJECT_STATE,
+                             tr("Cannot unregister the machine '%s' while it is locked"),
+                             mUserData->s.strName.c_str());
+
+## B. Conclusione
+Fra il ritorno di controlvm poweroff (punto 2) e lo sblocco (punto 4) non c'è nessuna sincronizzazione: lo sblocco segue un evento
+asincrono e il lavoro del thread principale di VBoxHeadless. Il kit copre la finestra con sleep 1 (rete.sh:345).
+La corsa è provata dal sorgente; la sua durata sul Mac no. Diventa il reperto T07; la durata resta in checklist.
+
+## C. Un modo deterministico
+VBoxManageInfo.cpp:2461-2468: showvminfo --machinereadable stampa SessionName solo se SessionState != Unlocked:
+             SessionState_T sessState;
+             hrc = machine->COMGETTER(SessionState)(&sessState);
+             if (SUCCEEDED(hrc) && sessState != SessionState_Unlocked)
+             {
+                 Bstr sessName;
+                 hrc = machine->COMGETTER(SessionName)(sessName.asOutParam());
+                 if (SUCCEEDED(hrc) && !sessName.isEmpty())
+                     SHOW_BSTR_STRING("SessionName", Info::tr("Session name:"), sessName);
+Proposta: aspettare che SessionName sparisca, fino a 10 s (banco/proposte.diff, attendi_sblocco).
+
+## D. Prova sul simulatore (banco/prova-s01.sh, simulatore della terza review con SessionName)
+kit: /var/tmp/review-pr6-v3/pr (6502079)
+--- d0: sblocco dopo 0 s, rc=0
+    net-debian eliminata.
+    net-arch eliminata.
+    net-rocky eliminata.
+ok   sblocco immediato: tutto il banco cancellato
+--- d3: sblocco dopo 3 s, rc=2
+    VBoxManage: error: Cannot unregister the machine 'net-debian' while it is locked
+    make: *** [Makefile:169: rete-distruggi] Error 1
+FAIL sblocco dopo 3 s: tutto il banco cancellato
+--- d12: sblocco dopo 12 s, rc=2
+    VBoxManage: error: Cannot unregister the machine 'net-debian' while it is locked
+    make: *** [Makefile:169: rete-distruggi] Error 1
+FAIL sblocco dopo 12 s: si ferma con un messaggio del kit
+ok   dopo il fermo, il rilancio finisce il lavoro
+
+ok=2 fail=2
+
+kit: /var/tmp/review-pr6-v3/prop (6502079)
+--- d0: sblocco dopo 0 s, rc=0
+    net-debian eliminata.
+    net-arch eliminata.
+    net-rocky eliminata.
+ok   sblocco immediato: tutto il banco cancellato
+--- d3: sblocco dopo 3 s, rc=0
+    net-debian eliminata.
+    net-arch eliminata.
+    net-rocky eliminata.
+ok   sblocco dopo 3 s: tutto il banco cancellato
+--- d12: sblocco dopo 12 s, rc=2
+    'net-debian' è ancora in uso dopo 10 secondi: rilancia make rete-distruggi
+    make: *** [Makefile:169: rete-distruggi] Error 1
+ok   sblocco dopo 12 s: si ferma con un messaggio del kit
+ok   dopo il fermo, il rilancio finisce il lavoro
+
+ok=4 fail=0
+
+(prop = 6502079 + banco/proposte.diff)

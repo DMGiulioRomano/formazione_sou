@@ -1,0 +1,62 @@
+# T301 — S-02: ${#a[@]} di un array vuoto con set -u in bash 3.2
+
+## A. Tentativo con una bash 3.2 reale: rifiutato
+Immagine centos:5 da registry-1.docker.io (bash 3.2 della distribuzione). Il comando che la estraeva ed eseguiva
+bash --version in chroot è stato negato dal controllo dei permessi («Undermining Oversight»). Non ritentato (STATO.md, D-05).
+
+## B. Fonti locali (pacchetto bash di Ubuntu, NEWS e COMPAT)
+Nessuna voce parla di ${#a[@]} con -u. COMPAT 54 riguarda solo ${a[@]} e ${a[*]}:
+  54. Bash-4.4 no longer considers a reference to ${a[@]} or ${a[*]}, where `a'
+      is an array without any elements set, to be a reference to an unset
+      variable.  This means that such a reference will not cause the shell to
+      exit when the `-u' option is enabled.
+Il pacchetto Ubuntu non contiene CHANGES; il sorgente di bash è una fonte già rifiutata.
+
+## C. Espansioni di array nella testa 6502079
+  lab/networking/crea-banco.sh:104:if (( ${#conflitti[@]} )); then
+  lab/networking/crea-banco.sh:108:  printf '  %s\n' "${conflitti[@]}" >&2
+  lab/networking/rete.sh:42:    scelte=("${BANCO[@]}")
+  lab/networking/rete.sh:50:  for v in "${scelte[@]}"; do
+  lab/networking/rete.sh:75:  for v in "${scelte[@]}"; do
+  lab/networking/rete.sh:95:  for v in "${BANCO[@]}"; do
+  lab/networking/rete.sh:122:  for v in "${scelte[@]}"; do
+  lab/networking/rete.sh:136:  if (( ${#da_accendere[@]} == 0 )); then
+  lab/networking/rete.sh:137:    (( rc == 0 )) && echo "Già accese: ${scelte[*]}"
+  lab/networking/rete.sh:142:  if (( accese + ${#da_accendere[@]} > MAX_ACCESE )); then
+  lab/networking/rete.sh:143:    echo "Con queste sarebbero $(( accese + ${#da_accendere[@]} )) VM accese, il limite è $MAX_ACCESE." >&2
+  lab/networking/rete.sh:149:  for v in "${da_accendere[@]}"; do
+  lab/networking/rete.sh:162:  for v in "${scelte[@]}"; do
+  lab/networking/rete.sh:195:  if [[ " ${BANCO[*]} " != *" $NODO "* ]]; then
+  lab/networking/rete.sh:196:    echo "'$NODO' non è una VM del banco: ${BANCO[*]}" >&2
+  lab/networking/rete.sh:223:  for v in "${scelte[@]}"; do
+  lab/networking/rete.sh:240:  for v in "${scelte[@]}"; do
+  lab/networking/rete.sh:243:  echo "Istantanea '$nome' su: ${scelte[*]}"
+  lab/networking/rete.sh:253:  for v in "${scelte[@]}"; do
+  lab/networking/rete.sh:267:  for v in "${scelte[@]}"; do
+  lab/networking/rete.sh:273:  for v in "${scelte[@]}"; do
+  lab/networking/rete.sh:276:  echo "Ripristinata '$nome' su: ${scelte[*]}"
+  lab/networking/rete.sh:287:  for v in "${scelte[@]}"; do
+  lab/networking/rete.sh:294:  if (( ${#con[@]} )); then
+  lab/networking/rete.sh:295:    if (( ${#senza[@]} )); then
+  lab/networking/rete.sh:297:      echo "La preparazione si è fermata a metà: '$ISTANTANEA_PRONTO' c'è su ${con[*]}, manca su ${senza[*]}." >&2
+  lab/networking/rete.sh:302:    for v in "${con[@]}"; do
+  lab/networking/rete.sh:339:  if [[ -n "$QUALI" ]]; then scegli; else scelte=("${BANCO[@]}"); fi
+  lab/networking/rete.sh:340:  read -r -p "Cancellare ${scelte[*]} e i loro dischi? [y/N] " ans
+  lab/networking/rete.sh:342:  for v in "${scelte[@]}"; do
+- "${a[@]}" e ${a[*]} (COMPAT 54, certo in 3.2): tutte su array non vuoti. scelte e BANCO hanno almeno una VM (scegli rifiuta QUALI di soli spazi);
+  da_accendere e con si espandono solo dopo il controllo del numero; conflitti solo se non vuoto. Le correzioni non ne aggiungono.
+- ${#a[@]} su array vuoti nel caso normale (il sospetto): crea-banco.sh:104 a ogni rete-crea senza reti in conflitto;
+  rete.sh:136 a ogni rete-avvia con tutto acceso; rete.sh:294-295 a ogni rete-pronto. Invariati rispetto a 7e01a60.
+
+## D. Prove indirette nel repo
+Cercato uno script già usato sul Mac con set -u che espanda un array vuoto: nessuno.
+  git grep '${#…[@]}' su main: esercizi/track-extra/9/verifica.sh (senza set -u, gira sulla Rocky), lab/scripting/*.sh (girano nella VM).
+  lab/vm/*.sh (girano sul Mac, set -euo pipefail): nessun array.
+Nessuna riga del repo dice quale bash l'utente ha nel PATH del Mac.
+
+## E. Un punto nuovo per la checklist
+Tutti gli script del kit cominciano con #!/usr/bin/env bash: sul Mac gira la prima bash del PATH. Se è una bash di Homebrew (5.x),
+S-02 non si pone; se è /bin/bash, sì. La voce della checklist ora lo chiede prima.
+
+## Esito
+S-02 resta aperto: nessuna fonte ammessa lo chiude. Il rischio non cresce con le correzioni. Voce 1 di CHECKLIST-MAC.md, con la domanda sulla bash del PATH.
