@@ -260,4 +260,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[02-decisioni|Lezione 02]] · ↑ [[00-percorso|Il percorso]] · → [[03-cicli-e-nomi|Lezione 03]]
+← [[02-decisioni|Lezione 02]] · ↑ [[scripting/00-percorso|Il percorso]] · → [[03-cicli-e-nomi|Lezione 03]]

@@ -107,6 +107,54 @@ cmd_running() {
 }
 
 # ─────────────────────────────────────────────────────────────
+# Clone collegato (linked clone) di SORGENTE, chiamato VM.
+# Nasce dall'istantanea ISTANTANEA, che si crea se manca: il clone
+# registra solo le differenze da lì, quindi occupa poco disco.
+# ─────────────────────────────────────────────────────────────
+cmd_clona() {
+  local info vms snaps state
+
+  if [[ -z "$SORGENTE" ]]; then
+    echo "Manca SORGENTE, la VM da clonare: SORGENTE=<nome> make lab-clona" >&2
+    return 1
+  fi
+  if [[ "$VM_INDICATA" != "si" ]]; then
+    echo "Manca VM, il nome del clone: VM=<nome> SORGENTE=<vm> make lab-clona" >&2
+    return 1
+  fi
+  if ! info="$(VBoxManage showvminfo "$SORGENTE" --machinereadable 2>/dev/null)"; then
+    echo "VM sorgente '$SORGENTE' non registrata." >&2
+    return 1
+  fi
+
+  # I nomi si confrontano alla lettera: un punto non vale «un carattere qualsiasi»
+  vms="$(VBoxManage list vms | cut -d'"' -f2)"
+  if grep -Fqx -- "$VM" <<< "$vms"; then
+    echo "Esiste già una VM '$VM', salto."
+    return 0
+  fi
+
+  # Senza istantanee "snapshot list" esce con un errore: non è un guasto.
+  # L'uscita si legge da una variabile e non da una pipe, così un grep
+  # che si ferma alla prima riga non fa fallire VBoxManage con pipefail.
+  snaps="$(VBoxManage snapshot "$SORGENTE" list --machinereadable 2>/dev/null \
+           | sed -n 's/^SnapshotName\(-[0-9]*\)*="\(.*\)"$/\2/p' || true)"
+  if ! grep -Fqx -- "$ISTANTANEA" <<< "$snaps"; then
+    # A VM accesa l'istantanea salverebbe anche la RAM
+    state="$(sed -n 's/^VMState="\(.*\)"$/\1/p' <<< "$info")"
+    if [[ "$state" != "poweroff" && "$state" != "aborted" ]]; then
+      echo "'$SORGENTE' è '$state': spegnila prima dell'istantanea." >&2
+      return 1
+    fi
+    VBoxManage snapshot "$SORGENTE" take "$ISTANTANEA" \
+      --description "Punto di partenza dei cloni collegati"
+  fi
+
+  VBoxManage clonevm "$SORGENTE" --snapshot="$ISTANTANEA" --options=link \
+    --name="$VM" --register
+}
+
+# ─────────────────────────────────────────────────────────────
 # Usage
 # ─────────────────────────────────────────────────────────────
 usage() {
@@ -117,6 +165,7 @@ Comandi:
   crea       Crea la VM del lab       (crea-lab.sh)
   distruggi  Distrugge la VM del lab  (distruggi-lab.sh)
   dischi     Crea e attacca i dischi alla VM (aggiungi-dischi.sh)
+  clona      Clone collegato di SORGENTE, chiamato VM, dall'istantanea ISTANTANEA
   avvia      Avvia la VM (VM=<nome>, VMSTART=gui|headless|separate)
   stato      Stato rapido della VM (una riga)
   verifica   Verifica completa: file .vdi, stato VM, attach SATA
@@ -132,6 +181,7 @@ case "${1:-}" in
   crea)      exec "$SCRIPT_DIR/crea-lab.sh" ;;
   distruggi) exec "$SCRIPT_DIR/distruggi-lab.sh" ;;
   dischi)    exec "$SCRIPT_DIR/aggiungi-dischi.sh" ;;
+  clona)     cmd_clona ;;
   avvia)     cmd_avvia ;;
   stato)     cmd_stato ;;
   verifica)  cmd_verifica ;;

@@ -10,6 +10,10 @@
 #   VM=foo ./lab/vm/lab.sh crea
 # ─────────────────────────────────────────────────────────────
 
+# VM_INDICATA dice se il nome l'ha scelto chi lancia (si) o è quello
+# predefinito (no): lab-clona non deve creare un clone chiamato lab-test.
+# Il Makefile esporta sempre VM, quindi la passa lui.
+VM_INDICATA="${VM_INDICATA:-${VM:+si}}"
 VM="${VM:-lab-test}"
 # Cartella delle ISO e ISO da usare. ISO può essere un nome di file
 # (cercato in ISODIR) o un percorso, che si usa così com'è:
@@ -41,6 +45,17 @@ NIC1="${NIC1:-nat}"
 GFX="${GFX:-vmsvga}"
 # Disco di sistema, in MB
 DISK_MB="${DISK_MB:-20480}"
+
+# ─────────────────────────────────────────────────────────────
+# Cloni collegati (lab.sh clona)
+#   VM=net-arch SORGENTE=lab-arch ISTANTANEA=base-rete make lab-clona
+# ─────────────────────────────────────────────────────────────
+
+# VM da clonare: nessun valore predefinito, va sempre indicata. Anche
+# il nome del clone, VM, va indicato: vedi VM_INDICATA in cima.
+SORGENTE="${SORGENTE:-}"
+# Istantanea della sorgente da cui nasce il clone; se manca, si crea
+ISTANTANEA="${ISTANTANEA:-base}"
 
 # ─────────────────────────────────────────────────────────────
 # Dischi extra (aggiungi-dischi.sh)

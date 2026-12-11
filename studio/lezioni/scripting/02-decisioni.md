@@ -361,4 +361,4 @@ In shell ogni decisione si basa sul codice di uscita di un comando: `if`, `&&` e
 
 ---
 
-← [[13-espansioni|Lezione 13]] · ↑ [[00-percorso|Il percorso]] · → [[14-aritmetica|Lezione 14]]
+← [[13-espansioni|Lezione 13]] · ↑ [[scripting/00-percorso|Il percorso]] · → [[14-aritmetica|Lezione 14]]

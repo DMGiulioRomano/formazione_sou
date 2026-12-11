@@ -11,6 +11,7 @@ SHELL := /usr/bin/env bash
 .DEFAULT_GOAL := help
 
 SCRIPTS := lab/vm
+RETE := lab/networking
 
 # Profilo opzionale, da lab/vm/profili/<nome>.mk: raccoglie le variabili di una
 # distribuzione. Va incluso prima dei default, che usano ?= e non lo sovrascrivono.
@@ -25,6 +26,15 @@ ISO ?= debian-13.7.0-amd64-netinst.iso
 VMDIR ?= $(HOME)/VirtualBox VMs
 DISCHI_DIR ?= $(VMDIR)/lab-dischi
 VMSTART ?= gui
+# lab-clona
+SORGENTE ?=
+ISTANTANEA ?= base
+# rete-*: VM su cui agire, cavo NAT, nome dell'istantanea
+QUALI ?=
+NODO ?=
+CAVO ?=
+NOME ?=
+LEZIONE ?=
 
 ALL_MD := $(shell find ./studio -name "*.md" -not -path "./studio/.style*" -not -path "./studio/INBOX/*")
 ALL_PDF:= $(ALL_MD:.md=.pdf)
@@ -35,9 +45,18 @@ export ISO
 export VMDIR
 export DISCHI_DIR
 export VMSTART
+export SORGENTE
+export ISTANTANEA
+export QUALI
+export NODO
+export CAVO
+export NOME
+export LEZIONE
 
 .PHONY: help doctor start \
-        lab lab-crea lab-distruggi lab-dischi lab-stato lab-verifica lab-ostypes \
+        lab lab-crea lab-distruggi lab-dischi lab-clona lab-stato lab-verifica lab-ostypes \
+        rete-crea rete-stato rete-avvia rete-spegni rete-nat rete-pronto \
+        rete-istantanea rete-ripristina rete-guasto rete-distruggi rete-test \
         report report-lista report-oggi report-nuovo \
         studio studio-lista \
         clean pdf
@@ -50,7 +69,7 @@ help:  ## Mostra questo aiuto
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
 	  | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
 	@echo
-	@echo "Sezioni: lab=VM e dischi, report=resoconti, studio=appunti"
+	@echo "Sezioni: lab=VM e dischi, rete=banco di networking, report=resoconti, studio=appunti"
 
 # ─────────────────────────────────────────────────────────────
 # Lab (VM + dischi) — tutto passa da lab.sh
@@ -68,6 +87,9 @@ lab-distruggi:  ## Distrugge la VM  del lab
 
 lab-dischi:  ## Crea e attacca i dischi alla VM
 	@$(SCRIPTS)/lab.sh dischi
+
+lab-clona:  ## Clone collegato: VM=<nuova> SORGENTE=<vm> [ISTANTANEA=<nome>]
+	@VM_INDICATA=$(if $(and $(filter command% environment%,$(origin VM)),$(strip $(VM))),si,no) $(SCRIPTS)/lab.sh clona
 
 lab-stato:  ## Stato rapido della VM
 	@$(SCRIPTS)/lab.sh stato
@@ -112,6 +134,45 @@ lab-test:  ## Controlli statici + comandi read-only (nessun effetto collaterale)
 	@$(SCRIPTS)/lab.sh running
 	@echo
 	@echo "Tutti i test statici passati."
+
+# ─────────────────────────────────────────────────────────────
+# Rete (banco di networking) — tutto passa da rete.sh
+# ─────────────────────────────────────────────────────────────
+rete-crea:  ## Banco di networking: rete di gestione e tre cloni collegati
+	@$(RETE)/rete.sh crea
+
+rete-stato:  ## Stato, schede e istantanea delle VM del banco
+	@$(RETE)/rete.sh stato
+
+rete-avvia:  ## Accende il banco senza finestra (QUALI="<vm> ..." per alcune)
+	@$(RETE)/rete.sh avvia
+
+rete-spegni:  ## Spegnimento ordinato del banco (QUALI come sopra)
+	@$(RETE)/rete.sh spegni
+
+rete-nat:  ## Cavo NAT di una VM: NODO=<vm> CAVO=on|off
+	@$(RETE)/rete.sh nat
+
+rete-pronto:  ## Fine preparazione: NAT staccato a client e server, istantanea
+	@$(RETE)/rete.sh pronto
+
+rete-istantanea:  ## Istantanea del banco: NOME=<nome> (QUALI come sopra)
+	@$(RETE)/rete.sh istantanea
+
+rete-ripristina:  ## Torna all'istantanea NOME (predefinita: pronto), a VM spente (QUALI come sopra)
+	@$(RETE)/rete.sh ripristina
+
+rete-guasto:  ## Prepara il guasto di una lezione: LEZIONE=<NN>
+	@$(RETE)/rete.sh guasto
+
+rete-distruggi:  ## Cancella i cloni del banco (QUALI come sopra)
+	@$(RETE)/rete.sh distruggi
+
+rete-test:  ## Controlli statici del kit di rete (nessun effetto sulle VM)
+	@for f in $(RETE)/*.sh $(RETE)/guasti/*.sh; do bash -n "$$f" || exit 1; done
+	@shellcheck -x $(RETE)/*.sh $(RETE)/guasti/*.sh
+	@$(RETE)/rete.sh help > /dev/null
+	@echo "Kit di rete: controlli statici passati."
 
 # ─────────────────────────────────────────────────────────────
 # Report

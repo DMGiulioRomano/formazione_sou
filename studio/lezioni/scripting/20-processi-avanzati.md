@@ -220,4 +220,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[09-processi-segnali|Lezione 09]] · ↑ [[00-percorso|Il percorso]] · → [[10-automazione|Lezione 10]]
+← [[09-processi-segnali|Lezione 09]] · ↑ [[scripting/00-percorso|Il percorso]] · → [[10-automazione|Lezione 10]]

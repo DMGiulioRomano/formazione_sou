@@ -428,4 +428,4 @@ Le espansioni le fa la shell prima di lanciare il comando: espande con tutte le 
 
 ---
 
-← [[01-primo-script|Lezione 01]] · ↑ [[00-percorso|Il percorso]] · → [[02-decisioni|Lezione 02]]
+← [[01-primo-script|Lezione 01]] · ↑ [[scripting/00-percorso|Il percorso]] · → [[02-decisioni|Lezione 02]]

@@ -17,7 +17,7 @@ Il metodo è in `studio/ripasso/README.md`: leggilo prima di ogni ripasso.
 
 ## Modalità lezione
 
-Queste regole valgono quando seguo o riprendo una lezione (`studio/lezioni/`) o chiedo di studiare un argomento. Per script, Makefile, lab e report lavora normalmente; per `esercizi/` vale la sezione «Esercizi dei tutor». Per le lezioni in `studio/lezioni/scripting/` vale la «Modalità problema», che in caso di conflitto prevale. Lo stesso vale per la «Modalità percorso», nelle lezioni che la dichiarano.
+Queste regole valgono quando seguo o riprendo una lezione (`studio/lezioni/`) o chiedo di studiare un argomento. Per script, Makefile, lab e report lavora normalmente; per `esercizi/` vale la sezione «Esercizi dei tutor». Per le lezioni in `studio/lezioni/scripting/` vale la «Modalità problema», che in caso di conflitto prevale. Lo stesso vale per la «Modalità percorso», nelle lezioni che la dichiarano. Per le lezioni in `studio/lezioni/networking/` leggi prima `.claude/rules/networking.md`, che in caso di conflitto prevale.
 
 ### Svolgimento
 

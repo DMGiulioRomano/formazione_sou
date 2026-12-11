@@ -1,0 +1,37 @@
+---
+tags:
+  - networking
+  - mappa
+aliases:
+  - Networking
+---
+# Networking
+
+Le reti, dal cavo al servizio: come si parlano le macchine, e come si trova il punto in cui smettono di farlo. Si impara sul banco di tre VM del [[networking/00-percorso|percorso]].
+
+## Le note
+
+Arrivano con le lezioni del percorso: un concetto per nota, collegata dalla lezione in cui nasce.
+
+## Le note di rete in altre aree
+
+- [[ip-addr|Leggere ip addr]] — interfacce, stato e indirizzi
+- [[ss-porte|Leggere ss]] — porte in ascolto e indirizzi
+- [[ssh|Come funziona SSH]] — client, server, nome utente e chiavi
+- [[nat-port-forwarding|NAT e inoltro di porta]] — perché il Mac non raggiunge la VM e come farlo entrare
+- [[clonazione-vm-cloud-init|Clonazione VM e cloud-init]] — cosa cambiare dopo un clone, come per le VM del banco
+- [[namespaces-cgroups|Namespaces e cgroups]] — il namespace di rete, su cui poggiano i container
+- [[nss-utenti|Da dove vengono gli utenti]] — `nsswitch.conf`, che decide anche dove si cercano i nomi delle macchine
+
+## Lezioni e laboratori
+
+- [[networking/00-percorso|Networking — Il percorso]] — un client, un router e un server, dal cavo al firewall
+- [[01-un-cavo|Networking 01 — Due macchine, un cavo]] — schede, portante, switch, ARP e `tcpdump -e`
+- [[laboratorio-vm-headless-ssh|VM senza interfaccia e accesso via SSH]] — NAT, inoltro di porta, `sshd`
+- [[laboratorio-port-scanner|Port scanner con nc]] — due VM in rete e uno script che trova le porte aperte
+- [[27-rotte-ping|Scripting 27 — Rotte e ping]] — da che parte escono i pacchetti, e in quale punto si fermano
+- [[21-rete|Scripting 21 — Rete]] — script che aspettano un servizio e controllano siti e certificati
+
+---
+
+↑ [[00-home|Home]]

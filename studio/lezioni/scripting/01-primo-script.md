@@ -365,4 +365,4 @@ Approfondimento: [[debug-script|Fare debug di uno script]].
 
 ---
 
-↑ [[00-percorso|Il percorso]] · → [[13-espansioni|Lezione 13]]
+↑ [[scripting/00-percorso|Il percorso]] · → [[13-espansioni|Lezione 13]]
