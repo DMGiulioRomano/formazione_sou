@@ -1,0 +1,73 @@
+T201 — PER-FILE.md e «Limiti delle prove» della seconda review: che cosa resta scoperto
+Testa 6502079. Fonti: review-pr6-seconda/PER-FILE.md, REVIEW.md righe 102-131,
+CHECKLIST-MAC.md della seconda review; i log T101-T105a e T301-T302 di questa.
+
+A. Note di PER-FILE.md che non erano reperti: che fine hanno fatto
+-------------------------------------------------------------------
+A1  rete.sh help e Makefile: `ripristina` non diceva che legge QUALI.
+    Corretta: rete.sh:367 «(QUALI come sopra)», Makefile:162 lo stesso.
+A2  rete.sh, messaggio d'uso di `istantanea` con NOME=prima-di-01.
+    Corretta: rete.sh:248 «per esempio NOME=inizio-01».
+A3  rete.sh, `sleep 1` di cmd_distruggi (S-01).
+    Chiusa come reperto T07 (T302).
+A4  01-un-cavo.md, nome italiano del profilo automatico della Rocky.
+    Corretta: 01-un-cavo.md:123 «(«Connessione via cavo 1» se la Rocky è in
+    italiano)». La voce 8 della vecchia checklist non serve più.
+A5  01-un-cavo.md:170, riga del kernel citata senza «, Flow Control: RX».
+    Invariata. Resta una nota: la riga citata è un prefisso di quella vera.
+A6  00-percorso.md:173 (era 155), alias «Le fonti degli utenti» di
+    `nss-utenti`. Invariata. Resta una nota.
+A7  00-percorso.md:141 (era 138), «partendo da una 9.9 `dnf` installa solo i
+    pacchetti nuovi». Invariata e vera per una 9.9; da una 9.8 aggiorna anche
+    nftables (log/T602.log della seconda). Resta una nota.
+A8  README.md:14 non nomina `make rete-test`. Invariata. Resta una nota.
+Nessuna di queste note diventa un reperto.
+
+B. File della PR non toccati dalle tre correzioni
+-------------------------------------------------
+B1  .claude/rules/networking.md, mappa-networking.md, 00-home.md, glossario.md,
+    le 29 righe dei link in scripting/ e nel port scanner: invariati da
+    7e01a60 (log/T002.log). Il giudizio della seconda review vale ancora, con
+    due eccezioni dovute a `main`, non alla PR:
+    - il merge con `main` cambia `CLAUDE.md` e il port scanner (T002);
+    - il port scanner di `main` non usa più lab-arch e labnet: T01, T05.
+B2  I link dopo il merge: 238 link dei file della PR, 0 problemi (T105a).
+
+C. Limiti delle prove: quali valgono ancora per le correzioni
+-------------------------------------------------------------
+C1  Simulatore: niente lock dei processi. Per S-01 l'ho esteso con
+    SessionName (banco/sim/VBoxManage, T302); restano fuori i tempi reali.
+    Restano fuori anche due regole che il simulatore non conosce:
+    `hostonlynet remove` e il rifiuto di cancellare un'istantanea con più di
+    un disco figlio. Le ho provate sul sorgente (T105a).
+C2  Namespace di rete: le regressioni T501-T507 rigirano sulla testa (T106).
+C3  QEMU: R22 e R23 sulla Rocky 9.8 (T105b). Stessi limiti della seconda
+    review (slot ACPI tolti, dnsmasq al posto di vmnet, niente IPv6).
+C4  Arch e Debian: ancora non avviate. Le correzioni non toccano righe
+    proprie della Arch o della Debian; le voci 14-16 restano in checklist.
+C5  bash 3.2: ancora non eseguita (D-05, azione rifiutata in T301). Letti
+    COMPAT 42, 46, 54 per i costrutti nuovi (T102, T301). S-02 resta aperto.
+C6  sed e grep BSD: le correzioni aggiungono costrutti nuovi da provare sul
+    Mac, perché R11 ha cambiato il modo di confrontare i nomi:
+    - `grep -Fqx -- "$nome"` (rete.sh:17, :35; crea-banco.sh:23, :36;
+      guasti/01.sh:17; lab.sh:132, :142). Le opzioni -F, -q, -x e `--` sono
+      POSIX: rischio basso.
+    - la BRE con un gruppo ripetuto e un riferimento al secondo gruppo:
+      `s/^SnapshotName\(-[0-9]*\)*="\(.*\)"$/\2/p` (rete.sh:34,
+      crea-banco.sh:35, lab.sh:141). `\(...\)*` e `\2` sono POSIX, ma il sed
+      di macOS non l'ho eseguito: voce di checklist con una riga di prova.
+    - il `sed -E` di rete-stato è passato da rete.sh:103 a rete.sh:106: la
+      voce della vecchia checklist va aggiornata nella riga.
+C7  Obsidian: non eseguito. Il conto dei link è ripetuto dopo il merge (B2).
+
+D. Righe delle correzioni provate solo leggendo
+-----------------------------------------------
+D1  I commenti di config.sh (R01-R03): sorgente 7.2.22 (T104).
+D2  `$(and ...)` del Makefile in GNU Make 3.81: NEWS (T104). Eseguito con
+    GNU Make 4.x in prova-terza E1-E3.
+D3  I testi della lezione e del percorso: lettura e link (T105a); R22 e R23 in
+    QEMU (T105b).
+D4  Il ramo di guasti/01.sh con la VM in pausa: sorgente (SPOILER sez. 1).
+
+Esito: nessun reperto nuovo. Per la checklist: C5 (S-02 e la bash del PATH),
+C6 (sed BRE e numero di riga del sed -E), C1 (durata reale dello sblocco).

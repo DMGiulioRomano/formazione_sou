@@ -72,7 +72,7 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T201 `PER-FILE.md` e «Limiti delle prove»: che cosa resta scoperto | ⏳ | | |
+| T201 `PER-FILE.md` e «Limiti delle prove»: che cosa resta scoperto | ✅ | nessun reperto nuovo; quattro note della seconda review corrette dalle tre correzioni, quattro restano note; per la checklist: la `sed` BRE nuova di R11, la riga del `sed -E` di `rete-stato` cambiata, S-02, durata dello sblocco | `log/T201.log` |
 
 ### F3 — Sospetti aperti
 
