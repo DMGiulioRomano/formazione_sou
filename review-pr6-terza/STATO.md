@@ -10,7 +10,7 @@
 
 ## Task corrente
 
-T102.
+T103.
 
 ## Sospetti aperti
 
@@ -56,12 +56,13 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
 | T101 `da9f32e`: `crea-banco.sh` (R04, R05, R16) | ✅ | R04 e R16 corretti (simulatore, e lettura di `NATEngineImpl.cpp` per il nome uguale su due schede, che il simulatore non ammette); R05 corretto alla base della PR, incompleto dopo il merge con `main`: T01 [minore] | `log/T101.log`, `banco/prova-terza.sh`, `REPERTI.md` |
-| T102 `da9f32e`: `rete.sh` (R06-R09, R17, R19) | ⏳ | | |
-| T103 `da9f32e`: `guasti/01.sh` (R10) e `lab.sh` (R11) | | | |
+| T102 `da9f32e`: `rete.sh` (R06-R09, R17, R19) | ✅ | R06, R07, R08, R17, R19 corretti; R09 corretto per le VM del banco ma con una regressione: T02 [importante], `QUALI` fuori dal banco fa cancellare VM dell'utente; T03 [minore], consiglio senza uscita per una VM in `gurumeditation`. Costrutti nuovi sicuri con bash 3.2 (COMPAT 42, 46, 54) | `log/T102.log`, `banco/prova-terza.sh`, `banco/prova-stuck.sh`, `REPERTI.md` |
+| T103 `da9f32e`: `guasti/01.sh` (R10) e `lab.sh` (R11) | ⏳ | | |
 | T104 `9254a06`: `config.sh` e `Makefile` (R01-R03, R20) | | | |
 | T105 `0918cf4`: percorso e lezione 01 (R02, R12, R14, R15, R18, R21-R23) | | | |
 | T106 Regressioni: le prove della seconda review su `7e01a60` e su `6502079` a confronto | | | |
 | T107 `VERIFICA-CORREZIONI.md` | | | |
+| T108 Proposte collaudate su una copia della testa (`banco/proposte.diff`) | | | |
 
 ### F2 — Il resto della PR
 

@@ -1,0 +1,288 @@
+# T102 — da9f32e, rete.sh: R06-R09, R17, R19
+
+## A. Diff letto riga per riga
+diff --git a/lab/networking/rete.sh b/lab/networking/rete.sh
+index 2277e08..4f8dac5 100755
+--- a/lab/networking/rete.sh
++++ b/lab/networking/rete.sh
+@@ -9,10 +9,12 @@ source "$SCRIPT_DIR/config.sh"
+ # Funzioni comuni
+ # ─────────────────────────────────────────────────────────────
+ 
++# I nomi si confrontano alla lettera (grep -F -x): un punto nel nome non
++# deve valere «un carattere qualsiasi».
+ vm_esiste() {
+-  local vms
+-  vms="$(VBoxManage list vms)"
+-  grep -q "^\"$1\" " <<< "$vms"
++  local nomi
++  nomi="$(VBoxManage list vms | cut -d'"' -f2)"
++  grep -Fqx -- "$1" <<< "$nomi"
+ }
+ 
+ stato_vm() {
+@@ -26,10 +28,11 @@ campo() {
+ }
+ 
+ istantanea_esiste() {
+-  local snaps
++  local nomi
+   # Senza istantanee "snapshot list" esce con un errore: vuol dire "no"
+-  snaps="$(VBoxManage snapshot "$1" list --machinereadable 2>/dev/null || true)"
+-  grep -qE "^SnapshotName(-[0-9]+)*=\"$2\"\$" <<< "$snaps"
++  nomi="$(VBoxManage snapshot "$1" list --machinereadable 2>/dev/null \
++          | sed -n 's/^SnapshotName\(-[0-9]*\)*="\(.*\)"$/\2/p' || true)"
++  grep -Fqx -- "$2" <<< "$nomi"
+ }
+ 
+ # Le VM su cui agire: QUALI, oppure tutto il banco. Il risultato va
+@@ -114,14 +117,25 @@ cmd_stato() {
+ # Accensione, senza superare MAX_ACCESE VM accese in tutto
+ # ─────────────────────────────────────────────────────────────
+ cmd_avvia() {
+-  local v accese da_accendere=()
++  local v accese da_accendere=() rc=0
+   scegli
+   for v in "${scelte[@]}"; do
+-    [[ "$(stato_vm "$v")" == "running" ]] || da_accendere+=("$v")
++    case "$(stato_vm "$v")" in
++      running) ;;
++      paused)
++        # Già contata fra le accese: basta riprenderla
++        VBoxManage controlvm "$v" resume
++        echo "$v: era in pausa, ripresa" ;;
++      saved|aborted-saved)
++        # Ripartirebbe dalla RAM salvata, non da un avvio pulito
++        avviso_salvata "$v"
++        rc=1 ;;
++      *) da_accendere+=("$v") ;;
++    esac
+   done
+   if (( ${#da_accendere[@]} == 0 )); then
+-    echo "Già accese: ${scelte[*]}"
+-    return 0
++    (( rc == 0 )) && echo "Già accese: ${scelte[*]}"
++    return "$rc"
+   fi
+ 
+   accese="$(VBoxManage list runningvms | grep -c '^"' || true)"
+@@ -136,20 +150,36 @@ cmd_avvia() {
+     VBoxManage startvm "$v" --type "$RETE_VMSTART"
+   done
+   echo "startvm torna prima della fine del boot: SSH risponde qualche secondo dopo."
++  return "$rc"
+ }
+ 
+ # ─────────────────────────────────────────────────────────────
+ # Spegnimento ordinato: il pulsante ACPI, come in lab/vm
+ # ─────────────────────────────────────────────────────────────
+ cmd_spegni() {
+-  local v
++  local v stato rc=0
+   scegli
+   for v in "${scelte[@]}"; do
+-    if [[ "$(stato_vm "$v")" == "running" ]]; then
+-      VBoxManage controlvm "$v" acpipowerbutton
+-      echo "$v: spegnimento chiesto"
+-    fi
++    stato="$(stato_vm "$v")"
++    case "$stato" in
++      running)
++        VBoxManage controlvm "$v" acpipowerbutton
++        echo "$v: spegnimento chiesto" ;;
++      paused)
++        # In pausa il sistema della VM non vede il pulsante: prima riprenderla
++        VBoxManage controlvm "$v" resume
++        VBoxManage controlvm "$v" acpipowerbutton
++        echo "$v: era in pausa, ripresa e spegnimento chiesto" ;;
++      poweroff|aborted) ;;
++      saved|aborted-saved)
++        avviso_salvata "$v"
++        rc=1 ;;
++      *)
++        echo "'$v' è '$stato': riprova fra qualche secondo, poi controlla con make rete-stato" >&2
++        rc=1 ;;
++    esac
+   done
++  return "$rc"
+ }
+ 
+ # ─────────────────────────────────────────────────────────────
+@@ -171,7 +201,9 @@ cmd_nat() {
+     return 1
+   fi
+   # A VM accesa si stacca il cavo; a VM spenta si cambia la configurazione
+-  if [[ "$(stato_vm "$NODO")" == "running" ]]; then
++  local stato
++  stato="$(stato_vm "$NODO")"
++  if [[ "$stato" == "running" || "$stato" == "paused" ]]; then
+     VBoxManage controlvm "$NODO" setlinkstate1 "$CAVO"
+   else
+     VBoxManage modifyvm "$NODO" --cable-connected1 "$CAVO"
+@@ -184,14 +216,20 @@ cmd_nat() {
+ # ─────────────────────────────────────────────────────────────
+ 
+ # Nessuna VM scelta deve avere già un'istantanea con questo nome
++# Se c'è già, dice su quali VM e come toglierla (per esempio dopo un
++# tentativo fallito a metà).
+ nome_libero() {
+-  local v
++  local v con=""
+   for v in "${scelte[@]}"; do
+-    if istantanea_esiste "$v" "$1"; then
+-      echo "'$v' ha già un'istantanea '$1'." >&2
+-      return 1
+-    fi
++    istantanea_esiste "$v" "$1" && con="$con $v"
++  done
++  [[ -z "$con" ]] && return 0
++  echo "Un'istantanea '$1' c'è già su:$con." >&2
++  echo "Se è di un tentativo fallito, toglila e rilancia:" >&2
++  for v in $con; do
++    echo "  VBoxManage snapshot $v delete $1" >&2
+   done
++  return 1
+ }
+ 
+ # Un'istantanea di ogni VM scelta. A VM accesa salva anche la RAM:
+@@ -207,7 +245,7 @@ fai_istantanea() {
+ 
+ cmd_istantanea() {
+   if [[ -z "$NOME" ]]; then
+-    echo "Uso: NOME=<nome> make rete-istantanea   (per esempio NOME=prima-di-01)" >&2
++    echo "Uso: NOME=<nome> make rete-istantanea   (per esempio NOME=inizio-01)" >&2
+     return 1
+   fi
+   local v ok=0
+@@ -296,9 +334,12 @@ cmd_guasto() {
+ # ─────────────────────────────────────────────────────────────
+ cmd_distruggi() {
+   local v ans
+-  read -r -p "Cancellare ${BANCO[*]} e i loro dischi? [y/N] " ans
++  # Senza QUALI tutto il banco, anche se un clone manca già; con QUALI
++  # solo le VM indicate, che devono esistere
++  if [[ -n "$QUALI" ]]; then scegli; else scelte=("${BANCO[@]}"); fi
++  read -r -p "Cancellare ${scelte[*]} e i loro dischi? [y/N] " ans
+   [[ "$ans" == "y" || "$ans" == "Y" ]] || { echo "Annullato."; return 0; }
+-  for v in "${BANCO[@]}"; do
++  for v in "${scelte[@]}"; do
+     if vm_esiste "$v"; then
+       VBoxManage controlvm "$v" poweroff 2>/dev/null || true
+       sleep 1
+@@ -323,9 +364,9 @@ Comandi:
+   nat         Cavo NAT di una VM: NODO=<vm> CAVO=on|off
+   pronto      Stacca il NAT a client e server e fa l'istantanea '$ISTANTANEA_PRONTO'
+   istantanea  Istantanea NOME=<nome> delle VM (QUALI come sopra)
+-  ripristina  Torna all'istantanea NOME (predefinita '$ISTANTANEA_PRONTO'), a VM spente
++  ripristina  Torna all'istantanea NOME (predefinita '$ISTANTANEA_PRONTO'), a VM spente (QUALI come sopra)
+   guasto      Prepara il guasto della lezione LEZIONE=<NN>
+-  distruggi   Cancella i cloni del banco
++  distruggi   Cancella i cloni del banco (QUALI come sopra)
+ EOF
+ }
+ 
+
+## B. Le prove della seconda review sulle correzioni (prova-correzioni-pr.sh, PR=6502079): 21/21
+R06, R07, R08, R09 (con QUALI del banco), R17, R19: ok. Uscita completa in log/T106.log.
+
+## C. R09 — rete-distruggi con QUALI fuori dal banco (banco/prova-terza.sh, sez. A)
+### PR=pr (6502079)
+--- a1 rc=0
+    rock_clone eliminata.
+--- a2 rc=2
+    VBoxManage: error: Cannot close medium '/var/tmp/review-pr6-v3/sim-terza/disks/lab-arch-base.vdi' because it has 1 child media
+    VBoxManage: error: Details: code VBOX_E_OBJECT_IN_USE (0x80bb000c), component MediumWrap, interface IMedium
+    VBoxManage: error: Machine delete failed (messaggio approssimato: ordine e forma da verificare sul Mac)
+    make: *** [Makefile:169: rete-distruggi] Error 1
+--- a3 rc=2
+    Manca la VM di partenza 'lab-arch'.
+      è una VM del laboratorio port scanner (studio/lezioni/laboratorio-port-scanner.md)
+    make: *** [Makefile:142: rete-crea] Error 1
+### PR=old (7e01a60)
+--- a1 rc=0
+    net-debian eliminata.
+    net-arch eliminata.
+    net-rocky eliminata.
+--- a2 rc=0
+--- a3 rc=0
+    == Rete di gestione ==
+      'gestione' esiste già
+    
+    == net-debian, clone di deb-base ==
+    Machine has been successfully cloned as "net-debian"
+    
+    == net-arch, clone di lab-arch ==
+    Machine has been successfully cloned as "net-arch"
+    
+    == net-rocky, clone di lab-rocky ==
+    Machine has been successfully cloned as "net-rocky"
+    
+    == Il banco ==
+      VM           RAM (MB)   SSH per la preparazione   gestione
+      net-debian   512        127.0.0.1:2230            192.168.56.30
+      net-arch     512        127.0.0.1:2210            192.168.56.10
+      net-rocky    1024       127.0.0.1:2220            192.168.56.20
+    
+    Prossimo passo: make rete-avvia, poi la preparazione dentro ogni clone
+    (studio/lezioni/networking/00-percorso.md, «Preparare le macchine»).
+
+Esiti: 6502079 A1 FAIL (rock_clone cancellata), A2 FAIL (lab-arch deregistrata, poi errore sul disco con figli), A3 FAIL (rete-crea non riparte: manca lab-arch). 7e01a60: A1-A3 ok (QUALI ignorata, solo il banco).
+La domanda «Cancellare <nomi> e i loro dischi? [y/N]» mostra i nomi, ma nessun controllo li confronta con BANCO. cmd_nat lo fa (rete.sh:194-198).
+
+## D. R06 e R19 — VM in gurumeditation (banco/prova-stuck.sh)
+kit: /var/tmp/review-pr6-v3/pr (6502079)
+--- s1 (rc=2)
+    'net-arch' è 'gurumeditation': riprova fra qualche secondo, poi controlla con make rete-stato
+    make: *** [Makefile:151: rete-spegni] Error 1
+FAIL S1 rete-spegni su una VM in gurumeditation: il consiglio porta a spegnerla (poweroff)
+--- s2 (rc=2)
+    'net-arch' è 'gurumeditation': prima make rete-spegni, poi controlla con make rete-stato
+    make: *** [Makefile:163: rete-ripristina] Error 1
+--- s3 (rc=2)
+    'net-arch' è 'gurumeditation': riprova fra qualche secondo, poi controlla con make rete-stato
+    make: *** [Makefile:151: rete-spegni] Error 1
+ok   S3 rilanciato: la VM resta in gurumeditation (il consiglio non cambia niente)
+
+ok=1 fail=1
+
+kit: /var/tmp/review-pr6-v3/old (7e01a60)
+--- s1 (rc=0)
+FAIL S1 rete-spegni su una VM in gurumeditation: il consiglio porta a spegnerla (poweroff)
+--- s2 (rc=2)
+    'net-arch' è 'gurumeditation': prima make rete-spegni, poi controlla con make rete-stato
+    make: *** [Makefile:163: rete-ripristina] Error 1
+--- s3 (rc=0)
+ok   S3 rilanciato: la VM resta in gurumeditation (il consiglio non cambia niente)
+
+ok=1 fail=1
+
+Sorgente (src/src/VBox/Main/src-client/ConsoleImpl.cpp):
+  2333+         case MachineState_Running:
+  2333+         case MachineState_Paused:
+  2333+         case MachineState_Stuck:
+  2333+             break;
+  powerDown accetta Running, Paused e Stuck (righe 2333-2335 del sorgente estratto).
+      AutoWriteLock alock(this COMMA_LOCKVAL_SRC_POS);
+  
+      if (   mMachineState != MachineState_Running
+          && mMachineState != MachineState_Teleporting
+          && mMachineState != MachineState_LiveSnapshotting
+         )
+          return i_setInvalidMachineStateError();
+  
+  powerButton vuole Running, Teleporting o LiveSnapshotting: rifiuta Stuck.
+machineStateToName dà 'gurumeditation' per Stuck (seconda review, log/T202.log sez. B); list runningvms non la conta (log/T201.log, 5 stati).
+Esito: il messaggio nuovo «riprova fra qualche secondo» non porta mai fuori: la VM resta bloccata e rete-ripristina rimanda a rete-spegni. Reperto T03.
+
+## E. Costrutti nuovi e bash 3.2 (lettura, COMPAT di bash dal pacchetto Ubuntu)
+- nome_libero: il ciclo for finisce con «istantanea_esiste && con=...», che di solito vale 1.
+  COMPAT 42 e 46: fino alla 4.0 set -e esce solo per un comando semplice o una pipeline; il for è composto, quindi non esce.
+  Dalla 4.1 vale l'eccezione del manuale (comando composto fallito per un comando ignorato da -e). Provato su bash 5.2: R17 e R11 passano.
+- (( rc == 0 )) && echo …; return "$rc": la lista && non fa uscire con -e in nessuna versione.
+- Espansioni "${a[@]}" (COMPAT 54): tutte su array non vuoti (scelte, BANCO, da_accendere dopo il controllo, con dopo il controllo).
+- ${#a[@]} su array vuoti: invariato rispetto a 7e01a60 (rete.sh:136, :294-295; crea-banco.sh:104). Resta S-02 (T301).
+
+## F. Altre osservazioni, senza reperto
+- R17: i comandi stampati da nome_libero non hanno virgolette: con NOME='inizio 01' la riga stampata è sbagliata. Il kit e le lezioni usano nomi senza spazi.
+- cmd_distruggi con QUALI di una VM che non esiste: «VM 'x' non registrata: prima make rete-crea» (messaggio di scegli, pensato per gli altri comandi).
+- config.sh:87-88 elenca i comandi che leggono QUALI (avvia, spegni, istantanea, ripristina) senza distruggi: vedi T104.
