@@ -1,0 +1,24 @@
+T804 — Controllo spoiler su tutti i file della review tranne SPOILER-guasto-01.md, e sui messaggi di commit
+
+Parole cercate: intnet, nic3, cable-connected3, setlinkstate3, --intnet3, srv come parola, «risposta/risposte attese»; nei messaggi di commit anche lan, net-rocky, guasto, indizi, «Dopo».
+
+$ git log --format=%B origin/main..HEAD | grep -i -E "intnet|nic3|srv|lan|net-rocky|guasto|indizi|dopo»"
+(nessuna riga)
+
+$ grep -rn -i -E "intnet|nic3|cable-connected3|setlinkstate3|--intnet3|\bsrv\b|risposta attesa|risposte attese" --exclude=SPOILER-guasto-01.md --exclude-dir=sim review-pr6-terza
+review-pr6-terza/log/T401.log:34:indizi», «Risposte attese alle domande «Dopo»». In main sarebbe una seconda
+review-pr6-terza/log/T105a.log:11:- **`lan`** e **`srv`**: reti interne (*intnet*), che esistono solo fra le VM. Sono le reti delle lezioni: i loro indirizzi li
+review-pr6-terza/log/T105a.log:59:**Base** è la topologia completa del disegno: `arch` ─ `lan` ─ `debian` ─ `srv` ─ `rocky`, con l'uscita NAT sul route
+review-pr6-terza/log/T105a.log:72:| 10 | 09 | [-[[09-mtu\|MTU]]-]{+MTU+} | SSH entra, ma la copia di un file grande si blocca | base, `srv` con MTU più piccola
+review-pr6-terza/log/T104.log:56:@@ -74,7 +78,7 @@ SRV="${SRV:-srv}"
+review-pr6-terza/banco/proposte.diff:118: | 10 | 09 | MTU | SSH entra, ma la copia di un file grande si blocca | base, `srv` con MTU più piccola | 08 | — |
+
+Giudizio, riga per riga:
+- T401.log:34 cita i titoli delle sezioni dello SPOILER della seconda review,
+  non il contenuto.
+- T105a.log:11, :59, :72, T104.log:56, proposte.diff:118: la topologia del
+  banco e la mappa del percorso, già scritte nella lezione e nel kit; non dicono
+  che cosa cambia il guasto né dove.
+Nessuna riga rivela che cosa cambia il guasto, dove sta, come si ripara, gli
+indizi o le risposte alle domande «Dopo». Il commento sulla PR
+(log/T901-commento.md) rispetta lo stesso vincolo.

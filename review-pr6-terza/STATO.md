@@ -95,7 +95,7 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T801 `CHECKLIST-MAC.md` | ✅ | 18 voci; tolte le voci chiuse (nome italiano del profilo, R03), aggiornate le righe; nuove: `sed` BRE di R11 (2), `QUALI` di `distruggi` dopo T02 (5); R22 e R23 con i valori visti in QEMU | `CHECKLIST-MAC.md` |
 | T802 `REVIEW.md` | ✅ | verdetto: non si unisce così; si unisce dopo un commit di correzione (`banco/proposte.diff`, collaudato) e le voci 1-2 della checklist. Motivo: T02 [importante], regressione di R09. Proposta per la cartella della seconda review: toglierla e merge «squash», scelta dell'utente | `REVIEW.md` |
 | T803 `banco/collaudo.sh` da stato pulito | ⏳ | | |
-| T804 Controllo spoiler | | | |
+| T804 Controllo spoiler | ✅ | nessuna rivelazione in file, messaggi di commit e testo del commento: le sole occorrenze sono la topologia già pubblica nella lezione e i titoli delle sezioni dello SPOILER della seconda review | `log/T804.log` |
 
 ### F9 — Pubblicazione
 
