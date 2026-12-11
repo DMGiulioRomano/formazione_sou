@@ -1,0 +1,128 @@
+T106 — Regressioni: le prove della seconda review su 7e01a60 e su 6502079 a confronto
+Comando: banco/regressioni.sh <worktree> /var/tmp/review-pr6-v3/regr/<kit>
+20 prove ripetibili della seconda review, invariate (D-03); prima di ognuna si
+tolgono i link vb-* lasciati dalle prove in QEMU. Più prova-correzioni-pr.sh,
+la prova della seconda review per le correzioni.
+Le prove della seconda review descrivono il kit di 7e01a60: dove controllano un
+difetto, su 7e01a60 passano e sul kit corretto falliscono (log/T902.log della
+seconda review). Una regressione è una verifica che fallisce sulla testa senza
+controllare un difetto corretto.
+
+A. Esiti per prova            7e01a60                | 6502079
+---------------------------------------------------------------
+prova-vicini             ok=23 falliti=0        | ok=23 falliti=0
+prova-rete-crea          ok=52 fail=0           | ok=49 fail=3
+prova-rete-vita          ok=23 fail=0           | ok=23 fail=0
+prova-rete-nat           ok=14 fail=0           | ok=12 fail=2
+prova-rete-pronto        ok=16 fail=0           | ok=16 fail=0
+prova-rete-istantanea    ok=19 fail=0           | ok=18 fail=1
+prova-rete-guasto        ok=14 fail=0           | ok=13 fail=1
+prova-rete-distruggi     ok=13 fail=0           | ok=8 fail=5
+prova-lab-clona          ok=11 fail=0           | ok=11 fail=0
+prova-correzioni         ok=8 fail=0            | ok=7 fail=1
+prova-lab-distruggi      ok=9 fail=0            | ok=8 fail=1
+prova-pausa              ok=9 fail=0            | ok=1 fail=8
+prova-make-shellflags    ok=17 fail=0           | ok=17 fail=0
+prova-awk                ok=12 fail=0           | ok=12 fail=0
+prova-vuote              ok=15 fail=0           | ok=13 fail=2
+prova-banco-netns        ok=20 fail=0           | ok=20 fail=0
+prova-lezione01-1a4      ok=18 fail=0           | ok=18 fail=0
+prova-lezione01-5a7      ok=16 fail=0           | ok=16 fail=0
+prova-sintomo-01         ok=14 fail=0           | ok=14 fail=0
+prova-router-acceso      ok=8 fail=0            | ok=8 fail=0
+
+prova-correzioni-pr.sh su 6502079: ok=21 fail=0 (uscita completa sotto, D).
+
+B. Verifiche fallite sulla testa e il difetto corretto che controllavano
+------------------------------------------------------------------------
+[prova-correzioni]
+  FAIL R06 a metà (R07): rete-avvia la riprende senza avviso
+[prova-lab-distruggi]
+  FAIL A2 e consiglia di installare Debian (R05)
+[prova-pausa]
+  FAIL A1 rifiuto per il limite: la VM in pausa è contata due volte (1+3=4)
+  FAIL A1 nessuna VM accesa
+  FAIL B1 startvm sul router in pausa fallisce: make 2
+  FAIL B1 e il ciclo si ferma: client e server restano spenti
+  FAIL C1 rete-spegni spegne le accese e tace sul router in pausa (R06): rc=0
+  FAIL C1 il router è ancora in pausa
+  FAIL C2 rete-pronto lo vede: «'\''net-debian'\'' è '\''paused'\'': prima make rete-spegni»
+  FAIL C3 ma rete-spegni di nuovo non fa nulla: giro a vuoto
+[prova-rete-crea]
+  FAIL S3 riga finale «erano accesi»
+  FAIL S4 riga finale uguale a S3: «erano accesi ... spegnili»
+  FAIL S4 seguendo la riga finale: rete-spegni esce 0 e non dice nulla del clone salvato
+[prova-rete-distruggi]
+  FAIL C rc=0 e tre «eliminata» (QUALI ignorato: R09)
+  FAIL C nessun clone rimasto (accesa, in pausa, salvata)
+  FAIL C i dischi dei cloni e delle loro istantanee sono cancellati
+  FAIL E S-01 simulato: errore «locked», make 2
+  FAIL E banco a metà: router eliminato, client e server ancora registrati
+[prova-rete-guasto]
+  FAIL E VM della lezione in pausa: errore di VirtualBox, make 2 (R10)
+[prova-rete-istantanea]
+  FAIL B2 rilancio: rifiuto «ha già un'istantanea», nessun rimedio stampato
+[prova-rete-nat]
+  FAIL D3 VM in pausa: errore di VirtualBox (R08), make 2
+  FAIL D3 e il cavo resta com'era
+[prova-vuote]
+  FAIL C: VM= sulla riga di comando: rc=0 e clone chiamato lab-test (R20)
+  FAIL C: VM vuota dall'ambiente: rc=0 e clone chiamato lab-test (R20)
+
+Mappa verso i reperti della seconda review (come in log/T902.log della seconda):
+  prova-rete-crea S3, S4 ........ R16 (riga finale con un clone salvato)
+  prova-rete-nat D3 ............. R08 (rete-nat su una VM in pausa)
+  prova-rete-istantanea B2 ...... R17 (rimedio non stampato)
+  prova-rete-guasto E ........... R10 (stato del banco non controllato)
+  prova-rete-distruggi C ........ R09 (QUALI ignorata)
+  prova-rete-distruggi E ........ conseguenza di R09 corretto: dopo C, con
+                                  QUALI=net-arch, net-debian resta accesa da C;
+                                  il lock simulato colpisce net-debian invece di
+                                  net-arch. L'uscita (e1) mostra lo stesso errore
+                                  «Cannot unregister ... while it is locked» e
+                                  make 2: è l'effetto di T07, non una regressione.
+  prova-correzioni R06 a metà ... R07 (ripresa da salvata senza avviso)
+  prova-lab-distruggi A2 ........ R05 (suggerimento Debian)
+  prova-pausa A1-C3 ............. R19 e R06 (VM in pausa)
+  prova-vuote C ................. R20 (VM vuota)
+Prove in namespace (banco-netns, lezione01-1a4, lezione01-5a7, sintomo-01,
+router-acceso, vicini): tutte ok su entrambe le teste.
+
+Uscita di e1 (prova-rete-distruggi E) sulla testa:
+  VBoxManage: error: Cannot unregister the machine 'net-debian' while it is locked
+  VBoxManage: error: Details: code VBOX_E_INVALID_OBJECT_STATE (0x80bb0007), component MachineWrap, interface IMachine, callee nsISupports
+  make: *** [Makefile:169: rete-distruggi] Error 1
+
+C. Esito
+--------
+Nessuna regressione nelle prove della seconda review. Le 24 verifiche fallite
+sulla testa controllavano tutte un difetto corretto; la regressione T02 non è
+coperta da queste prove (nessuna usa QUALI fuori dal banco) ed è in
+banco/prova-terza.sh, sez. A.
+
+D. prova-correzioni-pr.sh su 6502079
+------------------------------------
+ok   R01 MAC_PREFISSO da ambiente
+ok   R01 senza ambiente resta 080027
+ok   R04 rete-crea finisce: rc=0 e tre cloni
+ok   R05 manca lab-arch: rimanda al port scanner, non a Debian
+ok   R16 riga finale neutra, senza «spegnili»
+ok   R19 rete-avvia riprende la VM in pausa e accende le altre
+ok   R19 rete-spegni riprende e spegne anche la VM in pausa
+ok   R07 rete-avvia non riprende la VM salvata: avviso e make 2
+ok   R07 le altre si accendono lo stesso
+ok   R06 rete-spegni dice della VM salvata ed esce con make 2
+ok   R08 rete-nat su una VM in pausa: rc=0, cavo attaccato
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+ok   R11 NOME=pronto.1 con pronto-1 presente: istantanea fatta
+ok   R11 NODO=net.arch: messaggio del kit, non l'errore di VirtualBox
+ok   R17 il rilancio dice dove e stampa il delete
+ok   R17 seguendo il rimedio, il rilancio passa
+ok   R10 senza banco: messaggio del kit sul banco, nessun nome di VM
+ok   R10 con tutto il banco in pausa: rc=0
+ok   R09 QUALI=net-arch: cancella solo net-arch
+ok   R09 senza QUALI, con un clone già mancante: cancella il resto
+ok   R20 VM= sulla riga di comando: rifiuto, nessun lab-test
+ok   R20 con VM=c4 il clone si fa
+
+ok=21 fail=0

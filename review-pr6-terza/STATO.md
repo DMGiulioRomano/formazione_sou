@@ -10,7 +10,7 @@
 
 ## Task corrente
 
-T106 (T105b aspetta l'installazione della Rocky).
+T108 (collaudo delle proposte in corso); T105b aspetta l'installazione della Rocky.
 
 ## Sospetti aperti
 
@@ -65,7 +65,7 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T105 `0918cf4`: percorso e lezione 01 (R02, R12, R14, R15, R18, R21-R23) | ✂️ | spezzato: R22 e R23 vogliono la Rocky in QEMU, che si sta installando | |
 | T105a `0918cf4`: lettura e simulatore (R02, R12, R14, R15, R18, R21) | ✅ | R02, R12, R15, R18, R21 corretti (R12 anche sul sorgente: `SnapshotImpl.cpp:3736-3740`, manuale §15.27.2.4; link 238/0 dopo il merge); R14 incompleto: T06 [documentazione]; dopo il merge con `main` il percorso descrive il port scanner di prima: T05 [documentazione] | `log/T105a.log`, `banco/prova-testi.sh`, `REPERTI.md` |
 | T105b `0918cf4`: R22 e R23 sulla Rocky 9.8 in QEMU | | | |
-| T106 Regressioni: le prove della seconda review su `7e01a60` e su `6502079` a confronto | ⏳ | | |
+| T106 Regressioni: le prove della seconda review su `7e01a60` e su `6502079` a confronto | ✅ | nessuna regressione: 20 prove su `7e01a60` tutte ok; su `6502079` 24 verifiche fallite, tutte su difetti corretti (R05-R10, R16, R17, R19, R20), come in `log/T902.log` della seconda; namespace tutte ok; `prova-correzioni-pr.sh` 21/21. T02 non è coperta da queste prove | `log/T106.log`, `banco/regressioni.sh` |
 | T107 `VERIFICA-CORREZIONI.md` | ⏳ | | |
 | T108 Proposte collaudate su una copia della testa (`banco/proposte.diff`) | ⏳ | | |
 
