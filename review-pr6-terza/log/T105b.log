@@ -1,0 +1,162 @@
+T105b — R22 e R23 sulla Rocky 9.8 in QEMU (commit 0918cf4)
+Disco: Rocky 9.8 dalla ISO minimal (sha256 verificata in T003), kickstart della
+seconda review, installata in QEMU TCG con gli slot ACPI già tolti (D-04):
+l'installer ha scritto da sé il profilo «enp0s3», niente correzioni a mano.
+Installazione: 09:01-09:51 (log seriale /var/tmp/review-pr6-v2/rocky/install.log,
+«reboot: Power down»). Poi rinominato in rocky98-vbox.qcow2.
+Prove: quelle della seconda review, invariate (D-03), in sequenza:
+prova-rocky-t601.sh, t602, t603, t604, t604b. Nessuna prova in namespace in
+parallelo; resti di QEMU ripuliti alla fine (0 link vb-*, 0 file .pid).
+
+A. Testo della lezione sulla testa
+----------------------------------
+01-un-cavo.md:210 (R22):
+  > `ip -br addr show enp0s9` mostra `192.168.10.10/24` sulla Arch e 
+  `192.168.10.20/24` sulla Rocky. In `ip route`, su tutte e due, non c'è una 
+  riga `default`. Sulla Rocky la riga di `192.168.10.0/24` finisce con `metric` 
+  e un numero, 101 se hai seguito il percorso: NetworkManager dà a ogni scheda 
+  Ethernet attiva un numero diverso, da 100 in su, e `ip addr show enp0s9` 
+  mostra l'indirizzo con `noprefixroute`: tienine conto nella risposta alla 
+  previsione.
+
+01-un-cavo.md:123 (R23), dalla frase su nmcli:
+  Sulla Rocky, `nmcli device` mostra `enp0s9` in `connecting (getting IP 
+  configuration)` con il profilo `Wired connection 1` («Connessione via cavo 
+  1» se la Rocky è in italiano), oppure `disconnected` senza profilo: 
+  NetworkManager chiede un indirizzo in DHCP, e su `lan` nessuno glielo dà; 
+  dopo quattro tentativi di circa 45 secondi smette per cinque minuti, poi 
+  riprova. Il passo 4 cambia le cose.
+
+B. Esiti
+--------
+=== t601 09:51:42
+rc=0 09:54:27
+ok   ssh entra come remoto dal NAT (ssh pronto dopo ~45s)
+ok   Rocky 9.8: Rocky Linux release 9.8 (Blue Onyx)
+ok   schede negli slot 3 e 8: enp0s3 enp0s8
+ok   l'installer ha creato il profilo «enp0s3»
+ok   hostnamectl hostname lab-rocky
+ok   profilo labnet su enp0s8 (laboratorio port scanner)
+ok   labnet attivo su enp0s8
+ok   lab-rocky spenta
+ok=8 fail=0
+=== t602 09:54:27
+rc=0 09:58:50
+ok   ssh dal NAT sulla porta del server (ssh pronto dopo ~35s)
+ok   il clone si chiama ancora lab-rocky
+ok   schede: enp0s3 enp0s8 enp0s9
+ok   labnet attivo su enp0s8 (la scheda di gestione)
+ok   profilo creato da NetworkManager su enp0s9: «Wired connection 1»
+ok   dnf passa dal proxy del container
+ok   sudo hostnamectl hostname net-rocky
+ok   sudo dnf install -y tcpdump traceroute bind-utils nmap-ncat nftables
+ok   tcpdump, traceroute, dig, ncat, nft presenti
+ok   sudo nmcli connection delete labnet: Connection 'labnet' (d9b44e1e-c1be-434f-88f7-b751c071fd6f) successfully deleted.
+ok   sudo nmcli connection add … gestione
+ok   sudo nmcli connection up gestione
+ok   enp0s8: enp0s8           UP             192.168.56.20/24 fe80::838e:8c29:564d:def/64 
+ok   dal ponte di gestione ping 192.168.56.20
+ok   ssh remoto@192.168.56.20 risponde net-rocky
+ok=15 fail=0   (uscite in /var/tmp/review-pr6-v2/rocky/t602-senza-router; la VM resta accesa)
+=== t603 09:58:50
+rc=0 10:02:50
+ok   istantanea «pronto» del disco di net-rocky
+ok   ssh remoto@192.168.56.20 dopo rete-pronto (~50s dall'accensione)
+ok   passo 2: ip -br link stampa 4 righe
+ok   passo 2: enp0s3 senza portante: enp0s3 DOWN 08:00:27:00:14:01 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+ok   passo 2: nmcli device, enp0s9 «connecting (getting IP configuration)» con «Wired connection 1»
+ok   passo 3: cavo staccato, enp0s9 NO-CARRIER
+ok   passo 3: cavo staccato, nmcli device «unavailable»
+ok   passo 3: riattaccato, LOWER_UP
+ok   passo 3: riattaccato, NetworkManager riprende a chiedere l'indirizzo
+ok   passo 3: giornale «e1000: enp0s9 NIC Link is Down»
+ok   passo 3: giornale «e1000: enp0s9 NIC Link is Up 1000 Mbps Full Duplex»
+ok   passo 4: profilo lan aggiunto e attivato
+ok   passo 4: enp0s9 192.168.10.20/24
+ok   passo 4: nessuna rotta default
+ok   passo 4 (R22): la rotta di lan finisce con metric 101, non 102: 192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.20 metric 101 
+ok   passo 4: l'indirizzo ha noprefixroute
+ok   passo 5: ping dalla Arch alla Rocky
+ok   passo 5: nella Arch la Rocky ha il MAC 08:00:27:00:14:03
+ok   passo 5: nella Rocky la Arch ha il MAC 08:00:27:00:0a:03
+ok   passo 6: richiesta ARP verso «Broadcast» (la parola, come dice la lezione alla riga 260)
+ok   passo 6: nessuna riga con ff:ff:ff:ff:ff:ff
+ok   passo 6: echo request e reply
+ok   passo 6: alla fine le righe di conteggio
+ok=23 fail=0   (uscite in /var/tmp/review-pr6-v2/rocky/t603; la VM resta accesa)
+=== t604 10:02:50
+rc=0 10:22:32
+ok   ripristino dell'istantanea «pronto»
+ok   avvio da pronto: is-system-running = degraded
+ok   avvio da pronto: l'unità fallita è NetworkManager-wait-online
+ok   avvio da pronto: gestione attivo su enp0s8
+ok   avvio da pronto: nessuna rotta default
+ok   avvio da pronto (R23): in 8 minuti enp0s9 passa da «connecting» a «disconnected» senza profilo, e viceversa
+ok   passo 4 della lezione: profilo lan
+ok   dopo il passo 4 e un riavvio: is-system-running = running
+ok   dopo il riavvio: lan attivo su enp0s9
+ok   dopo il riavvio: vince gestione su enp0s8
+ok   dopo il riavvio: nessuna rotta default
+ok   dopo il riavvio la rotta di lan non ha metric 102 (R22): 192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.20 metric 101 
+ok=12 fail=0   (uscite in /var/tmp/review-pr6-v2/rocky/t604; la VM resta accesa)
+=== t604b 10:22:32
+rc=0 10:34:29
+ok   ripristino dell'istantanea «pronto»
+ok   ssh da gestione
+ok   enp0s9 diventa «disconnected» senza profilo (uptime 322 s)
+ok   a cavo staccato: enp0s9:ethernet:unavailable:
+ok   dopo il riattacco NetworkManager ricomincia a chiedere l'indirizzo:   0s enp0s9:ethernet:connecting (getting IP configuration):Wired connection 1
+ok=5 fail=0   (uscite in /var/tmp/review-pr6-v2/rocky/t604b; la VM resta accesa)
+
+C. I tentativi di NetworkManager su enp0s9 (t604b, giornale, secondi dall'avvio)
+--------------------------------------------------------------------------------
+  116.963795 s  unavailable -> disconnected (carrier-changed)
+  117.437826 s  disconnected -> prepare (none)
+  164.006560 s  ip-config -> failed (ip-config-unavailable)
+  164.411772 s  disconnected -> prepare (none)
+  210.028818 s  ip-config -> failed (ip-config-unavailable)
+  210.372784 s  disconnected -> prepare (none)
+  256.006419 s  ip-config -> failed (ip-config-unavailable)
+  256.335506 s  disconnected -> prepare (none)
+  302.006415 s  ip-config -> failed (ip-config-unavailable)
+  333.494405 s  unavailable -> disconnected (carrier-changed)
+  333.631783 s  disconnected -> prepare (none)
+  380.008760 s  ip-config -> failed (ip-config-unavailable)
+  380.227917 s  disconnected -> prepare (none)
+  426.013933 s  ip-config -> failed (ip-config-unavailable)
+  426.239821 s  disconnected -> prepare (none)
+  472.019683 s  ip-config -> failed (ip-config-unavailable)
+  472.154862 s  disconnected -> prepare (none)
+  518.016390 s  ip-config -> failed (ip-config-unavailable)
+Quattro tentativi da circa 46 s (117-302 s), poi enp0s9 resta disconnected; a
+333 s lo stacco e riattacco del cavo (fatto dalla prova) li fa ripartire.
+In t604, campioni ogni 30 s dal primo ssh dopo il ripristino di «pronto»
+(pronto-enp0s9-nel-tempo.txt): disconnected senza profilo, poi connecting
+con il profilo per circa tre minuti, poi di nuovo disconnected:
+    0s enp0s9:ethernet:disconnected:
+   30s enp0s9:ethernet:disconnected:
+   60s enp0s9:ethernet:disconnected:
+   90s enp0s9:ethernet:disconnected:
+  120s enp0s9:ethernet:disconnected:
+  150s enp0s9:ethernet:connecting (getting IP configuration):Wired connection 1
+  180s enp0s9:ethernet:connecting (getting IP configuration):Wired connection 1
+  210s enp0s9:ethernet:connecting (getting IP configuration):Wired connection 1
+  240s enp0s9:ethernet:connecting (getting IP configuration):Wired connection 1
+  270s enp0s9:ethernet:connecting (getting IP configuration):Wired connection 1
+  300s enp0s9:ethernet:disconnected:
+  330s enp0s9:ethernet:disconnected:
+  360s enp0s9:ethernet:disconnected:
+  390s enp0s9:ethernet:disconnected:
+  420s enp0s9:ethernet:disconnected:
+  450s enp0s9:ethernet:disconnected:
+  480s enp0s9:ethernet:disconnected:
+
+D. Esito
+--------
+R22 corretto: la riga 210 dice «101 se hai seguito il percorso»; la Rocky dà
+metric 101 al passo 4 (t603) e dopo il riavvio (t604).
+R23 corretto: la riga 123 descrive i due stati e il ciclo dei tentativi; la
+Rocky mostra connecting con «Wired connection 1» al passo 2 (t603),
+disconnected senza profilo dopo i quattro tentativi (t604, t604b), e il ritorno
+a connecting dopo il riattacco (t604b), come la verifica del passo 3 (riga 170).
+Nessun reperto.

@@ -10,7 +10,7 @@
 
 ## Task corrente
 
-T105b (aspetta la fine dell'installazione della Rocky).
+T801 (checklist), poi T802-T804 e T901.
 
 ## Sospetti aperti
 
@@ -64,9 +64,9 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T104 `9254a06`: `config.sh` e `Makefile` (R01-R03, R20) | ✅ | R01, R02, R03 e R20 corretti: R02 e R03 riletti sul sorgente 7.2.22, `$(and)` presente in GNU Make 3.81 (NEWS), R20 provato (E1-E3; su `7e01a60` `VM= ` creava una VM di nome ` `). T04 [documentazione]: il commento di `QUALI` non nomina `distruggi` | `log/T104.log`, `banco/prova-terza.sh`, `REPERTI.md` |
 | T105 `0918cf4`: percorso e lezione 01 (R02, R12, R14, R15, R18, R21-R23) | ✂️ | spezzato: R22 e R23 vogliono la Rocky in QEMU, che si sta installando | |
 | T105a `0918cf4`: lettura e simulatore (R02, R12, R14, R15, R18, R21) | ✅ | R02, R12, R15, R18, R21 corretti (R12 anche sul sorgente: `SnapshotImpl.cpp:3736-3740`, manuale §15.27.2.4; link 238/0 dopo il merge); R14 incompleto: T06 [documentazione]; dopo il merge con `main` il percorso descrive il port scanner di prima: T05 [documentazione] | `log/T105a.log`, `banco/prova-testi.sh`, `REPERTI.md` |
-| T105b `0918cf4`: R22 e R23 sulla Rocky 9.8 in QEMU | ⏳ | | |
+| T105b `0918cf4`: R22 e R23 sulla Rocky 9.8 in QEMU | ✅ | R22 e R23 corretti: sulla Rocky 9.8 reinstallata (D-04) le prove della seconda review T601-T604b passano tutte (8, 15, 23, 12, 5); `metric 101`, i due stati di `enp0s9` e quattro tentativi da circa 46 s come dice il testo nuovo. Resti di QEMU ripuliti | `log/T105b.log` |
 | T106 Regressioni: le prove della seconda review su `7e01a60` e su `6502079` a confronto | ✅ | nessuna regressione: 20 prove su `7e01a60` tutte ok; su `6502079` 24 verifiche fallite, tutte su difetti corretti (R05-R10, R16, R17, R19, R20), come in `log/T902.log` della seconda; namespace tutte ok; `prova-correzioni-pr.sh` 21/21. T02 non è coperta da queste prove | `log/T106.log`, `banco/regressioni.sh` |
-| T107 `VERIFICA-CORREZIONI.md` | ⏳ | | |
+| T107 `VERIFICA-CORREZIONI.md` | ✅ | 23 righe: 19 corrette, R05 e R14 incomplete (T01, T06), R09 regressione (T02), R13 ritirato | `VERIFICA-CORREZIONI.md` |
 | T108 Proposte collaudate su una copia della testa (`banco/proposte.diff`) | ✅ | la proposta (5 file, +39 −8) chiude T01-T07: le 34 verifiche di questa review passano, `rete-test` e `shellcheck` puliti, nelle prove della seconda review solo le fallite della testa più una che cerca alla lettera il testo cambiato da T01 | `log/T108.log`, `banco/collaudo.sh proposte`, `banco/attesi/proposte.txt` |
 
 ### F2 — Il resto della PR

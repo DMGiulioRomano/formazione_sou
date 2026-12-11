@@ -38,5 +38,5 @@ sulla testa passa 21/21 (`log/T106.log`). Le altre prove sono in `banco/`.
 | R19 | `rete.sh`, `rete-avvia` e `rete-spegni` | corretto: una VM in pausa non conta due volte e non ferma il ciclo | `prova-correzioni-pr.sh`; `prova-pausa.sh` della seconda review; `log/T102.log`, `log/T106.log` | 3 |
 | R20 | `Makefile:92` | corretto: `VM` vuota o di soli spazi è rifiutata | `prova-terza.sh` E1-E3; `$(and)` nelle NEWS di GNU Make 3.81; `log/T104.log` | 1, 3 |
 | R21 | `00-percorso.md`, `01-un-cavo.md` | corretto: nessun link a lezioni che non esistono | `prova-link.py` della seconda review sul merge di prova, 238 link, 0 problemi; `log/T105a.log` | 1 |
-| R22 | `01-un-cavo.md:210` | in corso (T105b) | | 5 |
-| R23 | `01-un-cavo.md:123` | in corso (T105b) | | 5 |
+| R22 | `01-un-cavo.md:210` | corretto: «101 se hai seguito il percorso»; la Rocky dà `metric 101` al passo 4 e dopo il riavvio | `prova-rocky-t603.sh`, `prova-rocky-t604.sh` della seconda review, su una Rocky 9.8 reinstallata (D-04); `log/T105b.log` | 5 |
+| R23 | `01-un-cavo.md:123` | corretto: la riga descrive `connecting` con il profilo, oppure `disconnected` senza, e il ciclo dei tentativi; la Rocky mostra i due stati, quattro tentativi da circa 46 s e la ripresa dopo il riattacco | `prova-rocky-t603.sh`, `t604.sh`, `t604b.sh` della seconda review; giornale di NetworkManager in `log/T105b.log` | 5 |
