@@ -85,7 +85,7 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T401 Che cosa comporta `review-pr6-seconda/` in `main`, e alternative | | | |
+| T401 Che cosa comporta `review-pr6-seconda/` in `main`, e alternative | ⏳ | | |
 
 ### F8 — Sintesi
 
