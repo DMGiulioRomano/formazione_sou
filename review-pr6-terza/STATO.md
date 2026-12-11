@@ -72,7 +72,7 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T201 `PER-FILE.md` e «Limiti delle prove»: che cosa resta scoperto | | | |
+| T201 `PER-FILE.md` e «Limiti delle prove»: che cosa resta scoperto | ⏳ | | |
 
 ### F3 — Sospetti aperti
 
