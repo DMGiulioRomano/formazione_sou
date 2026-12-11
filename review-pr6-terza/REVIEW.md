@@ -15,12 +15,13 @@ checklist.**
   importante). `QUALI=lab-arch make rete-distruggi`, con un «y», deregistra
   una VM di partenza e lascia il banco in uno stato da cui `rete-crea` non
   riparte; `QUALI` con il nome di una VM qualsiasi la cancella con i dischi.
-  Prima della correzione le stesse righe cancellavano solo i cloni.
+  Prima della correzione gli stessi comandi cancellavano solo i cloni.
 - **Che cosa basta:** un commit come `banco/proposte.diff` (5 file, +39 −8).
   Corregge T02 e anche T01, T03, T04, T05, T06, T07. È collaudato su una
-  copia della testa: le prove di questa review passano tutte, la prova delle
-  correzioni della seconda review passa, `make rete-test` passa
-  (`log/T108.log`).
+  copia della testa (`log/T108.log`): le 34 verifiche di questa review
+  passano, `make rete-test` e `shellcheck` sono puliti, e le prove della
+  seconda review danno le stesse fallite della testa più una, che cerca alla
+  lettera il messaggio che T01 cambia di proposito.
 - **Che cosa resta per il Mac:** le voci 1 e 2 di `CHECKLIST-MAC.md`, prima
   del primo `rete-crea`. La voce 1 è S-02: se la bash 3.2 tratta un array
   vuoto come variabile non impostata, il kit si ferma a ogni `rete-crea`.
@@ -32,14 +33,16 @@ checklist.**
 Dettaglio, riga per riga, in `VERIFICA-CORREZIONI.md`.
 
 - **Corrette:** R01, R02, R03, R04, R06, R07, R08, R10, R11, R12, R15, R16,
-  R17, R18, R19, R20, R21, R22-R23 (DA CONFERMARE IN T105b).
+  R17, R18, R19, R20, R21, R22, R23. R22 e R23 confermati sulla Rocky 9.8
+  in QEMU (`log/T105b.log`).
 - **Incomplete:** R05 (dopo il merge con `main`, T01), R14 (T06).
 - **Regressione:** R09 (T02).
 - **Ritirato:** R13.
 
-Le prove della seconda review rigirate sulla testa (`log/T106.log`): ogni
-verifica che fallisce controllava un difetto ora corretto. Le prove in
-namespace di rete passano tutte.
+Le 20 prove ripetibili della seconda review rigirate sulla testa
+(`log/T106.log`): 24 verifiche fallite, tutte su difetti ora corretti; le
+prove in namespace di rete passano tutte. Nessuna di queste prove usa `QUALI`
+fuori dal banco: T02 l'ha trovata `banco/prova-terza.sh`.
 
 ## Reperti
 
@@ -127,5 +130,7 @@ Le fonti rifiutate nella seconda review (`ftp.gnu.org`, `man.freebsd.org`,
 - `SPOILER-guasto-01.md`: le prove che toccano il guasto della lezione 01.
   Non aprirlo prima di aver fatto la lezione.
 - `banco/`: le prove nuove, `proposte.diff` e `collaudo.sh`, che le lancia
-  tutte.
+  tutte e confronta le fallite con `banco/attesi/`:
+  `banco/collaudo.sh pr` per la testa, `banco/collaudo.sh proposte` per una
+  copia con le proposte (`COLLAUDO_QEMU=1` aggiunge la Rocky in QEMU).
 - `log/`: un file per task.
