@@ -1,0 +1,27 @@
+# Verifiche fallite attese con banco/proposte.diff applicato (banco/collaudo.sh proposte).
+# Le prove di questa review passano tutte. Restano le verifiche della seconda review
+# che controllavano un difetto ora corretto, come sulla testa (log/T106.log).
+prova-correzioni: R06 a metà (R07): rete-avvia la riprende senza avviso
+prova-lab-distruggi: A2 e consiglia di installare Debian (R05)
+prova-pausa: A1 rifiuto per il limite: la VM in pausa è contata due volte (1+3=4)
+prova-pausa: A1 nessuna VM accesa
+prova-pausa: B1 startvm sul router in pausa fallisce: make 2
+prova-pausa: B1 e il ciclo si ferma: client e server restano spenti
+prova-pausa: C1 rete-spegni spegne le accese e tace sul router in pausa (R06): rc=0
+prova-pausa: C1 il router è ancora in pausa
+prova-pausa: C2 rete-pronto lo vede: «'\''net-debian'\'' è '\''paused'\'': prima make rete-spegni»
+prova-pausa: C3 ma rete-spegni di nuovo non fa nulla: giro a vuoto
+prova-rete-crea: S3 riga finale «erano accesi»
+prova-rete-crea: S4 riga finale uguale a S3: «erano accesi ... spegnili»
+prova-rete-crea: S4 seguendo la riga finale: rete-spegni esce 0 e non dice nulla del clone salvato
+prova-rete-distruggi: C rc=0 e tre «eliminata» (QUALI ignorato: R09)
+prova-rete-distruggi: C nessun clone rimasto (accesa, in pausa, salvata)
+prova-rete-distruggi: C i dischi dei cloni e delle loro istantanee sono cancellati
+prova-rete-distruggi: E S-01 simulato: errore «locked», make 2
+prova-rete-distruggi: E banco a metà: router eliminato, client e server ancora registrati
+prova-rete-guasto: E VM della lezione in pausa: errore di VirtualBox, make 2 (R10)
+prova-rete-istantanea: B2 rilancio: rifiuto «ha già un'istantanea», nessun rimedio stampato
+prova-rete-nat: D3 VM in pausa: errore di VirtualBox (R08), make 2
+prova-rete-nat: D3 e il cavo resta com'era
+prova-vuote: C: VM= sulla riga di comando: rc=0 e clone chiamato lab-test (R20)
+prova-vuote: C: VM vuota dall'ambiente: rc=0 e clone chiamato lab-test (R20)
