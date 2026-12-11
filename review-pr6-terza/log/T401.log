@@ -1,0 +1,82 @@
+T401 — La cartella review-pr6-seconda/ dentro la PR: che cosa comporta in main
+Testa 6502079, main a0395d5, merge di prova fd917ba (locale, non pubblicato).
+
+A. I numeri
+-----------
+$ du -sk review-pr6-seconda; find review-pr6-seconda -type f | wc -l
+964     review-pr6-seconda
+119
+Sottocartelle: log 516 KB, banco 288 KB, SPOILER-guasto-01.md 24 KB.
+File più grande: log/T002.log, 139151 byte.
+
+$ git diff --name-only origin/main...HEAD | cut -d/ -f1 | sort | uniq -c
+      1 .claude
+      1 CLAUDE.md
+      1 Makefile
+      1 README.md
+      6 lab
+    119 review-pr6-seconda
+     34 studio
+La PR cambia 163 file: 119 sono della review, 44 del lavoro.
+
+Commit della PR sopra main: 115. Quelli che toccano file fuori dalla
+cartella della review: 21. Gli altri 94 toccano solo la review.
+
+B. Le regole del repo che la cartella tocca
+-------------------------------------------
+CLAUDE.md:109
+  «Le soluzioni non vanno mai nel repo, né nelle lezioni né nel kit, salvo i
+  miei script in `lab/scripting/palestra/` e i miei lavori in `esercizi/`.»
+.claude/rules/networking.md:20
+  «Gli script dei guasti sono l'unica eccezione alla regola «le soluzioni non
+  vanno nel repo».»
+SPOILER-guasto-01.md ha le sezioni «Il guasto», «Percorribilità degli
+indizi», «Risposte attese alle domande «Dopo»». In main sarebbe una seconda
+eccezione, non prevista dalla regola.
+Il repo è pubblico (gh api: "visibility":"public"): lo è già anche il branch
+review/pr6-seconda, quindi la visibilità sul web non cambia. Cambia che il
+file sta nell'albero su cui si lavora: un `grep -r` durante la lezione 01, o
+una sessione che cerca nel repo, lo trova. Le regole di
+.claude/rules/networking.md valgono solo per `studio/lezioni/networking/**` e
+`lab/networking/**` (frontmatter `paths:`), non per questa cartella.
+Altri 9 file di log citano lo SPOILER; 43 file nominano il guasto (quasi
+tutti per rimandare allo SPOILER).
+
+README.md:7-14 elenca le cartelle del repo, con il destinatario: la cartella
+della review non c'è. Il report è letto dai tutor; la cartella è lavoro di
+verifica, non di studio.
+
+Nessun comando del repo la legge: `ALL_MD` del Makefile cerca solo in
+./studio (Makefile:39); `rete-test` e `lab-test` guardano solo lab/. Nessun
+file fuori dalla cartella la cita (grep nel merge di prova: 0 righe).
+
+C. Le alternative, provate su una copia locale (worktree altA, poi tolto)
+------------------------------------------------------------------------
+C1  Tenerla com'è. Costo: SPOILER nell'albero di main, contro
+    CLAUDE.md:109; 964 KB e 119 file fuori dalla tabella del README.
+C2  Toglierla dalla PR con un commit (`git rm -r review-pr6-seconda`), poi
+    merge normale. La cartella resta sul branch review/pr6-seconda.
+    Provato: dopo il commit e il merge con main, `make rete-test` passa,
+    0 citazioni rimaste. Ma lo SPOILER resta nella storia di main:
+      git log --oneline HEAD -- review-pr6-seconda/SPOILER-guasto-01.md | wc -l
+      9
+C3  Toglierla con un commit e fare il merge «squash». Provato:
+      git log --oneline HEAD -- review-pr6-seconda | wc -l
+      0
+      git diff --stat origin/main HEAD | tail -1
+      44 files changed, 1739 insertions(+), 34 deletions(-)
+      make rete-test -> «Kit di rete: controlli statici passati.»
+    Costo: in main un solo commit al posto dei 21 del lavoro; la storia
+    commit per commit resta sulla pagina della PR e sul branch. Il repo
+    ammette lo squash (allow_squash_merge: true).
+C4  Tenerla senza SPOILER e senza log. Costo: va riletta file per file per
+    togliere i rimandi al guasto (43 file); resta fuori dal README e i
+    rimandi «vedi log/Tnnn.log» dei reperti si rompono.
+
+D. Scelta proposta (la decisione è dell'utente)
+-----------------------------------------------
+C3: un commit che toglie la cartella, poi merge «squash». È l'unica che lascia
+main senza SPOILER, né nell'albero né nella storia, e la review resta
+consultabile su review/pr6-seconda e sulla pagina della PR.
+Se la storia commit per commit del kit conta più dello SPOILER nella storia,
+C2. La review non cambia la PR: la scelta resta all'utente.

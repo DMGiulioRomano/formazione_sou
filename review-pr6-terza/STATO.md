@@ -24,6 +24,7 @@ T106 (T105b aspetta l'installazione della Rocky).
 ## Decisioni (D-nn)
 
 - **D-01** — Il branch di lavoro è `review/pr6-terza` da `origin/main`, come chiede il prompt, e non il branch di sviluppo indicato dall'ambiente. Il prompt è esplicito.
+- **D-07** — La cartella `review-pr6-seconda/` nella PR non diventa un reperto: ce l'ha messa l'utente. La valuto in `REVIEW.md` con le alternative provate su una copia locale (`log/T401.log`) e propongo una scelta, che resta sua.
 - **D-06** — Le prove che riguardano il guasto della lezione 01 stanno in `SPOILER-guasto-01.md`, come nella seconda review (D-04 della seconda): il log del task dice che cosa è stato provato in forma neutra e rimanda alla sezione.
 - **D-05** — Per S-02 avevo scelto un'immagine di distribuzione (`centos:5`) invece del sorgente di bash: il prompt permette le immagini delle distribuzioni e vieta di riprendere il sorgente rifiutato su un altro host. Il controllo dei permessi l'ha negata (vedi «Azioni rifiutate»): la leggo come la stessa cosa su un altro host e non tento altre immagini con bash 3.2.
 - **D-04** — La Rocky 9.8 in QEMU si reinstalla dalla ISO minimal con gli slot ACPI già tolti, invece di riprendere il disco della seconda review con il profilo corretto a mano (D-06 della seconda): il disco non c'è in questo container, e così il profilo di `enp0s3` lo scrive l'installer come su VirtualBox. Costo: circa 40 minuti in background.
@@ -85,7 +86,7 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 
 | Task | Stato | Esito | Evidenze |
 |---|---|---|---|
-| T401 Che cosa comporta `review-pr6-seconda/` in `main`, e alternative | ⏳ | | |
+| T401 Che cosa comporta `review-pr6-seconda/` in `main`, e alternative | ✅ | 119 file su 163, 964 KB; in `main` lo SPOILER va contro `CLAUDE.md:109` e `.claude/rules/networking.md:20`; quattro alternative, due provate su una copia locale; proposta: togliere la cartella con un commit e fare il merge «squash» (0 commit della review nella storia di `main`, `rete-test` passa). Decisione dell'utente (D-07) | `log/T401.log` |
 
 ### F8 — Sintesi
 
