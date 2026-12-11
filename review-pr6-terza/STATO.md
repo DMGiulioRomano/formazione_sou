@@ -67,7 +67,7 @@ Stati: vuoto = da fare, ⏳ in corso, ✅ fatto, ⏭️ saltato, ✂️ spezzato
 | T105b `0918cf4`: R22 e R23 sulla Rocky 9.8 in QEMU | | | |
 | T106 Regressioni: le prove della seconda review su `7e01a60` e su `6502079` a confronto | ⏳ | | |
 | T107 `VERIFICA-CORREZIONI.md` | | | |
-| T108 Proposte collaudate su una copia della testa (`banco/proposte.diff`) | | | |
+| T108 Proposte collaudate su una copia della testa (`banco/proposte.diff`) | ⏳ | | |
 
 ### F2 — Il resto della PR
 
