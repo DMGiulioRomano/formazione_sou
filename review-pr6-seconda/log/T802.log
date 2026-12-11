@@ -1,7 +1,0 @@
-T802 — PER-FILE.md, parte del kit
-Fonte: esiti di STATO.md (T101-T107, T201-T205, T303-T313, T402a, T403a, T403b, T404, T501-T505, T602-T604b, T705) e REPERTI.md.
-Righe controllate sul codice al commit 7e01a60:
-- rete.sh:210 messaggio d'uso con NOME=prima-di-01; rete.sh:304 il sleep 1 di cmd_distruggi (S-01); rete.sh:326 help di ripristina; Makefile:162 help di rete-ripristina.
-- lab/vm/config.sh:16 VM_INDICATA="${VM_INDICATA:-${VM:+si}}".
-Reperti attribuiti: rete.sh R06 R07 R08 R09 R11 R17 R19; crea-banco.sh R04 R05 R11 R16; config.sh R01 R02 R03; guasti/01.sh R10; lab/vm/lab.sh R11 (R18 nasce da cmd_clona, file fuori PR); Makefile R20.
-Nessun file del kit è da correggere con urgenza: nessun reperto bloccante o importante.

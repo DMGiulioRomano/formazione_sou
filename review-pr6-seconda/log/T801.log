@@ -1,9 +1,0 @@
-T801 — CORREZIONI.md
-Fonte: paragrafi «Proposta» di REPERTI.md (R01-R23, R13 ritirato) e banco/proposta-r17.sh, proposta-r19.diff, proposta-r20.diff.
-Controlli fatti:
-- copertura: le sezioni «### R..» nominano R01-R12 e R14-R23, 22 reperti su 22 attivi.
-- i diff di R07, R08 e R09 confrontati con lab/networking/rete.sh al commit 7e01a60 (righe 58-82, 116-139, 168-180, 295-309):
-  - R09: la domanda vera è «Cancellare ${BANCO[*]} e i loro dischi? [y/N]», corretta nel diff;
-  - R07: riscritta come ramo del case di R19, con gli stati di salvata() (riga 58).
-- R17: il rimando al sospetto corretto in S-02 (array vuoto con set -u), non S-01.
-- ricerca di parole che rivelano il guasto: solo il rimando neutro a SPOILER-guasto-01.md.
