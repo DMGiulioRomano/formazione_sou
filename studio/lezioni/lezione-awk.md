@@ -28,8 +28,8 @@ banana,kiwi,orange
 | 2 | Record e campi: `$0`, `$1`, `NF` | ✅ |
 | 3 | Il separatore: `-F` e il CSV | ⏳ |
 | 4 | Il programma: `condizione { azione }` | ✅ |
-| 5 | Le regex come condizione: `/…/` e `~` | ⏳ |
-| 6 | `BEGIN`, `END` e `NR` | — |
+| 5 | Le regex come condizione: `/…/` e `~` | ✅ |
+| 6 | `BEGIN`, `END` e `NR` | ⏳ |
 | 7 | Il programma in un file: `awk -f` e lo shebang | — |
 | 8 | L'esercizio, scritto da me | — |
 
@@ -116,5 +116,10 @@ Output confermato.
 awk '/an/' frutta.csv
 awk -F ',' '$2 ~ /an/' frutta.csv
 ```
+
+> **D8.** Cosa stampa `awk -F ',' '$2 ~ /an/' frutta.csv`?
+> **R.** Solo `apple,banana,strawberry`: nel terzo record `an` è nel terzo campo (`orange`), non nel secondo (`kiwi`). Lessico: a cercare è l'operatore `~`, non la regex; awk **stampa**, non «restituisce». ✅ Output confermato.
+
+### Passo 6 — `BEGIN`, `END` e `NR`
 
 ## Sintesi
