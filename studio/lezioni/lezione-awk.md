@@ -164,4 +164,15 @@ Errori nel programma, e cosa me li ha fatti capire:
 - Apici singoli nel file: `invalid char ''' in expression`. Gli apici servono alla shell, che li toglie; in un file letto con `-f` la shell non c'è e awk non li conosce (indizio: chi toglie gli apici nel passo 1). Passato poi `prova.awk` come input invece di `frutta.csv`.
 - `-F ,` scritto dentro il file: nessun errore e nessun output, perché awk lo legge come codice (`-F` meno unario di una variabile vuota, la virgola come condizione di intervallo che non comincia mai). `-F` è un'opzione della riga di comando, non del linguaggio; da dentro il programma serve `BEGIN { FS = "," }`. Risposta chiesta. Nello shebang non si può: Linux passa all'interprete un solo argomento. Lessico: «flag» → **opzione con argomento**.
 
+- Condizione e azione passate come due argomenti nel `.sh`: awk prendeva `{print $NF}` come file di input.
+- `$NF` al posto di `$3`: coincidono solo se il record ha tre campi.
+
+Da finire: l'ultima versione della condizione, Implementazione e Resoconto nel README dell'esercizio.
+
 ## Sintesi
+
+- awk legge l'input un **record** alla volta (`RS`, di default la riga) e lo spezza in **campi** secondo `FS` (di default spazi e tabulazioni; `-F` o `BEGIN { FS = … }` per cambiarlo).
+- Un programma è una sequenza di **regole** `condizione { azione }`; senza condizione l'azione vale per ogni record, senza azione vale `print`.
+- Una costante regex `/…/` è una condizione su `$0`; per un campo si usa `~`. La regex non è ancorata.
+- `BEGIN` ed `END` girano una volta, prima e dopo i record; `NR` conta i record, `NF` i campi del record corrente.
+- In un file: shebang `#!/usr/bin/awk -f`. Apici e opzioni sono della riga di comando, non del programma.
