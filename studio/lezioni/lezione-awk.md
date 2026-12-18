@@ -122,4 +122,15 @@ awk -F ',' '$2 ~ /an/' frutta.csv
 
 ### Passo 6 — `BEGIN`, `END` e `NR`
 
+> **D9.** Come stampare qualcosa una volta sola, prima di tutti i record o alla fine?
+> **R.** Con una condizione speciale, vera una volta sola prima del primo record (`BEGIN`) o dopo l'ultimo (`END`). Prima risposta «scrivere fuori dalle graffe» ◐: fuori dalle graffe c'è solo la condizione, le azioni stanno sempre dentro. Lessico: «riga» → **record**; «azione iterata» → **azione eseguita per ogni record**. Con l'indizio della condizione speciale ✅
+
+- **`BEGIN` / `END`:** condizioni speciali (*special patterns*); l'azione di `BEGIN` gira prima di leggere l'input, quella di `END` dopo l'ultimo record. Vogliono sempre l'azione.
+- **`NR`** (*Number of Records*): quanti record sono stati letti finora, contando tutti i file; `FNR` (*File NR*) riparte da 1 a ogni file. In `END`, `NR` è il totale.
+- `BEGIN { FS = "," }` equivale a `-F ','`, scritto dentro il programma.
+
+```sh
+awk 'BEGIN { print "--- frutta ---" } { print NR, $0 } END { print "record:", NR }' frutta.csv
+```
+
 ## Sintesi
