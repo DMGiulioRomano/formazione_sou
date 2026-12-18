@@ -108,6 +108,42 @@ aliases:
 
 **Annuncio ARP (gratuitous ARP):** una richiesta ARP che una macchina manda per il proprio indirizzo («chi ha `.20`? lo dice `.20`»), senza aspettarsi risposta, quando attiva un indirizzo: chi la riceve aggiorna la voce che ha già in tabella, anche se sta ancora aspettando una risposta, ma di solito non ne crea una nuova → [[02-indirizzi-maschere|Networking 02]].
 
+**Router (instradatore):** la macchina che passa i pacchetti da una rete all'altra, con un indirizzo in ogni rete che collega; il nome viene da *route*, «strada» → [[03-il-router|Networking 03]].
+
+**ifupdown:** il servizio di rete classico di Debian (1999): legge `/etc/network/interfaces`; `ifup` e `ifdown` accendono e spengono una scheda secondo la sua stanza → [[03-il-router|Networking 03]].
+
+**Stanza (stanza):** in `/etc/network/interfaces`, il blocco che descrive una scheda: `iface <scheda> inet static` più le righe dell'indirizzo; `auto` la accende all'avvio → [[03-il-router|Networking 03]].
+
+**Rinumerare (renumbering):** dare indirizzi nuovi a macchine che ne hanno già; il termine e i motivi sono nella RFC 2071 (1997) → [[03-il-router|Networking 03]].
+
+**Rete interna (internal network, intnet):** in VirtualBox, uno switch virtuale identificato da un nome; due nomi diversi sono due switch diversi. Si sceglie con `--intnet<N>` di `modifyvm` → [[03-il-router|Networking 03]].
+
+**Gateway predefinito (default gateway):** il router a cui va tutto ciò per cui non c'è una rotta più precisa; in `ip route` è la riga `default`, cioè `0.0.0.0/0` → [[03-il-router|Networking 03]].
+
+**Consegna indiretta:** la trama va al MAC del gateway, ma il pacchetto dentro ha come destinazione l'indirizzo IP finale: l'IP dice dove arrivare, il MAC a chi passarlo adesso → [[03-il-router|Networking 03]].
+
+**Salto (hop):** ogni passaggio da un router al successivo lungo la strada di un pacchetto → [[03-il-router|Networking 03]].
+
+**Modello debole (weak end system model):** una macchina accetta e risponde per tutti i suoi indirizzi da qualsiasi scheda; è il comportamento di Linux. Il modello forte accetta un indirizzo solo dalla sua scheda (RFC 1122, §3.3.4.2) → [[03-il-router|Networking 03]].
+
+**Inoltro (IP forwarding):** passare a un'altra rete un pacchetto che non è per sé; su Linux lo accende `net.ipv4.ip_forward = 1`. Senza, il pacchetto viene scartato e sale `IpInAddrErrors` → [[03-il-router|Networking 03]].
+
+**sysctl (system control):** il comando che legge e scrive i parametri del kernel (`/proc/sys`) a macchina accesa; i file di `/etc/sysctl.d/` li rimettono a ogni avvio → [[03-il-router|Networking 03]].
+
+**TTL (Time To Live):** un byte dell'intestazione IP che ogni router diminuisce di 1; a 0 il pacchetto viene buttato e il router manda un *Time Exceeded*. Nato come secondi (RFC 791), conta i salti → [[03-il-router|Networking 03]].
+
+**Time Exceeded (tempo scaduto):** il messaggio ICMP di tipo 11 che il router manda all'origine quando porta il TTL a 0; `ping` lo stampa come `Time to live exceeded` → [[03-il-router|Networking 03]].
+
+**Destination Unreachable (destinazione irraggiungibile):** il messaggio ICMP di tipo 3; con il codice 1, *host unreachable*, lo scrive chi doveva mandare la trama sull'ultimo cavo e non ha avuto risposta all'ARP: la macchina stessa o un router a metà strada → [[03-il-router|Networking 03]].
+
+**traceroute:** manda sonde con TTL 1, 2, 3… e raccoglie i *Time Exceeded* dei router: mostra la strada di andata. Su Linux le sonde sono UDP verso le porte dalla 33434 in su; `!X` vuol dire «proibito dall'amministratore», un firewall → [[03-il-router|Networking 03]].
+
+**Sonda (probe):** un pacchetto mandato solo per vedere chi risponde, come quelli di `traceroute` → [[03-il-router|Networking 03]].
+
+**Finestra di manutenzione (maintenance window):** l'intervallo concordato in cui si possono toccare i sistemi → [[03-il-router|Networking 03]].
+
+**Percorso di ritorno (return path):** la strada delle risposte; la decide la tabella di instradamento di chi risponde, non quella di chi ha chiesto → [[03-il-router|Networking 03]].
+
 **awk:** linguaggio di *pattern scanning and processing*, dalle iniziali di Aho, Weinberger e Kernighan (Bell Labs, 1977); legge l'input un record alla volta ed esegue il programma su ciascuno → [[lezione-awk|Lezione — awk]].
 
 **Record:** in awk, l'unità letta a ogni giro del ciclo; di default una riga (`RS = "\n"`); tutto il record è `$0` → [[lezione-awk|Lezione — awk]].

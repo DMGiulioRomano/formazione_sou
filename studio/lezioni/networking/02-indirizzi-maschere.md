@@ -384,4 +384,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[01-un-cavo|Lezione 01 — Due macchine, un cavo]] · → Lezione 03 — Il router (in preparazione) · ↑ [[networking/00-percorso|Il percorso]] · [[mappa-networking|Networking]]
+← [[01-un-cavo|Lezione 01 — Due macchine, un cavo]] · → [[03-il-router|Lezione 03 — Il router]] · ↑ [[networking/00-percorso|Il percorso]] · [[mappa-networking|Networking]]
