@@ -29,8 +29,8 @@ banana,kiwi,orange
 | 3 | Il separatore: `-F` e il CSV | ⏳ |
 | 4 | Il programma: `condizione { azione }` | ✅ |
 | 5 | Le regex come condizione: `/…/` e `~` | ✅ |
-| 6 | `BEGIN`, `END` e `NR` | ⏳ |
-| 7 | Il programma in un file: `awk -f` e lo shebang | — |
+| 6 | `BEGIN`, `END` e `NR` | ✅ |
+| 7 | Il programma in un file: `awk -f` e lo shebang | ⏳ |
 | 8 | L'esercizio, scritto da me | — |
 
 ## Passi
@@ -132,5 +132,9 @@ awk -F ',' '$2 ~ /an/' frutta.csv
 ```sh
 awk 'BEGIN { print "--- frutta ---" } { print NR, $0 } END { print "record:", NR }' frutta.csv
 ```
+
+Output previsto e confermato: l'intestazione, i tre record numerati, `record: 3`.
+
+### Passo 7 — Il programma in un file
 
 ## Sintesi
