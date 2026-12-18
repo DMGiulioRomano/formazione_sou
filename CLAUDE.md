@@ -173,6 +173,7 @@ Valgono per ogni mail o bozza che scrivi per me, compresa quella del report:
 - **Apertura:** un saluto formale secondo l'ora, «Buongiorno» o «Buonasera».
 - **Chiusura:** sempre «Cordiali saluti».
 - **Firma:** sempre la firma Sourcesense configurata in Gmail (`includeSignature`), senza aggiungere il nome a mano.
+- **Link alla bozza:** quando crei una bozza, dammi sempre nella risposta il link per aprirla in Gmail (`viewUrl` restituito dal connettore).
 
 ## Modello ed effort
 
