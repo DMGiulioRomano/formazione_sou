@@ -90,6 +90,12 @@ aliases:
 
 **`~` e `!~`:** in awk, operatori di corrispondenza (*match*): vero se la stringa contiene (o non contiene) un'occorrenza della regex → [[lezione-awk|Lezione — awk]].
 
+**Shebang:** la prima riga `#!interprete` di uno script (*sharp* + *bang*); il kernel lancia `interprete percorso-script argomenti`. Per awk serve `#!/usr/bin/awk -f` → [[lezione-awk|Lezione — awk]].
+
+**`BEGIN` / `END`:** in awk, condizioni speciali: l'azione gira una volta prima di leggere l'input o dopo l'ultimo record → [[lezione-awk|Lezione — awk]].
+
+**NR / FNR:** in awk, record letti finora in tutto (*Number of Records*) e nel file corrente (*File NR*) → [[lezione-awk|Lezione — awk]].
+
 ---
 
 ↑ [[00-home|Home]]

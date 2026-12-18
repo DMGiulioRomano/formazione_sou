@@ -137,4 +137,17 @@ Output previsto e confermato: l'intestazione, i tre record numerati, `record: 3`
 
 ### Passo 7 — Il programma in un file
 
+> **D10.** Cosa scrivere nella prima riga di un programma awk in un file, per lanciarlo con `./prova.awk frutta.csv`?
+> **R.** `#!/usr/bin/awk -f`. Il kernel lancia `interprete percorso-script argomenti`, cioè `/usr/bin/awk -f ./prova.awk frutta.csv`; senza `-f` awk prenderebbe la stringa `./prova.awk` come testo del programma (per awk il primo argomento è il programma, per bash è un file). Prima risposta «lo shebang di bash» ❌, poi `#!/usr/bin/awk` ◐, poi risposta chiesta ❌
+
+- **Shebang:** da *sharp* (`#`) e *bang* (`!`); il kernel (`execve`) legge `#!` e lancia l'interprete indicato, con il percorso dello script come argomento.
+- **`-f`** (*file*): legge il programma da un file invece che dal primo argomento.
+- In awk `#` apre un commento: la riga dello shebang serve al kernel, awk la ignora.
+
+```sh
+chmod +x prova.awk
+./prova.awk frutta.csv
+awk prova.awk frutta.csv
+```
+
 ## Sintesi

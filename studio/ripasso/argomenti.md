@@ -440,6 +440,18 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Esiti:** 2026-12-18 ◐ lezione (detto «numero totale di campi»; previsione prima solo descritta, poi coi valori giusti)
 - **Forme usate:** —
 
+### Shebang di un programma awk: `#!/usr/bin/awk -f`
+- **Fonte:** [[lezione-awk]] D10
+- **Livello:** 0 · **Prossima:** 2026-12-25
+- **Esiti:** 2026-12-18 ❌ lezione (proposto lo shebang di bash, poi `#!/usr/bin/awk` senza `-f`; non visto che il kernel lancia `interprete script argomenti` e che per awk il primo argomento è il testo del programma; risposta chiesta)
+- **Forme usate:** —
+
+### awk: un programma è solo regole, fuori dalle graffe c'è solo la condizione
+- **Fonte:** [[lezione-awk]] D9
+- **Livello:** 0 · **Prossima:** 2026-12-25
+- **Esiti:** 2026-12-18 ◐ lezione (per stampare una volta sola proposto di «scrivere fuori dalle graffe»; con l'indizio della condizione speciale arrivato a `BEGIN`)
+- **Forme usate:** —
+
 ## Installazione e sistema
 
 ### Fidarsi della chiave pubblica che verifica una firma
