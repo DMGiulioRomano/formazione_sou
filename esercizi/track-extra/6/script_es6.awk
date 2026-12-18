@@ -1,3 +1,3 @@
 #!/usr/bin/awk -f
 BEGIN { FS = "," }
-/^banana$/ {print $3}
+/(^|,)banana(,|$)/ {print $3}

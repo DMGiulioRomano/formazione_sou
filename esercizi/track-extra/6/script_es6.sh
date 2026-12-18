@@ -1,3 +1,3 @@
 #!/usr/bin/env bash
-awk -F, '/^banana$/ {print $3}' "$1"
+awk -F, '/(^|,)banana(,|$)/ {print $3}' "$1"
 
