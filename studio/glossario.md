@@ -140,6 +140,8 @@ aliases:
 
 **Sonda (probe):** un pacchetto mandato solo per vedere chi risponde, come quelli di `traceroute` → [[03-il-router|Networking 03]].
 
+**Limite dei messaggi ICMP (ICMP rate limit):** il kernel non manda tutti i messaggi ICMP d'errore che dovrebbe: verso la stessa destinazione ne lascia partire pochi di fila, poi uno ogni `net.ipv4.icmp_ratelimit` millisecondi. Per questo non ogni sonda di `traceroute` ha risposta → [[03-il-router|Networking 03]].
+
 **Finestra di manutenzione (maintenance window):** l'intervallo concordato in cui si possono toccare i sistemi → [[03-il-router|Networking 03]].
 
 **Percorso di ritorno (return path):** la strada delle risposte; la decide la tabella di instradamento di chi risponde, non quella di chi ha chiesto → [[03-il-router|Networking 03]].

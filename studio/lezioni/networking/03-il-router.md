@@ -43,7 +43,7 @@ La filiale ha due reti: i PC su `lan`, i server su `srv`. In mezzo c'è un route
 > make rete-avvia
 > ```
 >
-> Senza `QUALI` l'istantanea prende tutte e tre le VM: la Debian entra in scena ora. Se `inizio-03` c'è già da un giro precedente, `rete-istantanea` la rifiuta: salta la riga e torna a quella, a VM spente, con `NOME=inizio-03 make rete-ripristina`.
+> Senza `QUALI` l'istantanea prende tutte e tre le VM: la Debian entra in scena ora. Se `inizio-03` c'è già da un giro precedente, `rete-istantanea` la rifiuta: salta la riga e torna a quella, a VM spente, con `NOME=inizio-03 make rete-ripristina`; poi prosegui con la riga `modifyvm`.
 >
 > `modifyvm --intnet3 srv` sposta il cavo della scheda 3 della Rocky dalla rete interna `lan` a `srv`. Il secondo `rete-stato` deve mostrare, sotto `net-rocky`, `scheda 3  intnet  srv`. Un'istantanea conserva anche le schede: se torni a `inizio-03`, la Rocky torna su `lan` e la riga `modifyvm` va rifatta.
 
@@ -140,15 +140,18 @@ Sulla Debian l'utente normale non ha `/usr/sbin` nel `PATH`: per questo anche `s
 > sudo nmcli connection up srv
 > ip -br addr show enp0s9
 > ip route
-> ls /etc/NetworkManager/system-connections/
+> nmcli -f NAME,DEVICE,FILENAME connection show
+> sudo grep '^id=' /etc/NetworkManager/system-connections/lan.nmconnection
 > ping -c 2 192.168.20.1; echo "codice $?"
 > ping -c 2 192.168.10.1; echo "codice $?"
 > ```
+>
+> `FILENAME` dice in quale file sta ogni profilo. Il file lo legge solo root, perché un profilo può contenere password (quelle del Wi-Fi, per esempio): per guardarci dentro serve `sudo`.
 
 > [!check]- Verifica
 > Il ping della Arch stampa tre righe `From 192.168.10.10 … Destination Host Unreachable` e il codice 1. Il messaggio lo scrive il kernel della Arch: la richiesta ARP per `.20` va sullo switch `lan`, e la Rocky ora sta su un altro switch.
 >
-> Sulla Rocky, `enp0s9` ha `192.168.20.20/24`, e in `ip route` c'è `192.168.20.0/24` con `metric`. Il file del profilo si chiama ancora `lan.nmconnection`: dentro c'è `id=srv`. `192.168.20.1` risponde, codice 0. Per `192.168.10.1` risponde subito `ping: connect: Network is unreachable`, codice 2, come per `192.168.20.20` dalla Arch al passo 3 della lezione 02. È lo stesso router, ma la Rocky non ha una rotta per quella rete.
+> Sulla Rocky, `enp0s9` ha `192.168.20.20/24`, e in `ip route` c'è `192.168.20.0/24` con `metric`. Nella colonna `FILENAME` il profilo `srv` sta ancora in `/etc/NetworkManager/system-connections/lan.nmconnection`, e `grep` trova dentro `id=srv`: il nome del profilo è cambiato, quello del file no. `192.168.20.1` risponde, codice 0. Per `192.168.10.1` risponde subito `ping: connect: Network is unreachable`, codice 2, come per `192.168.20.20` dalla Arch al passo 3 della lezione 02. È lo stesso router, ma la Rocky non ha una rotta per quella rete.
 
 ---
 
@@ -249,12 +252,21 @@ Sulla Debian l'utente normale non ha `/usr/sbin` nel `PATH`: per questo anche `s
 > [!example]- Sulla Rocky, fermato `tcpdump`
 > ```sh
 > ip route get 192.168.10.10
+> nstat -n
 > ```
+>
+> Poi fai rifare alla Arch il ping verso `192.168.20.20`, e subito dopo:
+>
+> ```sh
+> nstat
+> ```
+>
+> Come al passo 3 sulla Debian: `nstat -n` azzera, `nstat` mostra i contatori saliti da allora. Qui non serve `sudo`: i contatori li legge chiunque.
 
 > [!check]- Verifica
 > Prima del cambio `ip_forward` vale 0. Dopo, il ping non risponde ancora: codice 1, nessun messaggio. Sulla Debian ogni richiesta compare due volte, `enp0s9 In` ed `enp0s10 Out`: il router adesso inoltra. Sulla Rocky le richieste arrivano, e non riparte niente.
 >
-> `ip route get 192.168.10.10` sulla Rocky risponde `RTNETLINK answers: Network is unreachable`: il server non sa come tornare alla `lan`. Se hai fatto il «Dopo» 2 della lezione 02, il contatore che sale qui è lo stesso. Un pacchetto deve anche tornare, e la strada del ritorno la decide il server, non il router.
+> `ip route get 192.168.10.10` sulla Rocky risponde `RTNETLINK answers: Network is unreachable`: il server non sa come tornare alla `lan`. In `nstat` sale di 3 `TcpExtIPReversePathFilter`, lo stesso contatore del «Dopo» 2 della lezione 02: la Rocky butta ogni richiesta appena entra, perché non ha una rotta per tornare al mittente. Un pacchetto deve anche tornare, e la strada del ritorno la decide il server, non il router.
 
 ---
 
@@ -299,7 +311,7 @@ Sulla Debian l'utente normale non ha `/usr/sbin` nel `PATH`: per questo anche `s
 > [!info] Il contesto
 > **Lo scenario.** Davanti a un errore di `ping`, la prima domanda è chi l'ha scritto: la tua macchina, un router a metà strada o la destinazione. L'indirizzo dopo `From` lo dice.
 > - **Tempo scaduto** (*Time Exceeded*, ICMP tipo 11, RFC 792): lo manda il router che porta il TTL a 0, all'indirizzo d'origine del pacchetto buttato.
-> - **Destinazione irraggiungibile** (*Destination Unreachable*, ICMP tipo 3): codice 1, *host unreachable*, quando nessuno risponde all'ARP sull'ultimo cavo. Lo scrive chi doveva mandare la trama su quel cavo.
+> - **Destinazione irraggiungibile** (*Destination Unreachable*, ICMP tipo 3): con il codice ICMP 1, *host unreachable*, quando nessuno risponde all'ARP sull'ultimo cavo. Lo scrive chi doveva mandare la trama su quel cavo.
 > - **`ping -t`**: sceglie il TTL della richiesta (`man ping`).
 >
 > **Perché conta.** Chi scrive l'errore è l'ultima macchina che ha visto il pacchetto: il guasto è subito dopo.
@@ -354,7 +366,7 @@ Sulla Debian l'utente normale non ha `/usr/sbin` nel `PATH`: per questo anche `s
 > `-n`: indirizzi senza nomi. Il DNS arriva nella lezione 06.
 
 > [!check]- Verifica
-> `firewalld` è `active`. `traceroute` stampa due righe: `1  192.168.10.1` con tre tempi, poi `2  192.168.20.20` con tre tempi seguiti da `!X`, codice 0. `!X` vuol dire «comunicazione proibita dall'amministratore»: alla sonda non risponde il kernel con «porta irraggiungibile», ma il firewall. Sulla Rocky arrivano le sonde UDP dalla porta 33437 in su: le prime tre sono scadute alla Debian. Per ognuna riparte `ICMP host 192.168.20.20 unreachable - admin prohibited filter`. È il rifiuto del firewall che avevi visto con il port scanner, e che studierai nella lezione 08. `traceroute` manda molte sonde insieme, senza aspettare ogni salto: per questo alla Rocky ne arrivano più di tre.
+> `firewalld` è `active`. `traceroute` stampa due righe: `1  192.168.10.1` con tre tempi, poi `2  192.168.20.20` con tre tempi seguiti da `!X`, codice 0. `!X` vuol dire «comunicazione proibita dall'amministratore»: alla sonda non risponde il kernel con «porta irraggiungibile», ma il firewall. Sulla Rocky arrivano le sonde UDP dalla porta 33437 in su: le prime tre sono scadute alla Debian. Indietro riparte `ICMP host 192.168.20.20 unreachable - admin prohibited filter`, ma non per ogni sonda: nel collaudo erano 6 su 16. Il kernel limita i messaggi ICMP d'errore che manda alla stessa destinazione (`net.ipv4.icmp_ratelimit`): ne lascia partire alcuni di fila, poi uno ogni tanto. Le sonde del salto 2 arrivano per prime, e la loro risposta parte. È il rifiuto del firewall che avevi visto con il port scanner, e che studierai nella lezione 08. `traceroute` manda molte sonde insieme, senza aspettare ogni salto: per questo alla Rocky ne arrivano più di tre.
 
 ---
 
@@ -457,7 +469,11 @@ Se qualcosa resta storto, torna all'inizio della lezione. L'istantanea riporta l
 
 Ho collaudato la lezione in emulazione. La Rocky era una Rocky 9.9 da immagine cloud, accesa in QEMU con le schede negli slot di VirtualBox e il cavo NAT staccato: NetworkManager 1.54.4, iproute 6.17, `tcpdump` 4.99.0, `firewalld` 1.3.4 acceso nella zona `public`. Aveva il profilo `lan` della lezione 01 e un profilo `gestione` come quello del percorso. La Arch e la Debian erano network namespace sugli stessi switch, con iproute2 6.1, iputils 20240117, `tcpdump` 4.99.4 e `traceroute` 2.1.5. Gli indirizzi della Debian li ha messi `ifup`, da ifupdown 0.8.41, con le stanze del passo 1.
 
-Ho provato tutti i passi, lo script del guasto e i suoi messaggi d'errore, il sintomo, i comandi degli indizi, la riparazione con il riavvio della Rocky e una riparazione che non resta al riavvio: la Verifica la boccia. Sulle VM restano da vedere:
+Ho provato tutti i passi, lo script del guasto e i suoi messaggi d'errore, il sintomo, i comandi degli indizi, la riparazione con il riavvio della Rocky e una riparazione che non resta al riavvio: la Verifica la boccia.
+
+Poi ho rifatto la lezione da studente, un comando alla volta, partendo dalla Rocky di fine lezione 02 (profilo `lan`, senza gateway) e con la Debian in un network namespace con il suo cavo NAT finto. Ho corretto tre punti: al passo 2 la Verifica citava `id=srv` dentro un file che solo root legge, senza un comando per vederlo; al passo 4 nominava un contatore che nessun comando mostrava; al passo 7 diceva che a ogni sonda riparte un rifiuto, mentre il kernel ne manda solo alcuni. In più, al passo 6 «codice 1» poteva essere letto come codice di uscita: ora dice «codice ICMP».
+
+Sulle VM restano da vedere:
 
 - **Debian:**
   - che usi ifupdown, e quale riga `default` arriva dal NAT;
@@ -482,7 +498,7 @@ Ho provato tutti i passi, lo script del guasto e i suoi messaggi d'errore, il si
   - `nmcli(1)`: `connection modify`, con i prefissi `+` e `-` per le proprietà con più valori; `nm-settings-nmcli(5)`: `connection.id`, `ipv4.gateway`, `ipv4.routes`;
   - `ping(8)`: `-t` e `-I`; `traceroute(8)`: le sonde UDP dalla porta 33434, `-m`, `-N`, il significato di `!X`;
   - `tcpdump(1)`: `-i any`; `nstat(8)`.
-- **Il kernel:** `Documentation/networking/ip-sysctl.rst`, per `ip_forward`, `ip_default_ttl` e `rp_filter`.
+- **Il kernel:** `Documentation/networking/ip-sysctl.rst`, per `ip_forward`, `ip_default_ttl`, `rp_filter` e `icmp_ratelimit`.
 - **VirtualBox User Guide 7.2:** «Internal Networking» per le reti interne; `VBoxManage modifyvm`, l'opzione `--intnet<N>`.
 - **RFC:**
   - RFC 791, il TTL; RFC 792, *Time Exceeded* e *Destination Unreachable*;
