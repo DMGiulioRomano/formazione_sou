@@ -30,8 +30,8 @@ banana,kiwi,orange
 | 4 | Il programma: `condizione { azione }` | ✅ |
 | 5 | Le regex come condizione: `/…/` e `~` | ✅ |
 | 6 | `BEGIN`, `END` e `NR` | ✅ |
-| 7 | Il programma in un file: `awk -f` e lo shebang | ⏳ |
-| 8 | L'esercizio, scritto da me | — |
+| 7 | Il programma in un file: `awk -f` e lo shebang | ✅ |
+| 8 | L'esercizio, scritto da me | ⏳ |
 
 ## Passi
 
@@ -149,5 +149,13 @@ chmod +x prova.awk
 ./prova.awk frutta.csv
 awk prova.awk frutta.csv
 ```
+
+Primo tentativo incollato con due spazi davanti a ogni riga: il here-doc non si chiudeva (`  EOF` non è il delimitatore, che deve stare da solo a inizio riga) e lo shebang non sarebbe stato nei primi due byte. Controllo con `head -c 2 prova.awk`.
+
+Output: `./prova.awk` stampa come nel passo 6; `awk prova.awk frutta.csv` dà `awk: cmd. line:1: prova.awk … syntax error`: senza `-f` il nome del file è preso come testo del programma (`cmd. line`, *command line*).
+
+### Passo 8 — L'esercizio
+
+Si lavora in [esercizi/track-extra/6](../../esercizi/track-extra/6/README.md), con le regole degli esercizi dei tutor.
 
 ## Sintesi
