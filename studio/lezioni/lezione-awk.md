@@ -27,8 +27,8 @@ banana,kiwi,orange
 | 1 | Cos'è `awk`: il nome e il ciclo sulle righe | ✅ |
 | 2 | Record e campi: `$0`, `$1`, `NF` | ✅ |
 | 3 | Il separatore: `-F` e il CSV | ⏳ |
-| 4 | Il programma: `condizione { azione }` | ⏳ |
-| 5 | Le regex come condizione: `/…/` e `~` | — |
+| 4 | Il programma: `condizione { azione }` | ✅ |
+| 5 | Le regex come condizione: `/…/` e `~` | ⏳ |
 | 6 | `BEGIN`, `END` e `NR` | — |
 | 7 | Il programma in un file: `awk -f` e lo shebang | — |
 | 8 | L'esercizio, scritto da me | — |
@@ -97,5 +97,12 @@ awk -F ',' '{ print NF, $3 }' frutta.csv
 awk -F ',' '$1 == "banana"' frutta.csv
 awk -F ',' '$1 == "pear" { print "trovata:", $2 }' frutta.csv
 ```
+
+> **D6.** Cosa stampa la regola `$1 == "pear" { print "trovata:", $2 }`?
+> **R.** `trovata: peach`, solo per il secondo record, l'unico con la condizione vera; lo spazio dopo i due punti è l'`OFS` messo dalla virgola. ✅
+
+Output confermato.
+
+### Passo 5 — Le regex come condizione
 
 ## Sintesi
