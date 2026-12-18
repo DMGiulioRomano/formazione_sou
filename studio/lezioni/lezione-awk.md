@@ -105,4 +105,16 @@ Output confermato.
 
 ### Passo 5 — Le regex come condizione
 
+> **D7.** Cosa stampa `awk '/an/' frutta.csv`?
+> **R.** Il primo e il terzo record: basta un'occorrenza di `an` in un punto qualsiasi del record (`banana`, e nel terzo anche `orange`). Prima chiesto se fra le barre va la regex: sì, una **costante regex**; «pattern regex» è ambiguo, perché in awk *pattern* è la condizione. Lessico: «ricorrenza» → **occorrenza**. ✅
+
+- **Costante regex** (*regexp constant*): `/…/`, una regex scritta nel programma. Da sola, come condizione, vale `$0 ~ /…/`.
+- **`~`** (tilde): operatore di corrispondenza (*match*), vero se la stringa a sinistra contiene un'occorrenza della regex a destra; `!~` è la negazione. Serve per cercare in un campo: `$2 ~ /an/`.
+- La regex non è ancorata: cerca in qualsiasi punto. Per l'inizio e la fine servono `^` e `$`.
+
+```sh
+awk '/an/' frutta.csv
+awk -F ',' '$2 ~ /an/' frutta.csv
+```
+
 ## Sintesi

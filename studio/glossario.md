@@ -82,6 +82,14 @@ aliases:
 
 **NF (Number of Fields):** quanti campi ha il record corrente; `$NF` è l'ultimo campo → [[lezione-awk|Lezione — awk]].
 
+**Occorrenza:** ogni punto di un testo in cui compare ciò che si cerca. Non «ricorrenza», che è il ripetersi nel tempo → [[lezione-awk|Lezione — awk]].
+
+**Costante regex (regexp constant):** in awk, una regex scritta fra barre, `/…/`; da sola come condizione vale `$0 ~ /…/` → [[lezione-awk|Lezione — awk]].
+
+**Condizione (pattern) e azione (action):** in awk, le due metà di una regola, `condizione { azione }`; senza condizione l'azione gira su ogni record, senza azione vale `{ print }` → [[lezione-awk|Lezione — awk]].
+
+**`~` e `!~`:** in awk, operatori di corrispondenza (*match*): vero se la stringa contiene (o non contiene) un'occorrenza della regex → [[lezione-awk|Lezione — awk]].
+
 ---
 
 ↑ [[00-home|Home]]
