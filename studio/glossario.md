@@ -98,6 +98,16 @@ aliases:
 
 **Indirizzo di origine (source address):** l'indirizzo del mittente scritto nel pacchetto; lo sceglie il kernel, con il `src` della rotta, o il programma, come `ping -I` → [[02-indirizzi-maschere|Networking 02]].
 
+**Notazione decimale puntata (dotted-decimal notation):** quattro numeri decimali separati da punti, uno per byte: solo un modo di scrivere un indirizzo IPv4 di 32 bit → [[02-indirizzi-maschere|Networking 02]].
+
+**VIP (virtual IP):** «IP virtuale», un indirizzo di servizio che passa da un server all'altro quando il primo si guasta; sulla scheda è un indirizzo in più → [[02-indirizzi-maschere|Networking 02]].
+
+**Modello (template):** una configurazione scritta una volta e copiata su molte macchine, spesso da uno strumento di automazione come Ansible; ogni valore va bene dove è nato, non per forza altrove → [[02-indirizzi-maschere|Networking 02]].
+
+**Segnalazione (ticket):** la richiesta d'aiuto registrata; la prima cosa da scriverci è cosa distingue chi funziona da chi no → [[02-indirizzi-maschere|Networking 02]].
+
+**Annuncio ARP (gratuitous ARP):** una richiesta ARP che una macchina manda per il proprio indirizzo («chi ha `.20`? lo dice `.20`»), senza aspettarsi risposta, quando attiva un indirizzo: chi la riceve aggiorna la voce che ha già in tabella, anche se sta ancora aspettando una risposta, ma di solito non ne crea una nuova → [[02-indirizzi-maschere|Networking 02]].
+
 **awk:** linguaggio di *pattern scanning and processing*, dalle iniziali di Aho, Weinberger e Kernighan (Bell Labs, 1977); legge l'input un record alla volta ed esegue il programma su ciascuno → [[lezione-awk|Lezione — awk]].
 
 **Record:** in awk, l'unità letta a ogni giro del ciclo; di default una riga (`RS = "\n"`); tutto il record è `$0` → [[lezione-awk|Lezione — awk]].

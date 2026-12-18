@@ -322,8 +322,8 @@ Il primo è un collega qualsiasi, il secondo la contabilità. L'ordine conta: se
 **Dopo.** Una domanda alla volta, a guasto risolto.
 
 1. Perché la Rocky rispondeva a `192.168.10.10` e non a `192.168.10.150`? Quali indirizzi della `192.168.10.0/24` avrebbero avuto risposta dal server guasto, e quali no?
-2. Durante il guasto la Arch non ha ricevuto nessun errore, solo silenzio. Perché la Rocky non l'ha avvisata? Dove si è fermata la risposta, e quale comando lo dimostra?
-3. Rifai il guasto (`LEZIONE=02 make rete-guasto`), svuota la tabella dei vicini della Arch e lancia subito il ping da `.150`, senza quello da `.10`. Cosa cambia nel messaggio? Chi scrive la riga `From`, e perché c'è scritto `.10`? Sulla Rocky arrivano le richieste ARP: perché non risponde, se l'indirizzo chiesto è il suo? Il nome da cercare è *reverse path filter*. Poi ripara di nuovo.
+2. Durante il guasto la Arch non ha ricevuto nessun errore, solo silenzio, eppure `tcpdump` mostrava le richieste di `.150` arrivare alla Rocky. Rifai il guasto (`LEZIONE=02 make rete-guasto`). Sulla Rocky azzera i contatori del kernel con `nstat -n`, fai rifare alla Arch il ping da `.150`, poi guarda con `nstat` quali contatori sono saliti. Fin dove è arrivata la richiesta dentro il kernel della Rocky? La Rocky ha mai costruito una risposta? E perché non ha mandato un errore alla Arch? Se compare un contatore con `ReversePath` nel nome, il nome da cercare è *reverse path filter*. Il prefisso `TcpExt` è storico: quel gruppo di contatori non riguarda solo TCP.
+3. Con il guasto ancora presente, aspetta una decina di secondi da quando `rete-guasto` ha finito. Poi svuota la tabella dei vicini della Arch (`ip neigh flush dev enp0s9`, da root) e lancia il ping da `.150`, senza quello da `.10`. Cosa cambia nel messaggio? Chi scrive la riga `From`, e perché c'è scritto `.10`? Sulla Rocky arrivano le richieste ARP: perché non risponde, se l'indirizzo chiesto è il suo? Se invece vedi solo silenzio, ascolta con `tcpdump` sulla Arch mentre rilanci `rete-guasto`: chi dice alla Arch il MAC della Rocky, e quando? Poi ripara di nuovo.
 4. Se la Rocky avesse avuto una rotta `default` verso un router, dove sarebbe andata la risposta per `.150`? Il guasto sarebbe stato più facile o più difficile da trovare?
 5. In un ufficio vero, come trovi tutte le macchine colpite dal guasto senza provarle una per una?
 
@@ -357,18 +357,20 @@ Se qualcosa resta storto, torna all'inizio della lezione: l'istantanea riporta l
 
 ## Da verificare al primo giro
 
-I comandi della Arch li ho collaudati in network namespace: due macchine finte con le schede dei passi, collegate a un bridge Linux che fa da switch, con iproute2 6.1, iputils 20240117 e `tcpdump` 4.99.4. La Rocky l'ho rifatta in emulazione, con una Rocky 9.9 da immagine cloud (NetworkManager 1.54.4, iproute 6.17, iputils 20210202, `tcpdump` 4.99.0), le schede negli slot di VirtualBox e i profili `gestione` e `lan` della lezione 01. Lì ho provato i passi 1 e 3 dal lato della Rocky, lo script del guasto, il sintomo, i comandi degli indizi, la riparazione e la variante del «Dopo» 3. Sulle VM restano da vedere:
+I comandi della Arch li ho collaudati in network namespace: due macchine finte con le schede dei passi, collegate a un bridge Linux che fa da switch, con iproute2 6.1, iputils 20240117 e `tcpdump` 4.99.4. La Rocky l'ho rifatta in emulazione, con una Rocky 9.9 da immagine cloud (NetworkManager 1.54.4, iproute 6.17, iputils 20210202, `tcpdump` 4.99.0), le schede negli slot di VirtualBox e i profili `gestione` e `lan` della lezione 01. Lì ho provato i passi 1 e 3 dal lato della Rocky, lo script del guasto, il sintomo, i comandi degli indizi, la riparazione e la variante del «Dopo» 3.
+
+Al secondo collaudo ho rifatto tutta la lezione da studente, con la Arch in un network namespace attaccato allo stesso switch della Rocky emulata e il cavo NAT della Rocky staccato. Ho provato tutti i passi, i messaggi d'errore dello script del guasto, la riparazione con il riavvio, e una riparazione che non resta al riavvio: la Verifica la boccia. Sulle VM restano da vedere:
 
 - Sulla Arch, le righe di `ip -4 addr` e `ip -4 route` scritte da `systemd-networkd`, e i messaggi del suo `ping`, più recente di quello del collaudo.
 - Che `192.168.10.150` resti sulla Arch fino al riavvio. `systemd-networkd` toglie gli indirizzi che non sono nei suoi file quando riparte o riconfigura la scheda (`KeepConfiguration=`, in `man systemd.network`): per questo il sintomo dice di controllarlo.
-- Sulla Rocky, che `rp_filter` valga 1 anche nella 9.8: `sysctl net.ipv4.conf.enp0s9.rp_filter`. Nella 9.9 vale 1, e da lì viene la variante del «Dopo» 3.
+- Sulla Rocky, che `rp_filter` valga 1 anche nella 9.8: `sysctl net.ipv4.conf.enp0s9.rp_filter`. Nella 9.9 vale 1, e da quel valore dipendono le risposte ai «Dopo» 2 e 3: se nella 9.8 è diverso, dimmelo.
 - Sul Mac, che lo script del guasto chieda la password di `sudo` una volta sola. Se `ssh` chiede di accettare la chiave della Rocky, rispondi `yes`: vuol dire che la chiave salvata nella lezione 01 non c'è più.
 - Che il guasto dia gli stessi sintomi del collaudo.
 
 ## Fonti
 
-- Pagine di manuale: `ip-address(8)`, `broadcast` con `+`, `secondary`, `noprefixroute`; `ip-route(8)`, «Route tables» per le tabelle `main` e `local`, `ip route get` («no packets are actually sent»), `protocol kernel` e `scope`; `inet_aton(3)`, DESCRIPTION, per le forme che accetta; `ping(8)`, `-I` ed EXIT STATUS; `systemd.network(5)`, `Broadcast=` (vero di serie) e `KeepConfiguration=`; `nmcli(1)`, `connection modify` e `connection up`.
-- RFC 791 (1981), IPv4 e le classi; RFC 950 (1985), le sottoreti e la maschera; RFC 4632, il CIDR, che sostituisce la RFC 1519 del 1993; RFC 792, ICMP; RFC 3704, il controllo dell'indirizzo di origine, per il «Dopo» 3.
+- Pagine di manuale: `ip-address(8)`, `broadcast` con `+`, `secondary`, `noprefixroute`; `ip-route(8)`, «Route tables» per le tabelle `main` e `local`, `ip route get` («no packets are actually sent»), `protocol kernel` e `scope`; `inet_aton(3)`, DESCRIPTION, per le forme che accetta; `ping(8)`, `-I` ed EXIT STATUS; `systemd.network(5)`, `Broadcast=` (vero di serie) e `KeepConfiguration=`; `nmcli(1)`, `connection modify` e `connection up`; `nstat(8)`, `-n` e i contatori del kernel, per il «Dopo» 2.
+- RFC 791 (1981), IPv4 e le classi; RFC 950 (1985), le sottoreti e la maschera; RFC 4632, il CIDR, che sostituisce la RFC 1519 del 1993; RFC 792, ICMP; RFC 3704, il controllo dell'indirizzo di origine, per i «Dopo» 2 e 3.
 - Peterson e Davie, *Computer Networks: A Systems Approach*, edizione libera online: §3.3.4, «Datagram Forwarding in IP», per la decisione fra consegna diretta e router; §3.3.5, «Subnetting and Classless Addressing», con «IP Forwarding Revisited» per il prefisso più lungo; §3.3.8, ICMP.
 - Dordal, *An Introduction to Computer Networks*: cap. 7, «IP version 4»; cap. 10, «Large-Scale IP Routing», per il CIDR.
 
