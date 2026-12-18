@@ -96,6 +96,8 @@ aliases:
 
 **NR / FNR:** in awk, record letti finora in tutto (*Number of Records*) e nel file corrente (*File NR*) → [[lezione-awk|Lezione — awk]].
 
+**Opzione, flag e argomento di un'opzione:** un'opzione modifica il comportamento di un comando (`-F`, `-n`); un *flag* è un'opzione senza valore, acceso o spento; `-F` invece vuole un argomento (il separatore) → [[lezione-awk|Lezione — awk]].
+
 ---
 
 ↑ [[00-home|Home]]

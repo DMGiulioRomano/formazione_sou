@@ -452,6 +452,12 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Esiti:** 2026-12-18 ◐ lezione (per stampare una volta sola proposto di «scrivere fuori dalle graffe»; con l'indizio della condizione speciale arrivato a `BEGIN`)
 - **Forme usate:** —
 
+### awk: le opzioni (`-F`) e gli apici sono della riga di comando, non del programma
+- **Fonte:** [[lezione-awk]] passo 8, esercizio AWK track extra
+- **Livello:** 0 · **Prossima:** 2026-12-25
+- **Esiti:** 2026-12-18 ❌ esercizio (apici singoli nel file `.awk`: arrivato con l'indizio su chi li toglie; `-F ,` scritto nel file, accettato da awk come codice senza errori; `BEGIN { FS = "," }` chiesto)
+- **Forme usate:** —
+
 ## Installazione e sistema
 
 ### Fidarsi della chiave pubblica che verifica una firma
