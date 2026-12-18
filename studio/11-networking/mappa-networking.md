@@ -27,6 +27,7 @@ Arrivano con le lezioni del percorso: un concetto per nota, collegata dalla lezi
 
 - [[networking/00-percorso|Networking — Il percorso]] — un client, un router e un server, dal cavo al firewall
 - [[01-un-cavo|Networking 01 — Due macchine, un cavo]] — schede, portante, switch, ARP e `tcpdump -e`
+- [[02-indirizzi-maschere|Networking 02 — Indirizzi e maschere]] — prefisso e maschera, sul cavo o no (`ip route get`), un server che non risponde a tutti
 - [[laboratorio-vm-headless-ssh|VM senza interfaccia e accesso via SSH]] — NAT, inoltro di porta, `sshd`
 - [[laboratorio-port-scanner|Port scanner con nc]] — due VM in rete e uno script che trova le porte aperte
 - [[27-rotte-ping|Scripting 27 — Rotte e ping]] — da che parte escono i pacchetti, e in quale punto si fermano

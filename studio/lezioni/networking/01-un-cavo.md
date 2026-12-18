@@ -418,4 +418,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-→ Lezione 02 — Indirizzi e maschere (in preparazione) · ↑ [[networking/00-percorso|Il percorso]] · [[mappa-networking|Networking]]
+→ [[02-indirizzi-maschere|Lezione 02 — Indirizzi e maschere]] · ↑ [[networking/00-percorso|Il percorso]] · [[mappa-networking|Networking]]

@@ -166,7 +166,7 @@ Quando il banco non serve più, nell'ordine:
 | Ordine | # | Lezione | Il caso pratico | Topologia | Prerequisiti | Stato |
 |---|---|---|---|---|---|---|
 | 1 | 01 | [[01-un-cavo\|Due macchine, un cavo]] | Due server nuovi nello stesso armadio non si vedono | `arch` ─ `lan` ─ `rocky` | [[laboratorio-vm-headless-ssh\|VM senza interfaccia]], [[ip-addr\|Leggere ip addr]] | — |
-| 2 | 02 | Indirizzi e maschere | Il server nuovo risponde a tutti, tranne a uno | come la 01 | 01; consigliato [[14-aritmetica\|Scripting 14]], problema 1 | — |
+| 2 | 02 | [[02-indirizzi-maschere\|Indirizzi e maschere]] | Il server nuovo risponde a tutti, tranne a uno | come la 01 | 01; consigliato [[14-aritmetica\|Scripting 14]], problema 1 | — |
 | 3 | 03 | Il router | Due reti in filiale: i pacchetti partono e non tornano | base, senza NAT | 02; [[27-rotte-ping\|Scripting 27]], problema 0 | — |
 | 4 | 04 | Il NAT fatto da te | L'ufficio esce su internet con un solo indirizzo | base | 03; [[nat-port-forwarding\|NAT e inoltro di porta]] | — |
 | 5 | 05 | DHCP | Il portatile clonato prende l'indirizzo di un altro | base più `arch2`; `rocky` spenta | 04 | — |
@@ -185,7 +185,7 @@ Quando il banco non serve più, nell'ordine:
 **01 — Due macchine, un cavo.** Ethernet e indirizzi MAC, ARP che trova il MAC di un indirizzo IP, `ip link`, `ip neigh` e `tcpdump -e`. Le reti di VirtualBox (NAT, interna, host-only) e chi vede chi, Mac compreso.
 *Perché qui:* è la rete più piccola possibile. Tutto il resto poggia su questo livello, e un cavo staccato è il primo guasto da escludere.
 
-**02 — Indirizzi e maschere.** Indirizzo, prefisso e maschera, rete e broadcast. Come il kernel decide se una destinazione è sul cavo o va consegnata a un gateway (`ip route get`).
+**02 — Indirizzi e maschere.** Indirizzo, prefisso e maschera, rete e broadcast. Come il kernel decide se una destinazione è sul cavo o va consegnata a un gateway (`ip route get`), e da quale indirizzo parte un pacchetto quando una scheda ne ha più d'uno.
 *Perché qui:* con due macchine sullo stesso cavo l'effetto di una maschera sbagliata si vede da solo, senza router di mezzo.
 
 **03 — Il router.** L'inoltro dei pacchetti (`ip_forward`), le rotte statiche e il gateway predefinito, il TTL e `traceroute`. Un pacchetto deve anche tornare.

@@ -70,6 +70,34 @@ aliases:
 
 **Rete di gestione:** rete riservata all'amministrazione delle macchine, separata da quella di lavoro → [[01-un-cavo|Networking 01]].
 
+**Prefisso (CIDR):** quanti bit dell'indirizzo, da sinistra, indicano la rete (`/24`); la barra viene dal CIDR, *Classless Inter-Domain Routing* (1993), che ha sostituito le classi A, B e C → [[02-indirizzi-maschere|Networking 02]], [[14-aritmetica|Scripting 14]].
+
+**Maschera di rete (netmask):** il prefisso scritto come indirizzo, 1 sui bit della rete e 0 su quelli dell'host (`/24` = `255.255.255.0`); in AND con l'indirizzo dà la rete → [[02-indirizzi-maschere|Networking 02]].
+
+**Indirizzo di rete / di broadcast:** il primo e l'ultimo indirizzo di un blocco; il broadcast IP vale «tutte le macchine della rete» ed è il `brd` di `ip addr`. Non è il broadcast MAC della trama → [[02-indirizzi-maschere|Networking 02]].
+
+**Sottorete (subnet):** un blocco di indirizzi con gli stessi bit di rete (RFC 950, 1985) → [[02-indirizzi-maschere|Networking 02]], [[14-aritmetica|Scripting 14]].
+
+**Rotta connessa (connected route):** la rete di un indirizzo della macchina, raggiungibile direttamente dalla scheda; in `ip route` ha `proto kernel scope link` → [[02-indirizzi-maschere|Networking 02]].
+
+**Gateway:** il router a cui si consegnano i pacchetti per le reti che non sono sul cavo; in `ip route` compare dopo `via` → [[02-indirizzi-maschere|Networking 02]].
+
+**Tabella `local`:** le rotte verso gli indirizzi della macchina stessa e i loro broadcast, tenuta dal kernel; si legge con `ip route show table local` → [[02-indirizzi-maschere|Networking 02]].
+
+**Corrispondenza del prefisso più lungo (longest prefix match):** fra più rotte che comprendono la stessa destinazione vince quella con il prefisso più lungo → [[02-indirizzi-maschere|Networking 02]].
+
+**ICMP (Internet Control Message Protocol):** i messaggi di servizio di IP: l'echo request e l'echo reply di `ping`, gli errori di consegna (RFC 792) → [[02-indirizzi-maschere|Networking 02]].
+
+**Chiamata di sistema (system call):** la richiesta di un programma al kernel; se il kernel rifiuta, torna con un codice d'errore, `errno` → [[02-indirizzi-maschere|Networking 02]], [[kernel|Kernel Linux]].
+
+**IPAM (IP Address Management):** l'inventario di quale indirizzo IP è assegnato a chi → [[02-indirizzi-maschere|Networking 02]].
+
+**inet_aton:** la funzione della libreria C che trasforma il testo di un indirizzo IPv4 in numero; le forme che accetta sono in `man 3 inet_aton` → [[02-indirizzi-maschere|Networking 02]].
+
+**Indirizzo secondario:** un altro indirizzo nella stessa rete di uno che la scheda ha già; `secondary` in `ip addr`. Il vecchio equivalente di `ifconfig` era l'alias `enp0s9:1` → [[02-indirizzi-maschere|Networking 02]].
+
+**Indirizzo di origine (source address):** l'indirizzo del mittente scritto nel pacchetto; lo sceglie il kernel, con il `src` della rotta, o il programma, come `ping -I` → [[02-indirizzi-maschere|Networking 02]].
+
 **awk:** linguaggio di *pattern scanning and processing*, dalle iniziali di Aho, Weinberger e Kernighan (Bell Labs, 1977); legge l'input un record alla volta ed esegue il programma su ciascuno → [[lezione-awk|Lezione — awk]].
 
 **Record:** in awk, l'unità letta a ogni giro del ciclo; di default una riga (`RS = "\n"`); tutto il record è `$0` → [[lezione-awk|Lezione — awk]].
