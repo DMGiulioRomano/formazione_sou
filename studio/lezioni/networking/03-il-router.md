@@ -518,4 +518,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[02-indirizzi-maschere|Lezione 02 — Indirizzi e maschere]] · → Lezione 04 — Il NAT fatto da te (in preparazione) · ↑ [[networking/00-percorso|Il percorso]] · [[mappa-networking|Networking]]
+← [[02-indirizzi-maschere|Lezione 02 — Indirizzi e maschere]] · → [[04-il-nat|Lezione 04 — Il NAT fatto da te]] · ↑ [[networking/00-percorso|Il percorso]] · [[mappa-networking|Networking]]

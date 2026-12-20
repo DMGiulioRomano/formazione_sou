@@ -146,6 +146,40 @@ aliases:
 
 **Percorso di ritorno (return path):** la strada delle risposte; la decide la tabella di instradamento di chi risponde, non quella di chi ha chiesto → [[03-il-router|Networking 03]].
 
+**Indirizzo privato (private address):** un indirizzo dei blocchi riservati alle reti interne dalla RFC 1918 (1996): `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`. Su internet nessun router li instrada → [[04-il-nat|Networking 04]].
+
+**Indirizzo pubblico:** un indirizzo unico al mondo, assegnato a chi lo usa; è quello con cui una rete privata esce, dopo il NAT → [[04-il-nat|Networking 04]].
+
+**NAT (Network Address Translation):** il router cambia gli indirizzi nell'intestazione dei pacchetti che passano e si annota la traduzione, per rifarla al contrario sulle risposte (RFC 3022) → [[04-il-nat|Networking 04]].
+
+**SNAT (source NAT):** il NAT che cambia l'indirizzo d'origine, per far uscire una rete privata con l'indirizzo del router → [[04-il-nat|Networking 04]].
+
+**masquerade (mascheramento):** uno SNAT che usa l'indirizzo che la scheda d'uscita ha in quel momento; il nome viene da *IP Masquerade* di Linux 2.0. In nftables: `oifname "enp0s3" masquerade` → [[04-il-nat|Networking 04]].
+
+**netfilter:** i punti del kernel Linux da cui passa ogni pacchetto (*hook*), a cui si appendono filtri, NAT e tracciamento delle connessioni → [[04-il-nat|Networking 04]].
+
+**nftables (nft):** il linguaggio delle regole di netfilter, dal 2014 (Linux 3.13), con il comando `nft`; ha preso il posto di iptables → [[04-il-nat|Networking 04]].
+
+**Tabella, catena e regola (table, chain, rule):** in nftables la tabella raccoglie le catene di una famiglia (`ip`, `inet`…); la catena è agganciata a un hook con un tipo e una priorità; la regola è una condizione e un'azione → [[04-il-nat|Networking 04]].
+
+**postrouting:** l'hook di netfilter dopo la decisione d'instradamento, appena prima che il pacchetto esca: lì si fa lo SNAT, perché solo lì si conosce la scheda d'uscita → [[04-il-nat|Networking 04]].
+
+**conntrack (connection tracking):** la parte di netfilter che registra ogni flusso con due tuple, il pacchetto com'è partito e la risposta attesa; il NAT si appoggia a lei. Il comando `conntrack -L` la elenca → [[04-il-nat|Networking 04]].
+
+**Tupla (tuple):** ciò che identifica un flusso: protocollo, indirizzi e porte (per ICMP tipo, codice e `id`) → [[04-il-nat|Networking 04]].
+
+**Porta effimera (ephemeral port):** la porta d'origine che il client prende per una connessione e lascia quando finisce; su Linux nell'intervallo `net.ipv4.ip_local_port_range`, di serie 32768-60999 → [[04-il-nat|Networking 04]].
+
+**NAPT (Network Address Port Translation), PAT:** il NAT che traduce anche le porte, per esempio quando due macchine dietro lo stesso indirizzo usano la stessa porta d'origine (RFC 3022) → [[04-il-nat|Networking 04]].
+
+**TIME_WAIT:** lo stato in cui resta una connessione TCP chiusa, perché eventuali pacchetti in ritardo non finiscano in una connessione nuova; in conntrack dura 120 secondi → [[04-il-nat|Networking 04]].
+
+**flush ruleset:** l'istruzione di nftables che toglie tutte le regole; in testa a `/etc/nftables.conf` fa sì che rileggere il file non le raddoppi → [[04-il-nat|Networking 04]].
+
+**Deriva della configurazione (configuration drift):** la distanza fra ciò che è scritto nei documenti e ciò che gira davvero sulle macchine → [[04-il-nat|Networking 04]].
+
+**Mirror:** un server che tiene una copia dei pacchetti di una distribuzione; un server deve raggiungerne uno per aggiornarsi → [[04-il-nat|Networking 04]].
+
 **awk:** linguaggio di *pattern scanning and processing*, dalle iniziali di Aho, Weinberger e Kernighan (Bell Labs, 1977); legge l'input un record alla volta ed esegue il programma su ciascuno → [[lezione-awk|Lezione — awk]].
 
 **Record:** in awk, l'unità letta a ogni giro del ciclo; di default una riga (`RS = "\n"`); tutto il record è `$0` → [[lezione-awk|Lezione — awk]].
