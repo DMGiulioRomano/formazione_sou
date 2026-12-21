@@ -9,7 +9,7 @@ Esercizi assegnati da Paolo Tassotti. Ogni esercizio ha la sua cartella, con la 
 | 3 | Kernel Version | [1-4](./1-4/README.md) | ✅ |
 | 4 | Find e Cron | [1-4](./1-4/README.md) | ✅ |
 | 5 | ODD/EVEN | [5](./5/README.md) | ✅ |
-| 6 | AWK | [6](./6/README.md) | ⏳ |
+| 6 | AWK | [6](./6/README.md) | ✅ |
 | 7 | EXTENDED REGEX | [7](./7/README.md) | — |
 | 8 | IPV4 REGEX | [8](./8/README.md) | — |
 | 9 | PORTSCANNER | [9](./9/README.md) | ✅ |

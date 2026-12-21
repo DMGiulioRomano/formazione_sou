@@ -31,7 +31,7 @@ banana,kiwi,orange
 | 5 | Le regex come condizione: `/…/` e `~` | ✅ |
 | 6 | `BEGIN`, `END` e `NR` | ✅ |
 | 7 | Il programma in un file: `awk -f` e lo shebang | ✅ |
-| 8 | L'esercizio, scritto da me | ⏳ |
+| 8 | L'esercizio, scritto da me | ✅ |
 
 ## Passi
 
@@ -167,7 +167,7 @@ Errori nel programma, e cosa me li ha fatti capire:
 - Condizione e azione passate come due argomenti nel `.sh`: awk prendeva `{print $NF}` come file di input.
 - `$NF` al posto di `$3`: coincidono solo se il record ha tre campi.
 
-Da finire: l'ultima versione della condizione, Implementazione e Resoconto nel README dell'esercizio.
+Esercizio concluso il 2026-12-21: condizione `(^|,)banana(,|$)` provata con la trappola `bananas`, Implementazione e Resoconto nel README.
 
 ## Sintesi
 
