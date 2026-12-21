@@ -9,6 +9,8 @@ EXTENDED REGEX: Utilizzare il comando egrep per risolvere i seguenti esercizi (d
 3. Matchare in un file le righe che contengono sequenze di 'a' ripetute da 3 a 6 volte
 4. Matchare in un file tutte le righe che contengono una delle seguenti parole: apple, pear, orange
 
+Prima dell'esercizio: [[regex|Espressioni regolari]].
+
 ## Implementazione
 
 ## Resoconto

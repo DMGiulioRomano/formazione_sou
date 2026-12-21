@@ -123,3 +123,11 @@ aliases:
 **NTP (Network Time Protocol):** protocollo per prendere l'ora esatta da un server in rete; sulla live di Arch lo accende `timedatectl set-ntp true` → [[orologio-firme-certificati|Orologio, firme e certificati]].
 
 **Periodo di validità (Not Before / Not After):** le due date fra cui un certificato X.509 è valido; fuori dalla finestra il TLS lo rifiuta → [[orologio-firme-certificati|Orologio, firme e certificati]].
+
+**Regex (espressione regolare):** una descrizione di un insieme di stringhe; `grep` stampa le righe che ne contengono un pezzo. Non è un glob: `*` ripete il pezzo prima, `.` è un carattere qualsiasi → [[regex|Espressioni regolari]].
+
+**BRE / ERE:** *Basic* ed *Extended Regular Expressions*; in ERE (`grep -E`) `+ ? {} | ()` sono operatori senza barra. `egrep` è il vecchio nome di `grep -E` → [[regex|Espressioni regolari]].
+
+**Quantificatore:** in una regex, il simbolo che dice quante volte si ripete il pezzo prima (`*`, `+`, `?`, `{m,n}`) → [[regex|Espressioni regolari]].
+
+**Classe di caratteri:** `[…]`, un solo carattere fra quelli elencati; `[^…]` uno qualsiasi tranne quelli → [[regex|Espressioni regolari]].

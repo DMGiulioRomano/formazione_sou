@@ -13,6 +13,7 @@ I comandi d'uso quotidiano, raggruppati per scopo. Il percorso didattico complet
 - [[leggere-man|Leggere la sintassi di man]] — parentesi, segnaposto, `...`, `man zshbuiltins`
 - [[file-directory|File e directory]] — copiare, spostare, archiviare, `dd`, `du`
 - [[manipolare-testo|Manipolare testo]] — `head`, `tail`, `cut`, `zcat`, `split`
+- [[regex|Espressioni regolari]] — BRE ed ERE, `grep -E`, glob contro regex
 - [[comandi-ricerca|Comandi di ricerca]] — `which`, `whereis`, `type`, `locate`, `find`, `whence`
 - [[hashsum|Hash e checksum]] — `md5sum`, `sha256sum`, verifica di integrità
 - [[ip-addr|Leggere ip addr]] — interfacce, stato e indirizzi di rete
