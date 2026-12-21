@@ -148,9 +148,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### `<` vuole un file, `<<<` un testo
 - **Fonte:** [[02-decisioni]] P2
-- **Livello:** 1 · **Prossima:** 2026-12-18
-- **Esiti:** 2026-11-27 ❌ lezione · 2026-12-04 ✅ quotidiano
-- **Forme usate:** previsione, `wc -c` con `< /etc/hostname`, `<<< /etc/hostname` e `< "lab-rocky"` (2026-12-04)
+- **Livello:** 2 · **Prossima:** 2027-01-20
+- **Esiti:** 2026-11-27 ❌ lezione · 2026-12-04 ✅ quotidiano · 2026-12-21 ✅ settimanale (canale stderr non detto)
+- **Forme usate:** previsione, `wc -c` con `< /etc/hostname`, `<<< /etc/hostname` e `< "lab-rocky"` (2026-12-04); previsione, `head -1 "$a"` contro `head -1 <<< "$a"` con `a` su due righe (2026-12-21)
 
 ### Il risultato su stdout, gli errori su stderr
 - **Fonte:** [[02-decisioni]] P2
@@ -642,9 +642,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Firewall che rifiuta: ICMP *host prohibited*, mostrato come «No route to host»
 - **Fonte:** [[laboratorio-port-scanner]] extra firewall
-- **Livello:** 0 · **Prossima:** 2026-12-22
-- **Esiti:** 2026-12-11 ❌ quotidiano («non so») · 2026-12-14 ❌ domande sul port scanner (Debian con firewall DROP: risposto codice 2, «uso sbagliato»; è 3, nessuna porta ha risposto) · 2026-12-14 ◐ settimanale (detto «risponde il kernel»; arrivato a `RST` per la 23, firewall e ICMP per la 8080; «non so» sulla 9000, con l’indizio delle due scelte del firewall arrivato a «lo scarta in silenzio») · 2026-12-15 ◐ esercizio track 1 step 5 («Connessione rifiutata» e «Nessun instradamento» creduti errori di `curl` e di HTTP; con l'indizio «nessuna riga `>`» arrivato a `RST` del kernel e ICMP del firewall)
-- **Forme usate:** crocette, 8080 in ascolto sulla Rocky e «No route to host» dalla Debian (2026-12-11); aperta, chi risponde a 23 (`RST`), 8080 (*REJECT*, ICMP) e 9000 (*DROP*) (2026-12-14); crocette, codice del port scanner con la Debian dietro DROP (2026-12-14)
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-11 ❌ quotidiano («non so») · 2026-12-14 ❌ domande sul port scanner (Debian con firewall DROP: risposto codice 2, «uso sbagliato»; è 3, nessuna porta ha risposto) · 2026-12-14 ◐ settimanale (detto «risponde il kernel»; arrivato a `RST` per la 23, firewall e ICMP per la 8080; «non so» sulla 9000, con l’indizio delle due scelte del firewall arrivato a «lo scarta in silenzio») · 2026-12-15 ◐ esercizio track 1 step 5 («Connessione rifiutata» e «Nessun instradamento» creduti errori di `curl` e di HTTP; con l'indizio «nessuna riga `>`» arrivato a `RST` del kernel e ICMP del firewall) · 2026-12-21 ❌ settimanale (`curl` verso Apache dietro firewalld senza `http`: scelto `Connection refused`, che è il `RST` del kernel quando nessuno ascolta)
+- **Forme usate:** crocette, 8080 in ascolto sulla Rocky e «No route to host» dalla Debian (2026-12-11); aperta, chi risponde a 23 (`RST`), 8080 (*REJECT*, ICMP) e 9000 (*DROP*) (2026-12-14); crocette, codice del port scanner con la Debian dietro DROP (2026-12-14); crocette, `curl` verso Apache con firewalld senza `http` (2026-12-21)
 
 ### `ping` usa ICMP: dice che il kernel risponde, non quali porte sono aperte
 - **Fonte:** [[laboratorio-port-scanner]] P1 D6
@@ -714,9 +714,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### systemd: `start` agisce adesso (`Active:`), `enable` all'avvio (`Loaded:`)
 - **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
-- **Livello:** 1 · **Prossima:** 2026-12-30
-- **Esiti:** 2026-12-15 ❌ esercizio track 1 step 5 (solo `start`; poi `loaded` letto come «parte all'avvio»: vuol dire unit file letto, l'avvio è `enabled`/`disabled`); 2026-12-15 ◐ Docker con Colima (dopo `port install` rilanciato `docker version` senza `colima start`: installato non vuol dire avviato; poi da solo «va fatto partire all'avvio», scelto a mano per le risorse) · 2026-12-16 ✅ quotidiano
-- **Forme usate:** crocette, `start` senza `enable`: Apache dopo il riavvio (2026-12-16)
+- **Livello:** 2 · **Prossima:** 2027-01-20
+- **Esiti:** 2026-12-15 ❌ esercizio track 1 step 5 (solo `start`; poi `loaded` letto come «parte all'avvio»: vuol dire unit file letto, l'avvio è `enabled`/`disabled`); 2026-12-15 ◐ Docker con Colima (dopo `port install` rilanciato `docker version` senza `colima start`: installato non vuol dire avviato; poi da solo «va fatto partire all'avvio», scelto a mano per le risorse) · 2026-12-16 ✅ quotidiano · 2026-12-21 ✅ settimanale
+- **Forme usate:** crocette, `start` senza `enable`: Apache dopo il riavvio (2026-12-16); crocette, leggere `Loaded: … disabled` e `Active: active` (2026-12-21)
 
 ### Vagrant: box, Vagrantfile, `.vagrant/` fuori da git, inoltro ssh con `id: "ssh"`
 - **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
@@ -761,20 +761,26 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Forme usate:** —
 ### umask: `modo & ~umask` in bit, `touch` chiede 0666 e non dà mai la `x`; `touch` su un file esistente cambia solo le date
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`)
-- **Livello:** 0 · **Prossima:** 2026-12-23
-- **Esiti:** 2026-12-16 ◐ quotidiano (previsto 665 alla creazione, poi 765 dopo `chmod u+x`; spiegato il calcolo in bit, arrivato a 644 e 744; in lettere prima `-rwxrw-rw-`, poi `r--` per gruppo e altri; secondo `touch` giusto)
-- **Forme usate:** previsione, `umask 0022; touch f; chmod u+x f; touch f; ls -l f | cut -c1-10` (2026-12-16)
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-16 ◐ quotidiano (previsto 665 alla creazione, poi 765 dopo `chmod u+x`; spiegato il calcolo in bit, arrivato a 644 e 744; in lettere prima `-rwxrw-rw-`, poi `r--` per gruppo e altri; secondo `touch` giusto) · 2026-12-21 ❌ settimanale (umask `0027`: scelto `-rwxr-x---`, cioè 0777 meno la umask; `touch` chiede 0666, giusto `-rw-r-----`)
+- **Forme usate:** previsione, `umask 0022; touch f; chmod u+x f; touch f; ls -l f | cut -c1-10` (2026-12-16); crocette, umask `0027` e `touch` (2026-12-21)
 
 ### `chgrp` senza root: il proprietario può dare il file solo a un gruppo di cui fa parte
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`)
-- **Livello:** 0 · **Prossima:** 2026-12-22
-- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 7 (previsto `chgrp foobar foo.log` senza `sudo`, `Operation not permitted`; con `id` ha capito: `remoto` non è in `foobar`)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 7 (previsto `chgrp foobar foo.log` senza `sudo`, `Operation not permitted`; con `id` ha capito: `remoto` non è in `foobar`) · 2026-12-21 ❌ settimanale («non lo so», poi con l'indizio di `id` spiegazione chiesta; spiegati la regola, `usermod -aG` e il nuovo login)
+- **Forme usate:** aperta, perché `Operation not permitted` su un file proprio e come farlo funzionare (2026-12-21)
+### `ls -l` su un collegamento simbolico mostra il collegamento (`l`), con la `/` finale lo segue; `/bin` è un collegamento a `usr/bin` (usrmerge)
+- **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 1 di `shell_linux.pdf`
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-15 ❌ esercizio track 1 step 7 (`ls -l /bin | grep ^c` sbagliato due volte) · 2026-12-21 ◐ settimanale (detto «file testuali» e «esce con un errore»; «non ricordo» e «bo» su usrmerge; arrivato con l'esperimento `ls -l /bin` contro `ls -l /bin/`)
+- **Forme usate:** previsione, `ls -l /bin | grep ^c; echo $?` (2026-12-21)
+
 ### L'ordine alfabetico di `ls` e `sort` dipende dal locale (`LC_COLLATE`): in `C` le maiuscole vengono prima
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 2 di `shell_linux.pdf`
-- **Livello:** 0 · **Prossima:** 2026-12-22
-- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 7 (previsto che `LC_ALL=C ls /etc | head -7` desse la stessa lista; dall'output ha visto le maiuscole in testa)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 7 (previsto che `LC_ALL=C ls /etc | head -7` desse la stessa lista; dall'output ha visto le maiuscole in testa) · 2026-12-21 ❌ settimanale (scelto `a b A B`, minuscole prima; in `C` l'ordine è quello dei codici ASCII, `A B a b`)
+- **Forme usate:** crocette, `printf 'b\nB\na\nA\n' | LC_ALL=C sort` (2026-12-21)
 ### `relatime`: l'`atime` si aggiorna solo se è più vecchio di `mtime`/`ctime` o di 24 ore
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 4 di `shell_linux.pdf`
 - **Livello:** 0 · **Prossima:** 2026-12-23
@@ -832,9 +838,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Forme usate:** aperta, cosa cancella `find /var/tmp -name '*.log' -o -name '*.tmp' -delete` (2026-12-17)
 ### `find -size N` vuol dire «uguale», arrotondando per eccesso all'unità: `+N` più di, `-1M` solo file vuoti
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 13 di `15-soluzioni.pdf`
-- **Livello:** 0 · **Prossima:** 2026-12-24
-- **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (scritto `-size 1M`, previsto che trovasse il file da 5 MB; visto l'output atteso, ricavato `+` e l'arrotondamento di 1,5 MiB a 2) · 2026-12-17 ❌ quotidiano (scelto «da 1 MiB in su»: è `+1M`; `1M` è uguale dopo l'arrotondamento, da 1 byte a 1 MiB)
-- **Forme usate:** crocette, cosa trova `-size 1M` (2026-12-17)
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (scritto `-size 1M`, previsto che trovasse il file da 5 MB; visto l'output atteso, ricavato `+` e l'arrotondamento di 1,5 MiB a 2) · 2026-12-17 ❌ quotidiano (scelto «da 1 MiB in su»: è `+1M`; `1M` è uguale dopo l'arrotondamento, da 1 byte a 1 MiB) · 2026-12-21 ❌ settimanale (`-size -1M`: scelto «i file sotto 1 MiB»; arrotondati per eccesso valgono almeno 1, e meno di 1 è solo 0: il file vuoto)
+- **Forme usate:** crocette, cosa trova `-size 1M` (2026-12-17); crocette, cosa trova `-size -1M` (2026-12-21)
 ### Nome di file che comincia con `-`: `rm -- -ltc` o `rm ./-ltc` (le virgolette non bastano, le toglie la shell)
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 7 di `15-soluzioni.pdf`
 - **Livello:** 1 · **Prossima:** 2026-12-31
