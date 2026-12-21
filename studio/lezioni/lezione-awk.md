@@ -162,7 +162,7 @@ Errori nel programma, e cosa me li ha fatti capire:
 
 - Barre rovesciate al posto delle barre della costante regex (`\…\`).
 - Apici singoli nel file: `invalid char ''' in expression`. Gli apici servono alla shell, che li toglie; in un file letto con `-f` la shell non c'è e awk non li conosce (indizio: chi toglie gli apici nel passo 1). Passato poi `prova.awk` come input invece di `frutta.csv`.
-- `-F ,` scritto dentro il file: nessun errore e nessun output, perché awk lo legge come codice (`-F` meno unario di una variabile vuota, la virgola come condizione di intervallo che non comincia mai). `-F` è un'opzione della riga di comando, non del linguaggio; da dentro il programma serve `BEGIN { FS = "," }`. Risposta chiesta. Nello shebang non si può: Linux passa all'interprete un solo argomento. Lessico: «flag» → **opzione con argomento**.
+- `-F ,` scritto dentro il file: nessun errore e nessun output, perché awk lo legge come codice (`-F` meno unario di una variabile vuota, la virgola come [[manipolare-testo#3.6 awk: la condizione di intervallo|condizione di intervallo]] che non comincia mai). `-F` è un'opzione della riga di comando, non del linguaggio; da dentro il programma serve `BEGIN { FS = "," }`. Risposta chiesta. Nello shebang non si può: Linux passa all'interprete un solo argomento. Lessico: «flag» → **opzione con argomento**.
 
 - Condizione e azione passate come due argomenti nel `.sh`: awk prendeva `{print $NF}` come file di input.
 - `$NF` al posto di `$3`: coincidono solo se il record ha tre campi.

@@ -92,12 +92,34 @@ aliases:
 
 **Shebang:** la prima riga `#!interprete` di uno script (*sharp* + *bang*); il kernel lancia `interprete percorso-script argomenti`. Per awk serve `#!/usr/bin/awk -f` → [[lezione-awk|Lezione — awk]].
 
+**Condizione di intervallo (range pattern):** in awk, due condizioni separate da una virgola, `inizio, fine`: l'azione gira dal record in cui `inizio` è vera fino a quello in cui `fine` è vera → [[manipolare-testo|Manipolare testo]].
+
 **`BEGIN` / `END`:** in awk, condizioni speciali: l'azione gira una volta prima di leggere l'input o dopo l'ultimo record → [[lezione-awk|Lezione — awk]].
 
 **NR / FNR:** in awk, record letti finora in tutto (*Number of Records*) e nel file corrente (*File NR*) → [[lezione-awk|Lezione — awk]].
 
 **Opzione, flag e argomento di un'opzione:** un'opzione modifica il comportamento di un comando (`-F`, `-n`); un *flag* è un'opzione senza valore, acceso o spento; `-F` invece vuole un argomento (il separatore) → [[lezione-awk|Lezione — awk]].
 
+**Job / job control:** un *job* è un comando, una pipeline o una subshell lanciati e seguiti dalla shell. Il *job control* (modalità *monitor*, `set -m`) li numera e stampa `[n] PID` al lancio e `Exit n`/`Done` alla fine; è attivo solo nella shell interattiva → [[gestione-processi|Gestione dei processi]].
+
+**`wait`:** builtin che blocca la shell finché i figli in background non sono terminati → [[gestione-processi|Gestione dei processi]].
+
+**Subshell:** processo figlio della shell che esegue un gruppo di comandi tra `( … )`; ha variabili sue e il job control spento → [[gestione-processi|Gestione dei processi]].
+
 ---
 
 ↑ [[00-home|Home]]
+
+**DHCP (Dynamic Host Configuration Protocol):** protocollo con cui una macchina riceve indirizzo, maschera, gateway e DNS da un server (Discover, Offer, Request, Ack) → [[dhcp|DHCP]].
+
+**Lease:** in DHCP, la concessione di un indirizzo per una durata limitata, che il client rinnova → [[dhcp|DHCP]].
+
+**Client identifier (DUID):** in DHCP, l'identificativo con cui il server riconosce un client; lo genera il programma client DHCP, spesso salvato su disco (DUID), e cambia se si reinstalla il sistema. Non è il MAC → [[dhcp|DHCP]].
+
+**Prenotazione DHCP (reservation):** il server dà sempre lo stesso indirizzo a un client riconosciuto (in VirtualBox, dal MAC). Non è un indirizzo statico, che sta nella configurazione della macchina → [[dhcp|DHCP]].
+
+**RTC (Real-Time Clock):** l'orologio della scheda madre, a batteria; se la batteria è scarica la data torna a quella del firmware → [[orologio-firme-certificati|Orologio, firme e certificati]].
+
+**NTP (Network Time Protocol):** protocollo per prendere l'ora esatta da un server in rete; sulla live di Arch lo accende `timedatectl set-ntp true` → [[orologio-firme-certificati|Orologio, firme e certificati]].
+
+**Periodo di validità (Not Before / Not After):** le due date fra cui un certificato X.509 è valido; fuori dalla finestra il TLS lo rifiuta → [[orologio-firme-certificati|Orologio, firme e certificati]].

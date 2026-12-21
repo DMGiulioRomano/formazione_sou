@@ -15,6 +15,7 @@ Arrivano con le lezioni del percorso: un concetto per nota, collegata dalla lezi
 
 ## Le note di rete in altre aree
 
+- [[dhcp|DHCP]] — come una macchina riceve l'indirizzo, chi è il client per il server, prenotazioni
 - [[ip-addr|Leggere ip addr]] — interfacce, stato e indirizzi
 - [[ss-porte|Leggere ss]] — porte in ascolto e indirizzi
 - [[ssh|Come funziona SSH]] — client, server, nome utente e chiavi

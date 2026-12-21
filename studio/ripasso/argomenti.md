@@ -424,39 +424,57 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### awk: il programma gira una volta per ogni record
 - **Fonte:** [[lezione-awk]] D2
-- **Livello:** 0 · **Prossima:** 2026-12-25
-- **Esiti:** 2026-12-18 ❌ lezione (`{ print; print "---" }`: previsto un solo `---` alla fine del file, poi «alla fine della riga»; arrivato a «alla riga sotto», dopo ogni riga)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-18 ❌ lezione (`{ print; print "---" }`: previsto un solo `---` alla fine del file, poi «alla fine della riga»; arrivato a «alla riga sotto», dopo ogni riga) · 2026-12-21 ✅ quotidiano
+- **Forme usate:** previsione, `BEGIN`, `{ print NR ": " $0 }`, `END { print NR }` su due righe (2026-12-21)
 
 ### awk: il separatore di campo predefinito è lo spazio, non la virgola
 - **Fonte:** [[lezione-awk]] D3
-- **Livello:** 0 · **Prossima:** 2026-12-25
-- **Esiti:** 2026-12-18 ❌ lezione (`awk '{ print $1 }'` su un CSV: detto «la prima colonna»; con l'indizio delle colonne di `ps` arrivato a «tutta la riga, serve `-F ','`»; chiamati «argomenti» i campi)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-18 ❌ lezione (`awk '{ print $1 }'` su un CSV: detto «la prima colonna»; con l'indizio delle colonne di `ps` arrivato a «tutta la riga, serve `-F ','`»; chiamati «argomenti» i campi) · 2026-12-21 ❌ quotidiano (`print $2` su un CSV senza spazi: scelto «errore, il secondo campo non esiste»; un campo oltre `NF` vale stringa vuota, nessun errore)
+- **Forme usate:** crocette, `awk '{ print $2 }'` su `mela,3,rossa` (2026-12-21)
 
 ### awk: `NF` è il numero di campi del record corrente, non un totale
 - **Fonte:** [[lezione-awk]] D4
-- **Livello:** 0 · **Prossima:** 2026-12-25
-- **Esiti:** 2026-12-18 ◐ lezione (detto «numero totale di campi»; previsione prima solo descritta, poi coi valori giusti)
+- **Livello:** 1 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-18 ◐ lezione (detto «numero totale di campi»; previsione prima solo descritta, poi coi valori giusti) · 2026-12-21 ✅ quotidiano
+- **Forme usate:** crocette, `printf 'a b c\nd e\n' | awk '{ print NF }'` (2026-12-21)
+
+### awk: condizione di confronto (`$2 > 3`), numerica se i due lati sembrano numeri
+- **Fonte:** quotidiano 2026-12-21
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ❌ quotidiano («non conosco la sintassi `$2 > 3`»; spiegata)
 - **Forme usate:** —
 
 ### Shebang di un programma awk: `#!/usr/bin/awk -f`
 - **Fonte:** [[lezione-awk]] D10
-- **Livello:** 0 · **Prossima:** 2026-12-25
-- **Esiti:** 2026-12-18 ❌ lezione (proposto lo shebang di bash, poi `#!/usr/bin/awk` senza `-f`; non visto che il kernel lancia `interprete script argomenti` e che per awk il primo argomento è il testo del programma; risposta chiesta)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-18 ❌ lezione (proposto lo shebang di bash, poi `#!/usr/bin/awk` senza `-f`; non visto che il kernel lancia `interprete script argomenti` e che per awk il primo argomento è il testo del programma; risposta chiesta) · 2026-12-21 ✅ quotidiano
+- **Forme usate:** crocette, quale prima riga per `./conta.awk dati.csv` (2026-12-21)
 
 ### awk: un programma è solo regole, fuori dalle graffe c'è solo la condizione
 - **Fonte:** [[lezione-awk]] D9
-- **Livello:** 0 · **Prossima:** 2026-12-25
-- **Esiti:** 2026-12-18 ◐ lezione (per stampare una volta sola proposto di «scrivere fuori dalle graffe»; con l'indizio della condizione speciale arrivato a `BEGIN`)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-18 ◐ lezione (per stampare una volta sola proposto di «scrivere fuori dalle graffe»; con l'indizio della condizione speciale arrivato a `BEGIN`) · 2026-12-21 ✅ quotidiano (detto «una cosa da porre all'inizio»: `BEGIN` dice quando gira, prima del primo record)
+- **Forme usate:** previsione, `BEGIN` ed `END` con `NR` (2026-12-21)
 
 ### awk: le opzioni (`-F`) e gli apici sono della riga di comando, non del programma
 - **Fonte:** [[lezione-awk]] passo 8, esercizio AWK track extra
-- **Livello:** 0 · **Prossima:** 2026-12-25
-- **Esiti:** 2026-12-18 ❌ esercizio (apici singoli nel file `.awk`: arrivato con l'indizio su chi li toglie; `-F ,` scritto nel file, accettato da awk come codice senza errori; `BEGIN { FS = "," }` chiesto)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-18 ❌ esercizio (apici singoli nel file `.awk`: arrivato con l'indizio su chi li toglie; `-F ,` scritto nel file, accettato da awk come codice senza errori; `BEGIN { FS = "," }` chiesto) · 2026-12-21 ✅ quotidiano (apici: «servono alla shell contro espansione e word splitting»; non detto in chiaro che awk li riceve come codice) · 2026-12-21 ◐ quotidiano (`-F ,` nel file: prima «serve `BEGIN`», poi `BEGIN FS=,`, poi `BEGIN {FS=","}`; con il caso ridotto «`-F` è vuota, quindi falsa»; spiegata la condizione di intervallo)
+- **Forme usate:** aperta, `'$2 > 3 { print $1 }'` con gli apici dentro `conta.awk` (2026-12-21); aperta, `-F ,` su una riga del file: perché niente errore e niente output, come impostare il separatore (2026-12-21)
+
+### awk: una regex con `^` e `$` è ancorata a tutto il record, non al campo
+- **Fonte:** esercizio AWK track extra
+- **Livello:** 1 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-18 ◐ esercizio (`/^banana$/` non stampava nulla; corretta in `/(^|,)banana(,|$)/`) · 2026-12-21 ✅ quotidiano
+- **Forme usate:** crocette, `/^banana$/` su `banana,2`, `bananas,4`, `kiwi,banana` (2026-12-21)
+
+### Test sull'output vuoto: un comando che fallisce stampa niente, e `-z` è vero
+- **Fonte:** dotfiles sulla VM `lab-rocky`, 2026-12-18
+- **Livello:** 1 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-21 ✅ quotidiano
+- **Forme usate:** crocette, `[ -z "$(tmux list-clients 2>/dev/null)" ]` senza tmux (2026-12-21)
 
 ## Installazione e sistema
 
@@ -492,9 +510,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Scrivere un'immagine su un dispositivo dal Mac (`diskutil`, `unmountDisk`, `sudo dd`, `rdisk`, `bs`)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D12
-- **Livello:** 0 · **Prossima:** 2026-12-13
-- **Esiti:** 2026-12-06 ❌ lezione (formattare prima, `lsblk` sul Mac, `unmount`, `dd` senza `sudo`)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-06 ❌ lezione (formattare prima, `lsblk` sul Mac, `unmount`, `dd` senza `sudo`) · 2026-12-21 ◐ quotidiano (proposto di smontare dopo `dd`; trovati `rdisk` da solo, poi `unmountDisk` e `sudo` con gli indizi; proposto il percorso assoluto, non necessario)
+- **Forme usate:** trovare l'errore, `diskutil unmount` + `dd` senza `sudo` su `/dev/disk4` (2026-12-21)
 
 ### Cosa controllare nel firmware prima di installare (ordine di avvio, Secure Boot, UEFI o CSM)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D14
@@ -516,9 +534,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Perché l'orologio va sincronizzato prima di installare (firme, scadenze, certificati)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D26
-- **Livello:** 0 · **Prossima:** 2026-12-13
-- **Esiti:** 2026-12-06 ❌ lezione
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-06 ❌ lezione · 2026-12-21 ❌ quotidiano («serve l'orario quando si richiede il pacchetto, non ricordo perché»; con l'indizio di certificati e chiavi, spiegazione chiesta)
+- **Forme usate:** aperta, data ferma al 2019: cosa si rompe nell'installazione (2026-12-21)
 
 ### Filesystem della partizione EFI (FAT, letto dal firmware)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D30
@@ -546,9 +564,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Root senza password su una macchina senza schermo (`sudo` rotto, `su -`, modalità di emergenza)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D41
-- **Livello:** 0 · **Prossima:** 2026-12-13
-- **Esiti:** 2026-12-06 ❌ lezione
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-06 ❌ lezione · 2026-12-21 ❌ quotidiano («non ne ho idea»)
+- **Forme usate:** aperta, `sudoers` rotto via SSH con root senza password (2026-12-21)
 
 ### `ss -tln`: i socket TCP in ascolto, visti dal kernel della macchina stessa
 - **Fonte:** [[laboratorio-port-scanner]] P0 D1
@@ -672,9 +690,15 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Prenotazione DHCP legata al MAC (`dhcpserver modify --fixed-address`)
 - **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
-- **Livello:** 0 · **Prossima:** 2026-12-22
-- **Esiti:** 2026-12-15 ❌ quotidiano (scelto il nome host)
-- **Forme usate:** crocette, a cosa è legata la prenotazione di `.4` (2026-12-15)
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-15 ❌ quotidiano (scelto il nome host) · 2026-12-21 ❌ quotidiano (detto «settato su statico»; a cosa è legata: «non so», spiegazione chiesta)
+- **Forme usate:** crocette, a cosa è legata la prenotazione di `.4` (2026-12-15); aperta, perché `.7` dopo la reinstallazione e come tornare a `.4` (2026-12-21)
+
+### DHCP: il server riconosce il client dal client identifier (DUID), che sta sul disco
+- **Fonte:** quotidiano 2026-12-21, track 1 step 5
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ❌ quotidiano (detto «indirizzo diverso a ogni riavvio», poi «è cambiato il MAC», poi «lo genera il kernel?»; spiegazione chiesta)
+- **Forme usate:** aperta, `.4` diventato `.7` con la stessa scheda (2026-12-21)
 
 ### `Destination Host Unreachable`: lo dice il kernel di chi manda, quando nessuno risponde all'ARP
 - **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
