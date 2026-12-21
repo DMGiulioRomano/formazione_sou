@@ -26,14 +26,74 @@ Il codice degli esempi è quello dell'*Advanced Bash-Scripting Guide* ai link so
 | 2 | `2-1-cleanup` | ✅ provato su `lab-rocky`, spiegazione in `cleanup.md` |
 | 3 | `4-2-naked-variables` | ✅ provato su `lab-rocky`, spiegazione in `naked-variables.md` |
 | 4 | `4-5-positional-parameters` | ✅ provato su `lab-rocky`, spiegazione in `positional-parameters.md` |
-| 5 | `6-1-exit-status` | ✅ spiegazione in `exit-status.md` |
-| 6 | `9-5-am-i-root` | ✅ spiegazione in `am-i-root.md` |
-| 7 | `32-7-progress-bar2` | ✅ spiegazione in `progress-bar2.md` |
-| 8 | `37-5-fetch_address` | ✅ spiegazione in `fetch_address.md` |
+| 5 | `6-1-exit-status` | ✅ provato su `lab-rocky`, spiegazione in `exit-status.md` |
+| 6 | `9-5-am-i-root` | ✅ provato su `lab-rocky` da utente, spiegazione in `am-i-root.md` |
+| 7 | `32-7-progress-bar2` | ✅ provato su `lab-rocky`, anche con Ctrl+C, spiegazione in `progress-bar2.md` |
+| 8 | `37-5-fetch_address` | ✅ provato su `lab-rocky`, anche senza `declare -A`, spiegazione in `fetch_address.md` |
 
 Ogni esempio ha una cartella col suo numero nella guida, lo script e un `.md` con la spiegazione.
 
 ## Implementazione
+
+Tutti gli script girano su `lab-rocky` (Rocky Linux 9, bash 5.1), utente `remoto`, lanciati con `bash script.sh` dalla cartella `esercizi/track-1/8`. Le prove di `cleanup`, `naked-variables` e `positional-parameters` sono nei rispettivi `.md`; qui sotto quelle degli altri quattro.
+
+**`exit-status`**
+
+```text
+hello
+0
+6-1-exit-status/exit-status.sh: line 6: lskdf: command not found
+127
+
+$ echo $?
+113
+```
+
+**`am-i-root`**, da utente:
+
+```text
+You are just an ordinary user (but mom loves you just the same).
+```
+
+Da root (`sudo bash am-i-root.sh`) stampa `You are root.`: non l'ho lanciato, perché `sudo` chiede la password.
+
+**`progress-bar2`**: un puntino al secondo per i 10 secondi di `sleep $long_interval`, i primi due saltati dai due `sleep` iniziali.
+
+```text
+Long-running process ........ Finished!
+```
+
+Con Ctrl+C dopo 4 secondi (simulato con `timeout -s INT 4`) scatta la trappola su `EXIT`: stampa `!`, manda `USR1` alla barra e la aspetta. Dopo, nessun processo `progress-bar2` resta in vita.
+
+```text
+Long-running process ..!
+```
+
+**`fetch_address`**, con `bash fetch_address.sh`:
+
+```text
+Charles's address is 414 W. 10th Ave., Baltimore, MD 21236.
+Wilma's address is 1854 Vermont Ave, Los Angeles, CA 90023.
+John's address is 202 E. 3rd St., New York, NY 10009.
+
+Wilma Charles John
+```
+
+Le chiavi escono in un ordine qualsiasi: un array associativo non tiene l'ordine di inserimento. Lanciato direttamente, lo shebang `#!/bin/bash4` fallisce:
+
+```text
+bash: ./fetch_address.sh: /bin/bash4: bad interpreter: No such file or directory
+```
+
+Senza `declare -A` le tre chiavi valgono 0 e resta l'ultimo indirizzo, senza errori:
+
+```text
+Charles's address is 1854 Vermont Ave, Los Angeles, CA 90023.
+Wilma's address is 1854 Vermont Ave, Los Angeles, CA 90023.
+John's address is 1854 Vermont Ave, Los Angeles, CA 90023.
+
+0
+```
 
 ## Resoconto
 
