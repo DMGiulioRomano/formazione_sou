@@ -464,6 +464,18 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Esiti:** 2026-12-18 ❌ esercizio (apici singoli nel file `.awk`: arrivato con l'indizio su chi li toglie; `-F ,` scritto nel file, accettato da awk come codice senza errori; `BEGIN { FS = "," }` chiesto) · 2026-12-21 ✅ quotidiano (apici: «servono alla shell contro espansione e word splitting»; non detto in chiaro che awk li riceve come codice) · 2026-12-21 ◐ quotidiano (`-F ,` nel file: prima «serve `BEGIN`», poi `BEGIN FS=,`, poi `BEGIN {FS=","}`; con il caso ridotto «`-F` è vuota, quindi falsa»; spiegata la condizione di intervallo)
 - **Forme usate:** aperta, `'$2 > 3 { print $1 }'` con gli apici dentro `conta.awk` (2026-12-21); aperta, `-F ,` su una riga del file: perché niente errore e niente output, come impostare il separatore (2026-12-21)
 
+### Regex: il quantificatore va dopo il pezzo che ripete (`[a-z]+`, non `+[a-z]`)
+- **Fonte:** esercizio 7 track extra (`esercizi/track-extra/7`)
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ❌ esercizio (scritto `+[a-z]`; maiuscole dimenticate, arrivato a `[a-zA-Z]+` con l'esempio `[0-9a-f]`)
+- **Forme usate:** —
+
+### Regex: `[^…]` vuol dire «tranne», `$` è la fine riga, `?` è un quantificatore
+- **Fonte:** esercizio 7 track extra (`esercizi/track-extra/7`)
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ❌ esercizio (`[^…]` non trovato; arrivato a `^#[^!]` per salvare lo shebang; per la riga `#` da sola scritto `^#([^!]|?)`, con `?` al posto di `$`; lasciato aperto)
+- **Forme usate:** —
+
 ### awk: una regex con `^` e `$` è ancorata a tutto il record, non al campo
 - **Fonte:** esercizio AWK track extra
 - **Livello:** 1 · **Prossima:** 2027-01-04
