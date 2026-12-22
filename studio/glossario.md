@@ -131,3 +131,17 @@ aliases:
 **Quantificatore:** in una regex, il simbolo che dice quante volte si ripete il pezzo prima (`*`, `+`, `?`, `{m,n}`) → [[regex|Espressioni regolari]].
 
 **Classe di caratteri:** `[…]`, un solo carattere fra quelli elencati; `[^…]` uno qualsiasi tranne quelli → [[regex|Espressioni regolari]].
+
+**Àncora:** in una regex, un simbolo che indica una posizione e non un carattere: `^` inizio riga, `$` fine riga → [[regex|Espressioni regolari]].
+
+**Classe POSIX:** classe di caratteri con un nome, come `[[:space:]]` (spazi e tab) o `[[:digit:]]` (cifre) → [[regex|Espressioni regolari]].
+
+**Processo orfano:** processo il cui padre è terminato; il kernel lo affida a un altro processo, di solito `systemd` (PID 1), e continua a girare → [[gestione-processi|Gestione dei processi]].
+
+**Codice di uscita:** il numero che un comando restituisce alla shell: 0 successo, diverso da 0 fallimento. Non «status positivo»: i numeri positivi sono i fallimenti → [[02-decisioni|Scripting 02]].
+
+**Account di sistema:** account di un servizio (`apache`, `sshd`), con UID sotto 1000 ma diverso da 0 e senza i privilegi di root → [[permessi|Permessi]].
+
+**`enabled` / `active`:** `enabled`, systemd avvia il servizio a ogni avvio (`enable`); `active`, il servizio sta girando adesso (`start`) → [[laboratorio-installazione-arch-fisico|Installazione di Arch sul fisso]].
+
+**Chiave privata / chiave pubblica:** in una firma, la privata firma e la conosce solo il proprietario, la pubblica verifica e può averla chiunque → [[laboratorio-installazione-arch-fisico|Installazione di Arch sul fisso]].

@@ -51,6 +51,8 @@ Il quantificatore vale per un carattere, una classe o un gruppo: `ab+` è `a` se
 
 - `|` vuol dire «oppure»: `gatto|cane`.
 - `( … )` raggruppa: `(gatto|cane)s`, `^(#|;)`.
+- Dentro le quadre `|`, `$`, `.`, `*` sono caratteri qualsiasi: `[^!|$]` è **un** carattere diverso da `!`, `|` e `$`, non un'alternativa. Per «un carattere diverso da `!`, oppure fine riga» serve il gruppo: `([^!]|$)`.
+- Spazio e tab sono caratteri diversi: `^ *#` non prende un rientro fatto con il tab, `^[[:space:]]*#` prende entrambi. `\t` in `grep -E` non è un tab (lo è in `printf`).
 
 ## BRE ed ERE
 
@@ -69,6 +71,12 @@ Il quantificatore vale per un carattere, una classe o un gruppo: `ab+` è `a` se
 | `-w` | solo parole intere |
 | `-c` | conta le righe |
 | `--color` | evidenzia il pezzo trovato |
+
+Per `-w` una parola è fatta di lettere, cifre e `_`: prima e dopo il pezzo trovato non ce ne deve essere uno. `grep -wE 'pear'` prende `(pear)` e `pear,`, non `pears` né `red_pear`.
+
+## Escludere le sequenze più lunghe
+
+`a{3,6}` prende anche una riga con sette `a`: ne trova sei dentro, e a `grep` basta un pezzo. Per limitare la sequenza intera si fissano i due bordi: `([^a]|^)a{3,6}([^a]|$)`.
 
 La regex va **fra apici singoli**: senza, la shell espande `*`, `?`, `[ ]` come glob e `$` come variabile prima che `grep` la veda.
 
