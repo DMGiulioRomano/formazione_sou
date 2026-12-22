@@ -153,3 +153,11 @@ aliases:
 **`enabled` / `active`:** `enabled`, systemd avvia il servizio a ogni avvio (`enable`); `active`, il servizio sta girando adesso (`start`) → [[laboratorio-installazione-arch-fisico|Installazione di Arch sul fisso]].
 
 **Chiave privata / chiave pubblica:** in una firma, la privata firma e la conosce solo il proprietario, la pubblica verifica e può averla chiunque → [[laboratorio-installazione-arch-fisico|Installazione di Arch sul fisso]].
+
+**Commit:** istantanea (*snapshot*) dei file tracciati, con autore, messaggio e riferimento al commit genitore → [[lezione-git-branch-merge|Git, branch e merge]].
+
+**Branch:** puntatore mobile a un commit, l'ultimo del ramo → [[lezione-git-branch-merge|Git, branch e merge]].
+
+**Antenato comune (*merge base*):** l'ultimo commit condiviso da due branch, terzo termine del merge a tre vie → [[lezione-git-branch-merge|Git, branch e merge]].
+
+**Fast-forward:** merge che sposta solo in avanti il puntatore, senza creare commit → [[lezione-git-branch-merge|Git, branch e merge]].

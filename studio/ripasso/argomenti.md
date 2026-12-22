@@ -994,3 +994,29 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-29
 - **Esiti:** 2026-12-22 ❌ esercizio (bordi scritti a mano, `(^| )…( |$)`, che perdono `apple,` e `(pear)`; con il rimando alla tabella delle opzioni arrivato a `-w`)
 - **Forme usate:** —
+
+## Git
+
+### Cosa registra un commit: istantanea, non differenze
+- **Fonte:** esercizio 1 git track extra (`esercizi/track-extra/git`), test sui prerequisiti
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-22 ❌ esercizio (creduto che un commit contenga solo le righe cambiate rispetto al precedente)
+- **Forme usate:** crocette, che cosa registra Git in un commit (2026-12-22)
+
+### Che cos'è un branch per Git
+- **Fonte:** esercizio 1 git track extra (`esercizi/track-extra/git`), test sui prerequisiti
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-22 ❌ esercizio (creduto una copia dei commit dal punto in cui è stato creato, poi un elenco di commit; con «avanza» e il commit genitore arrivato al puntatore, ma creduto che il branch conservi anche il punto da cui diverge)
+- **Forme usate:** crocette, che cos'è un branch (2026-12-22)
+
+### Il merge a tre vie: i due ultimi commit e l'antenato comune
+- **Fonte:** esercizio 1 git track extra (`esercizi/track-extra/git`), test sui prerequisiti
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-22 ❌ esercizio (indicati i due ultimi commit, non l'antenato comune; «in comune» letto come file uguali fra i due, non come commit; con il caso `porta=80` / `porta=8080` arrivato da solo al commit da cui parte la divergenza)
+- **Forme usate:** aperta, grafo con `master` su D e `testing` su F: quali commit confronta il merge e come trova quello comune (2026-12-22)
+
+### Uscire da un conflitto: contenuto finale del file e chiusura del merge
+- **Fonte:** esercizio 1 git track extra; [[lezione-git-branch-merge|Lezione git]] passo 0
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-22 ❌ esercizio (riconosciute le due versioni; non saputo cosa resta nel file e come si conclude il merge)
+- **Forme usate:** aperta, `config` con i marcatori: contenuto finale e passi di chiusura (2026-12-22)

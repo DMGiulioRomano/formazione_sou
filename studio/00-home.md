@@ -26,6 +26,7 @@ Appunti del corso di Sistemi Operativi. Ogni area ha una mappa; le note sono bre
 
 - [[lezione-4-installazione-pacchetti|Lezione 4 — Installazione e package management]]
 - [[lezione-comandi-essenziali|Lezione — Comandi essenziali]]
+- [[lezione-git-branch-merge|Lezione — Git, branch e merge]]
 - [[laboratorio-installazione-arch|Laboratorio — Installazione manuale di Arch Linux]]
 - [[laboratorio-vm-headless-ssh|Laboratorio — VM senza interfaccia e accesso via SSH]]
 - [[laboratorio-installazione-arch-fisico|Laboratorio — Installazione di Arch Linux su una macchina fisica]] — il percorso lo costruisco io
