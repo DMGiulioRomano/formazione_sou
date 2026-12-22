@@ -134,6 +134,14 @@ aliases:
 
 **Àncora:** in una regex, un simbolo che indica una posizione e non un carattere: `^` inizio riga, `$` fine riga → [[regex|Espressioni regolari]].
 
+**Ottetto:** gruppo di 8 bit, da 0 a 255; un indirizzo IPv4 ne ha quattro → [[ip-addr|ip addr]].
+
+**Dotted decimal notation (notazione decimale puntata):** il modo di scrivere un indirizzo IPv4, con i quattro ottetti in decimale separati da punti → [[ip-addr|ip addr]].
+
+**Concatenazione:** in una regex, pezzi affiancati: il primo e subito dopo il secondo (AND in ordine) → [[regex|Espressioni regolari]].
+
+**Alternativa:** in una regex, `|`: il pezzo a sinistra oppure quello a destra (OR). Ha la precedenza più bassa, quindi spesso serve fra tonde → [[regex|Espressioni regolari]].
+
 **Classe POSIX:** classe di caratteri con un nome, come `[[:space:]]` (spazi e tab) o `[[:digit:]]` (cifre) → [[regex|Espressioni regolari]].
 
 **Processo orfano:** processo il cui padre è terminato; il kernel lo affida a un altro processo, di solito `systemd` (PID 1), e continua a girare → [[gestione-processi|Gestione dei processi]].

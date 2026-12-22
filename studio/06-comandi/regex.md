@@ -51,8 +51,26 @@ Il quantificatore vale per un carattere, una classe o un gruppo: `ab+` è `a` se
 
 - `|` vuol dire «oppure»: `gatto|cane`.
 - `( … )` raggruppa: `(gatto|cane)s`, `^(#|;)`.
+- `|` ha la **precedenza** più bassa: divide tutto ciò che ha a sinistra da tutto ciò che ha a destra. Le tonde servono se prima o dopo c'è qualcosa che vale per tutte le alternative, ancore comprese: `^gatto|cane$` è (`^gatto`) oppure (`cane$`), `^(gatto|cane)$` è la riga intera.
+- Il quantificatore ripete solo il pezzo subito prima: `ab{3}` è `abbb`, `(ab){3}` è `ababab`.
 - Dentro le quadre `|`, `$`, `.`, `*` sono caratteri qualsiasi: `[^!|$]` è **un** carattere diverso da `!`, `|` e `$`, non un'alternativa. Per «un carattere diverso da `!`, oppure fine riga» serve il gruppo: `([^!]|$)`.
+- L'intervallo è fra due **caratteri**, non fra due numeri: `[0-255]` è un solo carattere fra `0`, `1`, `2` e `5` (il secondo `5` è un doppione).
 - Spazio e tab sono caratteri diversi: `^ *#` non prende un rientro fatto con il tab, `^[[:space:]]*#` prende entrambi. `\t` in `grep -E` non è un tab (lo è in `printf`).
+
+## AND, OR, NOT
+
+| Scrittura | Logica | Si legge |
+|---|---|---|
+| `[abc]` | OR fra caratteri | `a` oppure `b` oppure `c` |
+| `gatto\|cane` | OR fra pezzi (**alternativa**) | `gatto` oppure `cane` |
+| `ab`, `[ab][xy]` | AND in ordine (**concatenazione**) | il primo e poi il secondo |
+| `[^abc]` | NOT | un carattere diverso da `a`, `b`, `c` |
+
+## Intervalli di numeri
+
+Una regex vede caratteri, non numeri: «minore di 60» non si può scrivere. Si guardano le cifre e, quando il limite di una dipende da quella prima, si fa un caso per ciascuna situazione e si uniscono in OR. In una concatenazione ogni classe sceglie senza sapere cosa hanno scelto le altre. Per controllare: `seq 0 3000 | grep -cE '^(…)$'`, che prova ogni valore.
+
+Un pezzo che si ripete si può mettere in una variabile: assegnazione fra apici singoli, regex di `grep` fra virgolette doppie (`"^${pezzo}$"`).
 
 ## BRE ed ERE
 
@@ -83,5 +101,5 @@ La regex va **fra apici singoli**: senza, la shell espande `*`, `?`, `[ ]` come 
 ---
 
 **Area:** [[mappa-comandi|Comandi]]  
-**Fonte:** esercizio 7 della track extra, 2026-12-21  
+**Fonte:** esercizi 7 e 8 della track extra, 2026-12-21 e 2026-12-22  
 **Vedi anche:** [[comandi-ricerca|Comandi di ricerca]] · [[lezione-awk|Lezione — awk]]

@@ -959,10 +959,28 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Esiti:** 2026-12-22 ❌ esercizio (proposte insieme `[^!|$]` e `([^!]|$)`, preferita la seconda, giusta)
 - **Forme usate:** —
 
+### Regex: una classe è un solo carattere, l'intervallo è fra caratteri e non fra numeri (`[0-255]`)
+- **Fonte:** esercizio 8 track extra (`esercizi/track-extra/8`)
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-22 ❌ esercizio (letto «da 0 a 2 e poi 55», poi «uno tra 0, 1 e 2 e sicuramente due 5»; con `1`, `5`, `7` dati a `grep` arrivato a «uno tra 0, 1, 2 oppure 5»; più tardi `[1-90-9]` per due cifre, corretto in `[1-9][0-9]`)
+- **Forme usate:** —
+
+### Regex: un intervallo di numeri si divide in casi, se il limite di una cifra dipende da quella prima
+- **Fonte:** esercizio 8 track extra (`esercizi/track-extra/8`)
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-22 ❌ esercizio (`[0-2][0-5]{2}` perdeva `186` e `199`; poi `2[0-5]{2}` perdeva `209` e `249`; arrivato a `2[0-4][0-9]` e `25[0-5]`)
+- **Forme usate:** —
+
+### Regex: quando servono le tonde con `|` e con `{n}`
+- **Fonte:** esercizio 8 track extra (`esercizi/track-extra/8`)
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-22 ❌ esercizio (non ricordava quando servono con `|`; chiesto a cosa si riferiscono le graffe; punto e cifre nella stessa classe, `[1-4.]{3}`, poi `([1-4]\.){3}[1-4]`)
+- **Forme usate:** —
+
 ### Regex: i bordi di una sequenza (`{3,6}` da solo prende anche 7) e i bordi di riga
 - **Fonte:** esercizio 7 track extra (`esercizi/track-extra/7`)
 - **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-22 ❌ esercizio (previsto giusto che `a{3,6}` prende anche 7; per escluderla prima `a{3,6}b`, poi `[^a]a{3,6}[^a]`, poi da solo i bordi di riga con `^` e `$`)
+- **Esiti:** 2026-12-22 ❌ esercizio (previsto giusto che `a{3,6}` prende anche 7; per escluderla prima `a{3,6}b`, poi `[^a]a{3,6}[^a]`, poi da solo i bordi di riga con `^` e `$`) · 2026-12-22 ❌ esercizio 8 (indirizzo senza ancore: `256.1.1.1` passava come `56.1.1.1`; con `-o` e il richiamo a `1234` arrivato a `^…$`)
 - **Forme usate:** —
 
 ### Regex: senza `^` il `#` si trova in qualunque punto della riga; spazio, tab e `[[:space:]]`
