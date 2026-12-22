@@ -10,7 +10,7 @@ aliases:
 
 Preparazione all'esercizio PORTSCANNER del tutor: due VM che si vedono in rete e uno script Bash che dice quali porte TCP dell'altra sono in ascolto. Riferimenti: [[ss-porte|Leggere ss]], [[ip-addr|Leggere ip addr]], [[nat-port-forwarding|NAT e port forwarding]], [[condizioni-modelli|Condizioni, modelli e trappole]], `man nc`.
 
-**Come si lavora.** I passi da 0 a 2 sono laboratorio e seguono la Modalità lezione: prima la domanda, poi i comandi nel riquadro chiuso. Dal passo 3 lo script è un esercizio da consegnare: qui ci sono solo esperimenti, indizi e prove, non la soluzione. Lo script e il resoconto vanno in `esercizi/track-extra/9/`, partendo da `esercizi/TEMPLATE.md`.
+**Come si lavora.** I passi da 0 a 2 sono laboratorio e seguono la Modalità lezione: prima la domanda, poi i comandi nel riquadro chiuso. Dal passo 3 lo script è un esercizio da consegnare: qui ci sono solo esperimenti, indizi e prove, non la soluzione. Lo script e il resoconto vanno in `esercizi/track-extra/bash/9/`, partendo da `esercizi/TEMPLATE.md`.
 
 ## La consegna
 
@@ -416,7 +416,7 @@ Prima del passo 3: lezione [[laboratorio-port-scanner-basi-rete|Basi di rete per
 - Tabella delle prove tutta superata, con il servizio muto acceso: `20 25` → 22 (0); `22 22` → 22 (0); `5295 5305` → niente (1); `6998 7002` → 7000 in 3 s (0); `0`, `65536`, `70000`, `abc`, `-5`, `22x`, vuoto, `25 20`, `18446744073709551617`, argomenti mancanti o in più, host vuoto, `-h`, `nonesiste.invalid` → 2; `022` → 22 (0); `192.168.77.99` → 3 in 9 s. Intervallo rovesciato: scelto l'errore, non lo raddrizzo.
 - Prova finale 1-10000: `22 aperta` e `7000 aperta`, 196 s. Rispetto al passo 2: la 22 c'è, la 5300 non si vede da fuori (e ora non è più in ascolto), la 7000 è il servizio di prova.
 - `shellcheck` 0.10.0: nessun avviso.
-- Consegna in `esercizi/track-extra/9/`: `port-scanner.sh` e `README.md` con consegna, rete, uso, funzionamento e prove. Il resoconto è da scrivere.
+- Consegna in `esercizi/track-extra/bash/9/`: `port-scanner.sh` e `README.md` con consegna, rete, uso, funzionamento e prove. Il resoconto è da scrivere.
 - Da fare: il resoconto; le domande «Dopo». `journalctl -u ssh` sulla Debian va letto da root (o dai gruppi `adm`, `systemd-journal`).
 
 ### Passo 9 — Extra: il firewall in mezzo (2026-12-10)

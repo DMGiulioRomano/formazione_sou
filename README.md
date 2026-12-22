@@ -17,7 +17,7 @@ Repository personale di studio autonomo durante lo stage: sistemi operativi Linu
 
 ## Esercizi dei tutor
 
-- Ogni consegna ha una cartella sotto `esercizi/`: per una serie di esercizi, `esercizi/<serie>/<numeri>/` (es. `esercizi/track-extra/1-4/`); per un esercizio singolo, `esercizi/AAAA-MM-GG-nome/`, con la data di assegnazione.
+- Ogni consegna ha una cartella sotto `esercizi/`: per una serie di esercizi, `esercizi/<serie>/<numeri>/` (es. `esercizi/track-1/5/`), con una cartella per argomento se la serie ne ha più di uno (es. `esercizi/track-extra/bash/1-4/`); per un esercizio singolo, `esercizi/AAAA-MM-GG-nome/`, con la data di assegnazione.
 - Il testo sta sempre nel `README.md` della cartella, così GitHub lo mostra aprendola. Parte da `esercizi/TEMPLATE.md`; se la cartella raccoglie più esercizi, ognuno ha la sua sezione con consegna, implementazione e resoconto.
 - Accanto al `README.md` stanno i file dell'implementazione (script, configurazioni), collegati dal testo con un link relativo.
 - Il report della settimana rimanda all'esercizio con un link relativo.

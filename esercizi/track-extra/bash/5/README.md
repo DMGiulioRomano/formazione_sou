@@ -64,4 +64,4 @@ Con un glob di base non si può dire «una o più cifre», perché ogni `[0-9]` 
 
 Ho trovato un errore nascosto: all'interno del comando `[[ ]]` durante la valutazione delle espressioni, se l'argomento è un numero che inizia con zero, questo viene considerato in base ottale. Invece di eliminare direttamente il caso, ho forzato la base 10 con la forma `base#n` dell'aritmetica di bash: `$(( 10#$1 ))`. 
 
-Approfondimento: [Condizioni, modelli e trappole](../../../studio/05-shell/condizioni-modelli.md)
+Approfondimento: [Condizioni, modelli e trappole](../../../../studio/05-shell/condizioni-modelli.md)

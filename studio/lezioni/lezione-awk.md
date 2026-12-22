@@ -6,13 +6,13 @@ aliases:
 ---
 # Lezione — awk
 
-Preparazione all'[esercizio AWK della track extra](../../esercizi/track-extra/6/README.md): un programma che legge un CSV e stampa il terzo campo delle righe che contengono `banana`. Qui si impara `awk` sui suoi pezzi, l'esercizio lo scrivo da solo alla fine.
+Preparazione all'[esercizio AWK della track extra](../../esercizi/track-extra/bash/6/README.md): un programma che legge un CSV e stampa il terzo campo delle righe che contengono `banana`. Qui si impara `awk` sui suoi pezzi, l'esercizio lo scrivo da solo alla fine.
 
 ## Come si lavora
 
 Modalità lezione: una domanda per passo, poi la spiegazione, poi il comando da lanciare sulla VM (`lab-rocky`, utente `remoto`). I comandi li lancio io e incollo l'output.
 
-File di prova: [`frutta.csv`](../../esercizi/track-extra/6/frutta.csv), nel repo. Sulla VM si lavora in `~/formazione_sou/esercizi/track-extra/6/`:
+File di prova: [`frutta.csv`](../../esercizi/track-extra/bash/6/frutta.csv), nel repo. Sulla VM si lavora in `~/formazione_sou/esercizi/track-extra/bash/6/`:
 
 ```text
 apple,banana,strawberry
@@ -156,7 +156,7 @@ Output: `./prova.awk` stampa come nel passo 6; `awk prova.awk frutta.csv` dà `a
 
 ### Passo 8 — L'esercizio
 
-Si lavora in [esercizi/track-extra/6](../../esercizi/track-extra/6/README.md), con le regole degli esercizi dei tutor.
+Si lavora in [esercizi/track-extra/bash/6](../../esercizi/track-extra/bash/6/README.md), con le regole degli esercizi dei tutor.
 
 Errori nel programma, e cosa me li ha fatti capire:
 
