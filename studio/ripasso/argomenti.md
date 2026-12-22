@@ -40,9 +40,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Lo shebang lo legge il kernel (`#!`, `execve`, `env`)
 - **Fonte:** [[01-primo-script]] D17
-- **Livello:** 1 · **Prossima:** 2026-12-15
-- **Esiti:** 2026-11-12 ❌ lezione · 2026-12-01 ✅ quotidiano
-- **Forme usate:** aperta, `#!/bin/bsh`: perché `./s.sh` fallisce e `bash s.sh` no (2026-12-01)
+- **Livello:** 2 · **Prossima:** 2027-01-21
+- **Esiti:** 2026-11-12 ❌ lezione · 2026-12-01 ✅ quotidiano · 2026-12-22 ✅ quotidiano
+- **Forme usate:** aperta, `#!/bin/bsh`: perché `./s.sh` fallisce e `bash s.sh` no (2026-12-01); aperta, `bash fetch_address` funziona e `./fetch_address` dà `/bin/bash4: bad interpreter` (2026-12-22)
 
 ### Cosa stampa `bash -x` e dove
 - **Fonte:** [[01-primo-script]] D26
@@ -504,9 +504,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Verificare una firma con `gpg` (WKD, `--verify`)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D3
-- **Livello:** 0 · **Prossima:** 2026-12-13
-- **Esiti:** 2026-12-06 ❌ lezione
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-06 ❌ lezione · 2026-12-22 ◐ quotidiano (prima «firmata con la chiave pubblica»; con «pubblica vuol dire che ce l'hanno tutti» arrivato a privata per firmare e pubblica per verificare, poi alla chiave da non prendere dal mirror)
+- **Forme usate:** aperta, mirror ostile che sostituisce ISO e `.sig` (2026-12-22)
 
 ### A cosa serve la scadenza di una chiave (se perdo chiave e certificato di revoca)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D9
@@ -540,9 +540,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Raggiungere una macchina dietro NAT senza rete in comune (VPN tipo Tailscale)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D25
-- **Livello:** 0 · **Prossima:** 2026-12-13
-- **Esiti:** 2026-12-06 ❌ lezione
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-06 ❌ lezione · 2026-12-22 ✅ quotidiano
+- **Forme usate:** aperta, `ssh` verso `192.168.1.50` dall'ufficio e cosa risolve Tailscale (2026-12-22)
 
 ### Perché l'orologio va sincronizzato prima di installare (firme, scadenze, certificati)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D26
@@ -570,9 +570,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Cosa configurare nel chroot e in che ordine
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D36
-- **Livello:** 0 · **Prossima:** 2026-12-13
-- **Esiti:** 2026-12-06 ❌ lezione
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-06 ❌ lezione · 2026-12-22 ◐ quotidiano (giusti il bootloader e gli utenti creati fuori dal chroot; la rete «non so», con l'indizio di Apache arrivato a `enable`)
+- **Forme usate:** aperta, tre sintomi dopo il riavvio e cosa manca nel chroot (2026-12-22)
 
 ### Root senza password su una macchina senza schermo (`sudo` rotto, `su -`, modalità di emergenza)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D41
@@ -732,9 +732,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Vagrant: box, Vagrantfile, `.vagrant/` fuori da git, inoltro ssh con `id: "ssh"`
 - **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
-- **Livello:** 0 · **Prossima:** 2026-12-22
-- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 5 (`vagrant init --minimal` senza il nome della box: sarebbe uscito `config.vm.box = "base"`; giusti `.vagrant/` nel `.gitignore` per la `private_key`, `halt` contro `destroy`, `reload` per applicare la rete)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 5 (`vagrant init --minimal` senza il nome della box: sarebbe uscito `config.vm.box = "base"`; giusti `.vagrant/` nel `.gitignore` per la `private_key`, `halt` contro `destroy`, `reload` per applicare la rete) · 2026-12-22 ❌ quotidiano («non ricordo»; dopo un indizio rimandato su mia richiesta, da rivedere in settimana)
+- **Forme usate:** aperta, `vagrant up` di un collega dal repo clonato, senza `.vagrant/` (2026-12-22)
 
 ### Docker sul Mac: i container usano il kernel Linux, Colima crea una VM con `dockerd`
 - **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
@@ -907,9 +907,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Root è l'UID 0, non il nome: il kernel controlla il numero (`$UID`, `$EUID`)
 - **Fonte:** track 1 step 8 (`esercizi/track-1/8`)
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-18 ❌ esercizio track 1 step 8 (detto «l'UID è univoco ed è un numero, il nome una stringa»; l'UID non è univoco, `toor` con UID 0 è root, e conta che è il numero controllato dal kernel; spiegato)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-18 ❌ esercizio track 1 step 8 (detto «l'UID è univoco ed è un numero, il nome una stringa»; l'UID non è univoco, `toor` con UID 0 è root, e conta che è il numero controllato dal kernel; spiegato) · 2026-12-22 ✅ quotidiano
+- **Forme usate:** aperta, `[ "$USER" = root ]` contro `[ "$UID" -eq 0 ]` (2026-12-22)
 
 ### `kill` manda un segnale al PID indicato; `trap` ne cambia l'azione nel destinatario
 - **Fonte:** track 1 step 8 (`esercizi/track-1/8`)
@@ -919,12 +919,60 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Trappola su `EXIT` e `wait`: niente processi in background lasciati vivi (orfani) dopo lo script
 - **Fonte:** track 1 step 8 (`esercizi/track-1/8`)
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-18 ◐ esercizio track 1 step 8 (senza la trappola e con Ctrl+C detto «viene scritto l'echo», che era nella trappola tolta; con «arriva al `kill` finale?» arrivato a «la barra resta aperta»; `wait` prima riformulato come domanda, poi con l'indizio dello `sleep` detto che la barra è ancora attiva)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-18 ◐ esercizio track 1 step 8 (senza la trappola e con Ctrl+C detto «viene scritto l'echo», che era nella trappola tolta; con «arriva al `kill` finale?» arrivato a «la barra resta aperta»; `wait` prima riformulato come domanda, poi con l'indizio dello `sleep` detto che la barra è ancora attiva) · 2026-12-22 ❌ quotidiano («non lo so»)
+- **Forme usate:** crocette, ciclo in background e `exit 0` senza `trap` (2026-12-22)
 
 ### Array senza `declare -A`: l'indice è aritmetico, una parola vale 0 e i valori si sovrascrivono
 - **Fonte:** track 1 step 8 (`esercizi/track-1/8`)
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-18 ◐ esercizio track 1 step 8 (giusto chiave-valore come un dizionario; senza `declare -A` previsto «lo considera array normale»; con l'indizio di `$(( Charles ))` detto 0, poi «non stampa nessuno»; con `x=…` assegnata tre volte arrivato a «stampa l'ultimo»)
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-18 ◐ esercizio track 1 step 8 (giusto chiave-valore come un dizionario; senza `declare -A` previsto «lo considera array normale»; con l'indizio di `$(( Charles ))` detto 0, poi «non stampa nessuno»; con `x=…` assegnata tre volte arrivato a «stampa l'ultimo») · 2026-12-22 ❌ quotidiano (scelto `3 2`, come un array associativo)
+- **Forme usate:** crocette, `a[mele]=3; a[pere]=5` e poi valore e numero di elementi (2026-12-22)
+
+### Glob e regex: in regex `*` ripete il pezzo prima, zero o più volte
+- **Fonte:** [[regex|Espressioni regolari]]; track extra 7
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-22 ❌ quotidiano (scelto `ab`, `abbb`, `abc`, come il glob `ab*`)
+- **Forme usate:** crocette, `grep -E '^ab*$'` su `a`, `ab`, `abbb`, `abc` (2026-12-22)
+
+### BRE ed ERE: `+` è letterale in `grep` senza `-E`
+- **Fonte:** [[regex|Espressioni regolari]]; track extra 7
+- **Livello:** 1 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-22 ✅ quotidiano
+- **Forme usate:** crocette, `grep 'go+'` su `go`, `goo`, `go+` (2026-12-22)
+
+### `$?` è il codice dell'ultimo comando: ogni comando lo riscrive, anche `echo`
+- **Fonte:** track 1 step 8 (`esercizi/track-1/8`)
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-22 ❌ quotidiano (scelto `1` e `0`: giusto lo `0`, sbagliato il codice di un comando inesistente, 127)
+- **Forme usate:** crocette, `lskdf` seguito da due `echo $?` (2026-12-22)
+
+### `grep -o` stampa solo i pezzi che corrispondono, uno per riga
+- **Fonte:** [[regex|Espressioni regolari]]; track extra 7
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-22 ◐ quotidiano (prima «la prima riga e la terza», righe intere; con i pezzi riga per riga arrivato a `abc`, `def`, `X`)
+- **Forme usate:** previsione, `grep -Eo '[a-zA-Z]+'` su `abc123def`, `---`, `42`, `X` (2026-12-22)
+
+### Regex: dentro le quadre `|` e `$` sono letterali, per due alternative serve il gruppo
+- **Fonte:** esercizio 7 track extra (`esercizi/track-extra/7`)
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-22 ❌ esercizio (proposte insieme `[^!|$]` e `([^!]|$)`, preferita la seconda, giusta)
+- **Forme usate:** —
+
+### Regex: i bordi di una sequenza (`{3,6}` da solo prende anche 7) e i bordi di riga
+- **Fonte:** esercizio 7 track extra (`esercizi/track-extra/7`)
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-22 ❌ esercizio (previsto giusto che `a{3,6}` prende anche 7; per escluderla prima `a{3,6}b`, poi `[^a]a{3,6}[^a]`, poi da solo i bordi di riga con `^` e `$`)
+- **Forme usate:** —
+
+### Regex: senza `^` il `#` si trova in qualunque punto della riga; spazio, tab e `[[:space:]]`
+- **Fonte:** esercizio 7 track extra (`esercizi/track-extra/7`)
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-22 ❌ esercizio (tolta l'ancora per prendere i commenti rientrati: avrebbe cancellato `echo "fine" # …`, previsto da solo; poi `^ *#`; il tab chiesto, arrivato a `[[:space:]]` dall'appunto)
+- **Forme usate:** —
+
+### `grep -w`: la parola intera, con la punteggiatura attorno
+- **Fonte:** esercizio 7 track extra (`esercizi/track-extra/7`)
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-22 ❌ esercizio (bordi scritti a mano, `(^| )…( |$)`, che perdono `apple,` e `(pear)`; con il rimando alla tabella delle opzioni arrivato a `-w`)
 - **Forme usate:** —
