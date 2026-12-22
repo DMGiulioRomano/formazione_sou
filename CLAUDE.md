@@ -177,7 +177,7 @@ Valgono per ogni mail o bozza che scrivi per me, compresa quella del report:
 
 ## Modello ed effort
 
-Il modello è Opus 5.5. L'effort cambia con l'attività: quando ne inizio una, se l'effort attuale non è quello della tabella, chiedimi di cambiarlo (`/model`) prima di cominciare. Non chiederlo di nuovo se resto sulla stessa attività.
+Il modello è Opus 5.6. L'effort cambia con l'attività: quando ne inizio una, se l'effort attuale non è quello della tabella, chiedimi di cambiarlo (`/model`) prima di cominciare. Non chiederlo di nuovo se resto sulla stessa attività.
 
 | Attività | Effort |
 |---|---|
