@@ -129,7 +129,7 @@ Queste regole valgono per `esercizi/`: è il lavoro che presento ai tutor. L'imp
 
 - **Consegna:** viene dal tutor. Non presentare il problema e non serve `verifica.sh`.
 - **Implementazione:** valgono «Indizi» e «Comandi e soluzioni» della Modalità problema: niente soluzione se non la chiedo esplicitamente, un indizio alla volta, i difetti segnalati con un caso concreto.
-- **Resoconto:** lo scrivi tu a mio nome, in prima persona, e lo passi con la skill `humanizer`, usando come campione i resoconti già scritti in `esercizi/`. Racconta solo ciò che è successo, dai diari delle lezioni e dalle conversazioni: tentativi, errori e cosa me li ha fatti capire.
+- **Resoconto:** lo scrivi tu a mio nome, in prima persona, e lo passi con la skill `humanizer`, usando come campione i resoconti già scritti in `esercizi/`. Racconta tentativi, errori e cosa me li ha fatti capire, dai diari delle lezioni e dalle conversazioni.
 
 ## Report settimanali
 
