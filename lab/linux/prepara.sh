@@ -716,11 +716,15 @@ crond_locali() { # i file dei ritocchi locali di crond che ci sono adesso
 fotografa_servizi() {
     [[ -d $SERVIZI ]] && return 0
     ((A_SECCO)) && return 0
-    mkdir -p "$SERVIZI"
-    crond_locali >"$SERVIZI/crond.locali"
-    if [[ -f $CROND_FORNITORE ]]; then cp -p "$CROND_FORNITORE" "$SERVIZI/crond.service"; fi
-    systemctl is-active crond >"$SERVIZI/crond.attivo" 2>/dev/null || true
-    systemctl is-enabled crond >"$SERVIZI/crond.abilitato" 2>/dev/null || true
+    # A parte, e al suo posto solo alla fine: come in fotografa_avvio.
+    local f=$SERVIZI.nuova
+    rm -rf "$f"
+    mkdir -p "$f"
+    crond_locali >"$f/crond.locali"
+    if [[ -f $CROND_FORNITORE ]]; then cp -p "$CROND_FORNITORE" "$f/crond.service"; fi
+    systemctl is-active crond >"$f/crond.attivo" 2>/dev/null || true
+    systemctl is-enabled crond >"$f/crond.abilitato" 2>/dev/null || true
+    mv "$f" "$SERVIZI"
 }
 
 # Le connessioni attive di NetworkManager, una per riga: UUID, scheda e zona (vuota = la
@@ -735,18 +739,22 @@ zone_delle_connessioni() {
 
 fotografa_web() {
     ((A_SECCO)) && return 0
+    # Ogni parte si scrive altrove e va al suo posto solo intera: come in fotografa_avvio.
+    rm -rf "$WEB/httpd.nuova" "$WEB/firewalld.nuova" "$WEB/selinux.nuova"
     if [[ ! -d $WEB/httpd && -f /etc/httpd/conf/httpd.conf ]]; then
-        mkdir -p "$WEB/httpd"
-        cp -p /etc/httpd/conf/httpd.conf "$WEB/httpd/httpd.conf"
-        ls /etc/httpd/conf.d >"$WEB/httpd/conf.d"
-        systemctl is-enabled httpd >"$WEB/httpd/abilitato" 2>/dev/null || true
-        systemctl is-active httpd >"$WEB/httpd/attivo" 2>/dev/null || true
+        mkdir -p "$WEB/httpd.nuova"
+        cp -p /etc/httpd/conf/httpd.conf "$WEB/httpd.nuova/httpd.conf"
+        ls /etc/httpd/conf.d >"$WEB/httpd.nuova/conf.d"
+        systemctl is-enabled httpd >"$WEB/httpd.nuova/abilitato" 2>/dev/null || true
+        systemctl is-active httpd >"$WEB/httpd.nuova/attivo" 2>/dev/null || true
+        mv "$WEB/httpd.nuova" "$WEB/httpd"
     fi
     if [[ ! -d $WEB/firewalld && -d /etc/firewalld ]] && command -v firewall-cmd >/dev/null; then
-        mkdir -p "$WEB/firewalld"
-        cp -a /etc/firewalld "$WEB/firewalld/etc"
-        systemctl is-enabled firewalld >"$WEB/firewalld/abilitato" 2>/dev/null || true
-        systemctl is-active firewalld >"$WEB/firewalld/attivo" 2>/dev/null || true
+        mkdir -p "$WEB/firewalld.nuova"
+        cp -a /etc/firewalld "$WEB/firewalld.nuova/etc"
+        systemctl is-enabled firewalld >"$WEB/firewalld.nuova/abilitato" 2>/dev/null || true
+        systemctl is-active firewalld >"$WEB/firewalld.nuova/attivo" 2>/dev/null || true
+        mv "$WEB/firewalld.nuova" "$WEB/firewalld"
     fi
     # M27: la zona di una scheda gestita da NetworkManager sta nel profilo della connessione,
     # non in /etc/firewalld. Nelle fotografie di prima manca: la prendo adesso.
