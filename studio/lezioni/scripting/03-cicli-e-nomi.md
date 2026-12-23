@@ -148,4 +148,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[14-aritmetica|Lezione 14]] · ↑ [[00-percorso|Il percorso]] · → [[15-stringhe|Lezione 15]]
+← [[14-aritmetica|Lezione 14]] · ↑ [[scripting/00-percorso|Il percorso]] · → [[15-stringhe|Lezione 15]]

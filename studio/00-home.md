@@ -20,15 +20,20 @@ Appunti del corso di Sistemi Operativi. Ogni area ha una mappa; le note sono bre
 8. [[mappa-virtualizzazione-cloud|Virtualizzazione e cloud]] — VM, container, cloud
 9. [[mappa-ai|AI]] — LLM e agenti
 10. [[mappa-storia|Storia]] — software libero, GNU/Linux, storia della virtualizzazione
+11. [[mappa-networking|Networking]] — indirizzi, rotte, nomi, porte e firewall
 
 ## Lezioni
 
 - [[lezione-4-installazione-pacchetti|Lezione 4 — Installazione e package management]]
 - [[lezione-comandi-essenziali|Lezione — Comandi essenziali]]
+- [[lezione-git-branch-merge|Lezione — Git, branch e merge]]
 - [[laboratorio-installazione-arch|Laboratorio — Installazione manuale di Arch Linux]]
 - [[laboratorio-vm-headless-ssh|Laboratorio — VM senza interfaccia e accesso via SSH]]
-- [[00-percorso|Scripting — Il percorso]] — comandi Linux imparati risolvendo problemi da sistemista
+- [[laboratorio-installazione-arch-fisico|Laboratorio — Installazione di Arch Linux su una macchina fisica]] — il percorso lo costruisco io
+- [[laboratorio-port-scanner|Laboratorio — Port scanner con nc]] — due VM in rete e uno script che trova le porte aperte
+- [[scripting/00-percorso|Scripting — Il percorso]] — comandi Linux imparati risolvendo problemi da sistemista
 - [[00-percorso-linux|Linux — Il percorso]] — dischi, filesystem, avvio, servizi e sicurezza per ticket, sugli obiettivi RHCSA
+- [[networking/00-percorso|Networking — Il percorso]] — tre VM, un client, un router e un server, dal cavo al firewall
 
 ## Strumenti
 

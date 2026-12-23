@@ -239,4 +239,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[05-sed-awk|Lezione 05]] · ↑ [[00-percorso|Il percorso]] · → [[18-redirezioni|Lezione 18]]
+← [[05-sed-awk|Lezione 05]] · ↑ [[scripting/00-percorso|Il percorso]] · → [[18-redirezioni|Lezione 18]]

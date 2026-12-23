@@ -197,4 +197,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[10-automazione|Lezione 10]] · ↑ [[00-percorso|Il percorso]] · → [[22-sicurezza-portabilita|Lezione 22]]
+← [[10-automazione|Lezione 10]] · ↑ [[scripting/00-percorso|Il percorso]] · → [[22-sicurezza-portabilita|Lezione 22]]

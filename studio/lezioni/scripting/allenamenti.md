@@ -163,4 +163,4 @@ Il correttore li lancia senza `PATH`, come nella lezione 15.
 
 ---
 
-↑ [[00-percorso|Il percorso]]
+↑ [[scripting/00-percorso|Il percorso]]

@@ -34,6 +34,17 @@ ls -l | wc -l          # conta quanti file/righe elenca ls
 cat /etc/passwd | cut -d ':' -f1 | head -n 5
 ```
 
+## 4.3 Chi apre il file, e quando
+
+La redirezione la fa la **shell**, non il comando, e la fa **prima** di lanciarlo.
+
+- `>` apre il file in scrittura e lo **tronca** a 0 byte (o lo crea). Il file resta lo stesso: stesso inode, stessi permessi e proprietario.
+- Se l'apertura fallisce, l'errore lo firma la shell (`script.sh: riga 5: messages: Permesso negato`, non `cat: …`) e il comando di quella riga **non parte**. Lo script prosegue con la riga dopo.
+- Per svuotare un file basta la redirezione: `> file`. In `cat /dev/null > file` il `cat` non aggiunge niente (`cat /dev/null | wc -c` dà 0); `echo "" > file` lascia 1 byte, il newline.
+- In zsh un `> file` senza comando esegue `$NULLCMD` (di solito `cat`) e aspetta lo stdin: la forma che vale ovunque è `: > file`, dove `:` è il comando che non fa niente.
+
+Visto in `cleanup` (ABS, esempio 2-1), [[esercizi/track-1/8/README|track 1, step 8]].
+
 **Approfondimento:** [[pipe|Come funziona una pipe]] · [[while-read|Leggere righe con while read]]
 
 ---

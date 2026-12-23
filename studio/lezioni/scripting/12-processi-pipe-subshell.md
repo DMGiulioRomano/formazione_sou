@@ -330,4 +330,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[15-stringhe|Lezione 15]] · ↑ [[00-percorso|Il percorso]] · → [[04-testo-come-dati|Lezione 04]]
+← [[15-stringhe|Lezione 15]] · ↑ [[scripting/00-percorso|Il percorso]] · → [[04-testo-come-dati|Lezione 04]]

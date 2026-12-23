@@ -192,4 +192,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[20-processi-avanzati|Lezione 20]] · ↑ [[00-percorso|Il percorso]] · → [[21-rete|Lezione 21]]
+← [[20-processi-avanzati|Lezione 20]] · ↑ [[scripting/00-percorso|Il percorso]] · → [[21-rete|Lezione 21]]

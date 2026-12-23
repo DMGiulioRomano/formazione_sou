@@ -133,6 +133,21 @@ Per prendere il valore più alto: `sort -V | tail -1`, oppure `sort -Vr | head -
 
 L'ordine in cui un comando stampa una lista, come `rpm -q`, non è garantito: se serve un ordine, lo si impone con `sort`.
 
+## 3.6 awk: la condizione di intervallo
+
+In awk la virgola fra due condizioni crea una **condizione di intervallo** (*range pattern*): `inizio, fine { azione }`. L'azione gira su un blocco di record consecutivi, da quello in cui `inizio` è vera fino a quello in cui `fine` è vera, estremi compresi.
+
+```awk
+/^\[rete\]/, /^$/ { print }    # la sezione [rete] di un file .ini, fino alla riga vuota
+NR == 3, NR == 5                  # come sed -n '3,5p'
+```
+
+- awk tiene un interruttore per ogni regola di intervallo: spento, controlla solo `inizio`; acceso, esegue l'azione e controlla solo `fine`, poi si rispegne e riparte a cercare `inizio`.
+- Se `inizio` non diventa mai vera, l'azione non gira mai; se `fine` non diventa mai vera, l'intervallo va fino all'ultimo record.
+- Se lo stesso record rende vere tutte e due, l'intervallo è quel record solo.
+- Dopo la virgola awk accetta l'a capo: due righe possono diventare una regola sola. Per questo `-F ,` scritto in un file `.awk` non dà errore e non stampa nulla: `-F` è il meno unario della variabile vuota `F` (vale 0, falsa), e la virgola apre un intervallo con la regola sotto che non comincia mai.
+- Viene da `sed` (`/inizio/,/fine/`), che awk ha ripreso.
+
 ---
 
 **Area:** [[mappa-comandi|Comandi]]  

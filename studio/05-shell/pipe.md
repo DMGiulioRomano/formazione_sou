@@ -106,6 +106,20 @@ yes | head -3 >/dev/null; echo "${PIPESTATUS[@]}"    # 141 0
 
 L'immagine più vicina è un **nastro trasportatore**: un operaio appoggia i pezzi da un lato, un altro li prende dall'altro, e nessuno dei due parla con l'altro. Lo schema si chiama **produttore e consumatore**.
 
+## Una pipe al posto di un file intermedio
+
+Se un comando scrive un file solo perché il successivo lo legga, spesso basta una pipe:
+
+```bash
+pg_dump clienti > /tmp/dump.sql && gzip -c /tmp/dump.sql > clienti.sql.gz   # con il file
+pg_dump clienti | gzip -c > clienti.sql.gz                                  # con la pipe
+```
+
+Non si occupa spazio su disco, non resta niente da cancellare e non si rischia di sovrascrivere un file con lo stesso nome.
+
+- **Il trattino `-`:** molti comandi lo accettano al posto di un nome di file e lo leggono come «il canale standard»: stdin se leggono, stdout se scrivono (`tar -f -`, `cat -`, `sort -`). È una convenzione dei programmi, non della shell.
+- **Il codice di uscita:** vale quello dell'ultimo comando. Se fallisce `pg_dump`, `gzip` comprime ciò che ha ricevuto ed esce con 0. Con `set -o pipefail` la pipeline restituisce il codice dell'ultimo comando fallito, o 0 se riescono tutti. Vedi [[codici-di-uscita|Codici di uscita]].
+
 ---
 
 **Area:** [[mappa-shell|Shell]]  

@@ -205,4 +205,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[12-processi-pipe-subshell|Lezione 12]] · ↑ [[00-percorso|Il percorso]] · → [[16-array|Lezione 16]]
+← [[12-processi-pipe-subshell|Lezione 12]] · ↑ [[scripting/00-percorso|Il percorso]] · → [[16-array|Lezione 16]]

@@ -149,4 +149,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[08-backup|Lezione 08]] · ↑ [[00-percorso|Il percorso]] · → [[20-processi-avanzati|Lezione 20]]
+← [[08-backup|Lezione 08]] · ↑ [[scripting/00-percorso|Il percorso]] · → [[20-processi-avanzati|Lezione 20]]

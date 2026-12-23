@@ -2671,6 +2671,300 @@ p_a8_8() { k 8 "" bbb aa bbb cc ddd; k 8 "" "a b" x "a b" y; }
 p_a8_9() { k 9 'uno\ndue\ntre\n' $'tre\ndue\nuno'; k 9 '  a\n\nb' $'b\n\n  a'; }
 p_a8_10() { k 10 "" $'1 a\n2 b c\n3 d' a "b c" d; }
 
+# ---- Lezione 25 (extra) ----------------------------------------------------
+
+# lingua_italiana: stampa un locale italiano installato, o niente.
+lingua_italiana() { locale -a 2>/dev/null | grep -iE '^it_IT\.utf-?8$' | head -n 1; }
+
+p_25_1() {
+    script perche-lenta.sh || return
+    local t
+    t=$(tmp)
+    INGRESSO=$L/dati/top-calma.txt uscita "macchina calma, anche se un attimo prima lavorava" "OK - carico 0.39 su 2 core, libera 100%, attesa 0%" "$X" 2
+    vero "...codice 0" test "$RC" -eq 0
+    INGRESSO=$L/dati/top-calcolo.txt uscita "processore pieno" "CPU - carico 10.35 su 4 core, libera 0%, attesa 0%" "$X" 4
+    vero "...codice 1" test "$RC" -eq 1
+    INGRESSO=$L/dati/top-calcolo.txt lancia "$X" 9
+    vero "carico 10 su 9 core: ancora CPU" test "${OUT%% *}" = CPU -a "$RC" -eq 1
+    INGRESSO=$L/dati/top-calcolo.txt uscita "stesso carico su 16 core: nessuno è in coda" "OK - carico 10.35 su 16 core, libera 0%, attesa 0%" "$X" 16
+    vero "...codice 0" test "$RC" -eq 0
+    INGRESSO=$L/dati/top-disco.txt uscita "processi fermi ad aspettare il disco" "DISCO - carico 6.18 su 2 core, libera 6%, attesa 87%" "$X" 2
+    vero "...codice 2" test "$RC" -eq 2
+    sed 's/ 6\.2 id, 87\.3 wa/ 0.0 id,100.0 wa/' "$L/dati/top-disco.txt" >"$t/tutto-attesa.txt"
+    INGRESSO=$t/tutto-attesa.txt uscita "attesa al 100%" "DISCO - carico 6.18 su 2 core, libera 0%, attesa 100%" "$X" 2
+    tail -n 9 "$L/dati/top-disco.txt" | sed 's/ 6\.2 id, 87\.3 wa/ 73.5 id, 20.0 wa/' >"$t/confine.txt"
+    INGRESSO=$t/confine.txt uscita "una schermata sola, attesa al 20% esatto" "DISCO - carico 6.18 su 2 core, libera 73%, attesa 20%" "$X" 2
+    tail -n 9 "$L/dati/top-disco.txt" | sed 's/ 6\.2 id, 87\.3 wa/ 10.0 id, 19.9 wa/' >"$t/sotto.txt"
+    INGRESSO=$t/sotto.txt uscita "appena sotto le soglie" "OK - carico 6.18 su 2 core, libera 10%, attesa 19%" "$X" 2
+    printf 'tutto bene\n' >"$t/altro.txt"
+    INGRESSO=$t/altro.txt codice "input che non è quello di top: 3" 3 "$X" 2
+    codice "input vuoto: 3" 3 "$X" 2
+    INGRESSO=$L/dati/top-calma.txt codice "senza argomenti: 3" 3 "$X"
+    INGRESSO=$L/dati/top-calma.txt codice "CORE non numerico: 3" 3 "$X" due
+    INGRESSO=$L/dati/top-calma.txt codice "CORE 0: 3" 3 "$X" 0
+}
+
+p_25_2() {
+    script chi-scalda.sh || return
+    local t vecchio nuovo it
+    t=$(tmp)
+    # Un processo che ha lavorato molto e ora dorme, e uno che ha appena iniziato.
+    printf '#!/bin/bash\nwhile ((SECONDS < 7)); do :; done\nread -r -t 90 <>"$1"\n' >"$t/ha-gia-finito"
+    printf '#!/bin/bash\nsleep 7\nwhile ((SECONDS < 90)); do :; done\n' >"$t/calcolo-fatture"
+    chmod +x "$t/ha-gia-finito" "$t/calcolo-fatture"
+    mkfifo "$t/coda"
+    "$t/ha-gia-finito" "$t/coda" &
+    vecchio=$!
+    "$t/calcolo-fatture" &
+    nuovo=$!
+    echo "  ...    preparo due processi, ci vogliono 9 secondi"
+    sleep 9
+    lancia "$X" 1
+    if corrisponde "$OUT" "^[0-9]+\\.[0-9] $nuovo calcolo-fatture\$"; then
+        passa "in cima chi consuma adesso, con il nome intero"
+    else
+        boccia "in cima chi consuma adesso, con il nome intero" "atteso: CPU $nuovo calcolo-fatture" "ottenuto: ${OUT:-(vuoto)}" \
+            "(il processo $vecchio, ha-gia-finito, ha lavorato prima e ora dorme)" "stderr: ${ERR:-(vuoto)}"
+    fi
+    vero "codice 0" test "$RC" -eq 0
+    it=$(lingua_italiana)
+    if [[ -n $it ]]; then
+        lancia env LC_ALL="$it" "$X" 1
+        vero "in una sessione in italiano, sempre col punto" corrisponde "$OUT" "^[0-9]+\\.[0-9] $nuovo calcolo-fatture\$"
+    fi
+    lancia "$X"
+    vero "senza N: 3 righe, niente intestazioni" test "$(grep -cE '^[0-9]+\.[0-9] [0-9]+ [^ ]' <<<"$OUT")" -eq 3 -a "$(wc -l <<<"$OUT")" -eq 3
+    vero "dal consumo più alto" test "$(cut -d' ' -f1 <<<"$OUT")" = "$(cut -d' ' -f1 <<<"$OUT" | sort -rn)"
+    lancia "$X" 12
+    vero "N di due cifre: 12 righe" test "$(wc -l <<<"$OUT")" -eq 12
+    kill "$vecchio" "$nuovo" 2>/dev/null
+    wait "$vecchio" "$nuovo" 2>/dev/null
+    codice "N=0: 2" 2 "$X" 0
+    codice "N non numerico: 2" 2 "$X" tre
+}
+
+p_25_3() {
+    script conta-lavori.sh || return
+    local t it
+    t=$(tmp)
+    # Ogni prova è una shell con i lavori accesi, che legge lo script come farebbe il prompt.
+    cat >"$t/pieno.sh" <<'PROVA'
+set -m
+sleep 40 &
+bash -c 'sleep 40; : Stopped' &
+sleep 41 &
+cat <(sleep 0.1) >/dev/null &
+{ cat >/dev/null; sleep 40; } <<'X' &
+Running
+Running
+X
+kill -STOP %3
+sleep 0.6
+source "$1"
+echo "codice $?"
+kill -CONT %3
+kill %1 %2 %3 %5
+PROVA
+    cat >"$t/vuoto.sh" <<'PROVA'
+set -m
+elenco() { compgen -v | grep -vE '^(_|BASH.*|PIPESTATUS|FUNCNAME|prima|dopo)$' | sort; compgen -A function | sort; echo "$-"; shopt; }
+prima=$(elenco)
+source "$1"
+echo "codice $?"
+dopo=$(elenco)
+[[ $prima == "$dopo" ]] && echo pulita || { echo sporca; diff <(echo "$prima") <(echo "$dopo") >&2; }
+PROVA
+    uscita "tre in corso, uno fermo, uno già finito" $'in corso: 3\nfermi: 1\ncodice 1' bash "$t/pieno.sh" "$X"
+    it=$(lingua_italiana)
+    if [[ -n $it ]]; then
+        uscita "lo stesso in una sessione in italiano" $'in corso: 3\nfermi: 1\ncodice 1' env LC_ALL="$it" bash "$t/pieno.sh" "$X"
+    fi
+    uscita "nessun lavoro: codice 0, e la shell resta aperta e com'era" $'in corso: 0\nfermi: 0\ncodice 0\npulita' bash "$t/vuoto.sh" "$X"
+    lancia "$X"
+    vero "lanciato con ./ : codice 2" test "$RC" -eq 2
+    vero "...niente su stdout" test -z "$OUT"
+    vero "...spiegazione su stderr" test -n "$ERR"
+}
+
+# ---- Lezione 26 (extra) ----------------------------------------------------
+
+p_26_1() {
+    script memoria.sh || return
+    local t
+    t=$(tmp)
+    INGRESSO=$L/dati/free-cache.txt uscita "quasi niente di libero, ma memoria ce n'è" "OK - disponibili 5240 MiB su 7688 (68%)" "$X" 20 10
+    vero "...codice 0" test "$RC" -eq 0
+    INGRESSO=$L/dati/free-cache.txt uscita "stessa macchina, avviso al 70%" "WARNING - disponibili 5240 MiB su 7688 (68%)" "$X" 70 10
+    vero "...codice 1" test "$RC" -eq 1
+    INGRESSO=$L/dati/free-piena.txt uscita "memoria finita" "CRITICAL - disponibili 166 MiB su 3688 (4%)" "$X" 20 10
+    vero "...codice 2" test "$RC" -eq 2
+    INGRESSO=$L/dati/free-piena.txt lancia "$X" 10 4
+    vero "esattamente alla soglia critica: ancora WARNING" test "${OUT%% *}" = WARNING -a "$RC" -eq 1
+    INGRESSO=$L/dati/free-piena.txt lancia "$X" 4 3
+    vero "esattamente alla soglia di avviso: OK" test "${OUT%% *}" = OK -a "$RC" -eq 0
+    INGRESSO=$L/dati/free-cache.txt lancia "$X" 100 9
+    vero "soglie 100 e 9: numeri, non testo" test "${OUT%% *}" = WARNING -a "$RC" -eq 1
+    printf '%s\n' '               total        used        free      shared     buffers       cache   available' \
+        'Mem:            1688         466        1181           4           4         182        1222' \
+        'Swap:           2047           0        2047' >"$t/larga.txt"
+    INGRESSO=$t/larga.txt uscita "formato con una colonna in più (free -mw)" "OK - disponibili 1222 MiB su 1688 (72%)" "$X" 20 10
+    INGRESSO=$L/dati/free-vecchio.txt codice "formato vecchio, senza il dato che serve: 3" 3 "$X" 20 10
+    vero "...niente su stdout" test -z "$OUT"
+    printf 'ciao\n' >"$t/altro.txt"
+    INGRESSO=$t/altro.txt codice "input che non è quello di free: 3" 3 "$X" 20 10
+    codice "input vuoto: 3" 3 "$X" 20 10
+    INGRESSO=$L/dati/free-cache.txt codice "AVVISO minore di CRITICO: 3" 3 "$X" 10 20
+    INGRESSO=$L/dati/free-cache.txt codice "AVVISO uguale a CRITICO: 3" 3 "$X" 10 10
+    INGRESSO=$L/dati/free-cache.txt codice "soglia non numerica: 3" 3 "$X" 20% 10
+    INGRESSO=$L/dati/free-cache.txt codice "una soglia sola: 3" 3 "$X" 20
+}
+
+p_26_2() {
+    script disco-nuovo.sh || return
+    local t
+    t=$(tmp)
+    INGRESSO=$L/dati/lsblk.txt uscita "un solo disco davvero libero" "/dev/sdd 50G" "$X"
+    vero "...codice 0" test "$RC" -eq 0
+    printf '%s\n' \
+        'NAME="/dev/nvme0n1" TYPE="disk" SIZE="476.9G" FSTYPE="" MOUNTPOINT="" PKNAME=""' \
+        'NAME="/dev/nvme0n1p1" TYPE="part" SIZE="476.9G" FSTYPE="xfs" MOUNTPOINT="/" PKNAME="/dev/nvme0n1"' \
+        'NAME="/dev/sda" TYPE="disk" SIZE="1.5T" FSTYPE="" MOUNTPOINT="" PKNAME=""' \
+        'NAME="/dev/sdaa" TYPE="disk" SIZE="2T" FSTYPE="" MOUNTPOINT="" PKNAME=""' \
+        'NAME="/dev/sdaa1" TYPE="part" SIZE="2T" FSTYPE="" MOUNTPOINT="" PKNAME="/dev/sdaa"' \
+        'NAME="/dev/sdb" TYPE="disk" SIZE="3T" FSTYPE="" MOUNTPOINT="/mnt/un posto con spazi" PKNAME=""' \
+        'NAME="/dev/loop0" TYPE="loop" SIZE="60M" FSTYPE="" MOUNTPOINT="" PKNAME=""' \
+        'NAME="/dev/sdc" TYPE="disk" SIZE="10G" FSTYPE="" MOUNTPOINT="" PKNAME=""' >"$t/molti.txt"
+    INGRESSO=$t/molti.txt uscita "/dev/sda è libero anche se /dev/sdaa non lo è" $'/dev/sda 1.5T\n/dev/sdc 10G' "$X"
+    head -n 5 "$L/dati/lsblk.txt" >"$t/nessuno.txt"
+    INGRESSO=$t/nessuno.txt codice "nessun disco libero: 1" 1 "$X"
+    vero "...niente su stdout" test -z "$OUT"
+    printf 'sda 100G disk\nsdb 50G disk\n' >"$t/altro.txt"
+    INGRESSO=$t/altro.txt codice "input in un altro formato: 2" 2 "$X"
+    codice "input vuoto: 2" 2 "$X"
+    if command -v lsblk >/dev/null; then
+        lsblk -Ppo NAME,TYPE,SIZE,FSTYPE,MOUNTPOINT,PKNAME >"$t/vero.txt" 2>/dev/null
+        local sistema
+        sistema=$(sed -n 's/.* PKNAME="\(.*\)"$/\1/p' "$t/vero.txt" | sort -u)
+        INGRESSO=$t/vero.txt lancia "$X"
+        vero "su questa macchina non propone dischi in uso" test -z "$(cut -d' ' -f1 <<<"$OUT" | grep -xF -- "${sistema:-nessuno}")" -a "$RC" -le 1
+    fi
+}
+
+# atteso_occupa CARTELLA NOME...: righe attese, con le dimensioni prese da du.
+atteso_occupa() {
+    local c=$1 n
+    shift
+    for n in "$@"; do printf '%s %s\n' "$(du -sh -- "$c/$n" | cut -f1)" "$n"; done
+    printf 'totale %s\n' "$(du -sh -- "$c" | cut -f1)"
+}
+
+p_26_3() {
+    script chi-occupa.sh || return
+    local t i
+    t=$(tmp)
+    uscita "nascosti, spazi, K e M, e un file da 2G che non occupa niente" \
+        "$(atteso_occupa "$L/dati/var" .cache log "copie vecchie" nota.txt)" "$X" "$L/dati/var" 4
+    vero "...codice 0" test "$RC" -eq 0
+    uscita "con la barra finale" "$(atteso_occupa "$L/dati/var" .cache log)" "$X" "$L/dati/var/" 2
+    uscita "cartella corrente" "$(atteso_occupa "$L/dati/var" .cache)" env -C "$L/dati/var" "$X" . 1
+    mkdir -p "$t/con spazio/sotto/sotto"
+    for i in 1 2 3 4 5 6 7; do head -c $((i * 300000)) /dev/zero >"$t/con spazio/f$i"; done
+    head -c 4000000 /dev/zero >"$t/con spazio/sotto/sotto/x"
+    uscita "senza N: cinque righe e il totale" "$(atteso_occupa "$t/con spazio" sotto f7 f6 f5 f4)" "$X" "$t/con spazio"
+    uscita "N più grande delle voci" "$(atteso_occupa "$t/con spazio" sotto f7 f6 f5 f4 f3 f2 f1)" "$X" "$t/con spazio" 50
+    if ((EUID != 0)); then
+        mkdir "$t/con spazio/chiusa"
+        chmod 000 "$t/con spazio/chiusa"
+        lancia "$X" "$t/con spazio" 2
+        vero "una cartella illeggibile: mostra il resto" test "$(head -n 2 <<<"$OUT" | cut -d' ' -f2 | paste -sd' ')" = "sotto f7"
+        vero "...codice 1" test "$RC" -eq 1
+        vero "...e lo dice su stderr" test -n "$ERR"
+        chmod 700 "$t/con spazio/chiusa"
+    fi
+    mkdir "$t/vuota"
+    uscita "cartella vuota: solo il totale" "$(atteso_occupa "$t/vuota")" "$X" "$t/vuota"
+    codice "cartella inesistente: 2" 2 "$X" "$t/manca"
+    codice "un file al posto della cartella: 2" 2 "$X" "$L/dati/var/nota.txt"
+    codice "N=0: 2" 2 "$X" "$L/dati/var" 0
+    codice "N non numerico: 2" 2 "$X" "$L/dati/var" tanti
+    codice "senza argomenti: 2" 2 "$X"
+}
+
+# ---- Lezione 27 (extra) ----------------------------------------------------
+
+p_27_1() {
+    script e-vivo.sh || return
+    local inizio ms veri=$PATH
+    local PATH=$L/dati/bin:$PATH
+    uscita "risponde sempre" "web01 ok, media 12.345 ms" "$X" web01
+    vero "...codice 0" test "$RC" -eq 0
+    uscita "una risposta persa su tre" "db01 instabile, persi 33%, media 12.345 ms" "$X" db01 3
+    vero "...codice 1" test "$RC" -eq 1
+    uscita "metà persi, con errori lungo la strada" "ufficio instabile, persi 50%, media 12.345 ms" "$X" ufficio 4
+    vero "...codice 1" test "$RC" -eq 1
+    inizio=$(date +%s%N)
+    uscita "nessuna risposta" "nas muto" "$X" nas
+    ms=$((($(date +%s%N) - inizio) / 1000000))
+    vero "...codice 2" test "$RC" -eq 2
+    vero "...in non più di 6 s (impiegati $ms ms)" test "$ms" -le 6500
+    uscita "nessuna risposta, solo errori" "vecchio muto" "$X" vecchio 2
+    vero "...codice 2" test "$RC" -eq 2
+    uscita "nome che non esiste" "srv-inventato errore" "$X" srv-inventato
+    vero "...codice 3" test "$RC" -eq 3
+    vero "...con il motivo su stderr" test -n "$ERR"
+    codice "N=0: 4" 4 "$X" web01 0
+    codice "N non numerico: 4" 4 "$X" web01 tre
+    codice "senza argomenti: 4" 4 "$X"
+    PATH=$veri
+    if command -v ping >/dev/null && ping -c 1 -W 1 127.0.0.1 >/dev/null 2>&1; then
+        lancia "$X" 127.0.0.1 2
+        vero "anche con il ping vero" corrisponde "$OUT" '^127\.0\.0\.1 ok, media [0-9.]+ ms$'
+    fi
+}
+
+p_27_2() {
+    script via-di-uscita.sh || return
+    local t
+    t=$(tmp)
+    INGRESSO=$L/dati/rotte-portatile.txt uscita "tre rotte predefinite: vince la metrica più bassa" "10.20.0.254 enp0s31f6" "$X"
+    vero "...codice 0" test "$RC" -eq 0
+    INGRESSO=$L/dati/rotte-vpn.txt uscita "senza metrica e senza gateway" "diretta tun0" "$X"
+    INGRESSO=$L/dati/rotte-isolata.txt codice "nessuna rotta predefinita: 1" 1 "$X"
+    vero "...niente su stdout" test -z "$OUT"
+    codice "nessuna rotta: 1" 1 "$X"
+    echo 'default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 ' >"$t/una.txt"
+    INGRESSO=$t/una.txt uscita "una rotta sola" "10.0.2.2 enp0s3" "$X"
+    printf '%s\n' '10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 1' \
+        'default via 10.0.2.2 dev enp0s3 metric 100 onlink' 'default dev ppp0 scope link metric 50' >"$t/ordine.txt"
+    INGRESSO=$t/ordine.txt uscita "parole in più, e una rotta di rete con metrica 1" "diretta ppp0" "$X"
+    printf '%s\n' 'default via 10.0.0.1 dev eth0 proto static metric 20' 'default via 10.0.0.2 dev eth1 proto static' >"$t/zero.txt"
+    INGRESSO=$t/zero.txt uscita "chi non ha metrica vince" "10.0.0.2 eth1" "$X"
+}
+
+# rete DESCRIZIONE SCENARIO CODICE STDOUT
+rete() {
+    local inizio ms
+    inizio=$(date +%s%N)
+    RETE=$2 uscita "$1" "$4" "$X" 8.8.8.8 example.com
+    ms=$((($(date +%s%N) - inizio) / 1000000))
+    vero "...codice $3" test "$RC" -eq "$3"
+    vero "...in non più di 10 s (impiegati $ms ms)" test "$ms" -le 10500
+}
+
+p_27_3() {
+    script dove-si-ferma.sh || return
+    local PATH=$L/dati/bin:$PATH
+    rete "tutto funziona" sana 0 $'rotta: 192.0.2.1\ngateway: risponde\ninternet: risponde\nnomi: risolti\nguasto: nessuno'
+    rete "nessuna rotta" senza-rotta 1 $'rotta: assente\nguasto: rotta'
+    rete "il gateway è giù" gateway-giu 2 $'rotta: 192.0.2.1\ngateway: muto\ninternet: muto\nguasto: gateway'
+    rete "il gateway ignora i ping, ma la rete va" gateway-muto 0 $'rotta: 192.0.2.1\ngateway: muto\ninternet: risponde\nnomi: risolti\nguasto: nessuno'
+    rete "il guasto è oltre il gateway" isolata 3 $'rotta: 192.0.2.1\ngateway: risponde\ninternet: muto\nguasto: internet'
+    rete "i nomi non si risolvono" senza-dns 4 $'rotta: 192.0.2.1\ngateway: risponde\ninternet: risponde\nnomi: non risolti\nguasto: nomi'
+    rete "il nome si risolve, ma quella macchina ignora i ping" nome-muto 0 $'rotta: 192.0.2.1\ngateway: risponde\ninternet: risponde\nnomi: risolti\nguasto: nessuno'
+    codice "un argomento solo: 5" 5 "$X" 8.8.8.8
+    codice "senza argomenti: 5" 5 "$X"
+}
+
 # ---- Avvio -----------------------------------------------------------------
 
 scrivi_guardie

@@ -197,4 +197,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[06-robustezza|Lezione 06]] · ↑ [[00-percorso|Il percorso]] · → [[19-debug-test|Lezione 19]]
+← [[06-robustezza|Lezione 06]] · ↑ [[scripting/00-percorso|Il percorso]] · → [[19-debug-test|Lezione 19]]

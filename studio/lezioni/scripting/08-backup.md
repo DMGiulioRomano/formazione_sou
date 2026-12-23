@@ -187,4 +187,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[07-utenti-permessi|Lezione 07]] · ↑ [[00-percorso|Il percorso]] · → [[09-processi-segnali|Lezione 09]]
+← [[07-utenti-permessi|Lezione 07]] · ↑ [[scripting/00-percorso|Il percorso]] · → [[09-processi-segnali|Lezione 09]]

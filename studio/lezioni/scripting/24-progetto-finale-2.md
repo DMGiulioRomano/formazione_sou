@@ -157,4 +157,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[11-progetto-finale|Lezione 11]] · ↑ [[00-percorso|Il percorso]]
+← [[11-progetto-finale|Lezione 11]] · ↑ [[scripting/00-percorso|Il percorso]]

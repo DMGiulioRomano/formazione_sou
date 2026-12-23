@@ -128,4 +128,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[21-rete|Lezione 21]] · ↑ [[00-percorso|Il percorso]] · → [[23-shell-interattiva|Lezione 23]]
+← [[21-rete|Lezione 21]] · ↑ [[scripting/00-percorso|Il percorso]] · → [[23-shell-interattiva|Lezione 23]]

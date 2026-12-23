@@ -175,4 +175,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[16-array|Lezione 16]] · ↑ [[00-percorso|Il percorso]] · → [[05-sed-awk|Lezione 05]]
+← [[16-array|Lezione 16]] · ↑ [[scripting/00-percorso|Il percorso]] · → [[05-sed-awk|Lezione 05]]

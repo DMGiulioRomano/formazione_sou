@@ -7,6 +7,9 @@
 *.img
 VirtualBox VMs/
 
+# Vagrant
+.vagrant/
+
 # macOS
 .DS_Store
 
@@ -31,3 +34,9 @@ lab/linux/palestra/*/pagine-*.txt
 # Archivi delle consegne: si rigenerano dalle cartelle di esercizi/
 *.tar.gz
 .obsidian/
+
+# Claude Code: impostazioni locali (permessi ssh verso la VM)
+.claude/settings.local.json
+
+# Claude Code: istruzioni locali (destinatari della mail del report)
+CLAUDE.local.md

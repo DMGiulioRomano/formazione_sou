@@ -177,4 +177,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[22-sicurezza-portabilita|Lezione 22]] · ↑ [[00-percorso|Il percorso]] · → [[11-progetto-finale|Lezione 11]]
+← [[22-sicurezza-portabilita|Lezione 22]] · ↑ [[scripting/00-percorso|Il percorso]] · → [[11-progetto-finale|Lezione 11]]

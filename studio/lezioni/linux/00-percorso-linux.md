@@ -188,7 +188,7 @@ Gli obiettivi sono nella formulazione dell'EX200 per RHEL 9. Secondo fonti non u
 - Sincronizzazione dell'ora (chrony), profili di tuned, priorità dei processi e `kill`: ci sono gli appunti dei [[mappa-processi|processi]].
 - `at`, `umask`, SSH con chiavi: c'è il [[laboratorio-vm-headless-ssh|laboratorio SSH]].
 - Archivi e trasferimenti di file: lo scripting 08.
-- Strumenti di base, testo e script: il [[00-percorso|percorso di scripting]].
+- Strumenti di base, testo e script: il [[scripting/00-percorso|percorso di scripting]].
 - Container (RHEL 9) e Flatpak (RHEL 10).
 - Fuori dall'esame, solo nominati nelle domande «Dopo»: thin pool, Stratis, VDO, RAID.
 

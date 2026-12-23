@@ -54,7 +54,14 @@ All'accesso:
 
 La chiave privata non viaggia mai, quindi non può essere intercettata. Ogni firma vale solo per quella connessione.
 
-**`ed25519`** è l'algoritmo: *EdDSA* sulla curva *Curve25519*, dal numero primo 2²⁵⁵ − 19.
+### Una coppia, tanti account
+
+La coppia identifica la persona sulla macchina client, non un utente del server. La stessa pubblica può stare nell'`authorized_keys` di più utenti e di più server: con una privata si entra in tutti. Una coppia nuova serve solo per un'identità separata (un'altra persona, un altro client). Nato dal [[../../esercizi/track-1/6/README|track 1, step 6]].
+
+- **`ssh-copy-id -i ~/.ssh/id_rsa.pub -p 2225 user1@host`:** entra una volta con la password e aggiunge la pubblica all'`authorized_keys` di `user1`, creando `~/.ssh` con i permessi giusti. Con più chiavi sul client, `-i` sceglie quale copiare.
+- **Prova:** senza passphrase l'accesso con chiave è silenzioso. `ssh host whoami` esegue il comando e torna, utile in un ciclo.
+
+**`ed25519`** è l'algoritmo: *EdDSA* sulla curva *Curve25519*, dal numero primo 2²⁵⁵ − 19. **`rsa`** (Rivest, Shamir, Adleman, 1977) è il più vecchio e vuole chiavi lunghe: `-b 4096`, contro i 256 bit fissi di ed25519.
 
 ---
 
