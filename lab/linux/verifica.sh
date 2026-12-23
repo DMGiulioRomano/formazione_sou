@@ -1735,6 +1735,9 @@ swap_da_fstab() {
 fs_riempie_lv() {
     local fs lv
     lv=$(lv_campo vgdati/dati lv_size)
+    fs=$(dim_xfs /srv/dati)
+    if [[ -n $fs ]]; then riempie_al_mib "$fs" "${lv:-0}"; return; fi
+    fs=$(dim_fs /srv/dati)
     [[ $fs -gt 0 && $lv -gt 0 ]] && ((fs * 100 >= lv * 95))
 }
 avvio_precedente_salvato() {
@@ -1743,9 +1746,6 @@ avvio_precedente_salvato() {
         [[ -n $id && $id != "$(avvio_attuale)" ]] && return 0
     done < <(avvii_dopo "$(atteso T0)")
     return 1
-    fs=$(dim_xfs /srv/dati)
-    if [[ -n $fs ]]; then riempie_al_mib "$fs" "${lv:-0}"; return; fi
-    fs=$(dim_fs /srv/dati)
 }
 pagine_sito() {
     local h f male=()
