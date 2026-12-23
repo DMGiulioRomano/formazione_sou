@@ -376,6 +376,9 @@ prova_script() {
 }
 
 geometria() { jt "$1" -c '[.partitiontable.partitions[] | [.start, .size, .type, (.name // ""), (.attrs // ""), (.bootable // false)]]'; }
+# identificativo_nuovo SORGENTE DESTINAZIONE: c'è, ed è diverso. Una destinazione rimasta
+# vuota non ne ha: «diverso» da solo passerebbe.
+identificativo_nuovo() { [[ -n $2 && $2 != null && $1 != "$2" ]]; }
 identita() { jt "$1" -c '[.partitiontable.id] + [.partitiontable.partitions[] | (.uuid // empty)]'; }
 
 p_01_4() {
@@ -398,8 +401,9 @@ EOF
     local is id
     is=$(identita "$s")
     id=$(identita "$d")
-    vero "GUID del disco nuovo" test "$(jq -r '.[0]' <<<"$is")" != "$(jq -r '.[0]' <<<"$id")"
-    vero "nessun GUID di partizione in comune con la sorgente" test "$(jq -n --argjson a "$is" --argjson b "$id" '$a - ($a - $b) | length')" = 0
+    vero "GUID del disco nuovo" identificativo_nuovo "$(jq -r '.[0]' <<<"$is")" "$(jq -r '.[0]' <<<"$id")"
+    # Su una destinazione rimasta senza tabella id è vuoto: jq si ferma, e il controllo boccia.
+    vero "nessun GUID di partizione in comune con la sorgente" test "$(jq -n --argjson a "$is" --argjson b "$id" '$a - ($a - $b) | length' 2>/dev/null)" = 0
     vero "GUID tutti diversi fra loro" test "$(jq 'length == (unique | length)' <<<"$id")" = true
     # sfdisk lascia in fondo solo la GPT di riserva (33 settori); sgdisk tiene una riserva pari
     # a quella iniziale (2048). Una copia dell'intestazione della sorgente si ferma a metà disco.
@@ -417,7 +421,7 @@ EOF
     d=$(nuovo_loop mbr-dest 512)
     prova_script "MBR con estesa e logiche: riesce" 0 "$s" "$d" -- "$s" "$d"
     uguale "stesse partizioni MBR, con il flag di avvio" "$(geometria "$s")" "$(geometria "$d")"
-    vero "identificativo MBR nuovo" test "$(jt "$s" .partitiontable.id)" != "$(jt "$d" .partitiontable.id)"
+    vero "identificativo MBR nuovo" identificativo_nuovo "$(jt "$s" .partitiontable.id)" "$(jt "$d" .partitiontable.id)"
 
     s=$(nuovo_loop gpt2 512)
     sfdisk -q "$s" <<EOF
