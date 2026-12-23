@@ -1365,7 +1365,7 @@ sincronizzato_ora() {
     ultimo=$(cat /var/lib/lab-sincro/ultimo 2>/dev/null)
     [[ -n $ultimo ]] && ((ultimo >= avvio))
 }
-# Quanto lab-sincro ha tenuto fermo l'avvio, in secondi.
+# Quanto lab-sincro ha tenuto fermo l'avvio, in secondi; 999 se non è mai arrivato in fondo.
 durata_sincro() {
     local da a
     da=$(proprieta "$SINCRO" InactiveExitTimestampMonotonic)
@@ -1382,7 +1382,7 @@ attesa_attiva() {
 vuole_la_rete() { fra "$(proprieta "$SINCRO" Wants) $(proprieta "$SINCRO" Requires)" network-online.target; }
 
 p_09_4() {
-    local d
+    local d quanto
     vero "la macchina è stata riavviata dopo la preparazione" riavviato
     uguale "il file del fornitore è intatto" "$(atteso SHA_SINCRO)" "$(sha256sum /usr/lib/systemd/system/lab-sincro.service 2>/dev/null | cut -d' ' -f1)"
     uguale "systemd usa il file del fornitore, non una copia" /usr/lib/systemd/system/lab-sincro.service "$(proprieta "$SINCRO" FragmentPath)"
@@ -1391,7 +1391,9 @@ p_09_4() {
     vero "e ha sincronizzato in questo avvio" sincronizzato_ora
     uguale "non c'è più l'attesa a vuoto prima di partire" "" "$(proprieta "$SINCRO" ExecStartPre | grep -o 'sleep[^;]*')"
     d=$(durata_sincro)
-    vero "ha tenuto fermo l'avvio meno di 15 secondi (questa volta: $d s)" test "$d" -lt 15
+    quanto="questa volta: $d s"
+    [[ $d != 999 ]] || quanto="non è ancora arrivato in fondo"
+    vero "ha tenuto fermo l'avvio meno di 15 secondi ($quanto)" test "$d" -lt 15
     if attesa_attiva; then
         # M22: aspettare la rete prima di partire, come fa NetworkManager-wait-online, va bene uguale.
         passa "aspetta la rete configurata prima di partire (ExecStartPre: $(attesa_attiva))"
