@@ -395,8 +395,8 @@ riporta_sysctl() {
         [[ -f $f ]] || continue
         grep -qxF -- "${f##*/}" "$BASE/sysctl.d" && continue
         # Solo se imposta davvero vm.swappiness, e nient'altro: un file di soli commenti è dell'utente.
-        if grep -Eq '^[[:space:]]*vm\.swappiness[[:space:]]*=' "$f" &&
-            ! grep -Ev '^[[:space:]]*([#;]|$)' "$f" | grep -Evq '^[[:space:]]*vm\.swappiness[[:space:]]*='; then
+        if grep -Eq '^[[:space:]]*-?vm[./]swappiness[[:space:]]*=' "$f" &&
+            ! grep -Ev '^[[:space:]]*([#;]|$)' "$f" | grep -Evq '^[[:space:]]*-?vm[./]swappiness[[:space:]]*='; then
             echo "  tolgo $f: imposta solo vm.swappiness ed è nato dopo l'inventario"
             fai rm -f "$f"
         fi
@@ -409,7 +409,7 @@ riporta_sysctl() {
         local t
         t=$(mktemp)
         awk 'NR == FNR { foto[$0] = 1; next }
-             !($0 in foto) && /^[[:space:]]*vm\.swappiness[[:space:]]*=/ { print "  tolgo da /etc/sysctl.conf: " $0 > "/dev/stderr"; next }
+             !($0 in foto) && /^[[:space:]]*-?vm[.\/]swappiness[[:space:]]*=/ { print "  tolgo da /etc/sysctl.conf: " $0 > "/dev/stderr"; next }
              { print }' "$BASE/sysctl.conf" /etc/sysctl.conf >"$t" &&
             ! cmp -s "$t" /etc/sysctl.conf && fai cp -- "$t" /etc/sysctl.conf
         rm -f -- "$t"
@@ -418,7 +418,7 @@ riporta_sysctl() {
     # imposta anche altro resta, e vale anche al prossimo avvio); senza, quello dell'inventario.
     local v
     v=$(/usr/lib/systemd/systemd-sysctl --cat-config 2>/dev/null |
-        sed -n 's/^[[:space:]]*vm\.swappiness[[:space:]]*=[[:space:]]*\([0-9]*\).*/\1/p' | tail -1)
+        sed -nE 's|^[[:space:]]*-?vm[./]swappiness[[:space:]]*=[[:space:]]*([0-9]*).*|\1|p' | tail -1)
     fai sysctl -q -w vm.swappiness="${v:-$(cat "$BASE/swappiness")}"
 }
 

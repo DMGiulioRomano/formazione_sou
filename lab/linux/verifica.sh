@@ -756,7 +756,7 @@ p_04_3() {
     uguale "e resta in /etc/fstab" 1 "$(conta "$(fstab_swap_per "$p")")"
     uguale "vm.swappiness vale 10 adesso" 10 "$(sysctl -n vm.swappiness)"
     uguale "e varrà 10 a ogni avvio (ultimo valore nella configurazione di sysctl)" 10 \
-        "$(/usr/lib/systemd/systemd-sysctl --cat-config 2>/dev/null | sed -n 's/^[[:space:]]*vm\.swappiness[[:space:]]*=[[:space:]]*\([0-9]*\).*/\1/p' | tail -1)"
+        "$(/usr/lib/systemd/systemd-sysctl --cat-config 2>/dev/null | sed -nE 's|^[[:space:]]*-?vm[./]swappiness[[:space:]]*=[[:space:]]*([0-9]*).*|\1|p' | tail -1)"
     vero "systemd ha riletto /etc/fstab" systemd_aggiornato
     vero "senza riavviare la macchina" non_riavviato
 }
