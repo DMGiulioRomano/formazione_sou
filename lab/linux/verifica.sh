@@ -667,7 +667,7 @@ p_03_3() {
 }
 
 p_03_4() {
-    local u dev righe t=/srv/progetti a b
+    local u dev righe t=/srv/progetti a b l
     u=$(atteso UUID_FS)
     dev=$(blkid -c /dev/null -l -o device -t "UUID=$u")
     righe=$(fstab_per_punto /srv/progetti)
@@ -687,16 +687,21 @@ p_03_4() {
     fi
     a=$t/.prova-anna-$$
     b=$t/.prova-cartella-$$
+    l=$t/.prova-luca-$$
     vero "anna crea un file" runuser -u anna -- touch "$a"
     vero "e una cartella, con un file dentro" crea_con_file anna "$b"
     uguale "tutto appartiene al gruppo sviluppo, anche nella sottocartella" "sviluppo sviluppo sviluppo" \
         "$(stat -c %G "$a" "$b" "$b/dentro" 2>/dev/null | paste -sd' ' -)"
     vero "luca legge il file di anna" runuser -u luca -- cat "$a"
-    vero "luca crea i suoi file" runuser -u luca -- touch "$t/.prova-luca-$$"
+    vero "luca crea i suoi file" runuser -u luca -- touch "$l"
+    vero "anna legge il file di luca" runuser -u anna -- cat "$l"
+    # Nei due versi: il proprietario della cartella cancella i file di tutti, sticky o no.
     vero "luca non può cancellare il file di anna" non_cancella luca "$a"
     vero "né rinominarlo" non_rinomina luca "$a"
+    vero "anna non può cancellare il file di luca" non_cancella anna "$l"
+    vero "né rinominarlo" non_rinomina anna "$l"
     vero "marco non può elencare la cartella" non_elenca marco "$t"
-    rm -rf "$a" "$a.x" "$b" "$t/.prova-luca-$$"
+    rm -rf "$a" "$a.x" "$b" "$l" "$l.x"
 }
 
 # ---- Lezione 04 ----------------------------------------------------------------------
