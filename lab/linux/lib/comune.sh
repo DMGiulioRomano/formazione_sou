@@ -18,6 +18,7 @@ BASE=$STATO/base              # fotografia del sistema al momento dell'inventari
 CORRENTE=$STATO/corrente      # "NN P": lezione e problema preparati ora
 ESITI=$STATO/esiti            # una riga per ogni verifica: lezione, problema, esito, data
 PROVA=/run/lab-linux          # montaggi temporanei del kit e del correttore
+IN_CORSO=/run/lab-linux.pid   # chi sta lavorando adesso: PID, istante in cui è nato, script
 MODELLO="VBOX HARDDISK" # m3: fisso; su un'altra macchina si usa l'inventario dischi --loop
 MAX_BYTE=$((16 * 1024 * 1024 * 1024))
 GIB=$((1024 * 1024 * 1024))
@@ -72,6 +73,28 @@ serve_comandi() {
         errore "Vedi «Preparare la macchina» in studio/lezioni/linux/00-percorso-linux.md."
         exit 2
     fi
+}
+
+# L'istante in cui è nato un processo, in tic dall'avvio: con il PID lo distingue da un altro
+# che più tardi ha preso lo stesso numero. Il nome fra parentesi può contenere spazi.
+nato() { sed 's/.*) //' "/proc/$1/stat" 2>/dev/null | cut -d' ' -f20; }
+
+# Uno alla volta: due prepara.sh insieme, o un correttore mentre prepara.sh scrive, lavorano
+# sugli stessi dischi. Il blocco vale solo per leggere e scrivere il file, e non passa ai
+# processi che gli scenari lasciano accesi. Chi si interrompe non ha niente da togliere: un
+# PID che non c'è più, o che oggi è un altro processo, non conta.
+uno_alla_volta() {
+    local pid="" quando="" chi=""
+    {
+        flock 9
+        read -r pid quando chi <"$IN_CORSO" || true
+        if [[ -n $quando && $pid != "$$" && $(nato "$pid" || true) == "$quando" ]]; then
+            errore "C'è già ${chi:-un altro script del kit} al lavoro, o sospeso (PID $pid): userebbe gli stessi dischi."
+            errore "Aspetta che finisca e rilancia. Non ho toccato niente."
+            exit 2
+        fi
+        ((A_SECCO)) || echo "$$ $(nato "$$") ${0##*/}" >"$IN_CORSO"
+    } 9>>"$IN_CORSO"
 }
 
 # Il kit gira solo dentro una macchina virtuale: su un computer vero rifiuta.

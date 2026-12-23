@@ -4030,11 +4030,13 @@ case ${1:-} in
         serve_comandi lsblk findmnt blkid sfdisk wipefs losetup jq systemd-detect-virt
         shift
         ((!A_SECCO)) || { errore "L'inventario non ha una prova a secco: scrive solo in $STATO, non sui dischi."; exit 2; }
+        uno_alla_volta
         inventario "$@"
         ;;
     azzera)
         serve_root
         al_massimo 0 "${@:2}"
+        uno_alla_volta
         ((A_SECCO)) || touch "$STATO/inizio-prepara" 2>/dev/null || true
         azzera
         nascondi_comandi_lvm "$STATO/inizio-prepara"
@@ -4053,6 +4055,7 @@ case ${1:-} in
         al_massimo 1 "${@:2}"
         serve_comandi lsblk findmnt blkid sfdisk wipefs losetup jq mkfs.ext4 mkfs.xfs mkfs.vfat mkswap swapon fallocate useradd groupadd systemd-run udevadm pvcreate vgcreate lvcreate lvmdevices \
             debugfs xfs_io fsfreeze grubby grub2-editenv grub2-mkconfig journalctl restorecon setpriv pgrep
+        uno_alla_volta
         prepara "$@"
         ;;
     *)

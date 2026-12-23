@@ -111,7 +111,7 @@ Tutto il resto della macchina non si tocca.
 
 **Cosa la guardia non può fare:** fermare un comando sbagliato scritto a mano. Per quello valgono la fotografia della VM e un'abitudine: prima di ogni scrittura, `lsblk -o NAME,SIZE,MODEL,SERIAL,MOUNTPOINTS`.
 
-**Codici di uscita** di `prepara.sh` e `verifica.sh`: 0 fatto o tutto passa, 1 non riuscito o qualcosa non passa, 2 uso sbagliato o scenario non preparato, 3 rifiuto, 4 serve root.
+**Codici di uscita** di `prepara.sh` e `verifica.sh`: 0 fatto o tutto passa, 1 non riuscito o qualcosa non passa, 2 uso sbagliato, scenario non preparato o un altro script del kit già al lavoro, 3 rifiuto, 4 serve root.
 
 ## Preparare la macchina
 

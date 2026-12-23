@@ -1968,6 +1968,7 @@ fi
 n=${1:-}
 [[ -n $n ]] || { echo "Uso: sudo $0 NN [P] [--dettagli] | NN pulizia | stato" >&2; exit 2; }
 
+uno_alla_volta
 ricollega_loop
 for b in $(bersagli_registrati); do
     p=$(percorso_bersaglio "$b")
