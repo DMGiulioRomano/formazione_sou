@@ -1,0 +1,108 @@
+$ mkdir ~/conflitto-git
+
+$ cd ~/conflitto-git
+
+$ git init -b main
+Initialized empty Git repository in /Users/giuliodemattia/conflitto-git/.git/
+
+$ printf "host=localhost\nporta=80\n" > server.conf
+
+$ git add server.conf
+
+$ git commit -m "configurazione iniziale"
+[main (root-commit) 78243fc] configurazione iniziale
+ 1 file changed, 2 insertions(+)
+ create mode 100644 server.conf
+
+$ git switch -c testing
+Switched to a new branch 'testing'
+
+$ printf "host=localhost\nporta=8443\n" > server.conf
+
+$ git add server.conf
+
+$ git commit -m "porta 8443 su testing"
+[testing d133beb] porta 8443 su testing
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git switch main
+Switched to branch 'main'
+
+$ printf "host=localhost\nporta=8080\n" > server.conf
+
+$ git add server.conf
+
+$ git commit -m "porta 8080 su main"
+[main 91cb766] porta 8080 su main
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git log --oneline --graph --all
+* 91cb766 (HEAD -> main) porta 8080 su main
+| * d133beb (testing) porta 8443 su testing
+|/  
+* 78243fc configurazione iniziale
+
+$ git merge testing
+Auto-merging server.conf
+CONFLICT (content): Merge conflict in server.conf
+Automatic merge failed; fix conflicts and then commit the result.
+
+$ echo $?
+1
+
+$ git status
+On branch main
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   server.conf
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+$ cat server.conf
+host=localhost
+<<<<<<< HEAD
+porta=8080
+=======
+porta=8443
+>>>>>>> testing
+
+$ git ls-files --stage
+100644 b9b3cb1bf86538a18c56a66fbfd90c44a11fc240 1	server.conf
+100644 ef8a9b50c01dc54c8c0fe12efd23a57feea51a65 2	server.conf
+100644 9aa76525446b12afd342c099736c63765455afa0 3	server.conf
+
+$ printf "host=localhost\nporta=8443\n" > server.conf
+
+$ git add server.conf
+
+$ git status
+On branch main
+All conflicts fixed but you are still merging.
+  (use "git commit" to conclude merge)
+
+Changes to be committed:
+	modified:   server.conf
+
+
+$ git commit -m "merge di testing: tenuta la porta 8443"
+[main dc90a44] merge di testing: tenuta la porta 8443
+
+$ cat server.conf
+host=localhost
+porta=8443
+
+$ git log --oneline --graph --all
+*   dc90a44 (HEAD -> main) merge di testing: tenuta la porta 8443
+|\  
+| * d133beb (testing) porta 8443 su testing
+* | 91cb766 porta 8080 su main
+|/  
+* 78243fc configurazione iniziale
+
+$ git status
+On branch main
+nothing to commit, working tree clean
