@@ -82,7 +82,7 @@ sudo ./verifica.sh 01 [P]         # il problema preparato ora, o P
 sudo ./verifica.sh stato          # gli esiti registrati
 ```
 
-**L'inventario.** `prepara.sh dischi` propone solo dischi con modello «VBOX HARDDISK», fino a 16 GiB, che non portano a nulla di montato e non contengono swap o PV di LVM. Ognuno lo confermi scrivendo le ultime cifre del seriale. I bersagli si chiamano D1, D2, D3 e sono registrati per seriale, perché i nomi come `sdb` possono cambiare a ogni avvio. L'inventario fotografa anche `/etc/fstab`, per poterlo confrontare a fine lezione.
+**L'inventario.** `prepara.sh dischi` propone solo dischi con modello «VBOX HARDDISK», fino a 16 GiB, che non portano a nulla di montato e non contengono swap o PV di LVM. Ognuno lo confermi scrivendo le ultime quattro cifre del seriale (o di più). I bersagli si chiamano D1, D2, D3 e sono registrati per seriale, perché i nomi come `sdb` possono cambiare a ogni avvio. L'inventario fotografa anche `/etc/fstab`, per poterlo confrontare a fine lezione.
 
 **La guardia.** Prima di ogni scrittura, e prima che il correttore guardi un disco, `lib/comune.sh` controlla da capo che:
 
@@ -216,7 +216,7 @@ Le lezioni rimandano agli appunti di `studio/01-hardware-boot`, `02-init-servizi
 | Obiettivi dell'EX200 per RHEL 9 (Red Hat) | La mappa sull'esame |
 | Guide di terze parti sull'EX200 per RHEL 10 ([GoLinuxCloud](https://www.golinuxcloud.com/rhcsa-tutorial/), [WebAsha](https://www.webasha.com/blog/online-rhcsa-ex200-training-certification-study-material-exam-readiness-for-rhel)) | Il passaggio a RHEL 10, senza container e con Flatpak: da confermare sul sito di Red Hat |
 
-Le trappole dei problemi sono provate, non dedotte: ogni problema è stato collaudato su una Rocky Linux 9.8 con dischi SATA «VBOX HARDDISK», con una soluzione giusta, che passa, e una ingenua, che il correttore boccia. Le soluzioni non sono nel repo.
+Le trappole dei problemi sono provate, non dedotte: ogni problema è stato collaudato su una Rocky Linux 9.8 o 9.9 con dischi SATA «VBOX HARDDISK», con una soluzione giusta, che passa, e una ingenua, che il correttore boccia. Le soluzioni non sono nel repo.
 
 ---
 

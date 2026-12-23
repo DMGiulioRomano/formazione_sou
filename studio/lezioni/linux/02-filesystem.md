@@ -19,7 +19,7 @@ sudo ./prepara.sh 02        # problema 1; poi sudo ./prepara.sh 02 2, e così vi
 | # | Problema | Stato |
 |---|---|---|
 | 1 | Tre filesystem per tre usi | — |
-| 2 | La posta non parte, ma il disco è mezzo vuoto | — |
+| 2 | La posta non parte, ma il disco è quasi vuoto | — |
 | 3 | Il disco è stato ingrandito | — |
 | 4 | Restringere per far posto | — |
 | P | Pulizia — dismettere il server applicativo | — |
@@ -62,7 +62,7 @@ Criteri di accettazione: `sudo ./verifica.sh 02 1` esce con 0.
 
 ---
 
-## Problema 2 — La posta non parte, ma il disco è mezzo vuoto
+## Problema 2 — La posta non parte, ma il disco è quasi vuoto
 
 **Situazione.** Il servizio di posta si è fermato con «No space left on device», ma `df -h` dice che `/srv/posta` è quasi vuoto. I messaggi in coda non si possono perdere.
 
