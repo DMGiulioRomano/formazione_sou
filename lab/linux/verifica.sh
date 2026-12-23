@@ -1953,6 +1953,10 @@ if [[ ${1:-} == stato ]]; then stato; exit 0; fi
 argomenti=()
 for a; do if [[ $a == --dettagli ]]; then DETTAGLI=1; else argomenti+=("$a"); fi; done
 set -- "${argomenti[@]}"
+if (($# > 2)) || [[ "$*" == *-* ]]; then
+    echo "Non capisco: $*. Uso: sudo $0 NN [P] [--dettagli] | NN pulizia | stato" >&2
+    exit 2
+fi
 n=${1:-}
 [[ -n $n ]] || { echo "Uso: sudo $0 NN [P] [--dettagli] | NN pulizia | stato" >&2; exit 2; }
 
@@ -1965,6 +1969,10 @@ done
 
 read -r cl cp < <(corrente || echo "- -")
 pr=${2:-$cp}
+if [[ $pr == - ]]; then
+    echo "Nessun problema preparato: lancia prima sudo ./prepara.sh $n" >&2
+    exit 2
+fi
 if ! declare -F "p_${n}_$pr" >/dev/null; then
     echo "Non c'è un problema $pr nella lezione $n." >&2
     exit 2

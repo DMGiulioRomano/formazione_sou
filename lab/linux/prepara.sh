@@ -93,6 +93,11 @@ inventario() {
         errore "C'è ancora uno scenario preparato ($(corrente || echo 'parti da riportare')): lancia prima sudo ./prepara.sh azzera."
         exit 2
     fi
+    # Senza terminale la domanda sul seriale non può arrivare a nessuno.
+    if ((!loop)) && [[ -z $scelti ]] && ! { : </dev/tty; } 2>/dev/null; then
+        errore "Per scegliere i dischi serve un terminale: rilancia dalla console o da una sessione SSH."
+        exit 2
+    fi
     serve_vm
     mkdir -p "$STATO" "$IMMAGINI"
     chmod 700 "$STATO"
@@ -113,6 +118,7 @@ inventario() {
             modello=${modello//_/ }
             [[ $tipo == disk && $modello == "$MODELLO" ]] || continue
             ((dim <= MAX_BYTE)) || { echo "  $nome: troppo grande, lo salto"; continue; }
+            [[ $seriale != - ]] || { echo "  $nome: non ha un seriale, lo salto"; continue; }
             motivo=$(uso_del_sistema "$nome")
             if [[ -n $motivo ]]; then
                 echo "  $nome  $seriale  di sistema: $motivo. Lo salto."
@@ -125,12 +131,24 @@ inventario() {
             else
                 local risposta
                 read -r -p "      Ultime 4 cifre del seriale per usarlo (tutto verrà cancellato), invio per saltarlo: " risposta </dev/tty
-                [[ -n $risposta && $seriale == *"$risposta" ]] || { echo "      saltato"; continue; }
+                [[ -n $risposta ]] || { echo "      saltato"; continue; }
+                # Una cifra sola non è una conferma: combacia con troppi seriali.
+                if ((${#risposta} < 4)) || [[ $seriale != *"$risposta" ]]; then
+                    echo "      non sono le ultime 4 cifre di $seriale: saltato"
+                    continue
+                fi
             fi
             i=$((i + 1))
             echo "D$i seriale $seriale" >>"$nuovo"
         done < <(lsblk -J -d -b -p -o NAME,SIZE,MODEL,SERIAL,TYPE | jq -r '.blockdevices[]
             | [.name, (.size | tostring), ((.model // "-") | sub(" +$"; "") | gsub(" "; "_")), (.serial // "-"), .type] | join(" ")')
+        local voluti=()
+        IFS=, read -r -a voluti <<<"$scelti"
+        if ((${#voluti[@]} > 0 && i != ${#voluti[@]})); then
+            rm -f "$nuovo"
+            errore "Dei ${#voluti[@]} seriali chiesti ne ho trovati $i fra i dischi liberi: controlla l'elenco qui sopra."
+            exit 2
+        fi
         if ((i < 2)); then
             rm -f "$nuovo"
             errore "Servono almeno due bersagli (tre per le lezioni su LVM). Aggiungi i dischi alla VM: lab/vm/aggiungi-dischi.sh."
@@ -3973,26 +3991,42 @@ prepara() {
     echo "Pronto: lezione $LEZIONE, problema $PROBLEMA."
 }
 
+# Un argomento che il kit non capisce ferma tutto: ignorarlo vorrebbe dire azzerare i
+# dischi a chi ha scritto male --a-secco.
 ARGOMENTI=()
 for a; do
-    if [[ $a == --a-secco ]]; then A_SECCO=1; else ARGOMENTI+=("$a"); fi
+    case $a in
+        --a-secco) A_SECCO=1 ;;
+        -h | --help | --loop | --rifai | --seriali=*) ARGOMENTI+=("$a") ;;
+        -*) errore "Opzione sconosciuta: $a. Non ho toccato niente."; exit 2 ;;
+        *) ARGOMENTI+=("$a") ;;
+    esac
 done
 set -- "${ARGOMENTI[@]}"
 
+# al_massimo N ARGOMENTI...: non più di N argomenti dopo il comando.
+al_massimo() {
+    local n=$1
+    shift
+    (($# <= n)) || { errore "Argomenti in più: ${*:n+1}. Non ho toccato niente."; exit 2; }
+}
+
 case ${1:-} in
     "" | -h | --help)
-        sed -n '2,14p' "$0"
+        sed -n '2,17s/^# \{0,1\}//p' "$0"
         [[ -n ${1:-} ]] || exit 2
         ;;
     dischi)
         serve_root
         serve_comandi lsblk findmnt blkid sfdisk wipefs losetup jq systemd-detect-virt
         shift
+        ((!A_SECCO)) || { errore "L'inventario non ha una prova a secco: scrive solo in $STATO, non sui dischi."; exit 2; }
         inventario "$@"
         ;;
     azzera)
         serve_root
-        touch "$STATO/inizio-prepara" 2>/dev/null || true
+        al_massimo 0 "${@:2}"
+        ((A_SECCO)) || touch "$STATO/inizio-prepara" 2>/dev/null || true
         azzera
         nascondi_comandi_lvm "$STATO/inizio-prepara"
         ((!AZZERA_INCOMPLETO)) || exit 1
@@ -4007,6 +4041,7 @@ case ${1:-} in
         ;;
     [0-9][0-9])
         serve_root
+        al_massimo 1 "${@:2}"
         serve_comandi lsblk findmnt blkid sfdisk wipefs losetup jq mkfs.ext4 mkfs.xfs mkfs.vfat mkswap swapon fallocate useradd groupadd systemd-run udevadm pvcreate vgcreate lvcreate lvmdevices \
             debugfs xfs_io fsfreeze grubby grub2-editenv grub2-mkconfig journalctl restorecon setpriv pgrep
         prepara "$@"
