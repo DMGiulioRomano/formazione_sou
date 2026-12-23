@@ -1152,6 +1152,9 @@ APP=lab-app.service
 journal_di_lab_app() {
     journalctl -q -u "$APP" --since "@$(atteso T0)" -o cat 2>/dev/null | grep -q 'in ascolto sulla porta'
 }
+# Le copie di lab-app in esecuzione: i processi di Python che la eseguono, non chi ne ha
+# solo il percorso negli argomenti (un editor aperto sul programma, less, tail).
+copie_di_lab_app() { pgrep -fc '^[^ ]*python[^ ]*( -[^ ]+)* /opt/lab-app/lab-app( |$)'; }
 mano_finita() { local p; p=$(atteso PID_MANO); ! grep -qs lab-app "/proc/$p/cmdline"; }
 # Il servizio dichiara di aver bisogno di /srv/app: lo vuole (Requires o BindsTo) e parte dopo.
 vuole_il_disco() {
@@ -1224,7 +1227,7 @@ p_09_1() {
     uguale "chi ascolta sulla porta 8088 è il processo del servizio" "$APP" "$(unita_del_processo "$(chi_ascolta 8088)")"
     vero "risponde" risponde_app
     vero "la copia lanciata a mano dal collega non gira più" mano_finita
-    uguale "gira una copia sola di lab-app" 1 "$(pgrep -fc /opt/lab-app/lab-app)"
+    uguale "gira una copia sola di lab-app" 1 "$(copie_di_lab_app)"
     vero "i suoi messaggi sono nel journal del servizio" journal_di_lab_app
     vero "dichiara di aver bisogno di /srv/app (e parte dopo il montaggio)" vuole_il_disco
     prova_caduta
