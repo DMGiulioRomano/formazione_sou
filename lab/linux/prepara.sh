@@ -1169,6 +1169,9 @@ azzera() {
             {
                 echo "DEV=$dev"
                 echo "DEV=$(realpath "$dev")"
+                # Gli altri nomi dello stesso dispositivo (/dev/VG/LV, /dev/disk/by-…): quando si
+                # pulisce fstab il VG non c'è già più, e quelli di un LV non portano a niente.
+                { udevadm info -r -q symlink -n "$dev" 2>/dev/null || true; } | tr ' ' '\n' | sed -n 's/^./DEV=&/p'
                 # blkid esce con 2 quando non trova firme: non è un errore.
                 { blkid -p -o export "$dev" 2>/dev/null || true; } | sed -n -e 's/^UUID=/UUID=/p' -e 's/^LABEL=/LABEL=/p' \
                     -e 's/^PART_ENTRY_UUID=/PARTUUID=/p' -e 's/^PART_ENTRY_NAME=/PARTLABEL=/p'
