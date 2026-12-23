@@ -791,8 +791,8 @@ p_05_2() {
     uguale "vgdati usa il disco di prima e quello nuovo, intero" "$(elenco "$a" "$b")" "$(pv_del_vg vgdati)"
     lvp=$(lv_campo vgdati/lvdb lv_dm_path)
     montato_da "/srv/db è montato da lvdb" /srv/db "$lvp"
-    fs=$(dim_fs /srv/db)
-    vero "il filesystem vede lo spazio nuovo ($((fs / MIB)) MiB)" test $((fs * 10)) -ge $((3221225472 * 9))
+    fs=$(($(dim_xfs /srv/db)))
+    vero "il filesystem usa tutto lo spazio nuovo, al MiB ($((fs / MIB)) MiB su 3072)" riempie_al_mib "$fs" 3221225472
     vero "il servizio non si è mai fermato (stesso processo)" servizio_intatto db
     vero "i dati sono intatti" controlla_manifest /srv/db "$STATO/l05/p2.manifest"
 }
@@ -1730,10 +1730,10 @@ swap_da_fstab() {
     done < <(awk 'NR > 1 { print $1 }' /proc/swaps)
     return 0
 }
-# Il filesystem occupa almeno il 95% del volume.
+# Il filesystem riempie il volume: al MiB se è XFS; per un altro tipo, che findmnt misura
+# senza le sue strutture, almeno il 95%.
 fs_riempie_lv() {
     local fs lv
-    fs=$(dim_fs /srv/dati)
     lv=$(lv_campo vgdati/dati lv_size)
     [[ $fs -gt 0 && $lv -gt 0 ]] && ((fs * 100 >= lv * 95))
 }
@@ -1743,6 +1743,9 @@ avvio_precedente_salvato() {
         [[ -n $id && $id != "$(avvio_attuale)" ]] && return 0
     done < <(avvii_dopo "$(atteso T0)")
     return 1
+    fs=$(dim_xfs /srv/dati)
+    if [[ -n $fs ]]; then riempie_al_mib "$fs" "${lv:-0}"; return; fi
+    fs=$(dim_fs /srv/dati)
 }
 pagine_sito() {
     local h f male=()
