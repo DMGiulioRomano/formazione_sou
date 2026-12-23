@@ -1,0 +1,152 @@
+$ mkdir ~/pulizia-git
+
+$ cd ~/pulizia-git
+
+$ git init -b main
+Initialized empty Git repository in /Users/giuliodemattia/pulizia-git/.git/
+
+$ echo "porta=80" > server.conf
+
+$ git add server.conf
+
+$ git commit -m "configurazione iniziale"
+[main (root-commit) 10cc043] configurazione iniziale
+ 1 file changed, 1 insertion(+)
+ create mode 100644 server.conf
+
+$ echo "password=segreta" > segreti.env
+
+$ echo "max=10" > limiti.conf
+
+$ git add segreti.env limiti.conf
+
+$ git commit -m "limiti e accesso al database"
+[main c9d2a75] limiti e accesso al database
+ 2 files changed, 2 insertions(+)
+ create mode 100644 limiti.conf
+ create mode 100644 segreti.env
+
+$ echo "porta=8080" > server.conf
+
+$ git add server.conf
+
+$ git commit -m "porta 8080"
+[main e04c7ab] porta 8080
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ echo "max=50" > limiti.conf
+
+$ git add limiti.conf
+
+$ git commit -m "max 50"
+[main a081c7d] max 50
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git rm segreti.env
+rm 'segreti.env'
+
+$ git commit -m "tolto segreti.env"
+[main 0c0fd3c] tolto segreti.env
+ 1 file changed, 1 deletion(-)
+ delete mode 100644 segreti.env
+
+$ git log --oneline --stat
+0c0fd3c (HEAD -> main) tolto segreti.env
+ segreti.env | 1 -
+ 1 file changed, 1 deletion(-)
+a081c7d max 50
+ limiti.conf | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+e04c7ab porta 8080
+ server.conf | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+c9d2a75 limiti e accesso al database
+ limiti.conf | 1 +
+ segreti.env | 1 +
+ 2 files changed, 2 insertions(+)
+10cc043 configurazione iniziale
+ server.conf | 1 +
+ 1 file changed, 1 insertion(+)
+
+$ git ls-tree HEAD
+100644 blob f1a26f991f47bd6a59c9caa3f4ea9aeac085a8fd	limiti.conf
+100644 blob edb95f014203de38df27b49d3288fd8ca9c9655c	server.conf
+
+$ git ls-tree HEAD~1
+100644 blob f1a26f991f47bd6a59c9caa3f4ea9aeac085a8fd	limiti.conf
+100644 blob c4f402ccf22e4bf968508f9849d0cb2f8d6a9d06	segreti.env
+100644 blob edb95f014203de38df27b49d3288fd8ca9c9655c	server.conf
+
+$ git filter-branch --tree-filter 'rm -f segreti.env' main
+WARNING: git-filter-branch has a glut of gotchas generating mangled history
+	 rewrites.  Hit Ctrl-C before proceeding to abort, then use an
+	 alternative filtering tool such as 'git filter-repo'
+	 (https://github.com/newren/git-filter-repo/) instead.  See the
+	 filter-branch manual page for more details; to squelch this warning,
+	 set FILTER_BRANCH_SQUELCH_WARNING=1.
+Proceeding with filter-branch...
+
+Rewrite 0c0fd3c666e3edcf42270653f0bd5a802c261129 (3/5) (1 seconds passed, remaining 0 predicted)
+Ref 'refs/heads/main' was rewritten
+
+$ git log --oneline --stat
+79be3ce (HEAD -> main) tolto segreti.env
+5638997 max 50
+ limiti.conf | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+1669cb3 porta 8080
+ server.conf | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+fa3a443 limiti e accesso al database
+ limiti.conf | 1 +
+ 1 file changed, 1 insertion(+)
+10cc043 configurazione iniziale
+ server.conf | 1 +
+ 1 file changed, 1 insertion(+)
+
+$ git show c9d2a75:segreti.env
+password=segreta
+
+$ find .git/refs -type f
+.git/refs/original/refs/heads/main
+.git/refs/heads/main
+
+$ git log --oneline --graph --all
+* 79be3ce (HEAD -> main) tolto segreti.env
+* 5638997 max 50
+* 1669cb3 porta 8080
+* fa3a443 limiti e accesso al database
+| * 0c0fd3c tolto segreti.env
+| * a081c7d max 50
+| * e04c7ab porta 8080
+| * c9d2a75 limiti e accesso al database
+|/
+* 10cc043 configurazione iniziale
+
+$ git update-ref -d refs/original/refs/heads/main
+
+$ git reflog expire --expire=now --all
+
+$ git gc --prune=now
+Enumerating objects: 13, done.
+Counting objects: 100% (13/13), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (8/8), done.
+Writing objects: 100% (13/13), done.
+Total 13 (delta 2), reused 0 (delta 0), pack-reused 0
+
+$ git show c9d2a75:segreti.env
+fatal: invalid object name 'c9d2a75'.
+
+$ git log --oneline --all -- segreti.env
+
+$ git log --oneline --graph --all
+* 79be3ce (HEAD -> main) tolto segreti.env
+* 5638997 max 50
+* 1669cb3 porta 8080
+* fa3a443 limiti e accesso al database
+* 10cc043 configurazione iniziale
+
+$ cat server.conf limiti.conf
+porta=8080
+max=50

@@ -1036,8 +1036,8 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 ### Quali commit appartengono a un branch: la raggiungibilità
 - **Fonte:** [[lezione-git-branch-merge|Lezione git]] passo 4
 - **Livello:** 0 · **Prossima:** 2026-12-30
-- **Esiti:** 2026-12-23 ❌ lezione (creduto che `terzo`, creato su `testing`, non fosse in `main` dopo il merge; arrivato risalendo i `parent` sul grafo) · 2026-12-23 ❌ esercizio 3 (non saputo cosa fa `git merge` di un commit già raggiungibile da `main`; spiegazione chiesta)
-- **Forme usate:** aperta, dopo il merge di `testing` in `main`: quali commit si raggiungono dai due branch (2026-12-23); previsione, rifare il merge di un commit scartato con `-s ours` (2026-12-23)
+- **Esiti:** 2026-12-23 ❌ lezione (creduto che `terzo`, creato su `testing`, non fosse in `main` dopo il merge; arrivato risalendo i `parent` sul grafo) · 2026-12-23 ❌ esercizio 3 (non saputo cosa fa `git merge` di un commit già raggiungibile da `main`; spiegazione chiesta) · 2026-12-23 ❌ esercizio 2 (non saputo se `git gc` da solo elimina i vecchi commit dopo `filter-branch`; risposta chiesta)
+- **Forme usate:** aperta, dopo il merge di `testing` in `main`: quali commit si raggiungono dai due branch (2026-12-23); previsione, rifare il merge di un commit scartato con `-s ours` (2026-12-23); aperta, `git gc` senza togliere `refs/original` e reflog (2026-12-23)
 
 ### Fast-forward: quando il merge sposta solo il puntatore
 - **Fonte:** [[lezione-git-branch-merge|Lezione git]] passo 4
@@ -1056,3 +1056,21 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-30
 - **Esiti:** 2026-12-23 ❌ esercizio 3 (non ricordati i nomi dei due lati, spiegazione chiesta; provato `-s theirs`, che non esiste; con un indizio arrivato a cambiare branch e usare `-s ours`)
 - **Forme usate:** aperta, come chiama Git i due lati del merge (2026-12-23); previsione, `git merge -s ours testing` da `main` (2026-12-23)
+
+### `git rm`: da quali commit sparisce il file
+- **Fonte:** esercizio 2 git track extra (`esercizi/track-extra/git`); [[git-riscrivere-storia|Riscrivere la storia]]
+- **Livello:** 0 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-23 ❌ esercizio 2 (previsto che togliesse il file da tutti i tree e il blob; corretto dall'output di `git ls-tree HEAD~1`)
+- **Forme usate:** previsione, `git ls-tree` di `HEAD` e `HEAD~1` dopo `git rm` e commit (2026-12-23)
+
+### Riscrivere la storia: perché cambiano gli hash dei discendenti
+- **Fonte:** esercizio 2 git track extra (`esercizi/track-extra/git`); [[git-riscrivere-storia|Riscrivere la storia]]
+- **Livello:** 0 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-23 ◐ esercizio 2 (giusto che cambino tree e commit; creduto di poter tenere il commit successivo, poi visto il `parent` e detto da solo quali dei cinque cambiano)
+- **Forme usate:** aperta, quali commit restano identici togliendo un file dal secondo di cinque (2026-12-23)
+
+### `git filter-branch --tree-filter` e i vecchi oggetti
+- **Fonte:** esercizio 2 git track extra (`esercizi/track-extra/git`); [[git-riscrivere-storia|Riscrivere la storia]]
+- **Livello:** 0 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-23 ◐ esercizio 2 (proposto prima `cherry-pick`; il filtro creduto un testo da modificare, poi `rm -f` e la riga completa da solo) · 2026-12-23 ❌ esercizio 2 (password ancora leggibile dopo la riscrittura creduta una cache; `refs/original` preso per un branch; spiegazione dei passi del manuale chiesta)
+- **Forme usate:** aperta, scrivere la riga di `filter-branch` (2026-12-23); aperta, perché `git show` legge ancora il vecchio commit (2026-12-23)

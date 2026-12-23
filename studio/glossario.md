@@ -199,3 +199,15 @@ aliases:
 **Ours / theirs:** nel merge, il lato del branch corrente e quello del branch che si unisce; dipendono da dove punta `HEAD` → [[git-strategie-merge|Strategie di merge]].
 
 **Hunk:** blocco di righe vicine cambiate; il conflitto riguarda gli hunk, non il file intero → [[git-strategie-merge|Strategie di merge]].
+
+**Riscrivere la storia:** ricreare un commit e tutti i suoi discendenti con hash nuovi; i commit originali non vengono modificati, perché gli oggetti sono immutabili → [[git-riscrivere-storia|Riscrivere la storia]].
+
+**Antenati / discendenti di un commit:** gli antenati si raggiungono risalendo i `parent`; i discendenti sono i commit che risalendo arrivano a lui. Non «quelli sotto» e «quelli sopra», che dipende da come `git log` li stampa → [[git-riscrivere-storia|Riscrivere la storia]].
+
+**Reflog (*reference log*):** registro in `.git/logs` degli spostamenti di `HEAD` e dei branch; finché una voce non scade, tiene raggiungibili i commit che cita → [[git-riscrivere-storia|Riscrivere la storia]].
+
+**`refs/original/`:** riferimenti di riserva creati da `git filter-branch` con gli hash di prima; non sono branch, perché stanno fuori da `refs/heads/` → [[git-riscrivere-storia|Riscrivere la storia]].
+
+**Garbage collection (`git gc`):** eliminazione degli oggetti che nessun riferimento e nessuna voce del reflog raggiunge più → [[git-riscrivere-storia|Riscrivere la storia]].
+
+**Cache:** copia temporanea di comodo, ricreabile dall'originale; gli oggetti in `.git/objects` non lo sono, sono gli originali → [[git-riscrivere-storia|Riscrivere la storia]].

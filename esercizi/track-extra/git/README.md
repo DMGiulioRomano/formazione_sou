@@ -96,7 +96,99 @@ Supponiamo di aver committato un file su un branch Git e tale commit non sia l'u
 
 ### Implementazione
 
+Repository di prova `~/pulizia-git`, sul Mac. La sessione intera, registrata con `script`, è in [sessione-rimozione.txt](./sessione-rimozione.txt).
+
+`segreti.env` contiene una password ed entra per errore nel secondo commit, insieme a `limiti.conf`, che invece deve restare. Sopra ci sono altri due commit.
+
+#### Il tentativo con `git rm`
+
+```text
+$ git rm segreti.env
+rm 'segreti.env'
+
+$ git commit -m "tolto segreti.env"
+[main 0c0fd3c] tolto segreti.env
+ 1 file changed, 1 deletion(-)
+ delete mode 100644 segreti.env
+
+$ git ls-tree HEAD
+100644 blob f1a26f991f47bd6a59c9caa3f4ea9aeac085a8fd	limiti.conf
+100644 blob edb95f014203de38df27b49d3288fd8ca9c9655c	server.conf
+
+$ git ls-tree HEAD~1
+100644 blob f1a26f991f47bd6a59c9caa3f4ea9aeac085a8fd	limiti.conf
+100644 blob c4f402ccf22e4bf968508f9849d0cb2f8d6a9d06	segreti.env
+100644 blob edb95f014203de38df27b49d3288fd8ca9c9655c	server.conf
+```
+
+Il file manca solo dall'ultimo commit.
+
+#### La riscrittura
+
+```text
+$ git filter-branch --tree-filter 'rm -f segreti.env' main
+...
+Ref 'refs/heads/main' was rewritten
+
+$ git show c9d2a75:segreti.env
+password=segreta
+
+$ git log --oneline --graph --all
+* 79be3ce (HEAD -> main) tolto segreti.env
+* 5638997 max 50
+* 1669cb3 porta 8080
+* fa3a443 limiti e accesso al database
+| * 0c0fd3c tolto segreti.env
+| * a081c7d max 50
+| * e04c7ab porta 8080
+| * c9d2a75 limiti e accesso al database
+|/
+* 10cc043 configurazione iniziale
+```
+
+`main` è pulito, ma i vecchi commit esistono ancora: li raggiungono `refs/original/refs/heads/main`, la copia di riserva di `filter-branch`, e il reflog.
+
+#### L'eliminazione dei vecchi commit
+
+```text
+$ git update-ref -d refs/original/refs/heads/main
+
+$ git reflog expire --expire=now --all
+
+$ git gc --prune=now
+```
+
+#### La verifica
+
+```text
+$ git show c9d2a75:segreti.env
+fatal: invalid object name 'c9d2a75'.
+
+$ git log --oneline --all -- segreti.env
+
+$ git log --oneline --graph --all
+* 79be3ce (HEAD -> main) tolto segreti.env
+* 5638997 max 50
+* 1669cb3 porta 8080
+* fa3a443 limiti e accesso al database
+* 10cc043 configurazione iniziale
+
+$ cat server.conf limiti.conf
+porta=8080
+max=50
+```
+
 ### Resoconto
+
+Ho provato prima con `git rm`. Pensavo che togliesse il file da tutti i commit in cui compariva, blob compreso. `git ls-tree` mi ha mostrato che non è così: il file sparisce dall'ultimo commit, in quello prima c'è ancora.
+
+Un commit già fatto non si può modificare, perché il suo nome è l'hash del contenuto. Se tolgo `segreti.env` nasce un tree nuovo, quindi un commit nuovo. All'inizio credevo di poter tenere i commit successivi così com'erano. Ma ognuno ha scritto dentro l'hash del genitore, e quello di `porta 8080` punta al commit con la password. Vanno rifatti tutti, a catena, e resta identico solo quello che viene prima dell'errore.
+
+Per farlo avevo pensato a `git cherry-pick`, che però riapplica i commit uno alla volta e si porterebbe dietro anche il file. `git filter-branch` lavora sul branch intero. Con `--tree-filter` lancia un comando nella cartella di ogni commit e registra i file che restano, quindi basta un `rm`. Serve `-f` perché nel primo commit `segreti.env` non esiste ancora: senza, `rm` fallirebbe e la riscrittura si fermerebbe lì.
+
+Credevo di aver finito, invece `git show` sul vecchio commit stampava ancora la password. Ho pensato a una cache, ma erano gli oggetti originali. `filter-branch` conserva un riferimento alla vecchia storia, e anche il reflog ne tiene traccia. Finché qualcosa li raggiunge, Git non li elimina. I tre comandi finali vengono dal manuale di `filter-branch` e vanno dati in quell'ordine: `git gc` lanciato per primo non avrebbe tolto niente.
+
+Il manuale sconsiglia `filter-branch` e indica `git filter-repo`, da installare a parte. Qui, con cinque commit, ho usato quello che c'era già.
 
 ## Esercizio 3
 
