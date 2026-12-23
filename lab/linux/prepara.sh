@@ -25,6 +25,18 @@ source "$RADICE/lib/comune.sh" || { echo "Non trovo $RADICE/lib/comune.sh: lanci
 # shellcheck source=SCRIPTDIR/lib/dati.sh
 source "$RADICE/lib/dati.sh" || { echo "Non trovo $RADICE/lib/dati.sh: lancia il kit dalla sua cartella." >&2; exit 2; }
 PALESTRA=${PALESTRA:-$RADICE/palestra}
+
+# Un comando che fallisce ferma lo script con il codice suo: fuori da quelli documentati
+# (LVM esce con 5) diventa 1, e si dice che lo scenario non è pronto. Da 128 in su è un
+# segnale, per esempio Ctrl-C: resta com'è.
+alla_fine() {
+    local codice=$?
+    ((codice > 4 && codice < 128)) || return 0
+    errore "Mi sono fermato a metà: il comando qui sopra è uscito con $codice. Lo scenario non è pronto: rilancia, e se si ripete segnalalo con l'output."
+    exit 1
+}
+trap alla_fine EXIT
+
 AZZERA_INCOMPLETO=0  # azzera è andato fino in fondo ma qualcosa è rimasto (M13)
 LEZIONI=(01 02 03 04 05 06 07 08 09 10 11)
 GUID_LINUX=0FC63DAF-8483-4772-8E79-3D69D8477DE4
@@ -1059,6 +1071,10 @@ togli_lvm() {
     local lvp
     for vg in "${!vg_da_togliere[@]}"; do
         echo "  tolgo il VG $vg"
+        # Un VG esportato (vgexport) non si attiva e non si toglie finché non si importa.
+        if [[ $(vgs --devicesfile "" --noheadings -o vg_exported "$vg" 2>/dev/null) == *exported* ]]; then
+            fai vgimport -q -f --devicesfile "" "$vg" >/dev/null 2>&1 || true
+        fi
         # Un filesystem dentro un LV resta sul disco anche dopo aver tolto il LV, e
         # ricomparirebbe in una partizione che inizia nello stesso punto: si cancella prima.
         fai vgchange -q -ay --activationmode partial --devicesfile "" "$vg" >/dev/null 2>&1 || true
