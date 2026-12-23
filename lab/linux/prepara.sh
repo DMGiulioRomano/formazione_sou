@@ -807,6 +807,15 @@ togli_unita_del_kit() {
             trovato=1
         done
     done
+    # La data dell'ultima partenza di un timer con Persistent=true resta anche senza il timer:
+    # al giro dopo systemd recupererebbe subito una partenza che crede persa.
+    for u in "${UNITA_KIT[@]}"; do
+        f=/var/lib/systemd/timers/stamp-$u
+        if [[ -e $f ]]; then
+            echo "  tolgo $f"
+            fai rm -f -- "$f"
+        fi
+    done
     # La prova del correttore della lezione 09, se si è interrotta a metà.
     if [[ -d /run/systemd/system/srv-app.mount.d ]]; then
         fai rm -rf /run/systemd/system/srv-app.mount.d
