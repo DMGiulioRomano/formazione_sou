@@ -86,7 +86,7 @@ Qui l'antenato ha `porta=80`. Su `testing` è diventata 8443 e su `main` 8080, s
 
 Per chiudere ho deciso il contenuto finale, `porta=8443`, e ho tolto i marcatori. Per Git sono testo qualsiasi: se restano, finiscono nel commit senza errori. Poi `git add`, che durante un conflitto vuol dire «questo file è risolto», e `git commit`. Il commit di merge ha due genitori. Io avevo detto che il genitore era l'antenato comune, ma così risalendo la storia i due commit sulla porta non si incontrerebbero più.
 
-Il conflitto l'ho provocato e risolto a mano nel repository della lezione. La sessione allegata è una seconda esecuzione, con uno script preparato da Claude e registrata con `script`.
+Il conflitto l'ho provocato e risolto a mano nel repository della lezione.
 
 ## Esercizio 2
 
@@ -106,7 +106,84 @@ Trovare il modo per forzare la sovrascrittura di un branch sopra un altro mentre
 
 ### Implementazione
 
+Repository di prova `~/sovrascrittura-git`, sul Mac. La sessione intera, registrata con `script`, è in [sessione-sovrascrittura.txt](./sessione-sovrascrittura.txt).
+
+`testing` deve sovrascrivere `main` per intero, non solo nelle parti in conflitto:
+
+| | Antenato comune | `main` | `testing` | Risultato voluto |
+|---|---|---|---|---|
+| `server.conf` | `porta=80` | `porta=8080` | `porta=8443` | `porta=8443` |
+| `limiti.conf` | `max=10` | `max=50` | `max=10` | `max=10` |
+
+```text
+$ git log --oneline --graph --all
+* dd68bc1 (HEAD -> main) porta 8080 e max 50 su main
+| * 464ec83 (testing) porta 8443 su testing
+|/
+* a614f16 configurazione iniziale
+```
+
+#### Il tentativo da `main`
+
+```text
+$ git merge -s theirs testing
+Could not find merge strategy 'theirs'.
+Available strategies are: octopus ours recursive resolve subtree.
+```
+
+#### La sovrascrittura
+
+La strategia `ours` tiene tutto il contenuto del branch corrente, quindi il merge si fa da `testing`. Poi `main` lo raggiunge con un fast-forward.
+
+```text
+$ git switch testing
+Switched to branch 'testing'
+
+$ git merge --no-edit -s ours main
+Merge made by the 'ours' strategy.
+
+$ git switch main
+Switched to branch 'main'
+
+$ git merge testing
+Updating dd68bc1..8b0e219
+Fast-forward
+ limiti.conf | 2 +-
+ server.conf | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+```
+
+#### La verifica
+
+`464ec83` è l'ultimo commit di `testing` prima del merge: nessuna differenza con il risultato.
+
+```text
+$ cat server.conf limiti.conf
+porta=8443
+max=10
+
+$ git diff 464ec83 HEAD
+
+$ git log --oneline --graph --all
+*   8b0e219 (HEAD -> main, testing) Merge branch 'main' into testing
+|\
+| * dd68bc1 porta 8080 e max 50 su main
+* | 464ec83 porta 8443 su testing
+|/
+* a614f16 configurazione iniziale
+```
+
 ### Resoconto
+
+La consegna si può leggere in due modi: far vincere un branch solo dove c'è conflitto, oppure tenere tutto il suo contenuto. Ho scelto il secondo, perché parla di sovrascrivere un branch. Per distinguere i due casi serve `limiti.conf`, che è cambiato solo su `main`: un merge normale terrebbe `max=50` senza nessun conflitto, mentre io volevo `max=10`.
+
+In `man git-merge` all'inizio non ho trovato niente che facesse vincere `testing`. Il manuale chiama i due lati *ours*, il branch corrente, e *theirs*, quello che si unisce, e questi nomi non li ricordavo. Cercandoli ho visto che *ours* indica due cose diverse. Come opzione della strategia `ort` decide solo i blocchi in conflitto, come strategia tiene tutto da una parte.
+
+Ero su `main`, quindi mi è venuto naturale provare `-s theirs`. Git risponde che non esiste: fra le strategie c'è `ours` ma non la sua simmetrica. A quel punto ho pensato che *ours* dipende da dove mi trovo. Se passo su `testing` diventa lui *ours*, e da lì posso unire `main` scartandone il contenuto.
+
+Dopo quel merge `main` è ancora fermo al suo commit. Basta tornarci e unire `testing`, che è un fast-forward: il commit di merge ha fra i genitori proprio quello su cui sta `main`, quindi si sposta solo il puntatore.
+
+Una conseguenza non la sapevo. Se `max=50` serviva a qualcuno, rifare il merge di `dd68bc1` non lo riporta: quel commit è già nella storia di `main` e Git risponde `Already up to date.` Va ripreso a parte, per esempio con `git restore --source=dd68bc1 limiti.conf` e un commit nuovo.
 
 ## Esercizio 4
 

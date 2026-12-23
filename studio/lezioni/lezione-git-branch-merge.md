@@ -214,6 +214,8 @@ git commit -m "settimo"  # crea il commit di merge
 
 `git merge --abort` annulla il merge e torna a com'era prima.
 
+Per far vincere un lato senza risolvere a mano: [[git-strategie-merge|Strategie di merge]].
+
 > **D26.** Chiuso il merge, su quale commit sono `main` e `testing`?
 > **R.** `main` su `settimo`, che ha per `parent` `sesto` e `quinto`; `testing` resta su `quinto`. ✅ verificato
 

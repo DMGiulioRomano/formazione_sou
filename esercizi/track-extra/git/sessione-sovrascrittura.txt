@@ -1,0 +1,86 @@
+$ mkdir ~/sovrascrittura-git
+
+$ cd ~/sovrascrittura-git
+
+$ git init -b main
+Initialized empty Git repository in /Users/giuliodemattia/sovrascrittura-git/.git/
+
+$ echo "porta=80" > server.conf
+
+$ echo "max=10" > limiti.conf
+
+$ git add server.conf limiti.conf
+
+$ git commit -m "configurazione iniziale"
+[main (root-commit) a614f16] configurazione iniziale
+ 2 files changed, 2 insertions(+)
+ create mode 100644 limiti.conf
+ create mode 100644 server.conf
+
+$ git switch -c testing
+Switched to a new branch 'testing'
+
+$ echo "porta=8443" > server.conf
+
+$ git add server.conf
+
+$ git commit -m "porta 8443 su testing"
+[testing 464ec83] porta 8443 su testing
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git switch main
+Switched to branch 'main'
+
+$ echo "porta=8080" > server.conf
+
+$ echo "max=50" > limiti.conf
+
+$ git add server.conf limiti.conf
+
+$ git commit -m "porta 8080 e max 50 su main"
+[main dd68bc1] porta 8080 e max 50 su main
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+$ git log --oneline --graph --all
+* dd68bc1 (HEAD -> main) porta 8080 e max 50 su main
+| * 464ec83 (testing) porta 8443 su testing
+|/
+* a614f16 configurazione iniziale
+
+$ git merge -s theirs testing
+Could not find merge strategy 'theirs'.
+Available strategies are: octopus ours recursive resolve subtree.
+
+$ git switch testing
+Switched to branch 'testing'
+
+$ git merge --no-edit -s ours main
+Merge made by the 'ours' strategy.
+
+$ git switch main
+Switched to branch 'main'
+
+$ git merge testing
+Updating dd68bc1..8b0e219
+Fast-forward
+ limiti.conf | 2 +-
+ server.conf | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+$ cat server.conf limiti.conf
+porta=8443
+max=10
+
+$ git diff 464ec83 HEAD
+
+$ git cat-file -p HEAD | grep parent
+parent 464ec8361c478e32f2e2f377c63abf8c0ed37e4e
+parent dd68bc119168793e19137c13b474333fda0c6fd1
+
+$ git log --oneline --graph --all
+*   8b0e219 (HEAD -> main, testing) Merge branch 'main' into testing
+|\
+| * dd68bc1 porta 8080 e max 50 su main
+* | 464ec83 porta 8443 su testing
+|/
+* a614f16 configurazione iniziale

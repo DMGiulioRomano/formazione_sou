@@ -193,3 +193,9 @@ aliases:
 **`ort`:** strategia di merge predefinita di Git, riscrittura di `recursive` (*Ostensibly Recursive's Twin*) → [[lezione-git-branch-merge|Lezione git]].
 
 **Stage (nell'`index`):** numero accanto a ogni file; 0 senza conflitto, 1 antenato, 2 branch corrente (*ours*), 3 branch che si unisce (*theirs*) → [[lezione-git-branch-merge|Lezione git]].
+
+**Strategia di merge:** algoritmo con cui Git calcola il risultato di un merge, scelto con `-s`; diversa dall'opzione di strategia (`-X`), che ne modifica il comportamento → [[git-strategie-merge|Strategie di merge]].
+
+**Ours / theirs:** nel merge, il lato del branch corrente e quello del branch che si unisce; dipendono da dove punta `HEAD` → [[git-strategie-merge|Strategie di merge]].
+
+**Hunk:** blocco di righe vicine cambiate; il conflitto riguarda gli hunk, non il file intero → [[git-strategie-merge|Strategie di merge]].

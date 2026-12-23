@@ -1023,9 +1023,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Il merge a tre vie: i due ultimi commit e l'antenato comune
 - **Fonte:** esercizio 1 git track extra (`esercizi/track-extra/git`), test sui prerequisiti
-- **Livello:** 0 · **Prossima:** 2026-12-30
-- **Esiti:** 2026-12-22 ❌ esercizio (indicati i due ultimi commit, non l'antenato comune; «in comune» letto come file uguali fra i due, non come commit; con il caso `porta=80` / `porta=8080` arrivato da solo al commit da cui parte la divergenza) · 2026-12-23 ❌ quotidiano (scelti di nuovo solo i due ultimi commit) · 2026-12-23 ✅ lezione (antenato comune trovato da solo) · 2026-12-23 ❌ lezione (previsto un conflitto su `b.txt`, cambiato da un lato solo, per aver letto male la tabella; corretto con un indizio)
-- **Forme usate:** aperta, grafo con `master` su D e `testing` su F: quali commit confronta il merge e come trova quello comune (2026-12-22); crocette, grafo con `main` su C e `testing` su E (2026-12-23); previsione, tabella con antenato, `main` e `testing` e due file cambiati da lati diversi (2026-12-23)
+- **Livello:** 1 · **Prossima:** 2027-01-06
+- **Esiti:** 2026-12-22 ❌ esercizio (indicati i due ultimi commit, non l'antenato comune; «in comune» letto come file uguali fra i due, non come commit; con il caso `porta=80` / `porta=8080` arrivato da solo al commit da cui parte la divergenza) · 2026-12-23 ❌ quotidiano (scelti di nuovo solo i due ultimi commit) · 2026-12-23 ✅ lezione (antenato comune trovato da solo) · 2026-12-23 ❌ lezione (previsto un conflitto su `b.txt`, cambiato da un lato solo, per aver letto male la tabella; corretto con un indizio) · 2026-12-23 ✅ esercizio 3 (conflitto su `server.conf`, `max=50` da `main`)
+- **Forme usate:** aperta, grafo con `master` su D e `testing` su F: quali commit confronta il merge e come trova quello comune (2026-12-22); crocette, grafo con `main` su C e `testing` su E (2026-12-23); previsione, tabella con antenato, `main` e `testing` e due file cambiati da lati diversi (2026-12-23); previsione, due file, uno cambiato da entrambi i lati e uno solo da `main` (2026-12-23)
 
 ### Il commit di merge e i suoi due genitori
 - **Fonte:** [[lezione-git-branch-merge|Lezione git]] passo 4
@@ -1036,17 +1036,23 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 ### Quali commit appartengono a un branch: la raggiungibilità
 - **Fonte:** [[lezione-git-branch-merge|Lezione git]] passo 4
 - **Livello:** 0 · **Prossima:** 2026-12-30
-- **Esiti:** 2026-12-23 ❌ lezione (creduto che `terzo`, creato su `testing`, non fosse in `main` dopo il merge; arrivato risalendo i `parent` sul grafo)
-- **Forme usate:** aperta, dopo il merge di `testing` in `main`: quali commit si raggiungono dai due branch (2026-12-23)
+- **Esiti:** 2026-12-23 ❌ lezione (creduto che `terzo`, creato su `testing`, non fosse in `main` dopo il merge; arrivato risalendo i `parent` sul grafo) · 2026-12-23 ❌ esercizio 3 (non saputo cosa fa `git merge` di un commit già raggiungibile da `main`; spiegazione chiesta)
+- **Forme usate:** aperta, dopo il merge di `testing` in `main`: quali commit si raggiungono dai due branch (2026-12-23); previsione, rifare il merge di un commit scartato con `-s ours` (2026-12-23)
 
 ### Fast-forward: quando il merge sposta solo il puntatore
 - **Fonte:** [[lezione-git-branch-merge|Lezione git]] passo 4
-- **Livello:** 0 · **Prossima:** 2026-12-30
-- **Esiti:** 2026-12-23 ❌ lezione (non saputo se `git merge main` da `testing`, rimasto indietro, crea un commit; spiegazione chiesta)
-- **Forme usate:** previsione, `git merge main` da `testing` già contenuto in `main` (2026-12-23)
+- **Livello:** 1 · **Prossima:** 2027-01-06
+- **Esiti:** 2026-12-23 ❌ lezione (non saputo se `git merge main` da `testing`, rimasto indietro, crea un commit; spiegazione chiesta) · 2026-12-23 ✅ esercizio 3 (proposto da solo per portare `main` sul commit di merge, e spiegato perché è possibile)
+- **Forme usate:** previsione, `git merge main` da `testing` già contenuto in `main` (2026-12-23); aperta, perché il secondo merge può essere un fast-forward e il primo no (2026-12-23)
 
 ### Uscire da un conflitto: contenuto finale del file e chiusura del merge
 - **Fonte:** esercizio 1 git track extra; [[lezione-git-branch-merge|Lezione git]] passo 0
 - **Livello:** 0 · **Prossima:** 2026-12-29
 - **Esiti:** 2026-12-22 ❌ esercizio (riconosciute le due versioni; non saputo cosa resta nel file e come si conclude il merge) · 2026-12-23 ✅ lezione (passi e contenuto finale detti da solo, con `git status` davanti)
 - **Forme usate:** aperta, `config` con i marcatori: contenuto finale e passi di chiusura (2026-12-22)
+
+### *Ours* e *theirs*, strategia (`-s`) e opzione (`-X`) di merge
+- **Fonte:** esercizio 3 git track extra (`esercizi/track-extra/git`); [[git-strategie-merge|Strategie di merge]]
+- **Livello:** 0 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-23 ❌ esercizio 3 (non ricordati i nomi dei due lati, spiegazione chiesta; provato `-s theirs`, che non esiste; con un indizio arrivato a cambiare branch e usare `-s ours`)
+- **Forme usate:** aperta, come chiama Git i due lati del merge (2026-12-23); previsione, `git merge -s ours testing` da `main` (2026-12-23)
