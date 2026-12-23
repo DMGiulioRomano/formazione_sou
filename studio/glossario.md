@@ -130,6 +130,8 @@ aliases:
 
 **Quantificatore:** in una regex, il simbolo che dice quante volte si ripete il pezzo prima (`*`, `+`, `?`, `{m,n}`) → [[regex|Espressioni regolari]].
 
+**Avido (greedy):** un quantificatore che, fra le ripetizioni ammesse, ne prende il maggior numero possibile → [[regex|Espressioni regolari]].
+
 **Classe di caratteri:** `[…]`, un solo carattere fra quelli elencati; `[^…]` uno qualsiasi tranne quelli → [[regex|Espressioni regolari]].
 
 **Àncora:** in una regex, un simbolo che indica una posizione e non un carattere: `^` inizio riga, `$` fine riga → [[regex|Espressioni regolari]].
@@ -161,3 +163,33 @@ aliases:
 **Antenato comune (*merge base*):** l'ultimo commit condiviso da due branch, terzo termine del merge a tre vie → [[lezione-git-branch-merge|Git, branch e merge]].
 
 **Fast-forward:** merge che sposta solo in avanti il puntatore, senza creare commit → [[lezione-git-branch-merge|Git, branch e merge]].
+
+**Superficie d'attacco:** tutto ciò che un attaccante può raggiungere, come i programmi in ascolto su una porta; si riduce fermando ciò che non serve e limitando chi raggiunge il resto → [[ss-porte|ss e porte]].
+
+**Loopback (`lo`):** interfaccia di rete virtuale che riporta i dati alla macchina stessa, `127.0.0.1` in IPv4 e `::1` in IPv6; da fuori non è raggiungibile → [[ss-porte|ss e porte]].
+
+**Zona (firewalld):** un insieme di regole applicato alle interfacce o agli indirizzi di origine che le sono assegnati, secondo la fiducia in quella rete; non contiene un singolo servizio → [[ss-porte|ss e porte]].
+
+**Secure Boot:** controllo del firmware UEFI, che esegue un boot loader solo se la sua firma è verificata da una chiave pubblica che ha in memoria → [[firmware-bios-uefi|Firmware, BIOS e UEFI]].
+
+**Ordine di avvio (boot order):** l'elenco dei dispositivi, o delle voci UEFI, che il firmware prova uno dopo l'altro; il *boot loader* è il programma che avvia dopo aver scelto → [[firmware-bios-uefi|Firmware, BIOS e UEFI]].
+
+**Powerline:** coppia di adattatori che fa passare la rete ethernet sui fili della corrente, uno alla presa vicino al router e uno vicino alla macchina → [[laboratorio-installazione-arch-fisico|Installazione di Arch su un fisso]].
+
+**Unborn branch (branch non ancora nato):** il branch indicato da `HEAD` prima del primo commit; il suo file in `refs/heads/` non esiste ancora → [[lezione-git-branch-merge|Lezione git]].
+
+**Tree (albero):** oggetto di Git che elenca il contenuto di una cartella: nomi dei file e hash dei loro contenuti; ogni commit ne indica uno → [[lezione-git-branch-merge|Lezione git]].
+
+**Blob:** oggetto di Git con il solo contenuto di un file, senza il nome; il suo nome è l'hash del contenuto → [[lezione-git-branch-merge|Lezione git]].
+
+**Riferimento (*ref*) di Git:** file di testo in `.git/refs` con l'hash di un commit, come `refs/heads/main`; non è un oggetto: si chiama con un nome e il suo contenuto cambia → [[lezione-git-branch-merge|Lezione git]].
+
+**HEAD:** file di Git che dice dove sono; di solito è un riferimento simbolico (*symbolic ref*), cioè contiene il nome del branch corrente → [[lezione-git-branch-merge|Lezione git]].
+
+**Tag annotato:** quarto tipo di oggetto di Git, dopo blob, tree e commit: dà un nome fisso a un commit, con autore, data e messaggio → [[lezione-git-branch-merge|Lezione git]].
+
+**Commit di merge:** commit con due (o più) genitori, creato quando si uniscono branch divergenti → [[lezione-git-branch-merge|Lezione git]].
+
+**`ort`:** strategia di merge predefinita di Git, riscrittura di `recursive` (*Ostensibly Recursive's Twin*) → [[lezione-git-branch-merge|Lezione git]].
+
+**Stage (nell'`index`):** numero accanto a ogni file; 0 senza conflitto, 1 antenato, 2 branch corrente (*ours*), 3 branch che si unisce (*theirs*) → [[lezione-git-branch-merge|Lezione git]].

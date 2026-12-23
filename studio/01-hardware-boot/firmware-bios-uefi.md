@@ -35,6 +35,12 @@ I computer nuovi hanno l'**UEFI** (*Unified Extensible Firmware Interface*) che 
 **BIOS (Legacy)**
 - Non può fare boot da GPT
 
+## Secure Boot
+
+*Avvio sicuro*: prima di eseguire il boot loader, il firmware ne verifica la firma con le chiavi pubbliche che ha in memoria, di solito quelle di Microsoft, messe dal produttore. Conta il file `.efi`, non il dispositivo da cui arriva. Serve a non eseguire codice alterato prima del kernel, quando nessuna difesa del sistema è ancora attiva.
+
+La ISO ufficiale di Arch non ha un boot loader firmato con una chiave che il firmware conosce, quindi si disabilita Secure Boot. Distribuzioni come Debian e Fedora partono anche con Secure Boot attivo, perché usano `shim`, un piccolo programma firmato da Microsoft che verifica il resto.
+
 ---
 
 **Area:** [[mappa-hardware-boot|Hardware e boot]]  

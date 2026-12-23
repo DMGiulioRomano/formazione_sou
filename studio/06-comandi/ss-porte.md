@@ -53,6 +53,15 @@ LISTEN [::]:22
 - **`:53`**: DNS di `systemd-resolved`, solo locale. `%lo` indica l'interfaccia di loopback.
 - **`:5355`**: LLMNR (*Link-Local Multicast Name Resolution*), risoluzione dei nomi nella rete locale, sempre di `systemd-resolved`.
 
+## Ridurre la superficie d'attacco
+
+La **superficie d'attacco** è ciò che si può raggiungere da fuori: ogni programma in ascolto è codice in più che può avere un bug. `ss -tln` la mostra, una riga per socket. Per ogni riga, nell'ordine:
+
+1. **Serve?** Se no, si ferma e si disabilita: `systemctl disable --now nome`.
+2. **Serve solo alla macchina stessa?** Si mette in ascolto su `127.0.0.1`, nella configurazione del programma (per MariaDB `bind-address`).
+3. **Serve solo ad alcuni?** Si limita chi arriva alla porta con il firewall. In firewalld le regole stanno nelle zone, che si assegnano a interfacce o indirizzi di origine, non a un servizio.
+4. **Serve a tutti?** Resta aperta e si tiene aggiornata.
+
 ---
 
 ↑ [[mappa-comandi|Comandi]] · [[00-home|Home]]

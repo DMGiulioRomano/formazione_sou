@@ -47,6 +47,8 @@ Il glob `*.txt` in regex si scrive `\.txt$`.
 
 Il quantificatore vale per un carattere, una classe o un gruppo: `ab+` è `a` seguita da una o più `b`; `(ab)+` ripete `ab`.
 
+Un quantificatore è **avido** (*greedy*): fra le lunghezze ammesse prende la maggiore. `grep` cerca da sinistra, prende la corrispondenza più lunga e riparte dal carattere dopo: su sette `a`, `grep -Eo 'a{3,6}'` stampa sei `a`, e la settima resta fuori perché da sola non arriva a tre.
+
 ## Alternativa e gruppi (ERE)
 
 - `|` vuol dire «oppure»: `gatto|cane`.

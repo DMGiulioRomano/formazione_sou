@@ -528,15 +528,15 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Cosa controllare nel firmware prima di installare (ordine di avvio, Secure Boot, UEFI o CSM)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D14
-- **Livello:** 0 · **Prossima:** 2026-12-13
-- **Esiti:** 2026-12-06 ❌ lezione (modalità di avvio chiesta)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-06 ❌ lezione (modalità di avvio chiesta) · 2026-12-23 ◐ quotidiano (ordine di avvio e Secure Boot giusti; cosa verifica Secure Boot con due indizi sulla firma)
+- **Forme usate:** aperta, chiavetta ignorata e poi errore di Secure Boot (2026-12-23)
 
 ### Portare la rete a un server senza Wi-Fi (cavo, powerline, tethering)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D21
-- **Livello:** 0 · **Prossima:** 2026-12-13
-- **Esiti:** 2026-12-06 ❌ lezione
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-06 ❌ lezione · 2026-12-23 ❌ quotidiano (cavo e limiti del tethering giusti; powerline non ricordato, risposta chiesta)
+- **Forme usate:** aperta, server in uno stanzino a due stanze dal router (2026-12-23)
 
 ### Raggiungere una macchina dietro NAT senza rete in comune (VPN tipo Tailscale)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D25
@@ -558,9 +558,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Pacchetti per un'installazione su hardware vero (firmware, microcode, fsck, bootloader UEFI)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D33
-- **Livello:** 0 · **Prossima:** 2026-12-13
-- **Esiti:** 2026-12-06 ❌ lezione
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2027-01-06
+- **Esiti:** 2026-12-06 ❌ lezione · 2026-12-23 ✅ quotidiano (solo il firmware; microcode, `fsck` e bootloader non chiesti)
+- **Forme usate:** aperta, `failed to load firmware` sul PC vero e non nella VM (2026-12-23)
 
 ### Perché configurare dentro il chroot e non dalla live (`chroot`, `arch-chroot`)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D35; [[laboratorio-installazione-arch]] D37
@@ -588,15 +588,15 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Port scanner e superficie d'attacco: perché un target con pochi servizi
 - **Fonte:** [[laboratorio-port-scanner]] P0 D1
-- **Livello:** 0 · **Prossima:** 2026-12-23
-- **Esiti:** 2026-12-09 ❌ lezione («non so cosa sia uno scanner»; arrivato con indizi al confronto con `ss`) · 2026-12-16 ◐ quotidiano («bo»; con domande ridotte: `ss -tln`, una sola riga da confrontare, più programmi e più bug)
-- **Forme usate:** aperta, VM con solo `sshd` contro il Mac come bersaglio, porte aperte e superficie d'attacco (2026-12-16)
+- **Livello:** 0 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-09 ❌ lezione («non so cosa sia uno scanner»; arrivato con indizi al confronto con `ss`) · 2026-12-16 ◐ quotidiano («bo»; con domande ridotte: `ss -tln`, una sola riga da confrontare, più programmi e più bug) · 2026-12-23 ◐ quotidiano (a distanza; proposta una zona del firewall per servizio; con CUPS da solo arrivato a fermare ciò che non serve)
+- **Forme usate:** aperta, VM con solo `sshd` contro il Mac come bersaglio, porte aperte e superficie d'attacco (2026-12-16); aperta, quattro servizi su `0.0.0.0` (`sshd`, Apache, MariaDB, CUPS): cosa fare con ciascuno (2026-12-23)
 
 ### Indirizzo di ascolto: `0.0.0.0` tutti, `127.0.0.1` solo locale, `[::]` IPv6
 - **Fonte:** [[laboratorio-port-scanner]] P2 D7, D8; [[laboratorio-port-scanner-basi-rete]] D5
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-09 ❌ lezione (previsto `sshd` solo su `192.168.77.4`; poi «nessuna riga visibile dalla Rocky», anche `0.0.0.0:22`) · 2026-12-10 ❌ quotidiano («non so leggere `ss`») · 2026-12-10 ◐ lezione (perché `sshd` ha due socket sulla 22: prima «deve poter ricevere input»; con `inet`/`inet6` di `lo` arrivato a uno per IPv4 e uno per IPv6) · 2026-12-10 ✅ lezione (D9: da fuori solo la 22, non `127.0.0.1:5432`) · 2026-12-14 ◐ quotidiano (detto «ascolta solo sul loopback»; `0.0.0.0` come «provare a stabilire la connessione con 0.0.0.0»; con `sshd` in `ss` arrivato a «da tutte»)
-- **Forme usate:** crocette, cosa vuol dire `0.0.0.0:22` (2026-12-10); aperta, `http.server --bind 127.0.0.1` raggiunto dalla Rocky, e con `0.0.0.0` (2026-12-14)
+- **Livello:** 0 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-09 ❌ lezione (previsto `sshd` solo su `192.168.77.4`; poi «nessuna riga visibile dalla Rocky», anche `0.0.0.0:22`) · 2026-12-10 ❌ quotidiano («non so leggere `ss`») · 2026-12-10 ◐ lezione (perché `sshd` ha due socket sulla 22: prima «deve poter ricevere input»; con `inet`/`inet6` di `lo` arrivato a uno per IPv4 e uno per IPv6) · 2026-12-10 ✅ lezione (D9: da fuori solo la 22, non `127.0.0.1:5432`) · 2026-12-14 ◐ quotidiano (detto «ascolta solo sul loopback»; `0.0.0.0` come «provare a stabilire la connessione con 0.0.0.0»; con `sshd` in `ss` arrivato a «da tutte») · 2026-12-23 ◐ quotidiano (proposto `0.0.0.1` per MariaDB; con `ip addr` arrivato a `127.0.0.1`)
+- **Forme usate:** crocette, cosa vuol dire `0.0.0.0:22` (2026-12-10); aperta, `http.server --bind 127.0.0.1` raggiunto dalla Rocky, e con `0.0.0.0` (2026-12-14); aperta, quattro servizi su `0.0.0.0` (`sshd`, Apache, MariaDB, CUPS): cosa fare con ciascuno (2026-12-23)
 
 ### L'indirizzo IP appartiene all'interfaccia, non alla macchina; il loopback è un'interfaccia virtuale
 - **Fonte:** [[laboratorio-port-scanner-basi-rete]] D1
@@ -955,27 +955,33 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Regex: dentro le quadre `|` e `$` sono letterali, per due alternative serve il gruppo
 - **Fonte:** esercizio 7 track extra (`esercizi/track-extra/bash/7`)
-- **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-22 ❌ esercizio (proposte insieme `[^!|$]` e `([^!]|$)`, preferita la seconda, giusta)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-22 ❌ esercizio (proposte insieme `[^!|$]` e `([^!]|$)`, preferita la seconda, giusta) · 2026-12-23 ❌ quotidiano (scelto anche `#|nota`: la `|` dentro `[^…]` letta come OR e non come carattere escluso)
+- **Forme usate:** crocette, `^#[^!|$]` su `#!/bin/bash`, `#`, `#|nota`, `# nota` (2026-12-23)
 
 ### Regex: una classe è un solo carattere, l'intervallo è fra caratteri e non fra numeri (`[0-255]`)
 - **Fonte:** esercizio 8 track extra (`esercizi/track-extra/bash/8`)
-- **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-22 ❌ esercizio (letto «da 0 a 2 e poi 55», poi «uno tra 0, 1 e 2 e sicuramente due 5»; con `1`, `5`, `7` dati a `grep` arrivato a «uno tra 0, 1, 2 oppure 5»; più tardi `[1-90-9]` per due cifre, corretto in `[1-9][0-9]`)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2027-01-06
+- **Esiti:** 2026-12-22 ❌ esercizio (letto «da 0 a 2 e poi 55», poi «uno tra 0, 1 e 2 e sicuramente due 5»; con `1`, `5`, `7` dati a `grep` arrivato a «uno tra 0, 1, 2 oppure 5»; più tardi `[1-90-9]` per due cifre, corretto in `[1-9][0-9]`) · 2026-12-23 ✅ quotidiano
+- **Forme usate:** crocette, `^[10-12]$` su `0`, `1`, `2`, `10`, `11`, `12` (2026-12-23)
 
 ### Regex: un intervallo di numeri si divide in casi, se il limite di una cifra dipende da quella prima
 - **Fonte:** esercizio 8 track extra (`esercizi/track-extra/bash/8`)
-- **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-22 ❌ esercizio (`[0-2][0-5]{2}` perdeva `186` e `199`; poi `2[0-5]{2}` perdeva `209` e `249`; arrivato a `2[0-4][0-9]` e `25[0-5]`)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2027-01-06
+- **Esiti:** 2026-12-22 ❌ esercizio (`[0-2][0-5]{2}` perdeva `186` e `199`; poi `2[0-5]{2}` perdeva `209` e `249`; arrivato a `2[0-4][0-9]` e `25[0-5]`) · 2026-12-23 ✅ quotidiano
+- **Forme usate:** aperta, `[0-9]{1,3}` che accetta 999 e perché `[0-255]` non lo corregge (2026-12-23)
 
 ### Regex: quando servono le tonde con `|` e con `{n}`
 - **Fonte:** esercizio 8 track extra (`esercizi/track-extra/bash/8`)
-- **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-22 ❌ esercizio (non ricordava quando servono con `|`; chiesto a cosa si riferiscono le graffe; punto e cifre nella stessa classe, `[1-4.]{3}`, poi `([1-4]\.){3}[1-4]`)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2027-01-06
+- **Esiti:** 2026-12-22 ❌ esercizio (non ricordava quando servono con `|`; chiesto a cosa si riferiscono le graffe; punto e cifre nella stessa classe, `[1-4.]{3}`, poi `([1-4]\.){3}[1-4]`) · 2026-12-23 ✅ quotidiano
+- **Forme usate:** crocette, `^25|30$` su `25`, `257`, `130`, `30` (2026-12-23)
+
+### Regex: un quantificatore prende il più possibile (`a{3,6}` su sette `a` ne prende sei)
+- **Fonte:** [[regex|Espressioni regolari]]; quotidiano 2026-12-23
+- **Livello:** 0 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-23 ◐ quotidiano (indeciso fra sei `a` e tre più quattro; con `abc` preso intero da `[a-zA-Z]+` arrivato alla priorità del massimo)
+- **Forme usate:** previsione, `grep -Eo 'a{3,6}'` su sette `a` (2026-12-23)
 
 ### Regex: i bordi di una sequenza (`{3,6}` da solo prende anche 7) e i bordi di riga
 - **Fonte:** esercizio 7 track extra (`esercizi/track-extra/bash/7`)
@@ -999,24 +1005,48 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Cosa registra un commit: istantanea, non differenze
 - **Fonte:** esercizio 1 git track extra (`esercizi/track-extra/git`), test sui prerequisiti
-- **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-22 ❌ esercizio (creduto che un commit contenga solo le righe cambiate rispetto al precedente)
-- **Forme usate:** crocette, che cosa registra Git in un commit (2026-12-22)
+- **Livello:** 0 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-22 ❌ esercizio (creduto che un commit contenga solo le righe cambiate rispetto al precedente) · 2026-12-23 ❌ lezione (detto che il secondo commit elenca solo il file cambiato; arrivato a «tutti» pensando a chi clona)
+- **Forme usate:** crocette, che cosa registra Git in un commit (2026-12-22); aperta, `a.txt` e `b.txt` con solo `a.txt` cambiato: quali file elenca il secondo commit (2026-12-23)
+
+### Gli oggetti di Git: blob, tree e commit
+- **Fonte:** [[lezione-git-branch-merge|Lezione git]] passo 1
+- **Livello:** 0 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-23 ❌ lezione (previsti il commit e `refs/heads/main` dopo il primo commit, dimenticato il tree; visto con `git cat-file -p HEAD`) · 2026-12-23 ❌ lezione (previsto un blob nuovo anche per il file non cambiato; con l'indizio sull'hash del contenuto arrivato a «coincidono»)
+- **Forme usate:** previsione, quanti file in `.git/objects` dopo il primo commit con due file (2026-12-23); previsione, oggetti nuovi al secondo commit con un solo file cambiato (2026-12-23)
 
 ### Che cos'è un branch per Git
 - **Fonte:** esercizio 1 git track extra (`esercizi/track-extra/git`), test sui prerequisiti
-- **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-22 ❌ esercizio (creduto una copia dei commit dal punto in cui è stato creato, poi un elenco di commit; con «avanza» e il commit genitore arrivato al puntatore, ma creduto che il branch conservi anche il punto da cui diverge)
-- **Forme usate:** crocette, che cos'è un branch (2026-12-22)
+- **Livello:** 1 · **Prossima:** 2027-01-06
+- **Esiti:** 2026-12-22 ❌ esercizio (creduto una copia dei commit dal punto in cui è stato creato, poi un elenco di commit; con «avanza» e il commit genitore arrivato al puntatore, ma creduto che il branch conservi anche il punto da cui diverge) · 2026-12-23 ❌ quotidiano (scelto di nuovo «una copia dei commit») · 2026-12-23 ✅ quotidiano (aperta, dopo la correzione della crocetta)
+- **Forme usate:** crocette, che cos'è un branch (2026-12-22); crocette, cosa crea `git branch prova` con 300 commit (2026-12-23); aperta, `git branch -d prova` con 300 commit (2026-12-23)
 
 ### Il merge a tre vie: i due ultimi commit e l'antenato comune
 - **Fonte:** esercizio 1 git track extra (`esercizi/track-extra/git`), test sui prerequisiti
-- **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-22 ❌ esercizio (indicati i due ultimi commit, non l'antenato comune; «in comune» letto come file uguali fra i due, non come commit; con il caso `porta=80` / `porta=8080` arrivato da solo al commit da cui parte la divergenza)
-- **Forme usate:** aperta, grafo con `master` su D e `testing` su F: quali commit confronta il merge e come trova quello comune (2026-12-22)
+- **Livello:** 0 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-22 ❌ esercizio (indicati i due ultimi commit, non l'antenato comune; «in comune» letto come file uguali fra i due, non come commit; con il caso `porta=80` / `porta=8080` arrivato da solo al commit da cui parte la divergenza) · 2026-12-23 ❌ quotidiano (scelti di nuovo solo i due ultimi commit) · 2026-12-23 ✅ lezione (antenato comune trovato da solo) · 2026-12-23 ❌ lezione (previsto un conflitto su `b.txt`, cambiato da un lato solo, per aver letto male la tabella; corretto con un indizio)
+- **Forme usate:** aperta, grafo con `master` su D e `testing` su F: quali commit confronta il merge e come trova quello comune (2026-12-22); crocette, grafo con `main` su C e `testing` su E (2026-12-23); previsione, tabella con antenato, `main` e `testing` e due file cambiati da lati diversi (2026-12-23)
+
+### Il commit di merge e i suoi due genitori
+- **Fonte:** [[lezione-git-branch-merge|Lezione git]] passo 4
+- **Livello:** 0 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-23 ❌ lezione (indicato come `parent` l'antenato comune; arrivato ai due ultimi commit pensando a come si risale la storia)
+- **Forme usate:** previsione, `parent` del commit di merge fra `main` e `testing` divergenti (2026-12-23)
+
+### Quali commit appartengono a un branch: la raggiungibilità
+- **Fonte:** [[lezione-git-branch-merge|Lezione git]] passo 4
+- **Livello:** 0 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-23 ❌ lezione (creduto che `terzo`, creato su `testing`, non fosse in `main` dopo il merge; arrivato risalendo i `parent` sul grafo)
+- **Forme usate:** aperta, dopo il merge di `testing` in `main`: quali commit si raggiungono dai due branch (2026-12-23)
+
+### Fast-forward: quando il merge sposta solo il puntatore
+- **Fonte:** [[lezione-git-branch-merge|Lezione git]] passo 4
+- **Livello:** 0 · **Prossima:** 2026-12-30
+- **Esiti:** 2026-12-23 ❌ lezione (non saputo se `git merge main` da `testing`, rimasto indietro, crea un commit; spiegazione chiesta)
+- **Forme usate:** previsione, `git merge main` da `testing` già contenuto in `main` (2026-12-23)
 
 ### Uscire da un conflitto: contenuto finale del file e chiusura del merge
 - **Fonte:** esercizio 1 git track extra; [[lezione-git-branch-merge|Lezione git]] passo 0
 - **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-22 ❌ esercizio (riconosciute le due versioni; non saputo cosa resta nel file e come si conclude il merge)
+- **Esiti:** 2026-12-22 ❌ esercizio (riconosciute le due versioni; non saputo cosa resta nel file e come si conclude il merge) · 2026-12-23 ✅ lezione (passi e contenuto finale detti da solo, con `git status` davanti)
 - **Forme usate:** aperta, `config` con i marcatori: contenuto finale e passi di chiusura (2026-12-22)
