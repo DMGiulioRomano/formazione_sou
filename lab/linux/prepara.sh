@@ -182,7 +182,8 @@ unita_del_kit() { systemctl list-units --all --plain --no-legend 'lab-occupa-*' 
 # senza dispositivo (tmpfs, NFS…) o un bind da fuori dai punti del kit. Una sorgente che
 # non porta a niente è il resto di un esercizio: non è di nessuno.
 fstab_altrui() {
-    local f1=${1//\"/} dev x p
+    # dev parte vuota: con una sorgente /dev/… che non c'è più non la assegna nessuno.
+    local f1=${1//\"/} dev="" x p
     case $f1 in
         UUID=* | LABEL=* | PARTUUID=* | PARTLABEL=* | /dev/*)
             if [[ $f1 == /dev/* ]]; then
