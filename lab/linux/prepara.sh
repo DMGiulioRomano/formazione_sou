@@ -224,6 +224,12 @@ pulisci_fstab() {
     while IFS= read -r riga || [[ -n $riga ]]; do
         if [[ $riga =~ ^[[:space:]]*(#|$) ]]; then printf '%s\n' "$riga" >>"$nuovo"; continue; fi
         read -r f1 f2 _ <<<"$riga"
+        # Una riga che c'era già all'inventario, fuori dai punti del kit, è del sistema: resta
+        # anche se un bersaglio ha lo stesso UUID, perché ci è stata copiata una partizione.
+        if ! punto_del_kit "$f2" && grep -qsxF -- "$riga" "$BASE/fstab"; then
+            printf '%s\n' "$riga" >>"$nuovo"
+            continue
+        fi
         local via=0 chiave valore reale
         # Una riga che il kit ha scritto, ma solo se non porta a un dispositivo fuori dai
         # bersagli: un fstab-kit rovinato (l'UUID di /boot) non toglie righe del sistema.
