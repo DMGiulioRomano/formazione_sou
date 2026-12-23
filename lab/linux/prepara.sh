@@ -1249,6 +1249,17 @@ azzera() {
     rm -f "$ids"
     ((A_SECCO)) || rm -f "$FSTAB_KIT"
 
+    # Un livello che il kit non costruisce (RAID di mdadm, cryptsetup) terrebbe occupato il
+    # disco, e wipefs direbbe solo «busy»: si nomina, prima di cancellare.
+    local sopra
+    sopra=$(lsblk -nrpo NAME,TYPE "${dischi[@]}" | awk '$2 !~ /^(disk|part|loop)$/' | sort -u)
+    if [[ -n $sopra ]] && ((!A_SECCO)); then
+        errore "Sui dischi dedicati resta acceso qualcosa che non è del kit:"
+        printf '    %s\n' "$sopra" >&2
+        errore "Spegnilo a mano (mdadm --stop, cryptsetup close, dmsetup remove) e rilancia."
+        exit 1
+    fi
+
     # Cancellare firme e tabelle: prima le partizioni, poi il disco, poi i primi 4 MiB
     # (GPT e inizio del primo PV) e l'ultimo, dove sta la copia di riserva della GPT.
     local p dim
