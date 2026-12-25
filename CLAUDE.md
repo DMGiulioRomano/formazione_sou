@@ -8,6 +8,18 @@ Valgono per lezioni, problemi ed esercizi dei tutor.
 - **Lessico:** voglio un lessico esatto. Correggi ogni termine sbagliato o impreciso che uso, anche se il resto della risposta è giusto e anche se il senso si capisce: dimmi il termine corretto e in cosa differisce da quello che ho detto (es. «argomenti» al posto di «campi»). Usa tu per primo i termini esatti, senza sinonimi approssimativi. Ogni termine nuovo o corretto entra in `studio/glossario.md`, con una riga e il link all'appunto o alla lezione.
 - **Approfondimenti:** il concetto riusabile va nell'appunto tematico in `studio/`, da creare o aggiornare, con un link `[[nome-file|Titolo]]` dalla lezione. Nella Modalità problema e negli esercizi, solo dopo che l'ho scoperto.
 
+## Testi per altre persone
+
+Vale per ogni testo in prosa che scrivi e che leggerà qualcun altro: resoconti degli esercizi, report (grezzo e per temi), mail e bozze, corpi di PR e issue, README.
+
+1. **Prima di scrivere** invoca la skill `no-ai-slop` e segui le sue regole.
+2. **Prima di salvare, mostrare come definitivo o inviare** passa il testo con la skill `humanizer`.
+
+- Invocale davvero con lo strumento Skill, ogni volta: non andare a memoria.
+- Se una delle due non è disponibile, dimmelo e fermati prima di consegnare o inviare il testo.
+- Le skill cambiano la forma, non i fatti: non aggiungere dettagli o numeri che non sono nelle fonti.
+- Non vale per lezioni, diari, glossario, ripasso, codice e messaggi di commit.
+
 ## Ripasso
 
 Il metodo è in `studio/ripasso/README.md`: leggilo prima di ogni ripasso.
@@ -129,7 +141,7 @@ Queste regole valgono per `esercizi/`: è il lavoro che presento ai tutor. L'imp
 
 - **Consegna:** viene dal tutor. Non presentare il problema e non serve `verifica.sh`.
 - **Implementazione:** valgono «Indizi» e «Comandi e soluzioni» della Modalità problema: niente soluzione se non la chiedo esplicitamente, un indizio alla volta, i difetti segnalati con un caso concreto.
-- **Resoconto:** lo scrivi tu a mio nome, in prima persona, e lo passi con la skill `humanizer`, usando come campione i resoconti già scritti in `esercizi/`. Racconta tentativi, errori e cosa me li ha fatti capire, dai diari delle lezioni e dalle conversazioni.
+- **Resoconto:** lo scrivi tu a mio nome, in prima persona, con le skill di «Testi per altre persone», usando come campione i resoconti già scritti in `esercizi/`. Racconta tentativi, errori e cosa me li ha fatti capire, dai diari delle lezioni e dalle conversazioni.
 
 ## Report settimanali
 
