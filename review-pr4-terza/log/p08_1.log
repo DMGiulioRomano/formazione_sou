@@ -1,0 +1,22 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 08 1 -> 0]
+2
+Passate: 4   Non passate: 2
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 08 1 --dettagli
+[uscita 1]
+
+#### 08_1_g_link.sh: # giusta: il collegamento a mano e isolate
+[soluzione: uscita 0]
+Passate: 6   Non passate: 0
+[uscita 0]
+
+#### 08_1_i_solo_default.sh: # ingenua: solo set-default
+[soluzione: uscita 0]
+    Removed "/etc/systemd/system/default.target".
+    Created symlink /etc/systemd/system/default.target → /usr/lib/systemd/system/multi-user.target.
+  NO    graphical.target non è più attivo
+        atteso:   inactive
+        ottenuto: active
+  ok    multi-user.target è attivo
+--
+Passate: 5   Non passate: 1
+[uscita 1]

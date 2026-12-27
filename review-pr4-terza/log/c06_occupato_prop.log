@@ -1,0 +1,66 @@
+
+######## prima-3bbfbb9: dmsetup linear su D1
+
+$ /home/pino/kit/prima-3bbfbb9/prepara.sh azzera
+wipefs: error: /dev/sdb: probing initialization failed: Device or resource busy
+[uscita 1]
+mio	(253:2)
+mio2	(253:3)
+rocky-lvroot	(253:0)
+rocky-swap	(253:1)
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+
+######## PR: dmsetup linear su D1
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+RIFIUTO: sui dischi dedicati è acceso qualcosa che non è del kit:
+    /dev/mapper/mio (dm)
+/dev/mapper/mio2 (dm)
+Spegnilo a mano (mdadm --stop, cryptsetup close, dmsetup remove) e rilancia. Non ho toccato niente.
+[uscita 3]
+mio	(253:2)
+mio2	(253:3)
+rocky-lvroot	(253:0)
+rocky-swap	(253:1)
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+
+######## PR: scenario 05 2 montato e un dm su D3: cosa è già successo quando si ferma?
+[/home/pino/formazione_sou/lab/linux/prepara.sh 05 2 -> 0]
+  VG     #PV #LV #SN Attr   VSize   VFree  
+  rocky    1   2   0 wz--n- <18.92g      0 
+  vgdati   1   1   0 wz--n-  <2.00g 508.00m
+UUID=5d9e0f1a-2b3c-4d4e-9f5a-6b7c8d9e0f1a  /srv/db  xfs  defaults  0 0
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+RIFIUTO: sui dischi dedicati è acceso qualcosa che non è del kit:
+    /dev/mapper/mio (dm)
+Spegnilo a mano (mdadm --stop, cryptsetup close, dmsetup remove) e rilancia. Non ho toccato niente.
+[uscita 3]
+  VG     #PV #LV #SN Attr   VSize   VFree  
+  rocky    1   2   0 wz--n- <18.92g      0 
+  vgdati   1   1   0 wz--n-  <2.00g 508.00m
+UUID=5d9e0f1a-2b3c-4d4e-9f5a-6b7c8d9e0f1a  /srv/db  xfs  defaults  0 0
+sdb           LVM2_member
+└─vgdati-lvdb xfs
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+
+######## PR: volume cifrato
+/sbin/mdadm
+
+######## PR: loop aperto a mano su una partizione di D1
+TARGET SOURCE     FSTYPE OPTIONS
+/mnt/x /dev/loop0 ext4   rw,relatime,seclabel
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+/dev/sdb: calling ioctl to re-read partition table: Device or resource busy
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+/dev/loop0: [0006]:832 (/dev/sdb1)
+[uscita 0]

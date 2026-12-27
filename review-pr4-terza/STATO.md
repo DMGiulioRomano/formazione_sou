@@ -98,3 +98,10 @@ Proposte: nel worktree `prop` dello scratchpad ci sono F1-F9 e F10 (cartelle del
 - A secco chiuso: tutti i 50 scenari e gli `azzera` (g03a, g03c, g03d, g03b), zero settori scritti sui bersagli. Le differenze nelle impronte sono dell'impronta stessa (rpm, semanage) o di setroubleshoot.
 - g09: copia del PV di sistema su D1: azzera e 05 1 non toccano il VG rocky. VG `vgdati` dell'utente su un quarto disco: 05 2 azzera D1-D2 e poi `vgcreate` esce con 3, senza spiegazione (è R10 senza programmi finti). Sul disco dell'utente +70 e +37 settori con XFS montato: g14 stabilisce se è il kit o XFS.
 - 06 3: g_vgck era sbagliata (sintassi di pvcreate). Il correttore ha ragione. 07 1 (2 giuste, 2 ingenue) e 07 2 (1 giusta, 2 ingenue): esiti attesi. 01 pulizia 24/24.
+
+## Esiti alle 19:18 UTC
+
+- F4 provata (`c06_occupato_prop`): con un dm estraneo su D3 azzera rifiuta e VG, montaggio e riga di fstab della 05 2 restano. F5 provata su mkfs.xfs con 1, 3, 4, 5 (`g06_errore_a_meta_prop`, in corso): sempre «Mi sono fermato a metà» e uscita 1.
+- g02 con le proposte senza F9: stessi esiti della PR, zero settori sul clone.
+- 07 3, 08 1, 10 2: giuste piene, ingenue bocciate per il motivo giusto. 01 pulizia 24/24, `man -k` pieno dopo l'indice.
+- In corso o in coda: lez11 PROP (b), c03 e g14 (a), r01, g12, g13, g01 (c), 10 3 e seguenti (z).

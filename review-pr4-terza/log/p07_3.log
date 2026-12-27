@@ -1,0 +1,25 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 07 3 -> 0]
+3
+Passate: 7   Non passate: 3
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 07 3 --dettagli
+[uscita 1]
+
+#### 07_3_g_unita.sh: # giusta: l'unità di montaggio
+[soluzione: uscita 0]
+    80
+Passate: 10   Non passate: 0
+[uscita 0]
+
+#### 07_3_i_zero.sh: # ingenua: l'opzione suggerita al collega
+[soluzione: uscita 0]
+    Maximum metadata LSN (1:243) is ahead of log (1:2).
+    Format log to cycle 4.
+    done
+    storico
+  NO    gli indici di stanotte ci sono tutti
+        atteso:   80
+        ottenuto: 0
+  NO    e tutti i file, storico compreso, sono identici
+
+Passate: 8   Non passate: 2
+[uscita 1]

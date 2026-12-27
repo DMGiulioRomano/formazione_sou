@@ -1,0 +1,18 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 01 pulizia -> 0]
+/dev/sdb: calling ioctl to re-read partition table: Success
+/dev/sdc: calling ioctl to re-read partition table: Success
+
+$ /home/pino/formazione_sou/lab/linux/verifica.sh 01 pulizia --dettagli
+
+== Lezione 01, problema pulizia ==
+
+Passate: 24   Non passate: 0
+[uscita 0]
+== man -k partition
+sfdisk (8)           - display or manipulate a disk partition table
+== man -k xfs
+fsck.xfs (8)         - do nothing, successfully
+xfs_growfs (8)       - expand an XFS filesystem
+== man -k kernel
+== man -k grub
+grubby (8)           - command line tool for configuring grub and zipl

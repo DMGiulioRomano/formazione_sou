@@ -1,0 +1,22 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 10 2 -> 0]
+5
+Passate: 7   Non passate: 5
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 10 2 --dettagli
+[uscita 1]
+
+#### 10_2_g_equivalenza.sh: # giusta e diversa: equivalenza di /srv/web con /srv/www
+[soluzione: uscita 0]
+    /srv/web/sito/x	system_u:object_r:httpd_sys_content_t:s0
+Passate: 12   Non passate: 0
+[uscita 0]
+
+#### 10_2_i_chcon.sh: # ingenua: chcon e basta
+[soluzione: uscita 0]
+  NO    la politica lo dà anche ai file che arriveranno (/srv/web/sito/nuova/cartella/pagina.html: var_t)
+  NO    le etichette sono quelle della politica (restorecon -n non cambierebbe niente)
+        atteso:   (niente)
+        ottenuto: Would relabel /srv/web from system_u:object_r:httpd_sys_content_t:s0 to system_u:object_r:var_t:s0
+Would relabel /srv/web/sito from unconfined_u:object_r:httpd_sys_content_t:s0 to unconfined_u:object_r:var_t:s0
+--
+Passate: 10   Non passate: 2
+[uscita 1]
