@@ -39,18 +39,16 @@ fi
 # intatto: lo legge la shell del server, non quella del Mac.
 # Il profilo si cerca dalla scheda, non dal nome: nella lezione lo
 # rinomini tu. 3: il server non è come alla fine del passo 5.
-# Se la rotta c'è già (guasto rifatto per i «Dopo») non si aggiunge due
-# volte, ma il profilo si riattiva lo stesso.
+# La rotta prende il posto di quelle che ci sono: accanto a una rotta
+# giusta, lasciata da chi ha riparato così, il guasto non si vedrebbe.
 # Le $ si espandono nel server, non qui
 # shellcheck disable=SC2016
 remoto='p="$(nmcli -g GENERAL.CONNECTION device show enp0s9 2> /dev/null)"
 [ -n "$p" ] || exit 3
 [ "$(nmcli -g ipv4.addresses connection show "$p")" = 192.168.20.20/24 ] || exit 3
 [ "$(nmcli -g ipv4.gateway connection show "$p")" = 192.168.20.1 ] || exit 3
-r="192.168.10.0/24 192.168.20.254"
-if nmcli -g ipv4.routes connection show "$p" | grep -q "192.168.10.0/24 192.168.20.254"; then r=""; fi
 sudo -p "Password di %p per sudo: " true || exit 4
-if [ -n "$r" ]; then sudo nmcli connection modify "$p" +ipv4.routes "$r" || exit 4; fi
+sudo nmcli connection modify "$p" ipv4.routes "192.168.10.0/24 192.168.20.254" || exit 4
 sudo nmcli connection up "$p" > /dev/null || exit 4'
 
 # -t: un terminale per la password di sudo; -q: niente «Connection closed»

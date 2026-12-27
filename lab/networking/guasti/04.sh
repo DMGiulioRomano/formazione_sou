@@ -38,27 +38,34 @@ fi
 # Il comando che gira nel router. Le virgolette singole lo passano
 # intatto: lo legge la shell del router, non quella del Mac.
 # 3: il router non è come alla fine del passo 5 (servizio nftables
-# acceso all'avvio, la regola nel file così come la scrive il passo).
-# Se la regola è già quella del guasto (guasto rifatto per i «Dopo»)
-# il file non cambia, ma il servizio si ricarica lo stesso.
+# acceso all'avvio, almeno una regola di NAT nel file).
+# Chi ha riparato può aver scritto la regola in un altro modo giusto, o
+# aver aggiunto la tabella due volte: awk mette la regola del guasto al
+# posto della prima regola di NAT e toglie le altre. Il file nuovo si
+# controlla con nft -c prima di toccare quello vero: se non va, il
+# router resta com'era.
 # conntrack -F: le traduzioni già fatte resterebbero valide per le
 # connessioni in corso; si svuota la tabella, così vale subito la regola
 # nuova. Su Debian conntrack sta in /usr/sbin: lo trova sudo.
 # Le $ e le \ restano per la shell del router, non per questa
 # shellcheck disable=SC2016
 remoto='f=/etc/nftables.conf
-giusta="oifname \"enp0s3\" masquerade"
-guasta="ip saddr 192.168.10.0/24 oifname \"enp0s3\" masquerade"
 [ -r "$f" ] || exit 3
 systemctl is-enabled --quiet nftables || exit 3
-n_giusta="$(grep -c "^[[:space:]]*$giusta\$" "$f" || true)"
-n_guasta="$(grep -c "^[[:space:]]*$guasta\$" "$f" || true)"
-[ "$((n_giusta + n_guasta))" -eq 1 ] || exit 3
+t="$(mktemp)" || exit 4
+trap "rm -f $t" EXIT
+awk -v r="ip saddr 192.168.10.0/24 oifname \"enp0s3\" masquerade" "
+  /^[[:space:]]*#/ { print; next }
+  /masquerade|snat (ip )?to/ {
+    if (!n++) { match(\$0, /^[[:space:]]*/); print substr(\$0, 1, RLENGTH) r }
+    next
+  }
+  { print }
+  END { exit !n }" "$f" > "$t" || exit 3
 sudo -p "Password di %p per sudo: " true || exit 4
-if [ "$n_giusta" -eq 1 ]; then
-  sudo sed -i "s|^\([[:space:]]*\)$giusta\$|\1$guasta|" "$f" || exit 4
-fi
-sudo systemctl restart nftables || exit 4
+sudo nft -c -f "$t" 2> /dev/null || exit 3
+sudo tee "$f" < "$t" > /dev/null || exit 4
+sudo systemctl restart nftables 2> /dev/null || exit 4
 sudo conntrack -F > /dev/null 2>&1 || true'
 
 # -t: un terminale per la password di sudo; -q: niente «Connection closed»

@@ -35,10 +35,18 @@ fi
 
 # Il comando che gira nel server. Le virgolette singole lo passano
 # intatto: lo legge la shell del server, non quella del Mac.
-# 3: manca il profilo del passo 4 della lezione 01.
-remoto='nmcli -t -f NAME connection show | grep -qx lan || exit 3
-sudo -p "Password di %p per sudo: " nmcli connection modify lan ipv4.addresses 192.168.10.20/25 || exit 4
-sudo nmcli connection up lan > /dev/null || exit 4'
+# Il profilo si cerca dalla scheda, non dal nome: chi ripara può averlo
+# rifatto con un altro. 3: il server non è come alla fine della lezione 01.
+# Rotte e gateway si azzerano: una riparazione che li usa, lasciata lì,
+# nasconderebbe il guasto rifatto per i «Dopo».
+# Le $ si espandono nel server, non qui
+# shellcheck disable=SC2016
+remoto='p="$(nmcli -g GENERAL.CONNECTION device show enp0s9 2> /dev/null)"
+[ -n "$p" ] || exit 3
+nmcli -g ipv4.addresses connection show "$p" | grep -q "192\.168\.10\.20/" || exit 3
+sudo -p "Password di %p per sudo: " true || exit 4
+sudo nmcli connection modify "$p" ipv4.addresses 192.168.10.20/25 ipv4.gateway "" ipv4.routes "" || exit 4
+sudo nmcli connection up "$p" > /dev/null || exit 4'
 
 # -t: un terminale per la password di sudo; -q: niente «Connection closed»
 rc=0
