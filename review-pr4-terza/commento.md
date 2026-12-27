@@ -6,7 +6,7 @@ Ho esaminato `4de1cf7`. Banco: Rocky 9.9 e 9.8 in QEMU senza KVM, controller AHC
 
 ### Reperti
 
-Per unire bastano le correzioni dei primi cinque; `proposte.diff` le contiene tutte e dodici. Tutti riprodotti in VM. I log citati stanno nella cartella `log/` del branch.
+Per unire bastano le correzioni dei primi cinque; `proposte.diff` le contiene tutte e dodici. Ogni reperto è riprodotto in VM. I log citati stanno nella cartella `log/` del branch.
 
 | # | Gravità | Dove | Effetto | Come si riproduce | Correzione proposta |
 |---|---|---|---|---|---|

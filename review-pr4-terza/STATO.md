@@ -22,4 +22,4 @@
 - [x] Merge con `main`
 - [x] `proposte.diff` collaudato, con regressione su otto scenari
 - [x] Riavvio dopo il reperto 1 (`prove/boot_riavvio.sh`): `/boot` non montata
-- [ ] Commento pubblicato
+- [x] Commento pubblicato: https://github.com/DMGiulioRomano/formazione_sou/pull/4#issuecomment-8130649273
