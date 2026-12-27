@@ -1,0 +1,23 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 03 3 -> 0]
+6
+Passate: 3   Non passate: 6
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 03 3 --dettagli
+[uscita 1]
+
+#### 03_3_g_sette.sh: # giusta: nofail e 7 secondi, montato da systemd
+[soluzione: uscita 0]
+    Success, no errors or warnings detected
+    TARGET      SOURCE    FSTYPE OPTIONS
+    /srv/backup /dev/sdd1 ext4   rw,relatime,seclabel
+Passate: 9   Non passate: 0
+[uscita 0]
+
+#### 03_3_i_solo_nofail.sh: # ingenua: solo nofail, aspetta 90 secondi
+[soluzione: uscita 0]
+    Success, no errors or warnings detected
+    TARGET      SOURCE    FSTYPE OPTIONS
+    /srv/backup /dev/sdd1 ext4   rw,relatime,seclabel
+  NO    e lo aspetta al massimo 10 secondi (ora: 1min 30s)
+
+Passate: 8   Non passate: 1
+[uscita 1]

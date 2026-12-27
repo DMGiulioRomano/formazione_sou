@@ -1,0 +1,27 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 02 3 -> 0]
+3
+Passate: 7   Non passate: 3
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 02 3 --dettagli
+[uscita 1]
+
+#### 02_3_g_sfdisk.sh: # giusta e diversa: riserva spostata con sfdisk --relocate, partizione allungata con sfdisk -N, partx -u
+[soluzione: uscita 0]
+    Syncing disks.
+    data blocks changed from 261883 to 524027
+    Filesystem      Size  Used Avail Use% Mounted on
+    /dev/sdc1       2.0G  113M  1.9G   6% /srv/app
+Passate: 10   Non passate: 0
+[uscita 0]
+
+#### 02_3_i_senza_fs.sh: # ingenua: solo la partizione, il filesystem resta da 1 GiB
+[soluzione: uscita 0]
+    sdc      8:32   0   2G  0 disk 
+    └─sdc1   8:33   0   2G  0 part /srv/app
+    Filesystem      Size  Used Avail Use% Mounted on
+    /dev/sdc1       959M  105M  855M  11% /srv/app
+  NO    il filesystem usa la partizione intera, al MiB (1022 MiB su 2046)
+  ok    il servizio non si è mai fermato (stesso processo)
+  ok    i dati sono intatti
+
+Passate: 9   Non passate: 1
+[uscita 1]

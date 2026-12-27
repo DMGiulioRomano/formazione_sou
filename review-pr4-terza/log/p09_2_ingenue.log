@@ -1,0 +1,40 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 09 2 -> 0]
+4
+Passate: 6   Non passate: 4
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 09 2 --dettagli
+[uscita 1]
+
+#### 09_2_g_property.sh: # giusta: set-property per la memoria, drop-in per nice
+[soluzione: uscita 0]
+  NO    priorità per crond e i suoi lavori (Nice)
+        atteso:   10
+        ottenuto: -5
+  ok    limite di memoria per crond e i suoi lavori (MemoryMax)
+--
+  NO    il crond che gira adesso ha nice 10 (lo erediteranno i lavori)
+        atteso:   10
+        ottenuto: -5
+  ok    e il suo cgroup ha il limite di 1 GiB
+--
+Passate: 8   Non passate: 2
+[uscita 1]
+
+#### 09_2_i_copia.sh: # ingenua: copia dell'unità in /etc
+[soluzione: uscita 0]
+  NO    systemd usa il file del pacchetto, non una copia
+        atteso:   /usr/lib/systemd/system/crond.service
+        ottenuto: /etc/systemd/system/crond.service
+  ok    c'è un ritocco locale (drop-in)
+--
+  NO    priorità per crond e i suoi lavori (Nice)
+        atteso:   10
+        ottenuto: -5
+  ok    limite di memoria per crond e i suoi lavori (MemoryMax)
+--
+  NO    il crond che gira adesso ha nice 10 (lo erediteranno i lavori)
+        atteso:   10
+        ottenuto: -5
+  ok    e il suo cgroup ha il limite di 1 GiB
+--
+Passate: 7   Non passate: 3
+[uscita 1]

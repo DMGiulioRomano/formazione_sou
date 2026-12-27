@@ -1,0 +1,20 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 10 4 -> 0]
+1
+
+Passate: 10   Non passate: 1
+[uscita 1]
+
+#### 10_4_g_relay.sh: # giusta: il booleano per i proxy, permanente
+[soluzione: uscita 0]
+Passate: 11   Non passate: 0
+[uscita 0]
+
+#### 10_4_i_connect.sh: # ingenua: il booleano largo
+[soluzione: uscita 0]
+  NO    Apache non può collegarsi a porte qualsiasi, né adesso né dopo un riavvio (httpd_can_network_connect)
+        atteso:   off off
+        ottenuto: on on
+  ok    né ai database (httpd_can_network_connect_db)
+--
+Passate: 10   Non passate: 1
+[uscita 1]

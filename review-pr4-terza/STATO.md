@@ -121,3 +121,10 @@ Proposte: nel worktree `prop` dello scratchpad ci sono F1-F9 e F10 (cartelle del
 - g13 sulla PR: unica traccia di --a-secco è `/run/lab-linux.pid`, vuoto. F7 in coda.
 - 10 1: esiti attesi. 10 3 g_zona: la mia soluzione usava opzioni di firewall-cmd incompatibili; corretta e in coda su b.
 - **Sospetto R15** (da g13): inventario `--loop` e macchina riavviata: `prepara.sh NN P` si ferma in `requisiti` («D1 non è collegato») perché `ricollega_loop` gira solo dentro azzera e verifica. g15 lo prova (a), F15 lo corregge chiamando `ricollega_loop` prima di `requisiti`. Bassa: le lezioni non usano --loop.
+
+## Esiti alle 20:02 UTC
+
+- F7 provata: con le proposte `--a-secco` non lascia nemmeno il file PID.
+- 02 1, 02 3, 02 4, 03 3, 10 4: giuste piene, ingenue bocciate per il motivo giusto.
+- 09 2: la mia «giusta» cadeva nella trappola del problema (ordine dei drop-in): ribattezzata ingenua, bocciata per il motivo giusto. La giusta vera è in coda su b.
+- r01 PROP in corso: 03 4, 05 pulizia, 06 3, 08 4, 09 1, 10 2 si preparano (uscita 0).

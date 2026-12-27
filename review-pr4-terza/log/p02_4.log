@@ -1,0 +1,28 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 02 4 -> 0]
+5
+Passate: 4   Non passate: 5
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 02 4 --dettagli
+[uscita 1]
+
+#### 02_4_g_tar.sh: # giusta: ext4 ristretto con resize2fs, XFS rifatto da una copia con tar
+[soluzione: uscita 0]
+    NAME   FSTYPE FSVER LABEL  UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
+    sdb                                                                            
+    ├─sdb1 ext4   1.0   LOG    5e6f7081-92a3-44b5-86d7-e8f90a1b2c3d  497.2M     3% /srv/log
+    └─sdb2 xfs          INDICI 3ee53651-1ee8-48d5-8328-fd7b239299ba  384.5M    12% /srv/indici
+Passate: 9   Non passate: 0
+[uscita 0]
+
+#### 02_4_i_margine.sh: # ingenua: ext4 ristretto con un margine di sicurezza e mai riallargato
+[soluzione: uscita 0]
+    NAME   FSTYPE FSVER LABEL  UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
+    sdb                                                                            
+    ├─sdb1 ext4   1.0   LOG    5e6f7081-92a3-44b5-86d7-e8f90a1b2c3d  450.7M     3% /srv/log
+    └─sdb2 xfs          INDICI f57a7064-4dbf-4dac-9efd-c17e857ed18b  384.5M    12% /srv/indici
+  NO    l'ext4 sta nella partizione e la riempie, al MiB (550 MiB)
+  ok    l'XFS riempie la sua partizione, al MiB (500 MiB su 500)
+  ok    i dati di /srv/log sono intatti
+  ok    i dati di /srv/indici sono intatti
+--
+Passate: 8   Non passate: 1
+[uscita 1]

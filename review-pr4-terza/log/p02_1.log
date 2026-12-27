@@ -1,0 +1,28 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 02 1 -> 0]
+4
+Passate: 1   Non passate: 4
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 02 1 --dettagli
+[uscita 1]
+
+#### 02_1_g_tune.sh: # giusta: 1% messo dopo con tune2fs, FAT32 forzata
+[soluzione: uscita 0]
+    sdb                                                                             
+    ├─sdb1 xfs          APPDATI 37a9c6ad-da2b-46d8-aaa3-034cc98f4da8                
+    ├─sdb2 ext4   1.0   LOG     49f69736-00ce-4acd-9571-8c5b4b8013d4                
+    └─sdb3                                                                          
+Passate: 5   Non passate: 0
+[uscita 0]
+
+#### 02_1_i_fat16.sh: # ingenua: mkfs.vfat sceglie da sé (FAT16), riserva predefinita
+[soluzione: uscita 0]
+    mkfs.fat 4.2 (2021-01-31)
+    /dev/sdb3: SEC_TYPE="msdos" LABEL_FATBOOT="SCAMBIO" LABEL="SCAMBIO" UUID="D060-C671" TYPE="vfat" PARTLABEL="scambio" PARTUUID="11111111-2222-4333-8444-000000000003"
+  NO    sulla 2 lo spazio riservato è l'1%
+        atteso:   1
+        ottenuto: 5.00%
+  NO    partizione 3: FAT32 con etichetta SCAMBIO
+        atteso:   vfat FAT32 SCAMBIO
+        ottenuto: vfat FAT16 SCAMBIO
+
+Passate: 3   Non passate: 2
+[uscita 1]
