@@ -1,2 +1,7 @@
 [/home/pino/formazione_sou/lab/linux/prepara.sh 05 3 -> 0]
 4
+Passate: 4   Non passate: 4
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 05 3 --dettagli
+[uscita 1]
+
+#### 05_3_g_pvmove.sh: # giusta: vgextend, pvmove -n, vgreduce, pvremove, lvmdevices

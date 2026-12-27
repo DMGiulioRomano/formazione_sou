@@ -1,6 +1,6 @@
 #!/bin/bash
 # lez11.sh VM PORTA_LOG: la lezione 11 come uno studente: prepara, riavvio, kernel rotto, menu di GRUB, emergency, riparazione, riavvio finale.
-P=$(cd "$(dirname "$0")" && pwd); v=$1; B=/home/user/banco/vm.sh; L=$P/../log/lez11${PROP:+_prop}_$v.log
+P=$(cd "$(dirname "$0")" && pwd); v=$1; B=/home/user/banco/vm.sh; L=/home/user/banco/vivi/lez11${PROP:+_prop}_$v.log
 r() { cat "$P/aiuti.sh" - | timeout 1500 $B ssh "$v" "cat >/tmp/caso.sh; sudo -i bash /tmp/caso.sh" 2>&1; }
 # Il menu di GRUB sta sullo schermo (gfxterm), non sulla seriale: Esc più volte, come dice la lezione, poi giù e Invio.
 menu() { local i; for i in $(seq 40); do T=0.3 $B mon "$v" "sendkey esc" >/dev/null; sleep 0.5; done; $B mon "$v" "screendump /home/user/banco/run/menu_$v.ppm" >/dev/null
@@ -19,4 +19,4 @@ con() { python3 "$P/console.py" "$v" "$@"; }
   $B wait "$v" 300; sed '/^#DOPO/,$d' "$P/SPOILER/11_1_g_studente.sh" | r
   echo "#### riavvio finale"; $B ssh "$v" 'sudo systemctl reboot'; sleep 20; $B wait "$v" 500 && echo "[tornata in rete da sola]"
   echo 'verifica 11 1 --dettagli; systemctl is-system-running; journalctl --list-boots; systemd-analyze | head -3; prepara azzera | tail -5; ls /boot/loader/entries /boot/vmlinuz*; systemctl --failed --plain --no-legend; cat /etc/fstab' | r
-} >"$L" 2>&1; echo "lez11 su $v: $(grep -o 'Passate: .*' "$L" | tail -1)"
+} >"$L" 2>&1; echo "lez11 su $v: $(grep -o 'Passate: .*' "$L" | tail -1)"; mv -f "$L" /home/user/rev/review-pr4-terza/log/
