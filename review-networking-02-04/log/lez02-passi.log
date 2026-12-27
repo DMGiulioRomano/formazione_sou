@@ -1,0 +1,157 @@
+
+### P0
+bash: line 1: hostname: command not found
+enp0s9           UP             192.168.10.10/24 fe80::a00:27ff:fe00:a03/64 
+net-rocky
+enp0s9           UP             192.168.10.20/24 fe80::c0fa:8290:4379:ec8f/64 
+
+### P1 Arch
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet 192.168.10.10/24 brd 192.168.10.255 scope global enp0s9
+       valid_lft forever preferred_lft forever
+192.168.10.0/24 proto kernel scope link src 192.168.10.10 
+
+### P1 Rocky
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    inet 192.168.10.20/24 brd 192.168.10.255 scope global noprefixroute enp0s9
+       valid_lft forever preferred_lft forever
+192.168.10.0/24 proto kernel scope link src 192.168.10.20 metric 101 
+
+### P2 Arch
+192.168.10.20 dev enp0s9 src 192.168.10.10 uid 0 
+    cache 
+192.168.10.200 dev enp0s9 src 192.168.10.10 uid 0 
+    cache 
+broadcast 192.168.10.255 dev enp0s9 src 192.168.10.10 uid 0 
+    cache <local,brd> 
+RTNETLINK answers: Network is unreachable
+local 192.168.10.10 dev lo src 192.168.10.10 uid 0 
+    cache <local> 
+local 127.0.0.0/8 dev lo proto kernel scope host src 127.0.0.1 
+local 127.0.0.1 dev lo proto kernel scope host src 127.0.0.1 
+broadcast 127.255.255.255 dev lo proto kernel scope link src 127.0.0.1 
+local 192.168.10.10 dev enp0s9 proto kernel scope host src 192.168.10.10 
+broadcast 192.168.10.255 dev enp0s9 proto kernel scope link src 192.168.10.10 
+local 192.168.56.10 dev enp0s8 proto kernel scope host src 192.168.56.10 
+broadcast 192.168.56.255 dev enp0s8 proto kernel scope link src 192.168.56.10 
+
+### P3
+16:27:53
+PING 192.168.10.20 (192.168.10.20) 56(84) bytes of data.
+64 bytes from 192.168.10.20: icmp_seq=1 ttl=64 time=11.8 ms
+64 bytes from 192.168.10.20: icmp_seq=2 ttl=64 time=2.57 ms
+64 bytes from 192.168.10.20: icmp_seq=3 ttl=64 time=90.0 ms
+
+--- 192.168.10.20 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2005ms
+rtt min/avg/max/mdev = 2.566/34.760/89.959/39.211 ms
+codice 0
+16:27:56
+PING 192.168.10.200 (192.168.10.200) 56(84) bytes of data.
+From 192.168.10.10 icmp_seq=1 Destination Host Unreachable
+From 192.168.10.10 icmp_seq=2 Destination Host Unreachable
+From 192.168.10.10 icmp_seq=3 Destination Host Unreachable
+
+--- 192.168.10.200 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2028ms
+pipe 3
+
+codice 1
+real	0m3.114s
+user	0m0.035s
+sys	0m0.014s
+ping: connect: Network is unreachable
+
+real	0m0.052s
+user	0m0.028s
+sys	0m0.015s
+codice 2
+dropped privs to tcpdump
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s9, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+16:27:55.740502 08:00:27:00:0a:03 > 08:00:27:00:14:03, ethertype IPv4 (0x0800), length 98: 192.168.10.10 > 192.168.10.20: ICMP echo request, id 1, seq 3, length 64
+16:27:55.741338 08:00:27:00:14:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.20 > 192.168.10.10: ICMP echo reply, id 1, seq 3, length 64
+16:27:55.846371 08:00:27:00:0a:03 > Broadcast, ethertype ARP (0x0806), length 60: Request who-has 192.168.10.200 tell 192.168.10.10, length 46
+16:27:56.849012 08:00:27:00:0a:03 > Broadcast, ethertype ARP (0x0806), length 60: Request who-has 192.168.10.200 tell 192.168.10.10, length 46
+16:27:57.873047 08:00:27:00:0a:03 > Broadcast, ethertype ARP (0x0806), length 60: Request who-has 192.168.10.200 tell 192.168.10.10, length 46
+16:27:58.843897 08:00:27:00:14:03 > 08:00:27:00:0a:03, ethertype ARP (0x0806), length 42: Request who-has 192.168.10.10 tell 192.168.10.20, length 28
+16:27:58.845450 08:00:27:00:0a:03 > 08:00:27:00:14:03, ethertype ARP (0x0806), length 60: Reply 192.168.10.10 is-at 08:00:27:00:0a:03, length 46
+
+7 packets captured
+7 packets received by filter
+0 packets dropped by kernel
+
+### P4
+PING 192.168.10.020 (192.168.10.16) 56(84) bytes of data.
+From 192.168.10.10 icmp_seq=1 Destination Host Unreachable
+From 192.168.10.10 icmp_seq=2 Destination Host Unreachable
+From 192.168.10.10 icmp_seq=3 Destination Host Unreachable
+
+--- 192.168.10.020 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2070ms
+pipe 3
+ping: connect: Network is unreachable
+192.168.8.16    STREAM 192.168.010.020
+192.168.8.16    DGRAM  
+192.168.8.16    RAW    
+bash: line 1: which: command not found
+ls: cannot access '/usr/share/man/man3/inet_aton*': No such file or directory
+
+### P5
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet 192.168.10.10/24 brd 192.168.10.255 scope global enp0s9
+       valid_lft forever preferred_lft forever
+    inet 192.168.11.77/23 brd 192.168.11.255 scope global enp0s9
+       valid_lft forever preferred_lft forever
+192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.10 
+192.168.10.0/23 dev enp0s9 proto kernel scope link src 192.168.11.77 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.10 
+192.168.10.20 dev enp0s9 src 192.168.10.10 uid 0 
+    cache 
+192.168.11.5 dev enp0s9 src 192.168.11.77 uid 0 
+    cache 
+dopo
+192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.10 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.10 
+
+### P6
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet 192.168.10.10/24 brd 192.168.10.255 scope global enp0s9
+       valid_lft forever preferred_lft forever
+    inet 192.168.10.150/24 brd 192.168.10.255 scope global secondary enp0s9
+       valid_lft forever preferred_lft forever
+192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.10 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.10 
+192.168.10.20 dev enp0s9 src 192.168.10.10 uid 0 
+    cache 
+PING 192.168.10.20 (192.168.10.20) from 192.168.10.150 : 56(84) bytes of data.
+64 bytes from 192.168.10.20: icmp_seq=1 ttl=64 time=3.84 ms
+64 bytes from 192.168.10.20: icmp_seq=2 ttl=64 time=2.50 ms
+
+--- 192.168.10.20 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 2.497/3.168/3.839/0.671 ms
+dropped privs to tcpdump
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s9, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+16:28:26.130926 08:00:27:00:0a:03 > 08:00:27:00:14:03, ethertype IPv4 (0x0800), length 98: 192.168.10.150 > 192.168.10.20: ICMP echo request, id 4, seq 1, length 64
+16:28:26.131793 08:00:27:00:14:03 > Broadcast, ethertype ARP (0x0806), length 42: Request who-has 192.168.10.150 tell 192.168.10.20, length 28
+16:28:26.133011 08:00:27:00:0a:03 > 08:00:27:00:14:03, ethertype ARP (0x0806), length 60: Reply 192.168.10.150 is-at 08:00:27:00:0a:03, length 46
+16:28:26.133322 08:00:27:00:14:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.20 > 192.168.10.150: ICMP echo reply, id 4, seq 1, length 64
+16:28:27.133058 08:00:27:00:0a:03 > 08:00:27:00:14:03, ethertype IPv4 (0x0800), length 98: 192.168.10.150 > 192.168.10.20: ICMP echo request, id 4, seq 2, length 64
+16:28:27.133814 08:00:27:00:14:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.20 > 192.168.10.150: ICMP echo reply, id 4, seq 2, length 64
+16:28:31.281342 08:00:27:00:0a:03 > 08:00:27:00:14:03, ethertype ARP (0x0806), length 60: Request who-has 192.168.10.20 tell 192.168.10.10, length 46
+16:28:31.281643 08:00:27:00:14:03 > 08:00:27:00:0a:03, ethertype ARP (0x0806), length 42: Reply 192.168.10.20 is-at 08:00:27:00:14:03, length 28
+
+8 packets captured
+8 packets received by filter
+0 packets dropped by kernel
+192.168.10.150 lladdr 08:00:27:00:0a:03 REACHABLE 
+192.168.10.10 lladdr 08:00:27:00:0a:03 STALE 
+
+real	1m6.997s
+user	0m0.637s
+sys	0m0.044s

@@ -1,0 +1,43 @@
+### riparazione canonica
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/6)
+2 packets transmitted, 2 received, 0% packet loss, time 1004ms
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+### password sbagliata tre volte
+Password di remoto per sudo: 
+Sorry, try again.
+Password di remoto per sudo: 
+Sorry, try again.
+Password di remoto per sudo: 
+sudo: 3 incorrect password attempts
+Il guasto non è pronto (codice 4): se la password era sbagliata, rilancia.
+make: *** [Makefile:169: rete-guasto] Error 1
+
+[password chieste: 3] rc=2
+192.168.10.20/24
+### ^C alla richiesta di password
+Password di remoto per sudo: 
+sudo: a password is required
+Il guasto non è pronto (codice 4): se la password era sbagliata, rilancia.
+make: *** [Makefile:169: rete-guasto] Error 1
+
+[password chieste: 1] rc=2
+192.168.10.20/24
+### riavvio, script con VM non pronta
+Connection to 192.168.56.20 closed by remote host.
+SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+make: *** [Makefile:169: rete-guasto] Error 1
+
+[password chieste: 0] rc=2
+
+real	0m0.138s
+### riparazione alternativa: profilo ricreato con un altro nome
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+Il banco non è come alla fine della lezione 01: rifai il passo 4 della lezione 01, poi rilancia.
+make: *** [Makefile:169: rete-guasto] Error 1
+
+[password chieste: 0] rc=2
+Error: unknown connection 'lan'.
+gestione:enp0s8
+lan:enp0s9
+lo:lo
+Wired connection 1:

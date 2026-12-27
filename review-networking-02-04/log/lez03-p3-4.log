@@ -1,0 +1,114 @@
+
+### P3 Arch
+[Match]
+Name=enp0s9
+
+[Network]
+Address=192.168.10.10/24
+Gateway=192.168.10.1
+default via 192.168.10.1 dev enp0s9 proto static 
+192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.10 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.10 
+-- due secondi dopo
+default via 192.168.10.1 dev enp0s9 proto static 
+192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.10 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.10 
+192.168.20.20 via 192.168.10.1 dev enp0s9 src 192.168.10.10 uid 0 
+    cache 
+PING 192.168.20.1 (192.168.20.1) 56(84) bytes of data.
+64 bytes from 192.168.20.1: icmp_seq=1 ttl=64 time=1.56 ms
+64 bytes from 192.168.20.1: icmp_seq=2 ttl=64 time=1.51 ms
+
+--- 192.168.20.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 1.512/1.536/1.560/0.024 ms
+codice 0
+PING 192.168.20.20 (192.168.20.20) 56(84) bytes of data.
+
+--- 192.168.20.20 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2090ms
+
+codice 1
+
+### tcpdump
+tcpdump: WARNING: any: That device doesn't support promiscuous mode
+(Promiscuous mode not supported on the "any" device)
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on any, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 262144 bytes
+16:36:40.720151 enp0s9 In  IP 192.168.10.10 > 192.168.20.1: ICMP echo request, id 3, seq 1, length 64
+16:36:40.720439 enp0s9 Out IP 192.168.20.1 > 192.168.10.10: ICMP echo reply, id 3, seq 1, length 64
+16:36:41.721960 enp0s9 In  IP 192.168.10.10 > 192.168.20.1: ICMP echo request, id 3, seq 2, length 64
+16:36:41.722265 enp0s9 Out IP 192.168.20.1 > 192.168.10.10: ICMP echo reply, id 3, seq 2, length 64
+16:36:41.785126 enp0s9 In  IP 192.168.10.10 > 192.168.20.20: ICMP echo request, id 4, seq 1, length 64
+16:36:42.850602 enp0s9 In  IP 192.168.10.10 > 192.168.20.20: ICMP echo request, id 4, seq 2, length 64
+16:36:43.874775 enp0s9 In  IP 192.168.10.10 > 192.168.20.20: ICMP echo request, id 4, seq 3, length 64
+
+7 packets captured
+8 packets received by filter
+0 packets dropped by kernel
+#kernel
+IpInReceives                    25                 0.0
+IpInAddrErrors                  3                  0.0
+IpInDelivers                    22                 0.0
+IpOutRequests                   23                 0.0
+IpOutTransmits                  23                 0.0
+IpExtInNoECTPkts                25                 0.0
+
+### P4 Debian
+net.ipv4.ip_forward = 0
+net.ipv4.ip_forward = 1
+net.ipv4.ip_forward = 1
+PING 192.168.20.20 (192.168.20.20) 56(84) bytes of data.
+
+--- 192.168.20.20 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2071ms
+
+codice 1
+
+### debian
+tcpdump: WARNING: any: That device doesn't support promiscuous mode
+(Promiscuous mode not supported on the "any" device)
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on any, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 262144 bytes
+16:37:18.028920 enp0s9 In  IP 192.168.10.10 > 192.168.20.20: ICMP echo request, id 6, seq 1, length 64
+16:37:18.029702 enp0s10 Out IP 192.168.10.10 > 192.168.20.20: ICMP echo request, id 6, seq 1, length 64
+16:37:19.075084 enp0s9 In  IP 192.168.10.10 > 192.168.20.20: ICMP echo request, id 6, seq 2, length 64
+16:37:19.075401 enp0s10 Out IP 192.168.10.10 > 192.168.20.20: ICMP echo request, id 6, seq 2, length 64
+16:37:20.098608 enp0s9 In  IP 192.168.10.10 > 192.168.20.20: ICMP echo request, id 6, seq 3, length 64
+16:37:20.098792 enp0s10 Out IP 192.168.10.10 > 192.168.20.20: ICMP echo request, id 6, seq 3, length 64
+
+6 packets captured
+9 packets received by filter
+0 packets dropped by kernel
+
+### rocky
+dropped privs to tcpdump
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s9, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+16:37:21.042158 IP 192.168.10.10 > 192.168.20.20: ICMP echo request, id 6, seq 3, length 64
+
+1 packet captured
+1 packet received by filter
+0 packets dropped by kernel
+RTNETLINK answers: Network is unreachable
+nstat: history is aged out, resetting
+#kernel
+IpInReceives                    24                 0.0
+IpInDelivers                    21                 0.0
+IpOutRequests                   26                 0.0
+IpOutTransmits                  26                 0.0
+Ip6OutRequests                  1                  0.0
+Ip6OutMcastPkts                 1                  0.0
+Ip6OutTransmits                 1                  0.0
+Icmp6OutMsgs                    1                  0.0
+Icmp6OutRouterSolicits          1                  0.0
+Icmp6OutType133                 1                  0.0
+TcpExtDelayedACKs               2                  0.0
+TcpExtTCPHPHits                 7                  0.0
+TcpExtTCPPureAcks               3                  0.0
+TcpExtTCPHPAcks                 7                  0.0
+TcpExtIPReversePathFilter       3                  0.0
+TcpExtTCPRcvCoalesce            3                  0.0
+TcpExtTCPOrigDataSent           12                 0.0
+TcpExtTCPDelivered              12                 0.0
+IpExtInNoECTPkts                24                 0.0

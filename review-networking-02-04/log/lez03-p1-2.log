@@ -1,0 +1,79 @@
+bash: line 1: hostname: command not found
+enp0s9           UP             192.168.10.10/24 fe80::a00:27ff:fe00:a03/64 
+net-rocky
+enp0s9           UP             192.168.10.20/24 fe80::c0fa:8290:4379:ec8f/64 
+net-debian
+enp0s9           DOWN           
+
+### P1 Debian
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+enp0s3           UP             08:00:27:00:1e:01 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enp0s8           UP             08:00:27:00:1e:02 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enp0s9           DOWN           08:00:27:00:1e:03 <BROADCAST,MULTICAST> 
+enp0s10          DOWN           08:00:27:00:1e:04 <BROADCAST,MULTICAST> 
+default via 10.0.2.2 dev enp0s3 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.30 
+
+auto enp0s9
+iface enp0s9 inet static
+    address 192.168.10.1/24
+
+auto enp0s10
+iface enp0s10 inet static
+    address 192.168.20.1/24
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 fec0::a00:27ff:fe00:1e01/64 fe80::a00:27ff:fe00:1e01/64 
+enp0s8           UP             192.168.56.30/24 fe80::a00:27ff:fe00:1e02/64 
+enp0s9           UP             192.168.10.1/24 fe80::a00:27ff:fe00:1e03/64 
+enp0s10          UP             192.168.20.1/24 fe80::a00:27ff:fe00:1e04/64 
+default via 10.0.2.2 dev enp0s3 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 
+192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.1 
+192.168.20.0/24 dev enp0s10 proto kernel scope link src 192.168.20.1 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.30 
+    link/ether 08:00:27:00:1e:03 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.10.1/24 brd 192.168.10.255 scope global enp0s9
+
+### P1 Arch
+PING 192.168.10.1 (192.168.10.1) 56(84) bytes of data.
+64 bytes from 192.168.10.1: icmp_seq=1 ttl=64 time=8.02 ms
+64 bytes from 192.168.10.1: icmp_seq=2 ttl=64 time=1.94 ms
+
+--- 192.168.10.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 1.944/4.981/8.019/3.037 ms
+codice 0
+
+### P2 Arch
+PING 192.168.10.20 (192.168.10.20) 56(84) bytes of data.
+From 192.168.10.10 icmp_seq=1 Destination Host Unreachable
+From 192.168.10.10 icmp_seq=2 Destination Host Unreachable
+From 192.168.10.10 icmp_seq=3 Destination Host Unreachable
+
+--- 192.168.10.20 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2086ms
+pipe 3
+codice 1
+
+### P2 Rocky
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/4)
+enp0s9           UP             192.168.20.20/24 fe80::c0fa:8290:4379:ec8f/64 
+192.168.20.0/24 dev enp0s9 proto kernel scope link src 192.168.20.20 metric 101 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.20 metric 100 
+NAME                DEVICE  FILENAME                                                               
+gestione            enp0s8  /etc/NetworkManager/system-connections/gestione.nmconnection           
+srv                 enp0s9  /etc/NetworkManager/system-connections/lan.nmconnection                
+lo                  lo      /run/NetworkManager/system-connections/lo.nmconnection                 
+Wired connection 1  --      /run/NetworkManager/system-connections/Wired connection 1.nmconnection 
+id=srv
+PING 192.168.20.1 (192.168.20.1) 56(84) bytes of data.
+64 bytes from 192.168.20.1: icmp_seq=1 ttl=64 time=5.07 ms
+64 bytes from 192.168.20.1: icmp_seq=2 ttl=64 time=2.12 ms
+
+--- 192.168.20.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 2.118/3.594/5.071/1.476 ms
+codice 0
+ping: connect: Network is unreachable
+codice 2

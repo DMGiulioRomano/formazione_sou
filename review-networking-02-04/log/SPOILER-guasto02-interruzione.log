@@ -1,0 +1,9 @@
+### interruzione dopo la password (02)
+ritardo 0.2: rc=2; ultime: SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+profilo 192.168.10.20/24  kernel 192.168.10.20/24
+ritardo 0.5: rc=2; ultime: SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+profilo 192.168.10.20/25  kernel 192.168.10.20/24
+ritardo 0.9: rc=2; ultime: SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+profilo 192.168.10.20/25  kernel 192.168.10.20/24
+ritardo 1.4: rc=2; ultime: SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+profilo 192.168.10.20/25  kernel 192.168.10.20/24

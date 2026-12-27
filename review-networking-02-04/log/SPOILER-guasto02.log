@@ -1,0 +1,65 @@
+### guasto 02: indizi e Dopo
+Sun Dec 27 16:29:37 UTC 2026
+--- indizio 1
+2 packets transmitted, 0 received, 100% packet loss, time 1029ms
+
+[1]+  Exit 124                Rr 'timeout 14 tcpdump -l -n -i enp0s9 arp or icmp 2>&1' > /tmp/c
+dropped privs to tcpdump
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s9, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+16:29:43.690949 IP 192.168.10.150 > 192.168.10.20: ICMP echo request, id 8, seq 2, length 64
+16:29:46.545027 ARP, Request who-has 192.168.10.20 tell 192.168.10.10, length 46
+16:29:46.545540 ARP, Reply 192.168.10.20 is-at 08:00:27:00:14:03, length 28
+
+3 packets captured
+3 packets received by filter
+0 packets dropped by kernel
+--- indizio 2
+192.168.10.10 dev enp0s9 src 192.168.10.20 uid 1000 
+    cache 
+RTNETLINK answers: Network is unreachable
+net.ipv4.conf.enp0s9.rp_filter = 1
+net.ipv4.conf.all.rp_filter = 0
+--- Dopo 2
+3 packets transmitted, 0 received, 100% packet loss, time 2044ms
+
+#kernel
+IpInReceives                    23                 0.0
+IpInDelivers                    20                 0.0
+IpOutRequests                   26                 0.0
+IpOutTransmits                  26                 0.0
+TcpPassiveOpens                 1                  0.0
+TcpInSegs                       20                 0.0
+TcpOutSegs                      26                 0.0
+TcpExtDelayedACKs               2                  0.0
+TcpExtTCPHPHits                 7                  0.0
+TcpExtTCPPureAcks               3                  0.0
+TcpExtTCPHPAcks                 7                  0.0
+TcpExtIPReversePathFilter       3                  0.0
+TcpExtTCPRcvCoalesce            3                  0.0
+TcpExtTCPOrigDataSent           12                 0.0
+TcpExtTCPDelivered              12                 0.0
+IpExtInOctets                   3883               0.0
+IpExtOutOctets                  4481               0.0
+IpExtInNoECTPkts                23                 0.0
+--- Dopo 3
+Password di remoto per sudo: 
+Lezione 02: guasto pronto.
+
+[password chieste: 1] rc=0
+[1]+  Exit 124                Rr 'timeout 13 tcpdump -l -n -i enp0s9 arp or icmp 2>&1' > /tmp/c
+PING 192.168.10.20 (192.168.10.20) from 192.168.10.150 : 56(84) bytes of data.
+From 192.168.10.10 icmp_seq=1 Destination Host Unreachable
+From 192.168.10.10 icmp_seq=2 Destination Host Unreachable
+From 192.168.10.10 icmp_seq=3 Destination Host Unreachable
+
+--- 192.168.10.20 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2032ms
+pipe 3
+dropped privs to tcpdump
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s9, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+
+0 packets captured
+0 packets received by filter
+0 packets dropped by kernel

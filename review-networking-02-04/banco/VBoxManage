@@ -131,14 +131,14 @@ def q_attach(s, v, n):
     sh("ip", "link", "set", tp, "master", b)
 def q_up(s, v):
     osn = v["os"]; disk = s["media"][v["cur_disk"]]["path"]
-    a = ["qemu-system-x86_64", "-name", v["name"], "-accel", "tcg,thread=multi", "-cpu", "Nehalem" if osn == "rocky" else "max", "-smp", str(v["cpus"]),
+    a = ["qemu-system-x86_64", "-name", v["name"], "-accel", "tcg,thread=multi", "-cpu", "Nehalem" if osn == "rocky" else "max", "-smp", "2" if osn == "rocky" else str(v["cpus"]),
          "-m", str(v["memory"]), "-display", "none", "-daemonize", "-pidfile", os.path.join(D, v["name"] + ".pid"),
          "-qmp", "unix:%s,server=on,wait=off" % qsock(v), "-chardev", "socket,id=s0,path=%s,server=on,wait=off,logfile=%s" % (os.path.join(D, v["name"] + ".tty"), os.path.join(D, v["name"] + ".console")), "-serial", "chardev:s0",
          "-global", "PIIX4_PM.acpi-root-pci-hotplug=off", "-global", "PIIX4_PM.acpi-pci-hotplug-with-bridge-support=off",
          "-nodefaults", "-drive", "file=%s,if=none,id=d0,format=qcow2,cache=unsafe" % disk, "-device", "virtio-blk-pci,drive=d0,addr=0x1c",
          "-device", "virtio-rng-pci,addr=0x1d"]
     if osn == "rocky":
-        a += ["-kernel", VMDIR + "/kr", "-initrd", VMDIR + "/ir", "-append", "console=ttyS0 root=UUID=5c547c15-e655-458f-bc8e-b2877acc2676 ro"]
+        a += ["-kernel", VMDIR + "/kr", "-initrd", VMDIR + "/i5", "-append", "console=ttyS0 root=/dev/vda4 rw selinux=0 audit=0"]
     else:
         a += ["-kernel", VMDIR + "/k6img", "-initrd", VMDIR + "/i6", "-append", "console=ttyS0 root=/dev/vda rw"]
     down = []

@@ -1,0 +1,13 @@
+Il banco deve essere acceso: QUALI="net-arch net-rocky" make rete-avvia, poi rilancia.
+make: *** [Makefile:169: rete-guasto] Error 1
+
+[password chieste: 0] rc=2
+net-debian   poweroff   istantanea: pronto
+net-arch     poweroff   istantanea: inizio-02
+net-rocky    poweroff   istantanea: inizio-02
+Istantanea 'inizio-03' su: net-debian net-arch net-rocky
+net-rocky    poweroff   istantanea: inizio-03
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.

@@ -1,0 +1,83 @@
+
+### P5
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/5)
+default via 192.168.20.1 dev enp0s9 proto static metric 101 
+192.168.20.0/24 dev enp0s9 proto kernel scope link src 192.168.20.20 metric 101 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.20 metric 100 
+192.168.10.10 via 192.168.20.1 dev enp0s9 src 192.168.20.20 uid 1000 
+    cache 
+net.ipv4.ip_default_ttl = 64
+PING 192.168.10.1 (192.168.10.1) 56(84) bytes of data.
+64 bytes from 192.168.10.1: icmp_seq=1 ttl=64 time=1.99 ms
+64 bytes from 192.168.10.1: icmp_seq=2 ttl=64 time=1.32 ms
+
+--- 192.168.10.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 1.320/1.655/1.991/0.335 ms
+PING 192.168.20.20 (192.168.20.20) 56(84) bytes of data.
+64 bytes from 192.168.20.20: icmp_seq=1 ttl=63 time=6.11 ms
+64 bytes from 192.168.20.20: icmp_seq=2 ttl=63 time=2.74 ms
+
+--- 192.168.20.20 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 2.742/4.425/6.108/1.683 ms
+codice 0
+
+### P6
+PING 192.168.20.20 (192.168.20.20) 56(84) bytes of data.
+From 192.168.10.1 icmp_seq=1 Time to live exceeded
+From 192.168.10.1 icmp_seq=2 Time to live exceeded
+
+--- 192.168.20.20 ping statistics ---
+2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1003ms
+
+codice 1
+PING 192.168.20.99 (192.168.20.99) 56(84) bytes of data.
+From 192.168.10.1 icmp_seq=1 Destination Host Unreachable
+From 192.168.10.1 icmp_seq=2 Destination Host Unreachable
+From 192.168.10.1 icmp_seq=3 Destination Host Unreachable
+
+--- 192.168.20.99 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2042ms
+pipe 3
+codice 1
+tcpdump: WARNING: any: That device doesn't support promiscuous mode
+(Promiscuous mode not supported on the "any" device)
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on any, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 262144 bytes
+16:38:06.258137 enp0s10 B   ARP, Request who-has 192.168.20.20 tell 192.168.20.20, length 46
+16:38:08.320656 enp0s9 Out ARP, Request who-has 192.168.10.10 tell 192.168.10.1, length 28
+16:38:08.321728 enp0s9 In  ARP, Reply 192.168.10.10 is-at 08:00:27:00:0a:03, length 46
+16:38:08.766690 enp0s9 In  IP 192.168.10.10 > 192.168.20.20: ICMP echo request, id 10, seq 1, length 64
+16:38:08.769104 enp0s9 Out IP 192.168.10.1 > 192.168.10.10: ICMP time exceeded in-transit, length 92
+16:38:09.769072 enp0s9 In  IP 192.168.10.10 > 192.168.20.20: ICMP echo request, id 10, seq 2, length 64
+16:38:09.769538 enp0s9 Out IP 192.168.10.1 > 192.168.10.10: ICMP time exceeded in-transit, length 92
+16:38:09.833103 enp0s9 In  IP 192.168.10.10 > 192.168.20.99: ICMP echo request, id 11, seq 1, length 64
+16:38:09.833647 enp0s10 Out ARP, Request who-has 192.168.20.99 tell 192.168.20.1, length 28
+16:38:10.851467 enp0s9 In  IP 192.168.10.10 > 192.168.20.99: ICMP echo request, id 11, seq 2, length 64
+16:38:10.880556 enp0s10 Out ARP, Request who-has 192.168.20.99 tell 192.168.20.1, length 28
+16:38:11.874986 enp0s9 In  IP 192.168.10.10 > 192.168.20.99: ICMP echo request, id 11, seq 3, length 64
+16:38:11.904375 enp0s10 Out ARP, Request who-has 192.168.20.99 tell 192.168.20.1, length 28
+16:38:12.929351 enp0s9 Out IP 192.168.10.1 > 192.168.10.10: ICMP host 192.168.20.99 unreachable, length 92
+16:38:12.929905 enp0s9 Out IP 192.168.10.1 > 192.168.10.10: ICMP host 192.168.20.99 unreachable, length 92
+16:38:12.930814 enp0s9 Out IP 192.168.10.1 > 192.168.10.10: ICMP host 192.168.20.99 unreachable, length 92
+16:38:16.033959 enp0s9 In  ARP, Request who-has 192.168.10.1 tell 192.168.10.10, length 46
+16:38:16.034089 enp0s9 Out ARP, Reply 192.168.10.1 is-at 08:00:27:00:1e:03, length 28
+
+18 packets captured
+21 packets received by filter
+0 packets dropped by kernel
+
+### P7
+active
+traceroute to 192.168.20.20 (192.168.20.20), 30 hops max, 60 byte packets
+ 1  192.168.10.1  2.677 ms  0.777 ms  0.453 ms
+ 2  192.168.20.20  3.216 ms !X  8.128 ms !X  7.582 ms !X
+codice 0
+dropped privs to tcpdump
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s9, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+
+0 packets captured
+0 packets received by filter
+0 packets dropped by kernel
