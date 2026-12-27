@@ -1,0 +1,23 @@
+Rocky Linux release 9.8 (Blue Onyx)
+[/home/pino/formazione_sou/lab/linux/prepara.sh 08 4 -> 0]
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 08 4 --dettagli
+[uscita 1]
+#### # giusta: predefinito per indice, UPDATEDEFAULT spento
+The default is /boot/loader/entries/dd1b487b19c54280ae092394edb4993e-5.14.0-687.10.1.el9_8.0.1.x86_64.conf with index 1 and kernel /boot/vmlinuz-5.14.0-687.10.1.el9_8.0.1.x86_64
+[tornata in rete]
+
+$ /home/pino/formazione_sou/lab/linux/verifica.sh 08 4 --dettagli
+
+== Lezione 08, problema 4 ==
+
+Passate: 8   Non passate: 0
+[uscita 0]
+5.14.0-687.10.1.el9_8.0.1.x86_64
+starting
+-- azzera
+  /etc/sysconfig/kernel torna com'era
+  copia di ciò che tolgo o cambio: /var/lib/lab-linux/copie/20261227-181607
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+multi-user.target
+2

@@ -1,0 +1,17 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh dischi --rifai --seriali=VB11111111-aaaa1111,VB22222222-bbbb2222,VB33333333-cccc3333 -> 0]
+1
+
+######## /home/pino/formazione_sou/lab/linux
+RIFIUTO: in /etc/fstab ci sono righe tue su punti che servono al kit (/srv/archivio /srv/app /srv/log /srv/indici /srv/posta /srv/scambio /srv/dati /srv/backup /srv/progetti /srv/db /srv/app-prima /srv/www /srv/web):
+    UUID=11112222-3333-4444-5555-666677778888 /srv/backup xfs defaults,nofail,x-systemd.device-timeout=10 0 0
+Spostale su un altro punto (o commentale) e rilancia. Non ho toccato niente.
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 01 1
+[uscita 3]
+UUID=11112222-3333-4444-5555-666677778888 /srv/backup xfs defaults,nofail,x-systemd.device-timeout=10 0 0
+RIFIUTO: in /etc/fstab ci sono righe tue su punti che servono al kit (/srv/archivio /srv/app /srv/log /srv/indici /srv/posta /srv/scambio /srv/dati /srv/backup /srv/progetti /srv/db /srv/app-prima /srv/www /srv/web):
+    UUID=11112222-3333-4444-5555-666677778888 /srv/backup xfs defaults,nofail,x-systemd.device-timeout=10 0 0
+Spostale su un altro punto (o commentale) e rilancia. Non ho toccato niente.
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+[uscita 3]

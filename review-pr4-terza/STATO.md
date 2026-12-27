@@ -76,3 +76,10 @@ Proposte: nel worktree `prop` dello scratchpad ci sono F1-F9 e F10 (cartelle del
 - 07 4 sulla 9.8 con riavvio: 17/17.
 - g06, disco di sistema pieno: fstab non si rovina, azzera torna allo stato di prima.
 - F9 provata su g02: quattro casi su quattro con il messaggio giusto e zero settori sul clone.
+
+## Esiti alle 18:36 UTC
+
+- Proposte provate: F2 (utenti omonimi), F6 (--rifai dopo un'interruzione), F3 parte «disco scollegato» (g07), F10 (cartelle, g11). Tutte nei log `*_prop`.
+- g10: 07 3 e i primi due giri della 08 2 senza un settore scritto sul clone. R4 scende a rischio teorico (il kit monta per UUID subito dopo mkfs, e conta sul fatto che udev abbia già spostato il link).
+- 08 4 sulla 9.8 con riavvio: 8/8. 08 3: 8/9, ma il NO è giusto: nel banco (immagine cloud) manca `GRUB_CMDLINE_LINUX` e la mia soluzione non toccava `GRUB_CMDLINE_LINUX_DEFAULT`. Rifatta in `08_3_g_grubby2`, in coda su a.
+- g03b (a secco, 06 2 - 09 1): nessuna scrittura finora.

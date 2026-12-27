@@ -1,0 +1,64 @@
+
+######## nella VM c'è già un utente marco (lo stagista si chiama così)
+[/home/pino/formazione_sou/lab/linux/prepara.sh 01 3 -> 0]
+TARGET        SOURCE    FSTYPE OPTIONS
+/srv/archivio /dev/sdc1 ext4   rw,relatime,seclabel
+RIFIUTO: questo problema crea un utente che si chiama marco, ma su questa macchina ce n'è già uno che non è del kit. Rinominalo (usermod -l o groupmod -n) o salta il problema.
+Non ho toccato niente. Controlla con: lsblk -o NAME,SIZE,MODEL,SERIAL,MOUNTPOINTS
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 03 4
+[uscita 3]
+sdb    
+sdc    
+└─sdc1 ext4
+marco:x:1001:1001::/home/marco:/bin/bash
+Unità del kit attive: lab-occupa-archivio.service
+[uscita 0]
+RIFIUTO: questo problema crea un utente che si chiama marco, ma su questa macchina ce n'è già uno che non è del kit. Rinominalo (usermod -l o groupmod -n) o salta il problema.
+Non ho toccato niente. Controlla con: lsblk -o NAME,SIZE,MODEL,SERIAL,MOUNTPOINTS
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 10 2
+[uscita 3]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+  smonto /srv/archivio
+/dev/sdc: calling ioctl to re-read partition table: Success
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+
+######## cartelle dell'utente con i nomi dei punti del kit, già sul disco di sistema
+drwxr-xr-x. 2 pino pino unconfined_u:object_r:var_t:s0  6 Dec 27 18:17 /srv/app
+drwxr-xr-x. 2 root root unconfined_u:object_r:var_t:s0 17 Dec 27 18:17 /srv/dati
+drwxr-xr-x. 2 pino pino unconfined_u:object_r:var_t:s0 17 Dec 27 18:17 /srv/progetti
+drwxr-xr-x. 2 root root unconfined_u:object_r:var_t:s0  6 Dec 27 18:17 /srv/web
+drwxr-xr-x. 2 root root unconfined_u:object_r:var_t:s0 17 Dec 27 18:17 /srv/www
+[/home/pino/formazione_sou/lab/linux/prepara.sh 03 4 -> 0]
+drwxr-xr-x. 2 root root     17 Dec 27 18:17 /srv/dati
+drwxrws---. 2 pino sviluppo 17 Dec 27 18:17 /srv/progetti
+drwxr-xr-x. 2 root root     17 Dec 27 18:17 /srv/www
+[/home/pino/formazione_sou/lab/linux/prepara.sh azzera -> 0]
+drwxr-xr-x. 2 root root unconfined_u:object_r:var_t:s0 17 Dec 27 18:17 /srv/dati
+drwxrws---. 2 pino 1001 unconfined_u:object_r:var_t:s0 17 Dec 27 18:17 /srv/progetti
+drwxr-xr-x. 2 root root unconfined_u:object_r:var_t:s0 17 Dec 27 18:17 /srv/www
+b
+a
+c
+
+######## Ctrl-C a metà di 03 4, poi dischi --rifai
+interrotto: 143
+anna:x:1001:1002:Utente di prova del kit Linux:/home/anna:/sbin/nologin
+luca:x:1002:1003:Utente di prova del kit Linux:/home/luca:/sbin/nologin
+marco:x:1003:1004:Utente di prova del kit Linux:/home/marco:/sbin/nologin
+cat: /var/lib/lab-linux/corrente: No such file or directory
+C'è ancora uno scenario preparato (03 4, interrotto a metà): lancia prima sudo ./prepara.sh azzera.
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh dischi --rifai --seriali=VB11111111-aaaa1111,VB22222222-bbbb2222,VB33333333-cccc3333
+[uscita 2]
+  tolgo l'utente luca
+  tolgo l'utente marco
+  tolgo il gruppo sviluppo
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+Il ticket è anche in /home/pino/formazione_sou/lab/linux/palestra/l03/ticket-4.txt
+Pronto: lezione 03, problema 4.
+[uscita 0]
+marco:x:1003:1004:Utente di prova del kit Linux:/home/marco:/sbin/nologin
