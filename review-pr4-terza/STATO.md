@@ -95,6 +95,6 @@ Proposte: nel worktree `prop` dello scratchpad ci sono F1-F9 e F10 (cartelle del
 
 ## Esiti alle 19:05 UTC
 
-- A secco chiuso: tutti i 41 scenari e tre `azzera` (g03a, g03c, g03d, g03b), zero settori scritti sui bersagli. Le differenze nelle impronte sono dell'impronta stessa (rpm, semanage) o di setroubleshoot.
+- A secco chiuso: tutti i 50 scenari e gli `azzera` (g03a, g03c, g03d, g03b), zero settori scritti sui bersagli. Le differenze nelle impronte sono dell'impronta stessa (rpm, semanage) o di setroubleshoot.
 - g09: copia del PV di sistema su D1: azzera e 05 1 non toccano il VG rocky. VG `vgdati` dell'utente su un quarto disco: 05 2 azzera D1-D2 e poi `vgcreate` esce con 3, senza spiegazione (è R10 senza programmi finti). Sul disco dell'utente +70 e +37 settori con XFS montato: g14 stabilisce se è il kit o XFS.
 - 06 3: g_vgck era sbagliata (sintassi di pvcreate). Il correttore ha ragione. 07 1 (2 giuste, 2 ingenue) e 07 2 (1 giusta, 2 ingenue): esiti attesi. 01 pulizia 24/24.
