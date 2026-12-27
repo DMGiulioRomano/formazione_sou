@@ -9,4 +9,4 @@ giu() { $B ssh "$v" 'sudo systemctl reboot' ; sleep 15; $B wait "$v" 400 && echo
   sed '/^#DOPO/,$d' "$sol" | r; giu
   if grep -q '^#DOPO' "$sol"; then sed '1,/^#DOPO/d' "$sol" | r; giu; fi
   echo "verifica $n $p --dettagli | grep -v '^  ok'; uname -r; systemctl is-system-running; systemctl --failed --plain --no-legend; echo '-- azzera'; prepara azzera | tail -4; systemctl get-default; ls /boot/loader/entries | wc -l" | r
-} >"$L" 2>&1; echo "$4 su $v: $(grep -o 'Passate: .*' "$L" | tail -1)"; mv -f "$L" /home/user/rev/review-pr4-terza/log/
+} >"$L" 2>&1; echo "$4 su $v: $(grep -o 'Passate: .*' "$L" | tail -1)"; mv -f "$L" /home/user/rev/review-pr4-terza/log/SPOILER/

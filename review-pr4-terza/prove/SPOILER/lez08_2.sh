@@ -1,7 +1,7 @@
 #!/bin/bash
 # lez08_2.sh VM: 08 2 come uno studente: menu di GRUB con Esc, «e», systemd.unit=rescue.target sulla riga linux, Ctrl-X,
 # controllo del disco dalla console, avvio normale. Lascia le schermate in log/.
-P=$(cd "$(dirname "$0")" && pwd); v=$1; B=/home/user/banco/vm.sh; R=/home/user/banco/run; L=/home/user/banco/vivi/lez08_2_$v.log
+P=$(cd "$(dirname "$0")/.." && pwd); v=$1; B=/home/user/banco/vm.sh; R=/home/user/banco/run; L=/home/user/banco/vivi/lez08_2_$v.log
 exec 8>$R/$v.lock; flock 8
 r() { cat "$P/aiuti.sh" - | timeout 900 $B ssh "$v" "cat >/tmp/caso.sh; sudo -i bash /tmp/caso.sh" 2>&1; }
 k() { local x; for x; do T=0.2 $B mon "$v" "sendkey $x" >/dev/null; sleep 0.25; done; }
@@ -17,4 +17,4 @@ con() { python3 "$P/console.py" "$v" "$@"; }
   tail -c 5000 $R/$v.log | tr -d '\r' | sed 's/\x1b\[[0-9;?]*[A-Za-z]//g' | grep -a -A25 'Give root'
   sleep 20; $B wait "$v" 500 && echo "[tornata in rete]"
   echo 'verifica 08 2 --dettagli; prepara azzera | tail -4; cat /etc/fstab; ls /etc/systemd/journald.conf.d 2>&1' | r
-} >"$L" 2>&1; echo "08_2 su $v: $(grep -a -o 'Passate: .*' "$L" | tail -1)"; mv -f "$L" "$P/../log/"
+} >"$L" 2>&1; echo "08_2 su $v: $(grep -a -o 'Passate: .*' "$L" | tail -1)"; mv -f "$L" "$P/../log/SPOILER/"

@@ -1,7 +1,7 @@
 #!/bin/bash
 # problema.sh VM NN P: prepara il problema una volta, poi prova ogni soluzione SPOILER/NN_P_*.sh ripartendo
 # dallo stesso stato (istantanea «prep»). *_g_* deve passare (0), *_i_* deve essere bocciata (1).
-P=$(cd "$(dirname "$0")" && pwd); v=$1 n=$2 p=$3; B=/home/user/banco/vm.sh; D=$P/../log; L=/home/user/banco/vivi/p${n}_$p${PROP:+_prop}.log
+P=$(cd "$(dirname "$0")" && pwd); v=$1 n=$2 p=$3; B=/home/user/banco/vm.sh; D=$P/../log/SPOILER; L=/home/user/banco/vivi/p${n}_$p${PROP:+_prop}.log
 r() { cat "$P/aiuti.sh" - | timeout 1500 $B ssh "$v" "cat >/tmp/caso.sh; sudo date -s @$(date +%s) >/dev/null; sudo -i bash /tmp/caso.sh" 2>&1; }
 { $B mon "$v" "loadvm pulita" >/dev/null; $B wait "$v" 60
   [ -z "${PROP:-}" ] || tar -C "$PROP/lab/linux" -cf - prepara.sh verifica.sh lib | $B ssh "$v" 'tar -C formazione_sou/lab/linux -xf -'
