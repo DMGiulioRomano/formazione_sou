@@ -1,0 +1,14 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 09 2 -> 0]
+4
+Passate: 6   Non passate: 4
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 09 2 --dettagli
+[uscita 1]
+
+#### 09_2_g_ultimo.sh: # giusta: set-property per la memoria, drop-in per nice che si legge per ultimo
+[soluzione: uscita 0]
+    # Ticket 4410 (2024): i report del mattino erano in ritardo, crond con più priorità.
+    Nice=-5
+    # /etc/systemd/system/crond.service.d/zz-notte.conf
+    Nice=10
+Passate: 10   Non passate: 0
+[uscita 0]

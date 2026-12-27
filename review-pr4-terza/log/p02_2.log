@@ -1,0 +1,19 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 02 2 -> 0]
+2
+
+Passate: 6   Non passate: 2
+[uscita 1]
+
+#### 02_2_g_tar.sh: # giusta: tar con numeri di proprietario, ext4 con un inode ogni 4 KiB
+[soluzione: uscita 0]
+    Filesystem     Inodes IUsed IFree IUse% Mounted on
+    /dev/sdb1       59904  4096 55808    7% /srv/posta
+Passate: 8   Non passate: 0
+[uscita 0]
+
+#### 02_2_i_cp.sh: # ingenua: cp -r, i messaggi cambiano proprietario e data
+[soluzione: uscita 0]
+  NO    con i proprietari, i permessi e le date di prima
+
+Passate: 7   Non passate: 1
+[uscita 1]

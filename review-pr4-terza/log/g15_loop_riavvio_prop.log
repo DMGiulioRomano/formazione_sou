@@ -1,0 +1,36 @@
+Inventario salvato:
+  D1  loop     /var/lib/lab-linux/immagini/d1.img oggi: /dev/loop0
+  D2  loop     /var/lib/lab-linux/immagini/d2.img oggi: /dev/loop1
+  D3  loop     /var/lib/lab-linux/immagini/d3.img oggi: /dev/loop2
+[/home/pino/formazione_sou/lab/linux/prepara.sh 01 1 -> 0]
+
+######## loop staccati come dopo un riavvio, poi: stato
+loop: 0
+  D1  loop     /var/lib/lab-linux/immagini/d1.img oggi: (non collegato)
+  D2  loop     /var/lib/lab-linux/immagini/d2.img oggi: (non collegato)
+  D3  loop     /var/lib/lab-linux/immagini/d3.img oggi: (non collegato)
+Preparato ora: nessuno
+Unità del kit attive: 
+[uscita 0]
+loop: 0
+
+######## loop staccati come dopo un riavvio, poi: 01 1
+loop: 0
+  │ 
+  │ Prima di chiudere il ticket: sudo ./verifica.sh 01 1 deve uscire con 0.
+
+Il ticket è anche in /home/pino/formazione_sou/lab/linux/palestra/l01/ticket-1.txt
+Pronto: lezione 01, problema 1.
+[uscita 0]
+loop: 3
+
+######## loop staccati come dopo un riavvio, poi: verifica
+loop: 0
+Nessun problema preparato: lancia prima sudo ./prepara.sh 01 1
+loop: 3
+
+######## loop staccati come dopo un riavvio, poi: azzera
+loop: 0
+Bersagli azzerati: /dev/loop0 /dev/loop1 /dev/loop2
+[uscita 0]
+loop: 3

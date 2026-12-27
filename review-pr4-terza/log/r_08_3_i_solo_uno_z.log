@@ -1,0 +1,30 @@
+Rocky Linux release 9.8 (Blue Onyx)
+[/home/pino/formazione_sou/lab/linux/prepara.sh 08 3 -> 0]
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 08 3 --dettagli
+[uscita 1]
+#### # ingenua: solo il kernel predefinito
+Generating grub configuration file ...
+Adding boot menu entry for UEFI Firmware Settings ...
+done
+Connection to 127.0.0.1 closed by remote host.
+[tornata in rete]
+
+$ /home/pino/formazione_sou/lab/linux/verifica.sh 08 3 --dettagli
+
+== Lezione 08, problema 3 ==
+  NO    ogni voce del menu ha transparent_hugepage=never, soccorso compreso
+        atteso:   (niente)
+        ottenuto: dd1b487b19c54280ae092394edb4993e-0-rescue
+  NO    /etc/default/grub lo ha nella riga del kernel
+
+Passate: 7   Non passate: 2
+[uscita 1]
+5.14.0-687.10.1.el9_8.0.1.x86_64
+starting
+-- azzera
+  /etc/default/grub torna com'era
+  rigenero /boot/grub2/grub.cfg da /etc/default/grub
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+multi-user.target
+2

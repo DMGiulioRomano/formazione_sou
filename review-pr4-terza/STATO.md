@@ -134,3 +134,11 @@ Proposte: nel worktree `prop` dello scratchpad ci sono F1-F9 e F10 (cartelle del
 - 03 1, 03 2, 04 1, 04 2, 06 1, 06 2 (due giuste diverse), 09 3: esiti attesi, nessun difetto nei correttori.
 - lez08_2: primo tentativo fallito per colpa mia (Esc premuto prima che GRUB partisse); ora aspetta «Restarting system» sulla seriale. Rilanciata in fondo alla coda di b.
 - r01 PROP: tutti gli scenari preparati con uscita 0, manca il confronto finale delle impronte.
+
+## Esiti alle 20:32 UTC
+
+- **r01 PROP superata**: otto scenari (03 4, 05 pulizia, 06 3, 08 4, 09 1, 10 2, 11 1, 11 pulizia) preparati, bocciati allo stato di partenza, azzera uscita 0, nessun residuo del kit. Unica differenza da spiegare: `local-fs.target` inattivo dopo azzera. g16 stabilisce se è systemd (umount di una riga di fstab), PR o proposte.
+- **R15** confermato (g15): con `--loop`, dopo un riavvio `prepara.sh NN P` esce con 2 («D1 non è collegato»); `azzera` ricollega. F15 provata.
+- 02 2, 09 2 (g_ultimo 10/10), 10 3 (g_zona 19/19): esiti attesi. 08 3 ingenua sulla 9.8: bocciata 7/9 per il motivo giusto.
+- `proposte.diff` generato: si applica a 4de1cf7, bash -n e shellcheck 0.11.0 puliti. In coda le prove sulla versione definitiva: g13, g05, c03 (c), g07, g11, g16 (a). Poi 01 2 (c) e 05 4 (a) con le ingenue.
+- Manca: lez08_2 (b), ingenue 08 4, 07 4, 09 4 con riavvio (z).

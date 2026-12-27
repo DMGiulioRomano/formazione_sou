@@ -1,0 +1,144 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh azzera -> 0]
+[/home/pino/formazione_sou/lab/linux/prepara.sh 03 4 -> 0]
+Passate: 3   Non passate: 7
+[/home/pino/formazione_sou/lab/linux/prepara.sh 05 pulizia -> 0]
+Passate: 11   Non passate: 13
+[/home/pino/formazione_sou/lab/linux/prepara.sh 06 3 -> 0]
+Passate: 1   Non passate: 6
+[/home/pino/formazione_sou/lab/linux/prepara.sh 08 4 -> 0]
+Passate: 4   Non passate: 4
+[/home/pino/formazione_sou/lab/linux/prepara.sh 09 1 -> 0]
+Passate: 2   Non passate: 13
+[/home/pino/formazione_sou/lab/linux/prepara.sh 10 2 -> 0]
+Passate: 7   Non passate: 5
+[/home/pino/formazione_sou/lab/linux/prepara.sh 11 1 -> 0]
+Passate: 37   Non passate: 21
+[/home/pino/formazione_sou/lab/linux/prepara.sh 11 pulizia -> 0]
+Passate: 9   Non passate: 26
+  copia di ciò che tolgo o cambio: /var/lib/lab-linux/copie/20261227-201507
+  firewalld ricarica la configurazione permanente
+  le personalizzazioni di SELinux (semanage) tornano com'erano: ci vuole qualche secondo
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+== differenze a -> b
+--- devices
+< # Created by LVM command lvmdevices pid 2425 at Sun Dec 27 16:02:53 2026
+< # HASH=1910445358
+> # Created by LVM command lvmdevices pid 26371 at Sun Dec 27 20:14:18 2026
+> # HASH=2576626499
+< VERSION=1.1.1
+> VERSION=1.1.19
+--- file-home
+< /home/pino/formazione_sou/lab/linux d 755 pino pino 54
+> /home/pino/formazione_sou/lab/linux d 755 pino pino 70
+> /home/pino/formazione_sou/lab/linux/palestra d 755 pino root 83
+> /home/pino/formazione_sou/lab/linux/palestra/l03 d 755 pino root 26
+> /home/pino/formazione_sou/lab/linux/palestra/l03/ticket-4.txt f 644 pino root 1009
+> /home/pino/formazione_sou/lab/linux/palestra/l05 d 755 pino root 32
+> /home/pino/formazione_sou/lab/linux/palestra/l05/ticket-pulizia.txt f 644 pino root 575
+> /home/pino/formazione_sou/lab/linux/palestra/l06 d 755 pino root 26
+> /home/pino/formazione_sou/lab/linux/palestra/l06/ticket-3.txt f 644 pino root 798
+> /home/pino/formazione_sou/lab/linux/palestra/l08 d 755 pino root 26
+> /home/pino/formazione_sou/lab/linux/palestra/l08/ticket-4.txt f 644 pino root 923
+> /home/pino/formazione_sou/lab/linux/palestra/l09 d 755 pino root 26
+> /home/pino/formazione_sou/lab/linux/palestra/l09/ticket-1.txt f 644 pino root 966
+> /home/pino/formazione_sou/lab/linux/palestra/l10 d 755 pino root 46
+> /home/pino/formazione_sou/lab/linux/palestra/l10/pagine-2.txt f 644 pino root 132
+> /home/pino/formazione_sou/lab/linux/palestra/l10/ticket-2.txt f 644 pino root 949
+> /home/pino/formazione_sou/lab/linux/palestra/l11 d 755 pino root 52
+> /home/pino/formazione_sou/lab/linux/palestra/l11/ticket-1.txt f 644 pino root 2121
+> /home/pino/formazione_sou/lab/linux/palestra/l11/ticket-pulizia.txt f 644 pino root 1069
+--- file-run
+> /run/blkid d 755 root root
+> /run/blkid/blkid.tab f 644 root root
+> /run/blkid/blkid.tab.old f 644 root root
+> /run/lab-linux d 755 root root
+> /run/netns d 755 root root
+> /run/setroubleshoot/setroubleshoot_server s 666 setroubleshoot setroubleshoot
+--- file-sistema
+< /boot d 755 root root 4096 1798387662.7460000000 
+> /boot d 755 root root 4096 1798402044.9290000000 
+< /dev d 755 root root 3140 1798387911.9970000000 
+> /dev d 755 root root 3140 1798402484.0650000000 
+< /etc d 755 root root 8192 1798387937.9730000000 
+> /etc d 755 root root 8192 1798402508.6720000000 
+< /etc/fstab f 644 root root 218 1798387374.6320000000 
+> /etc/fstab f 644 root root 218 1798402472.1240000000 
+< /etc/group f 644 root root 568 1798387556.9330000000 
+< /etc/group- f 644 root root 555 1798387304.0000000000 
+> /etc/group f 644 root root 568 1798402487.7040000000 
+> /etc/group- f 644 root root 583 1798402178.0000000000 
+< /etc/gshadow f 0 root root 447 1798387556.9960000000 
+< /etc/gshadow- f 0 root root 436 1798387304.0000000000 
+> /etc/gshadow f 0 root root 447 1798402487.7250000000 
+> /etc/gshadow- f 0 root root 458 1798402178.0000000000 
+< /etc/httpd/conf.d d 755 root root 82 1798387561.9770000000 
+> /etc/httpd/conf.d d 755 root root 82 1798402492.4850000000 
+< /etc/lvm/archive d 700 root root 169 1798387375.1590000000 
+> /etc/lvm/archive d 700 root root 169 1798402565.8840000000 
+< /etc/lvm/backup d 700 root root 19 1798387375.7070000000 
+> /etc/lvm/backup d 700 root root 50 1798402450.4830000000 
+> /etc/lvm/backup/vgdati f 600 root root 912 1798402450.4830000000 
+> /etc/lvm/backup/vgvecchio f 600 root root 911 1798400872.9680000000 
+< /etc/lvm/devices d 700 root root 42 1798387373.2110000000 
+--- grubenv
+> saved_entry=4cdc523b4bca48eebf814ca33be4c12b-5.14.0-741.22.1.el9_9.x86_64
+--- mount
+> /run/netns tmpfs[/netns] tmpfs rw,nosuid,nodev,seclabel,size=362332k,nr_inodes=819200,mode=755,inode64
+--- settori
+< sda scritti=44407 scarti=0
+< sdb scritti=10240 scarti=0
+< sdc scritti=10240 scarti=0
+< sdd scritti=10240 scarti=0
+> sda scritti=423049 scarti=0
+> sdb scritti=1386658 scarti=26716058
+> sdc scritti=378576 scarti=10497980
+> sdd scritti=239714 scarti=1638400
+--- sha
+< 200694c88b32646bb976ef1e2b2c705cfc2feefdd33bfd1daa5f8d8ee9da9d75  /boot/grub2/grubenv
+> ce637cd137aed02bc6b409589de02e76aa1ff5666f2f13fc0957493c00ed2edc  /boot/grub2/grubenv
+< 2830e36603fa038d0be650dc048c865fdf84905f81fb4d114e3d743bd7cd89c3  /etc/group-
+> c6daea4c9e9999590e611cef1109fcb39be284b7d4362719850695032f947f20  /etc/group-
+< c78d882521be822bb3e86cc789b2277b58a860f9494975034dce1cffee7aa6ea  /etc/gshadow-
+> fa158fa6dc6aa49086161b7cd60d4c407194f377793f7862cd955d3e7d5f1948  /etc/gshadow-
+> 820aaa19f9ad104cce7646f6004b16ee1e9f294d8ab87c262258f0741e38271b  /etc/lvm/backup/vgdati
+> 352c02f26facfcea0fc566ca37b4df0fc1744a2396ca1d8070540d4d52a7603a  /etc/lvm/backup/vgvecchio
+< 9e7d03385c03322e948444d881d3cdc5dce94faf58090195d4621736aef7caf0  /etc/lvm/devices/system.devices
+> e2365db09763f0fdd88604cc84a58b6dd9336af99e5390d1b682adba8fb0b6a8  /etc/lvm/devices/backup/system.devices-20261227.194432.0002
+> a04e65bf6b7064baa9092691ac290520be85e15b4143cd17718db11566ca39b9  /etc/lvm/devices/backup/system.devices-20261227.194433.0003
+> 6ab0aaee5d63179c7b35e1721854cbdd4f71f5af3f02e6fe1d77da6014b49f9a  /etc/lvm/devices/backup/system.devices-20261227.194445.0004
+> 8db16442d9735f1c61ad91ae1b3421b340c7d25423771f4d8e180af32d549283  /etc/lvm/devices/backup/system.devices-20261227.194446.0005
+> 9a273fbf0bb7f011673d07a53ea2d275773d911751bcc374f1e208f0c1878add  /etc/lvm/devices/backup/system.devices-20261227.194808.0006
+> 6092449da8daa2b9764663f872b014022365672b802acafd77bf97bdc6b2a695  /etc/lvm/devices/backup/system.devices-20261227.194811.0007
+> b0bbd9342e7c02ee3a1a4204710b2419b05803891c150d57d7ae4189330c9622  /etc/lvm/devices/backup/system.devices-20261227.194813.0008
+> 4a956a780200ef97c4ceaaada7070be03437dbbd262ec106d0382a4036bf80a0  /etc/lvm/devices/backup/system.devices-20261227.194847.0009
+> a8d323e76bfdcc37d4eaa8ee9e3bbfeb36000530552bb2a0b375bc5529e38b88  /etc/lvm/devices/backup/system.devices-20261227.194848.0010
+> d57037bdd09dabb8eb0f2963058cd540450100c7de88010388b9dd2d3368aef4  /etc/lvm/devices/backup/system.devices-20261227.194909.0011
+> 58afad4780145e9549a0f27a4fd853394d4e5671320c7f69053559c526e7f6f5  /etc/lvm/devices/backup/system.devices-20261227.195045.0012
+> 0d76841d474813a8f8c1350ce4d03cf123138dffb4112d90076c710820ef637d  /etc/lvm/devices/backup/system.devices-20261227.195048.0013
+> d784e6e6f9d3b31c0297ae7fceed03de0379372a931c2a2f4d9805c89082a720  /etc/lvm/devices/backup/system.devices-20261227.200039.0014
+> e6f99044f0055885cb0e9f1be36f40c45992a21744ffe7127b638c0e21b46811  /etc/lvm/devices/backup/system.devices-20261227.200040.0015
+> 5c5368dc12f9b715628d3839ea9da6876fe28d12054f2961c37af1dcd8ea1447  /etc/lvm/devices/backup/system.devices-20261227.200656.0016
+> c04ea2d7f4926ccbe22eb8ca3cf895ff774055200799b62e283b8d26978800e0  /etc/lvm/devices/backup/system.devices-20261227.200916.0017
+--- unita
+< local-fs.target loaded active active
+> local-fs.target loaded inactive dead
+> run-netns.mount loaded active mounted
+== fine differenze
+atteso
+base
+bersagli
+copie
+esiti
+fstab.prima-di-azzera.20261227-194817
+fstab.prima-di-azzera.20261227-195050
+fstab.prima-di-azzera.20261227-195531
+fstab.prima-di-azzera.20261227-195906
+fstab.prima-di-azzera.20261227-200703
+fstab.prima-di-azzera.20261227-201431
+immagini
+inizio-prepara
+l05
+l06
+l10
+l11

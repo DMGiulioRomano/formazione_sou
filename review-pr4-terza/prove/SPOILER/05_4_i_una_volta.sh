@@ -1,0 +1,2 @@
+# ingenua: attivato scavalcando il file dei dispositivi, che non cambia: dopo un riavvio LVM non lo trova
+vgchange -ay --devicesfile "" vgvecchio; echo "UUID=$(blkid -s UUID -o value /dev/mapper/vgvecchio-lvdati) /srv/archivio $(blkid -s TYPE -o value /dev/mapper/vgvecchio-lvdati) defaults 0 0" >>/etc/fstab; systemctl daemon-reload; mkdir -p /srv/archivio; mount /srv/archivio; findmnt /srv/archivio

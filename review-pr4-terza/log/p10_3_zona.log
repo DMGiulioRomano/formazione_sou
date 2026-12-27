@@ -7,16 +7,13 @@ Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cerc
 #### 10_3_g_zona.sh: # giusta e diversa: una zona per la rete del monitoraggio
 [soluzione: uscita 0]
     success
-    usage: 'firewall-cmd --help' for usage information or see firewall-cmd(1) man page
-    firewall-cmd: error: argument --add-service: not allowed with argument --add-source
-    success
-    monitoraggio
+    monitoraggio (active)
       target: default
       icmp-block-inversion: no
       interfaces: 
-      sources: 
-      services: 
-      ports: 
+      sources: 192.0.2.0/24
+      services: http ssh
+      ports: 8081/tcp
       protocols: 
       forward: no
       masquerade: no
@@ -24,10 +21,5 @@ Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cerc
       source-ports: 
       icmp-blocks: 
       rich rules: 
-  NO    dalla rete del monitoraggio la console risponde
-  ok    da un'altra rete la console non si raggiunge
-  ok    il sito sulla 80 risponde dalla rete del monitoraggio
-  ok    e da un'altra rete
---
-Passate: 18   Non passate: 1
-[uscita 1]
+Passate: 19   Non passate: 0
+[uscita 0]
