@@ -1,0 +1,39 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 05 4 -> 0]
+10
+Passate: 2   Non passate: 10
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 05 4 --dettagli
+[uscita 1]
+
+#### 05_4_g_import.sh: # giusta e diversa: vgimportdevices, montaggio per /dev/mapper con l'unità di systemd
+[soluzione: uscita 0]
+      Added 1 devices to devices file.
+      1 logical volume(s) in volume group "vgvecchio" now active
+    TARGET        SOURCE                       FSTYPE OPTIONS
+    /srv/archivio /dev/mapper/vgvecchio-lvdati xfs    rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
+Passate: 12   Non passate: 0
+[uscita 0]
+
+#### 05_4_i_una_volta.sh: # ingenua: attivato scavalcando il file dei dispositivi, che non cambia: dopo un riavvio LVM non lo trova
+[soluzione: uscita 0]
+      1 logical volume(s) in volume group "vgvecchio" now active
+    TARGET        SOURCE                       FSTYPE OPTIONS
+    /srv/archivio /dev/mapper/vgvecchio-lvdati xfs    rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
+  NO    LVM vede vgvecchio
+        atteso:   vgvecchio
+        ottenuto: (niente)
+  NO    e lo troverà anche al prossimo avvio: il disco è nel file dei dispositivi
+  NO    lvdati è attivo
+  NO    lvdati non è cambiato
+        atteso:   838860800 xfs 6e0f1a2b-3c4d-4e5f-8a6b-7c8d9e0f1a2b
+        ottenuto:  xfs 6e0f1a2b-3c4d-4e5f-8a6b-7c8d9e0f1a2b
+  NO    /srv/archivio è montato da lvdati
+        il dispositivo che dovrebbe essere montato non c'è (filesystem o volume mancante, o non attivo)
+  ok    in /etc/fstab c'è una sola riga per /srv/archivio
+  ok    la riga trova il volume per UUID, etichetta o nome del LV (ora: UUID=6e0f1a2b-3c4d-4e5f-8a6b-7c8d9e0f1a2b)
+  NO    e porta proprio a lvdati
+  ok    findmnt --verify la trova corretta
+  ok    systemd ha riletto /etc/fstab
+  ok    e l'unità di /srv/archivio nasce da /etc/fstab
+--
+Passate: 6   Non passate: 6
+[uscita 1]

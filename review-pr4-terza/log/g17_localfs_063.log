@@ -1,0 +1,19 @@
+all'inizio: local-fs.target active
+05 pulizia, dopo prepara: local-fs.target active
+05 pulizia, 20 s dopo: local-fs.target active
+05 pulizia, dopo verifica: local-fs.target active
+06 3, dopo prepara: local-fs.target active
+06 3, 20 s dopo: local-fs.target active
+06 3, dopo verifica: local-fs.target active
+dopo azzera: local-fs.target active
+Dec 27 16:11:12 localhost systemd[1]: Stopped target Local File Systems.
+Dec 27 20:46:19 lab-rocky systemd[1]: srv-db.mount: Deactivated successfully.
+Dec 27 20:47:40 lab-rocky systemd[1]: srv-db.mount: Deactivated successfully.
+
+######## effetti
+running
+03 1 prepara: 0
+dopo 03 1: local-fs.target active
+crond riparte
+httpd riparte
+azzera: 0
