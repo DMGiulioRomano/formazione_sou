@@ -65,3 +65,4 @@ $ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
 Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
 [uscita 0]
 /dev/loop0: [0006]:824 (/dev/sdb1)
+[uscita 0]

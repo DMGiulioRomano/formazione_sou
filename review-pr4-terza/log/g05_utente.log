@@ -64,3 +64,9 @@ anna:x:1001:1002:Utente di prova del kit Linux:/home/anna:/sbin/nologin
 luca:x:1002:1003:Utente di prova del kit Linux:/home/luca:/sbin/nologin
 marco:x:1003:1004:Utente di prova del kit Linux:/home/marco:/sbin/nologin
 sviluppo:x:1001:anna,luca
+RIFIUTO: esiste già un gruppo sviluppo che non è del kit.
+Non ho toccato niente. Controlla con: lsblk -o NAME,SIZE,MODEL,SERIAL,MOUNTPOINTS
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 03 4
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 3]
+marco:x:1003:1004:Utente di prova del kit Linux:/home/marco:/sbin/nologin

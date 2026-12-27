@@ -40,3 +40,8 @@ Pronto: lezione 03, problema 2.
 estraneo: settori scritti 8388633
 /srv/dati /dev/sdb1 xfs rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
 /dev/sdd: calling ioctl to re-read partition table: Success
+[/home/pino/formazione_sou/lab/linux/prepara.sh azzera -> 0]
+
+######## copia del disco dello scenario 07 3, poi lo stesso scenario
+[/home/pino/formazione_sou/lab/linux/prepara.sh 07 3 -> 0]
+copio /dev/sdc

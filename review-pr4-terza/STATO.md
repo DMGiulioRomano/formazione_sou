@@ -38,3 +38,5 @@ Proposte: nel worktree `prop` dello scratchpad ci sono F1-F9 e F10 (cartelle del
 - **R7** `prepara.sh 03 4` interrotto, poi `dischi --rifai`: accettato con 0; dopo `azzera` restano anna, luca, marco e il gruppo sviluppo («non ha la forma di un utente del kit») (`log/g05_utente.log`).
 - **R12** 04 3: il ticket vuole la swap «com'è, con priorità 10», ma perdere `pri=10` in fstab passa 10/10 (`log/p04_3.log`). Proposta F11 in `verifica.sh`.
 - Proposta F5 estesa: `alla_fine` parla anche con i codici 2-4 usciti da un comando e non dal kit.
+- Bozza del commento: `commento_bozza.md`. Restano da inserire gli esiti di g10 (cloni), g07 (riga dell'utente su /srv/backup), g06 (errori a metà), g03 (a secco), c07-c10, lez11, riavvii sulla 9.8 e le prove delle proposte (`*_prop.log`).
+- Scritture dirette (senza `fai`): elenco in `log/scritture_dirette.txt`; quelle fuori da un controllo su A_SECCO sono inventario, file temporanei e funzioni chiamate solo dentro un controllo. Eccezioni: il file PID e `losetup` in `ricollega_loop` (F7).
