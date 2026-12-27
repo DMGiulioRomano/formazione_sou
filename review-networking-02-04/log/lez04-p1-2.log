@@ -1,0 +1,88 @@
+bash: line 1: hostname: command not found
+default via 192.168.10.1 dev enp0s9 proto static 
+net-rocky
+default via 192.168.20.1 dev enp0s9 proto static metric 101 
+net-debian
+default via 10.0.2.2 dev enp0s3 
+
+### P1 Debian
+1.1.1.1 via 10.0.2.2 dev enp0s3 src 10.0.2.15 uid 1000 
+    cache 
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=255 time=3.90 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=255 time=0.961 ms
+
+--- 1.1.1.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 0.961/2.432/3.904/1.471 ms
+codice 0
+
+### P1 Arch
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+
+--- 1.1.1.1 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2053ms
+
+codice 1
+16:46:32.808805 enp0s9 B   ARP, Request who-has 192.168.10.1 tell 192.168.10.10, length 46
+16:46:32.809163 enp0s9 Out ARP, Reply 192.168.10.1 is-at 08:00:27:00:1e:03, length 28
+16:46:32.810287 enp0s9 In  IP 192.168.10.10 > 1.1.1.1: ICMP echo request, id 1, seq 1, length 64
+16:46:32.811026 enp0s3 Out IP 192.168.10.10 > 1.1.1.1: ICMP echo request, id 1, seq 1, length 64
+16:46:32.811311 enp0s3 B   ARP, Request who-has 192.168.10.10 tell 10.0.2.2, length 46
+16:46:33.834452 enp0s9 In  IP 192.168.10.10 > 1.1.1.1: ICMP echo request, id 1, seq 2, length 64
+16:46:33.834756 enp0s3 Out IP 192.168.10.10 > 1.1.1.1: ICMP echo request, id 1, seq 2, length 64
+16:46:33.835210 enp0s3 B   ARP, Request who-has 192.168.10.10 tell 10.0.2.2, length 46
+16:46:34.857312 enp0s9 In  IP 192.168.10.10 > 1.1.1.1: ICMP echo request, id 1, seq 3, length 64
+16:46:34.857434 enp0s3 Out IP 192.168.10.10 > 1.1.1.1: ICMP echo request, id 1, seq 3, length 64
+16:46:34.857862 enp0s3 B   ARP, Request who-has 192.168.10.10 tell 10.0.2.2, length 46
+
+11 packets captured
+14 packets received by filter
+0 packets dropped by kernel
+
+### P2 Debian
+[]
+table ip nat {
+	chain postrouting {
+		type nat hook postrouting priority srcnat; policy accept;
+		oifname "enp0s3" masquerade
+	}
+}
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=254 time=3.65 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=254 time=2.03 ms
+
+--- 1.1.1.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 2.026/2.836/3.646/0.810 ms
+codice 0
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=254 time=6.02 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=254 time=2.12 ms
+
+--- 1.1.1.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 2.123/4.071/6.019/1.948 ms
+codice 0
+16:46:53.559720 enp0s9 In  IP 192.168.10.10 > 1.1.1.1: ICMP echo request, id 2, seq 1, length 64
+16:46:53.561580 enp0s3 Out IP 10.0.2.15 > 1.1.1.1: ICMP echo request, id 2, seq 1, length 64
+16:46:53.562022 enp0s3 In  IP 1.1.1.1 > 10.0.2.15: ICMP echo reply, id 2, seq 1, length 64
+16:46:53.562226 enp0s9 Out IP 1.1.1.1 > 192.168.10.10: ICMP echo reply, id 2, seq 1, length 64
+16:46:54.562057 enp0s9 In  IP 192.168.10.10 > 1.1.1.1: ICMP echo request, id 2, seq 2, length 64
+16:46:54.562372 enp0s3 Out IP 10.0.2.15 > 1.1.1.1: ICMP echo request, id 2, seq 2, length 64
+16:46:54.562783 enp0s3 In  IP 1.1.1.1 > 10.0.2.15: ICMP echo reply, id 2, seq 2, length 64
+16:46:54.562857 enp0s9 Out IP 1.1.1.1 > 192.168.10.10: ICMP echo reply, id 2, seq 2, length 64
+16:46:59.558011 enp0s10 In  IP 192.168.20.20 > 1.1.1.1: ICMP echo request, id 1, seq 1, length 64
+16:46:59.558272 enp0s3 Out IP 10.0.2.15 > 1.1.1.1: ICMP echo request, id 1, seq 1, length 64
+16:46:59.558504 enp0s3 In  IP 1.1.1.1 > 10.0.2.15: ICMP echo reply, id 1, seq 1, length 64
+16:46:59.558589 enp0s10 Out IP 1.1.1.1 > 192.168.20.20: ICMP echo reply, id 1, seq 1, length 64
+16:47:00.556145 enp0s10 In  IP 192.168.20.20 > 1.1.1.1: ICMP echo request, id 1, seq 2, length 64
+16:47:00.556376 enp0s3 Out IP 10.0.2.15 > 1.1.1.1: ICMP echo request, id 1, seq 2, length 64
+16:47:00.556816 enp0s3 In  IP 1.1.1.1 > 10.0.2.15: ICMP echo reply, id 1, seq 2, length 64
+16:47:00.556891 enp0s10 Out IP 1.1.1.1 > 192.168.20.20: ICMP echo reply, id 1, seq 2, length 64
+
+16 packets captured
+19 packets received by filter
+0 packets dropped by kernel
+bash: line 1: syntax error near unexpected token `}'
+bash: line 1: `sudo nft add chain ip nat postrouting { type nat hook postrouting priority srcnat; }'

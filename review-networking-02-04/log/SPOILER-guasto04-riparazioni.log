@@ -1,0 +1,22 @@
+== A: tolta la condizione dalla riga
+   server esce dopo la riparazione: 301
+   rifai il guasto: Lezione 04: guasto pronto.
+   server esce adesso: 000   (atteso 000)
+== B: insieme delle due reti
+   server esce dopo la riparazione: 301
+   rifai il guasto: Il router non è come alla fine del passo 5 della lezione 04: rifai il passo 5, poi rilancia.
+   server esce adesso: 301   (atteso 000)
+== C: seconda regola per 192.168.20.0/24
+   server esce dopo la riparazione: 301
+   rifai il guasto: Lezione 04: guasto pronto.
+   server esce adesso: 301   (atteso 000)
+== D: regola giusta nel kernel, poi salvata con tee -a come al passo 5
+   server esce dopo la riparazione: 301
+   rifai il guasto: Il router non è come alla fine del passo 5 della lezione 04: rifai il passo 5, poi rilancia.
+   server esce adesso: 301   (atteso 000)
+   rifatto il passo 5 come dice il messaggio: Il router non è come alla fine del passo 5 della lezione 04: rifai il passo 5, poi rilancia.
+   righe masquerade nel file: 4
+== E: snat to 10.0.2.15
+   server esce dopo la riparazione: 301
+   rifai il guasto: Il router non è come alla fine del passo 5 della lezione 04: rifai il passo 5, poi rilancia.
+   server esce adesso: 301   (atteso 000)

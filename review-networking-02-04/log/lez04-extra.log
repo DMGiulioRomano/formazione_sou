@@ -1,0 +1,18 @@
+### rilancio subito, Rocky (curl 7.76)
+301 porta 40001
+curl: (45) bind failed with errno 98: Address already in use
+000 porta 0
+### S11: oifname nella catena forward e output
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+2 packets transmitted, 2 received, 0% packet loss, time 1007ms
+table ip prova {
+	chain f {
+		type filter hook forward priority filter; policy accept;
+		oifname "enp0s3" counter packets 2 bytes 168
+	}
+
+	chain o {
+		type filter hook output priority filter; policy accept;
+		oifname "enp0s3" counter packets 2 bytes 168
+	}
+}

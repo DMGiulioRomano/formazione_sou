@@ -1,0 +1,80 @@
+Password di remoto per sudo: 
+Lezione 04: guasto pronto.
+
+[password chieste: 1] rc=0
+### sintomo
+curl: (28) Connection timed out after 5001 milliseconds
+000
+codice 28
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+301
+codice 0
+### indizi
+301
+codice 0
+curl: (28) Connection timed out after 5001 milliseconds
+000
+codice 28
+conntrack v1.4.8 (conntrack-tools): 4 flow entries have been shown.
+tcp      6 112 SYN_SENT src=192.168.20.20 dst=1.1.1.1 sport=42864 dport=80 [UNREPLIED] src=1.1.1.1 dst=192.168.20.20 sport=80 dport=42864 mark=0 use=1
+tcp      6 109 TIME_WAIT src=192.168.10.10 dst=1.1.1.1 sport=59000 dport=80 src=1.1.1.1 dst=10.0.2.15 sport=80 dport=59000 [ASSURED] mark=0 use=1
+tcp      6 105 TIME_WAIT src=192.168.10.10 dst=1.1.1.1 sport=59496 dport=80 src=1.1.1.1 dst=10.0.2.15 sport=80 dport=59496 [ASSURED] mark=0 use=1
+tcp      6 98 SYN_SENT src=192.168.20.20 dst=1.1.1.1 sport=37960 dport=80 [UNREPLIED] src=1.1.1.1 dst=192.168.20.20 sport=80 dport=37960 mark=0 use=1
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy accept;
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+	}
+
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}
+table ip nat {
+	chain postrouting {
+		type nat hook postrouting priority srcnat; policy accept;
+		ip saddr 192.168.10.0/24 oifname "enp0s3" masquerade
+	}
+}
+# /usr/lib/systemd/system/nftables.service
+ExecStart=/usr/sbin/nft -f /etc/nftables.conf
+ExecReload=/usr/sbin/nft -f /etc/nftables.conf
+ExecStop=/usr/sbin/nft flush ruleset
+-rwxr-xr-x 1 root root 399 Dec 27 16:49 /etc/nftables.conf
+[1]+  Exit 124                Dr 'timeout 14 tcpdump -l -n -i enp0s3 host 1.1.1.1 or arp 2>&1' > /tmp/c
+16:49:27.058084 IP 10.0.2.15.59000 > 1.1.1.1.80: Flags [S], seq 3695179856, win 64240, options [mss 1460,sackOK,TS val 1650939346 ecr 0,nop,wscale 6], length 0
+16:49:27.059171 IP 1.1.1.1.80 > 10.0.2.15.59000: Flags [S.], seq 30528001, ack 3695179857, win 65535, options [mss 1460], length 0
+16:49:27.060409 IP 10.0.2.15.59000 > 1.1.1.1.80: Flags [.], ack 1, win 64240, length 0
+16:49:27.064322 IP 10.0.2.15.59000 > 1.1.1.1.80: Flags [P.], seq 1:72, ack 1, win 64240, length 71: HTTP: GET / HTTP/1.1
+16:49:27.064441 IP 1.1.1.1.80 > 10.0.2.15.59000: Flags [.], ack 72, win 65535, length 0
+16:49:27.064797 IP 1.1.1.1.80 > 10.0.2.15.59000: Flags [P.], seq 1:156, ack 72, win 65535, length 155: HTTP: HTTP/1.1 301 Moved Permanently
+16:49:27.064957 IP 1.1.1.1.80 > 10.0.2.15.59000: Flags [P.], seq 156:162, ack 72, win 65535, length 6: HTTP
+16:49:27.065506 IP 10.0.2.15.59000 > 1.1.1.1.80: Flags [.], ack 156, win 64085, length 0
+16:49:27.065670 IP 10.0.2.15.59000 > 1.1.1.1.80: Flags [.], ack 162, win 64079, length 0
+16:49:27.084013 IP 10.0.2.15.59000 > 1.1.1.1.80: Flags [F.], seq 72, ack 162, win 64079, length 0
+16:49:27.084376 IP 1.1.1.1.80 > 10.0.2.15.59000: Flags [.], ack 73, win 65535, length 0
+16:49:27.086275 IP 1.1.1.1.80 > 10.0.2.15.59000: Flags [F.], seq 162, ack 73, win 65535, length 0
+16:49:27.088688 IP 10.0.2.15.59000 > 1.1.1.1.80: Flags [.], ack 163, win 64079, length 0
+16:49:30.054516 IP 192.168.20.20.42864 > 1.1.1.1.80: Flags [S], seq 1086767682, win 64240, options [mss 1460,sackOK,TS val 2008175487 ecr 0,nop,wscale 7], length 0
+16:49:30.055026 ARP, Request who-has 192.168.20.20 tell 10.0.2.2, length 46
+16:49:31.108426 IP 192.168.20.20.42864 > 1.1.1.1.80: Flags [S], seq 1086767682, win 64240, options [mss 1460,sackOK,TS val 2008176541 ecr 0,nop,wscale 7], length 0
+16:49:32.102487 ARP, Request who-has 10.0.2.2 tell 10.0.2.15, length 28
+16:49:32.102910 ARP, Reply 10.0.2.2 is-at 52:55:0a:00:02:02, length 50
+16:49:33.156232 IP 192.168.20.20.42864 > 1.1.1.1.80: Flags [S], seq 1086767682, win 64240, options [mss 1460,sackOK,TS val 2008178589 ecr 0,nop,wscale 7], length 0
+16:49:33.334492 ARP, Request who-has 192.168.20.20 tell 10.0.2.2, length 46
+### doppio lancio
+Password di remoto per sudo: 
+Lezione 04: guasto pronto.
+
+[password chieste: 1] rc=0
+1
+}
+table ip nat {
+	chain postrouting {
+		type nat hook postrouting priority srcnat; policy accept;
+		ip saddr 192.168.10.0/24 oifname "enp0s3" masquerade
+	}
+}

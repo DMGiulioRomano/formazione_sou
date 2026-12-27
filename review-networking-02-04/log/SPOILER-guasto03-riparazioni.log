@@ -1,0 +1,23 @@
+### riparazione A (indizio 4)
+2 packets transmitted, 2 received, 0% packet loss, time 1004ms
+routes=[]
+ 1  192.168.10.1  2.162 ms  1.967 ms  1.308 ms
+ 2  192.168.20.20  3.780 ms !X  3.532 ms !X  3.967 ms !X
+### rifai il guasto dopo A
+Lezione 03: guasto pronto.
+2 packets transmitted, 0 received, 100% packet loss, time 1045ms
+routes=[192.168.10.0/24 192.168.20.254]
+192.168.10.0/24 via 192.168.20.254 dev enp0s9 proto static metric 101 
+### riparazione B: rotta verso il router giusto
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+routes=[192.168.10.0/24 192.168.20.1]
+192.168.10.0/24 via 192.168.20.1 dev enp0s9 proto static metric 101 
+### rifai il guasto dopo B
+Lezione 03: guasto pronto.
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+routes=[192.168.10.0/24 192.168.20.1, 192.168.10.0/24 192.168.20.254]
+192.168.10.0/24 via 192.168.20.1 dev enp0s9 proto static metric 101 
+192.168.10.0/24 via 192.168.20.254 dev enp0s9 proto static metric 101 
+### torno pulito
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+routes=[]

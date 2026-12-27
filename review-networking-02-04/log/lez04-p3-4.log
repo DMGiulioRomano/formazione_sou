@@ -1,0 +1,36 @@
+
+### P3
+conntrack v1.4.8 (conntrack-tools)
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+301
+conntrack v1.4.8 (conntrack-tools): 8 flow entries have been shown.
+icmp     1 20 src=192.168.20.20 dst=1.1.1.1 type=8 code=0 id=1 src=1.1.1.1 dst=10.0.2.15 type=0 code=0 id=1 mark=0 use=1
+tcp      6 114 TIME_WAIT src=192.168.56.1 dst=192.168.56.30 sport=60144 dport=22 src=192.168.56.30 dst=192.168.56.1 sport=22 dport=60144 [ASSURED] mark=0 use=1
+tcp      6 431998 ESTABLISHED src=192.168.56.1 dst=192.168.56.30 sport=42398 dport=22 src=192.168.56.30 dst=192.168.56.1 sport=22 dport=42398 [ASSURED] mark=0 use=1
+tcp      6 113 TIME_WAIT src=192.168.56.1 dst=192.168.56.30 sport=49480 dport=22 src=192.168.56.30 dst=192.168.56.1 sport=22 dport=49480 [ASSURED] mark=0 use=1
+icmp     1 24 src=192.168.10.10 dst=1.1.1.1 type=8 code=0 id=3 src=1.1.1.1 dst=10.0.2.15 type=0 code=0 id=3 mark=0 use=1
+tcp      6 99 TIME_WAIT src=192.168.56.30 dst=192.168.56.1 sport=22 dport=49474 src=192.168.56.1 dst=192.168.56.30 sport=49474 dport=22 [ASSURED] mark=0 use=1
+icmp     1 14 src=192.168.10.10 dst=1.1.1.1 type=8 code=0 id=2 src=1.1.1.1 dst=10.0.2.15 type=0 code=0 id=2 mark=0 use=1
+tcp      6 118 TIME_WAIT src=192.168.20.20 dst=1.1.1.1 sport=56202 dport=80 src=1.1.1.1 dst=10.0.2.15 sport=80 dport=56202 [ASSURED] mark=0 use=1
+
+conntrack v1.4.8 (conntrack-tools): 4 flow entries have been shown.
+icmp     1 20 src=192.168.20.20 dst=1.1.1.1 type=8 code=0 id=1 src=1.1.1.1 dst=10.0.2.15 type=0 code=0 id=1 mark=0 use=1
+icmp     1 24 src=192.168.10.10 dst=1.1.1.1 type=8 code=0 id=3 src=1.1.1.1 dst=10.0.2.15 type=0 code=0 id=3 mark=0 use=1
+icmp     1 14 src=192.168.10.10 dst=1.1.1.1 type=8 code=0 id=2 src=1.1.1.1 dst=10.0.2.15 type=0 code=0 id=2 mark=0 use=1
+tcp      6 117 TIME_WAIT src=192.168.20.20 dst=1.1.1.1 sport=56202 dport=80 src=1.1.1.1 dst=10.0.2.15 sport=80 dport=56202 [ASSURED] mark=0 use=1
+
+### P4
+net.ipv4.ip_local_port_range = 32768	60999
+301 porta 40000
+301 porta 40000
+6.12.0-264.29.1.el10_3.x86_64
+conntrack v1.4.8 (conntrack-tools): 3 flow entries have been shown.
+tcp      6 114 TIME_WAIT src=192.168.10.10 dst=1.1.1.1 sport=40000 dport=80 src=1.1.1.1 dst=10.0.2.15 sport=80 dport=40000 [ASSURED] mark=0 use=1
+tcp      6 118 TIME_WAIT src=192.168.20.20 dst=1.1.1.1 sport=40000 dport=80 src=1.1.1.1 dst=10.0.2.15 sport=80 dport=47692 [ASSURED] mark=0 use=1
+tcp      6 111 TIME_WAIT src=192.168.20.20 dst=1.1.1.1 sport=56202 dport=80 src=1.1.1.1 dst=10.0.2.15 sport=80 dport=56202 [ASSURED] mark=0 use=1
+rilancio
+curl: (45) Failed to connect to 1.1.1.1:80 after 10 ms: Failed binding local connection end
+000 porta -1
+1.1.1.1:58126 "GET / HTTP/1.1" 301 -
+1.1.1.1:58136 "GET / HTTP/1.1" 301 -
+1.1.1.1:47746 "GET / HTTP/1.1" 301 -

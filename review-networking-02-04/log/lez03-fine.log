@@ -1,0 +1,45 @@
+### dopo il riavvio di tutte e tre
+net.ipv4.ip_forward = 1
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 fec0::a00:27ff:fe00:1e01/64 fe80::a00:27ff:fe00:1e01/64 
+enp0s8           UP             192.168.56.30/24 fe80::a00:27ff:fe00:1e02/64 
+enp0s9           UP             192.168.10.1/24 fe80::a00:27ff:fe00:1e03/64 
+enp0s10          UP             192.168.20.1/24 fe80::a00:27ff:fe00:1e04/64 
+active
+net.ipv4.conf.enp0s9.rp_filter = 0
+default via 192.168.10.1 dev enp0s9 proto static 
+192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.10 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.10 
+PING 192.168.20.20 (192.168.20.20) 56(84) bytes of data.
+64 bytes from 192.168.20.20: icmp_seq=1 ttl=63 time=22.3 ms
+64 bytes from 192.168.20.20: icmp_seq=2 ttl=63 time=3.86 ms
+
+--- 192.168.20.20 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 3.861/13.074/22.288/9.213 ms
+codice 0
+traceroute to 192.168.20.20 (192.168.20.20), 30 hops max, 60 byte packets
+ 1  192.168.10.1  8.207 ms  6.682 ms  5.970 ms
+ 2  192.168.20.20  11.417 ms !X  10.823 ms !X  13.864 ms !X
+### Dopo 5
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+
+--- 1.1.1.1 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2076ms
+
+codice 1
+[1]+  Exit 124                Dr 'timeout 12 tcpdump -l -n -i enp0s3 icmp or arp 2>&1' > /tmp/c
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s3, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+16:45:04.146080 ARP, Request who-has 10.0.2.2 tell 10.0.2.15, length 28
+16:45:04.146699 ARP, Reply 10.0.2.2 is-at 52:55:0a:00:02:02, length 50
+16:45:04.146881 IP 192.168.10.10 > 1.1.1.1: ICMP echo request, id 2, seq 1, length 64
+16:45:04.147833 ARP, Request who-has 192.168.10.10 tell 10.0.2.2, length 46
+16:45:05.197480 IP 192.168.10.10 > 1.1.1.1: ICMP echo request, id 2, seq 2, length 64
+16:45:05.198005 ARP, Request who-has 192.168.10.10 tell 10.0.2.2, length 46
+16:45:06.220968 IP 192.168.10.10 > 1.1.1.1: ICMP echo request, id 2, seq 3, length 64
+16:45:06.221798 ARP, Request who-has 192.168.10.10 tell 10.0.2.2, length 46
+
+8 packets captured
+8 packets received by filter
+0 packets dropped by kernel

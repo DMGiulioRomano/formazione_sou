@@ -1,0 +1,81 @@
+### lanci fuori posto e variabili
+Il banco non è come alla fine della lezione 01: rifai il passo 4 della lezione 01, poi rilancia.
+make: *** [Makefile:169: rete-guasto] Error 1
+
+[password chieste: 0] rc=2
+[0;1;31mFailed to connect to system scope bus via local transport: No such file or directory[0m
+Il router non è come alla fine del passo 5 della lezione 04: rifai il passo 5, poi rilancia.
+make: *** [Makefile:169: rete-guasto] Error 1
+
+[password chieste: 0] rc=2
+--- SERVER_ID=30 (router) LEZIONE=03 e 02
+Il server non è come alla fine del passo 5 della lezione 03: rifai i passi 2 e 5, poi rilancia.
+make: *** [Makefile:169: rete-guasto] Error 1
+
+[password chieste: 0] rc=2
+bash: line 1: nmcli: command not found
+Il banco non è come alla fine della lezione 01: rifai il passo 4 della lezione 01, poi rilancia.
+make: *** [Makefile:169: rete-guasto] Error 1
+
+[password chieste: 0] rc=2
+--- SERVER=lab-rocky (VM di partenza, spenta)
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:169: rete-guasto] Error 1
+
+[password chieste: 0] rc=2
+--- UTENTE=pino
+pino@192.168.56.20's password: 
+TIMEOUT
+### guasto 03, due volte
+Password di remoto per sudo: 
+Lezione 03: guasto pronto.
+
+[password chieste: 1] rc=0
+Password di remoto per sudo: 
+Lezione 03: guasto pronto.
+
+[password chieste: 1] rc=0
+192.168.10.0/24 192.168.20.254
+default via 192.168.20.1 dev enp0s9 proto static metric 101 
+192.168.10.0/24 via 192.168.20.254 dev enp0s9 proto static metric 101 
+192.168.20.0/24 dev enp0s9 proto kernel scope link src 192.168.20.20 metric 101 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.20 metric 100 
+### sintomo
+PING 192.168.20.20 (192.168.20.20) 56(84) bytes of data.
+
+--- 192.168.20.20 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2055ms
+
+codice 1
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+2 packets transmitted, 2 received, 0% packet loss, time 1005ms
+### indizi
+3 packets transmitted, 0 received, 100% packet loss, time 2061ms
+192.168.20.1 lladdr 08:00:27:00:1e:04 STALE 
+192.168.20.254 FAILED 
+192.168.10.10 via 192.168.20.254 dev enp0s9 src 192.168.20.20 uid 1000 
+    cache 
+192.168.20.1 dev enp0s9 src 192.168.20.20 uid 1000 
+    cache 
+ipv4.addresses:                         192.168.20.20/24
+ipv4.gateway:                           192.168.20.1
+ipv4.routes:                            { ip = 192.168.10.0/24, nh = 192.168.20.254 }
+[1]+  Exit 124                Rr 'timeout 15 tcpdump -l -n -e -i enp0s9 arp or icmp 2>&1' > /tmp/c
+dropped privs to tcpdump
+16:40:59.008914 08:00:27:00:14:03 > Broadcast, ethertype ARP (0x0806), length 42: Request who-has 192.168.20.254 tell 192.168.20.20, length 28
+16:40:59.014522 08:00:27:00:1e:04 > 08:00:27:00:14:03, ethertype IPv4 (0x0800), length 98: 192.168.10.10 > 192.168.20.20: ICMP echo request, id 14, seq 2, length 64
+16:41:00.031388 08:00:27:00:14:03 > Broadcast, ethertype ARP (0x0806), length 42: Request who-has 192.168.20.254 tell 192.168.20.20, length 28
+16:41:00.037522 08:00:27:00:1e:04 > 08:00:27:00:14:03, ethertype IPv4 (0x0800), length 98: 192.168.10.10 > 192.168.20.20: ICMP echo request, id 14, seq 3, length 64
+
+4 packets captured
+4 packets received by filter
+0 packets dropped by kernel
+### Dopo 1
+2 packets transmitted, 0 received, 100% packet loss, time 1050ms
+### Dopo 3
+traceroute to 192.168.20.20 (192.168.20.20), 5 hops max, 60 byte packets
+ 1  192.168.10.1  1.546 ms  0.896 ms  0.342 ms
+ 2  * * *
+ 3  * * *
+ 4  * * *
+ 5  * * *
