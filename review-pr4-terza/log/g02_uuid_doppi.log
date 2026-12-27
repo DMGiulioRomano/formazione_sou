@@ -34,3 +34,9 @@ total 0
 lrwxrwxrwx. 1 root root 10 Dec 27 16:46 8b2c3d4e-5f60-4172-8384-a5b6c7d8e9f0 -> ../../sdb1
 lrwxrwxrwx. 1 root root 10 Dec 27 16:47 9c3d4e5f-6071-4283-9495-b6c7d8e9f0a1 -> ../../sdd1
 estraneo: settori scritti 8388633
+Il ticket è anche in /home/pino/formazione_sou/lab/linux/palestra/l03/ticket-2.txt
+Pronto: lezione 03, problema 2.
+[uscita 0]
+estraneo: settori scritti 8388633
+/srv/dati /dev/sdb1 xfs rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
+/dev/sdd: calling ioctl to re-read partition table: Success

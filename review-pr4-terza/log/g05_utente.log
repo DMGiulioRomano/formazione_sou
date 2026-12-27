@@ -55,3 +55,12 @@ cat: /var/lib/lab-linux/corrente: No such file or directory
   D2  seriale  VB22222222-bbbb2222      oggi: /dev/sdc
   D3  seriale  VB33333333-cccc3333      oggi: /dev/sdd
 [uscita 0]
+  non tocco l'utente luca: non ha la forma di un utente del kit
+  non tocco l'utente marco: non ha la forma di un utente del kit
+  non tocco il gruppo sviluppo: non ha la forma di un gruppo del kit
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+anna:x:1001:1002:Utente di prova del kit Linux:/home/anna:/sbin/nologin
+luca:x:1002:1003:Utente di prova del kit Linux:/home/luca:/sbin/nologin
+marco:x:1003:1004:Utente di prova del kit Linux:/home/marco:/sbin/nologin
+sviluppo:x:1001:anna,luca

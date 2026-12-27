@@ -35,3 +35,6 @@ Reperti confermati in VM (gli appunti completi andranno nel commento):
 Chiuso senza reperto: c04 («uscita 1» era della prova, che non risolve tutto il ticket; la soluzione completa passa 10/10 sulla 9.8), c05 (d1a0a36), g01 (guardia con VG a cavallo, disco staccato, VG dell'utente su /srv/dati).
 
 Proposte: nel worktree `prop` dello scratchpad ci sono F1-F9 e F10 (cartelle dell'utente nei punti del kit). Le prove con `PROP=` sono in coda (log con suffisso `_prop`).
+- **R7** `prepara.sh 03 4` interrotto, poi `dischi --rifai`: accettato con 0; dopo `azzera` restano anna, luca, marco e il gruppo sviluppo («non ha la forma di un utente del kit») (`log/g05_utente.log`).
+- **R12** 04 3: il ticket vuole la swap «com'è, con priorità 10», ma perdere `pri=10` in fstab passa 10/10 (`log/p04_3.log`). Proposta F11 in `verifica.sh`.
+- Proposta F5 estesa: `alla_fine` parla anche con i codici 2-4 usciti da un comando e non dal kit.

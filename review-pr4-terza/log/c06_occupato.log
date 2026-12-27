@@ -57,3 +57,11 @@ TARGET SOURCE     FSTYPE OPTIONS
 /mnt/x /dev/loop0 ext4   rw,relatime,seclabel
 
 $ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+/dev/sdb: calling ioctl to re-read partition table: Device or resource busy
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+/dev/loop0: [0006]:824 (/dev/sdb1)

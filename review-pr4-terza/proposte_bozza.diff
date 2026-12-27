@@ -53,7 +53,7 @@ index a9df896..3f72cac 100644
  fai() {
      if ((A_SECCO)); then
 diff --git a/lab/linux/prepara.sh b/lab/linux/prepara.sh
-index aae1966..be3707f 100755
+index aae1966..c420c9e 100755
 --- a/lab/linux/prepara.sh
 +++ b/lab/linux/prepara.sh
 @@ -27,11 +27,12 @@ source "$RADICE/lib/dati.sh" || { echo "Non trovo $RADICE/lib/dati.sh: lancia il
@@ -62,13 +62,13 @@ index aae1966..be3707f 100755
  # Un comando che fallisce ferma lo script con il codice suo: fuori da quelli documentati
 -# (LVM esce con 5) diventa 1, e si dice che lo scenario non è pronto. Da 128 in su è un
 -# segnale, per esempio Ctrl-C: resta com'è.
-+# (LVM esce con 5) diventa 1, e si dice che lo scenario non è pronto. Con 1 (mkfs, sfdisk,
-+# systemctl) si dice solo se il kit non ha già spiegato perché. Da 128 in su è un segnale,
-+# per esempio Ctrl-C: resta com'è.
++# (LVM esce con 5) diventa 1, e si dice che lo scenario non è pronto. Da 1 a 4 può essere il
++# kit, che ha già spiegato perché, o un comando (mkfs esce con 1, useradd con 4): senza
++# spiegazione è un comando. Da 128 in su è un segnale, per esempio Ctrl-C: resta com'è.
  alla_fine() {
      local codice=$?
 -    ((codice > 4 && codice < 128)) || return 0
-+    ((codice > 4 && codice < 128)) || ((codice == 1 && !DETTO)) || return 0
++    ((codice > 4 && codice < 128)) || ((codice > 0 && codice < 5 && !DETTO)) || return 0
      errore "Mi sono fermato a metà: il comando qui sopra è uscito con $codice. Lo scenario non è pronto: rilancia, e se si ripete segnalalo con l'output."
      exit 1
  }
@@ -333,11 +333,29 @@ index aae1966..be3707f 100755
      echo "Pronto: lezione $LEZIONE, problema $PROBLEMA."
  }
  
+@@ -4068,7 +4139,7 @@ al_massimo() {
+ case ${1:-} in
+     "" | -h | --help)
+         sed -n '2,17s/^# \{0,1\}//p' "$0"
+-        [[ -n ${1:-} ]] || exit 2
++        [[ -n ${1:-} ]] || { DETTO=1; exit 2; }
+         ;;
+     dischi)
+         serve_root
 diff --git a/lab/linux/verifica.sh b/lab/linux/verifica.sh
-index f6b2b50..a8353ce 100755
+index f6b2b50..a1804e9 100755
 --- a/lab/linux/verifica.sh
 +++ b/lab/linux/verifica.sh
-@@ -779,7 +779,9 @@ p_05_1() {
+@@ -763,6 +763,8 @@ p_04_3() {
+     uguale "/etc/fstab non lo cita più" 0 "$(righe_fstab | awk -v f="$f" '$1 == f' | grep -c .)"
+     uguale "la swap sulla partizione resta attiva, con priorità 10" "partition 10" "$(swap_attiva "$p")"
+     uguale "e resta in /etc/fstab" 1 "$(conta "$(fstab_swap_per "$p")")"
++    campi_fstab "$(fstab_swap_per "$p" | head -1)"
++    vero "con la stessa priorità" ha_opzione "$F4" pri=10
+     uguale "vm.swappiness vale 10 adesso" 10 "$(sysctl -n vm.swappiness)"
+     uguale "e varrà 10 a ogni avvio (ultimo valore nella configurazione di sysctl)" 10 \
+         "$(/usr/lib/systemd/systemd-sysctl --cat-config 2>/dev/null | sed -nE 's|^[[:space:]]*-?vm[./]swappiness[[:space:]]*=[[:space:]]*([0-9]*).*|\1|p' | tail -1)"
+@@ -779,7 +781,9 @@ p_05_1() {
      a=$(disco D1)
      b=$(disco D2)
      p=$(jpart "$a" 1)
