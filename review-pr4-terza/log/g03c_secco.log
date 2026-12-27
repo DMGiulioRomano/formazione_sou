@@ -1,0 +1,65 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 05 2 -> 0]
+active
+57213 199269 10240 10240 
+04 3 a secco: uscita 0 righe 59 scritti 88842 199272 10240 10240 
+05 1 a secco: uscita 0 righe 61 scritti 89134 199272 10240 10240 
+05 2 a secco: uscita 0 righe 59 scritti 89497 199272 10240 10240 
+05 3 a secco: uscita 0 righe 64 scritti 89781 199272 10240 10240 
+05 4 a secco: uscita 0 righe 61 scritti 90066 199272 10240 10240 
+05 pulizia a secco: uscita 0 righe 59 scritti 90911 199272 10240 10240 
+06 1 a secco: uscita 0 righe 59 scritti 91057 199272 10240 10240 
+06 3 a secco: uscita 0 righe 61 scritti 91282 199272 10240 10240 
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera --a-secco
++ systemctl stop lab-occupa-db.service
++ systemctl reset-failed lab-occupa-db.service
+  smonto /srv/db
++ umount /srv/db
+  tolgo il VG vgdati
++ wipefs -q -a -f /dev/vgdati/lvdb
+  tolgo l'etichetta LVM da /dev/sdb
+  tolgo dal device-mapper il volume orfano /dev/mapper/vgdati-lvdb (giro 1)
++ dmsetup remove vgdati-lvdb
+  tolgo dal device-mapper il volume orfano /dev/mapper/vgdati-lvdb (giro 2)
++ dmsetup remove vgdati-lvdb
+  tolgo dal device-mapper il volume orfano /dev/mapper/vgdati-lvdb (giro 3)
++ dmsetup remove vgdati-lvdb
+  tolgo dal device-mapper il volume orfano /dev/mapper/vgdati-lvdb (giro 4)
++ dmsetup remove vgdati-lvdb
+  tolgo dal device-mapper il volume orfano /dev/mapper/vgdati-lvdb (giro 5)
++ dmsetup remove vgdati-lvdb
+  tolgo dal device-mapper il volume orfano /dev/mapper/vgdati-lvdb (giro 6)
++ dmsetup remove vgdati-lvdb
+  tolgo dal file dei dispositivi di LVM: /dev/sdb (sys_wwid t10.ATA_VBOX_HARDDISK_VB11111111-aaaa1111)
+  tolgo da /etc/fstab: UUID=5d9e0f1a-2b3c-4d4e-9f5a-6b7c8d9e0f1a  /srv/db  xfs  defaults  0 0
++ (a secco) /etc/fstab non modificato
+  Attenzione: /etc/fstab è diverso da quello dell'inventario (/var/lib/lab-linux/base/fstab):
+    4a5
+    > UUID=5d9e0f1a-2b3c-4d4e-9f5a-6b7c8d9e0f1a  /srv/db  xfs  defaults  0 0
++ wipefs -q -a /dev/sdb
++ dd if=/dev/zero of=/dev/sdb bs=1M count=4 conv=fsync status=none
++ dd if=/dev/zero of=/dev/sdb bs=1M count=1 seek=2047 conv=fsync status=none
++ blockdev --rereadpt /dev/sdb
++ wipefs -q -a /dev/sdc
++ dd if=/dev/zero of=/dev/sdc bs=1M count=4 conv=fsync status=none
++ dd if=/dev/zero of=/dev/sdc bs=1M count=1 seek=2047 conv=fsync status=none
++ blockdev --rereadpt /dev/sdc
++ wipefs -q -a /dev/sdd
++ dd if=/dev/zero of=/dev/sdd bs=1M count=4 conv=fsync status=none
++ dd if=/dev/zero of=/dev/sdd bs=1M count=1 seek=2047 conv=fsync status=none
++ blockdev --rereadpt /dev/sdd
++ rmdir /srv/db
++ sysctl -q -w vm.swappiness=60
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+91707 199272 10240 10240 
+== differenze a -> b
+--- file-sistema
+< /var/lib/selinux/targeted/semanage.read.LOCK f 600 root root 0 1798392882.5820000000 
+> /var/lib/selinux/targeted/semanage.read.LOCK f 600 root root 0 1798393786.8780000000 
+--- settori
+< sda scritti=45250 scarti=0
+< sdb scritti=198887 scarti=3145728
+> sda scritti=91716 scarti=0
+> sdb scritti=199272 scarti=3145728
+== fine differenze

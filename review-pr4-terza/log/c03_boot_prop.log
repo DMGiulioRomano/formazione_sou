@@ -1,0 +1,52 @@
+
+######## prima-6d63fd1: /boot copiata con dd su D1
+/dev/sdb: LABEL="BOOT" UUID="bf561be7-f6f0-475f-9a36-6be64b1a82dd" TYPE="xfs"
+/dev/sda3: LABEL="BOOT" UUID="bf561be7-f6f0-475f-9a36-6be64b1a82dd" TYPE="xfs" PARTLABEL="p.lxboot" PARTUUID="ae14db74-bf47-4836-89ed-b52e13a188da"
+
+$ /home/pino/kit/prima-6d63fd1/prepara.sh azzera
+  tolgo da /etc/fstab: UUID=bf561be7-f6f0-475f-9a36-6be64b1a82dd /boot xfs defaults 0 0
+  Attenzione: /etc/fstab è diverso da quello dell'inventario (/var/lib/lab-linux/base/fstab):
+    2d1
+    < UUID=bf561be7-f6f0-475f-9a36-6be64b1a82dd /boot xfs defaults 0 0
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+2d1
+< UUID=bf561be7-f6f0-475f-9a36-6be64b1a82dd /boot xfs defaults 0 0
+
+######## PR: /boot copiata con dd su D1
+/dev/sdb: LABEL="BOOT" UUID="bf561be7-f6f0-475f-9a36-6be64b1a82dd" TYPE="xfs"
+/dev/sda3: LABEL="BOOT" UUID="bf561be7-f6f0-475f-9a36-6be64b1a82dd" TYPE="xfs" PARTLABEL="p.lxboot" PARTUUID="ae14db74-bf47-4836-89ed-b52e13a188da"
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+fstab intatto
+
+######## PR: la riga di /boot ritoccata dopo l'inventario (opzione aggiunta), poi dd
+UUID=bf561be7-f6f0-475f-9a36-6be64b1a82dd /boot xfs defaults,nodev 0 0
+UUID=EC04-E03C /boot/efi vfat defaults,umask=0077,shortname=winnt 0 0
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+  Attenzione: /etc/fstab è diverso da quello dell'inventario (/var/lib/lab-linux/base/fstab):
+    2c2
+    < UUID=bf561be7-f6f0-475f-9a36-6be64b1a82dd /boot xfs defaults 0 0
+    ---
+    > UUID=bf561be7-f6f0-475f-9a36-6be64b1a82dd /boot xfs defaults,nodev 0 0
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+fstab intatto
+
+######## PR: lo stesso con prepara 01 1
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 01 1
+  Attenzione: /etc/fstab è diverso da quello dell'inventario (/var/lib/lab-linux/base/fstab):
+    2c2
+    < UUID=bf561be7-f6f0-475f-9a36-6be64b1a82dd /boot xfs defaults 0 0
+    ---
+    > UUID=bf561be7-f6f0-475f-9a36-6be64b1a82dd /boot xfs defaults,nodev 0 0
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+
+  │ TICKET 4711 — Disco per il database
+  │ Da: Sara (gruppo database)
+  │ 
+fstab intatto

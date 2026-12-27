@@ -60,3 +60,11 @@ Proposte: nel worktree `prop` dello scratchpad ci sono F1-F9 e F10 (cartelle del
 - F11 provata (`log/p04_3_prop.log`): giuste 11/11, ingenue bocciate, compresa quella che perde la priorità.
 - s01: 01 2 con fdisk interattivo 20/20; pulizia 23/24 per un limite della mia prova (tabella riletta con il disco ancora aperto), da rifare con un'attesa.
 - lez11 sulla 9.8: kernel panic, reset, menu con Esc e scelta del kernel buono (`log/lez11_menu_grub*.png`); il resto in corso.
+
+## Esiti alle 18:00 UTC
+
+- F3 provata su c03 (`log/c03_boot_prop.log`): la riga di /boot ritoccata resta, con azzera e con 01 1. F9 provata su g02 (`g02_uuid_doppi_prop`): rifiuto con il messaggio giusto.
+- lez11 sulla 9.8 (`log/lez11_z.log`): panic, reset, menu, emergency, riparazione, riavvio finale. 57/58: l'unico NO è **R14** (basso): `cambiati_dopo_avvio` (`verifica.sh:1684`) scambia per una modifica dello studente quella che `man-db-restart-cache-update.service` fa da sé all'avvio, se il riavvio prima ha interrotto l'indice di man. F13. Il correttore di prima-9b0cc8c si interrompe a metà: difetto riprodotto, PR corretta. Tutti i 16 commit sono coperti.
+- **R6** confermato (g06): mkfs/sfdisk/useradd che escono con 1, 3 o 4 a metà scenario danno solo il loro messaggio, e il 3 si legge «rifiutato, non ho toccato niente» con i dischi già azzerati. Bassa. F5.
+- g03c (a secco, 04 3 - 06 3 e azzera): nessuna scrittura del kit; i 3 settori su sdb sono del filesystem XFS montato dallo scenario di partenza, non aumentano nei giri seguenti.
+- In coda: g13 (tracce di --a-secco in /run e sui loop), lez11 con le proposte su b (9.9), g01 con le proposte.

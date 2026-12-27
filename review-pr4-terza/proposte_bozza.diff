@@ -356,7 +356,7 @@ index aae1966..c420c9e 100755
      dischi)
          serve_root
 diff --git a/lab/linux/verifica.sh b/lab/linux/verifica.sh
-index f6b2b50..a1804e9 100755
+index f6b2b50..01b9c82 100755
 --- a/lab/linux/verifica.sh
 +++ b/lab/linux/verifica.sh
 @@ -763,6 +763,8 @@ p_04_3() {
@@ -379,3 +379,15 @@ index f6b2b50..a1804e9 100755
      fine=$(($(campo "$p" start) + $(campo "$p" size) - 1))
      vero "e arriva in fondo al disco" test "$fine" -ge $(($(settori "$a") - 34 - 2048))
      vero "il disco 2 non ha una tabella delle partizioni" test -z "$(tab "$b")"
+@@ -1684,8 +1688,10 @@ avvio_senza_soccorso() { mai_raggiunto emergency.target && mai_raggiunto rescue.
+ cambiati_dopo_avvio() {
+     local btime
+     btime=$(awk '$1 == "btime" { print $2 }' /proc/stat)
++    # La cartella multi-user.target.wants non conta, i link che contiene sì: man-db la cambia da
++    # sé all'avvio, se il riavvio di prima ha interrotto l'indice di man.
+     find /etc/fstab /etc/default/grub /boot/loader/entries /etc/systemd/system /etc/firewalld/zones /etc/selinux/config \
+-        -newermt "@$btime" -print 2>/dev/null | paste -sd' ' -
++        ! -path /etc/systemd/system/multi-user.target.wants -newermt "@$btime" -print 2>/dev/null | paste -sd' ' -
+ }
+ # sezione NOME [DA DOVE PARTIRE]: apre un'area di controlli; nel riassunto chiude la precedente.
+ sezione() {
