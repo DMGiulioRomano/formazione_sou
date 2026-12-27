@@ -1,0 +1,34 @@
+
+######## Fine: Mac  [22:54:10]
+mac$ make rete-spegni
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-05
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-05
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-05
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: inizio-05
+    scheda 1  nat             -          cavo off  080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            fbb6e086-cb7f-4f2c-85b1-1e8cf19263a2
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    

@@ -1,0 +1,44 @@
+
+######## 2, chi risponde: Debian, tcpdump su enp0s8  [22:35:48]
+
+######## 2, chi risponde: Arch  [22:35:51]
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-27 22:35 +0000
+Pre-scan script results:
+| broadcast-dhcp-discover: 
+|   Response 1 of 1: 
+|     Interface: enp0s9
+|     IP Offered: 192.168.10.149
+|     DHCP Message Type: DHCPOFFER
+|     Server Identifier: 192.168.10.1
+|     IP Address Lease Time: 2m00s
+|     Renewal Time Value: 1m00s
+|     Rebinding Time Value: 1m45s
+|     Subnet Mask: 255.255.255.0
+|     Broadcast Address: 192.168.10.255
+|     Domain Name Server: 1.1.1.1
+|_    Router: 192.168.10.1
+WARNING: No targets were specified, so 0 hosts scanned.
+Nmap done: 0 IP addresses (0 hosts up) scanned in 11.07 seconds
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-27 22:36 +0000
+Pre-scan script results:
+| broadcast-dhcp-discover: 
+|   Response 1 of 1: 
+|     Interface: enp0s8
+|     IP Offered: 192.168.56.3
+|     DHCP Message Type: DHCPOFFER
+|     Server Identifier: 192.168.56.1
+|     IP Address Lease Time: 1h00m00s
+|     Renewal Time Value: 30m00s
+|     Rebinding Time Value: 52m30s
+|     Subnet Mask: 255.255.255.0
+|_    Broadcast Address: 192.168.56.255
+WARNING: No targets were specified, so 0 hosts scanned.
+Nmap done: 0 IP addresses (0 hosts up) scanned in 10.95 seconds
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s8, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+23:36:06.936873 08:00:27:00:0a:02 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 352: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from de:ad:c0:de:ca:fe, length 310
+23:36:09.941497 9e:f2:b6:90:e6:6b > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 192.168.56.1.67 > 255.255.255.255.68: BOOTP/DHCP, Reply, length 300
+
+2 packets captured
+2 packets received by filter
+0 packets dropped by kernel

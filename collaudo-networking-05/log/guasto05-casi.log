@@ -1,0 +1,110 @@
+== password sbagliata tre volte
+6306622f active 0 Password di remoto per sudo: 
+Sorry, try again.
+Password di remoto per sudo: 
+Sorry, try again.
+Password di remoto per sudo: 
+sudo: 3 incorrect password attempts
+Il guasto non è pronto (codice 1): se la password era sbagliata, rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 3] rc=2
+6306622f active 0 == Ctrl+C alla password
+6306622f active 0 Password di remoto per sudo: 
+sudo: a password is required
+Il guasto non è pronto (codice 1): se la password era sbagliata, rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+6306622f active 0 == dnsmasq fermo
+Password di remoto per sudo: 
+Il banco non è come alla fine del passo 7 della lezione 05: rifai il passo 7, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+
+real	0m37.673s
+user	0m1.102s
+sys	0m0.115s
+== Ctrl+C dopo 0.3 s
+ritardo 0.3: rc=2; ultime: ^CSSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.30, poi rilancia.
+6306622f active 0 cableconnected3="on"
+== Ctrl+C dopo 1 s
+ritardo 1: rc=2; ultime: ^CSSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.30, poi rilancia.
+6306622f active 0 cableconnected3="on"
+== Ctrl+C dopo 2 s
+ritardo 2: rc=2; ultime: ^CIl guasto non è pronto (codice 130): se la password era sbagliata, rilancia.
+6306622f active 0 cableconnected3="on"
+== Ctrl+C dopo 4 s
+ritardo 4: rc=0; ultime: 
+6306622f active 0 cableconnected3="on"
+poi rilanciato:
+Password di remoto per sudo: 
+Lezione 05: guasto pronto.
+[password chieste: 1] rc=0
+
+real	0m57.772s
+user	0m1.683s
+sys	0m0.242s
+== Ctrl+C alla password
+6306622f active 0 Password di remoto per sudo: 
+sudo: a password is required
+Il guasto non è pronto (codice 1): se la password era sbagliata, rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+6306622f active 0 == riparato, poi Ctrl+C dopo 0.3 s
+dcd4e34c active 0 ritardo 0.3: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+dcd4e34c active 0 cableconnected3="on"
+== riparato, poi Ctrl+C dopo 1.5 s
+dcd4e34c active 0 ritardo 1.5: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+dcd4e34c active 0 cableconnected3="on"
+== riparato, poi Ctrl+C dopo 3 s
+dcd4e34c active 0 ritardo 3: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+6306622f active 0 cableconnected3="on"
+poi rilanciato:
+Password di remoto per sudo: 
+Lezione 05: guasto pronto.
+[password chieste: 1] rc=0
+
+real	1m44.858s
+user	0m2.420s
+sys	0m0.284s
+== due insieme
+Password di remoto per sudo: 
+Lezione 05: guasto pronto.
+[password chieste: 1] rc=0
+Password di remoto per sudo: 
+Lezione 05: guasto pronto.
+[password chieste: 1] rc=0
+6306622f active 0 == la Arch con l'indirizzo scritto a mano
+Password di remoto per sudo: 
+Il banco non è come alla fine del passo 7 della lezione 05: rifai il passo 7, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+
+real	0m41.405s
+user	0m1.056s
+sys	0m0.158s
+== net-arch in pausa
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+== net-debian in pausa
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+
+real	0m0.456s
+user	0m0.374s
+sys	0m0.090s
+== net-arch salvata
+VMState="saved"
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+== net-debian salvata
+VMState="saved"
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+
+real	0m0.985s
+user	0m0.532s
+sys	0m0.105s

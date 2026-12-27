@@ -1,0 +1,61 @@
+
+######## 4: Debian, stop  [22:38:07]
+
+######## 4: Arch, fino alla scadenza  [22:38:11]
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=254 time=5.31 ms
+
+--- 1.1.1.1 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 5.306/5.306/5.306/0.000 ms
+codice 0
+Timestamp: Sun Dec 27 22:39:28 2026 608190 usec
+Deleted 4: enp0s9    inet 192.168.10.130/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 0sec preferred_lft 0sec
+
+######## 4: Arch, scaduta  [22:40:32]
+enp0s9           UP             fe80::a00:27ff:fe00:a03/64 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.10 
+IDX LINK   TYPE     OPERATIONAL SETUP
+  1 lo     loopback carrier     unmanaged
+  2 enp0s3 ether    no-carrier  configuring
+  3 enp0s8 ether    routable    configured
+  4 enp0s9 ether    degraded    configured
+
+4 links listed.
+Dec 27 22:35:33 net-arch systemd-networkd[227]: Could not set hostname: Access denied
+Dec 27 22:39:28 net-arch systemd-networkd[227]: enp0s9: DHCP lease lost
+Dec 27 22:39:30 net-arch systemd-networkd[227]: Could not set hostname: Access denied
+ping: connect: Network is unreachable
+codice 2
+
+######## 4: Debian, start  [22:40:34]
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet 192.168.10.130/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 115sec preferred_lft 115sec
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s9, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+23:36:33.409272 08:00:27:00:0a:03 > 08:00:27:00:1e:03, ethertype IPv4 (0x0800), length 342: 192.168.10.130.68 > 192.168.10.1.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+23:36:33.426685 08:00:27:00:1e:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 344: 192.168.10.1.67 > 192.168.10.130.68: BOOTP/DHCP, Reply, length 302
+23:37:28.195864 08:00:27:00:0a:03 > 08:00:27:00:1e:03, ethertype IPv4 (0x0800), length 342: 192.168.10.130.68 > 192.168.10.1.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+23:37:28.212005 08:00:27:00:1e:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 344: 192.168.10.1.67 > 192.168.10.130.68: BOOTP/DHCP, Reply, length 302
+23:38:16.101158 08:00:27:00:0a:03 > 08:00:27:00:1e:03, ethertype IPv4 (0x0800), length 98: 192.168.10.130 > 1.1.1.1: ICMP echo request, id 47710, seq 1, length 64
+23:38:16.102007 08:00:27:00:1e:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 1.1.1.1 > 192.168.10.130: ICMP echo reply, id 47710, seq 1, length 64
+23:38:22.367778 08:00:27:00:0a:03 > 08:00:27:00:1e:03, ethertype IPv4 (0x0800), length 342: 192.168.10.130.68 > 192.168.10.1.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+23:38:22.370293 08:00:27:00:1e:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 370: 192.168.10.1 > 192.168.10.130: ICMP 192.168.10.1 udp port 67 unreachable, length 336
+23:39:08.417622 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+23:39:28.370100 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+23:39:33.225927 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+23:39:42.130254 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+23:39:57.984487 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+23:40:29.568018 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+23:41:33.908423 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+23:41:33.917338 08:00:27:00:1e:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 62: 192.168.10.1 > 192.168.10.130: ICMP echo request, id 23035, seq 0, length 28
+23:41:36.938037 08:00:27:00:1e:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 342: 192.168.10.1.67 > 192.168.10.130.68: BOOTP/DHCP, Reply, length 300
+23:41:36.950758 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 346: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 304
+23:41:36.961220 08:00:27:00:1e:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 344: 192.168.10.1.67 > 192.168.10.130.68: BOOTP/DHCP, Reply, length 302
+
+19 packets captured
+19 packets received by filter
+0 packets dropped by kernel

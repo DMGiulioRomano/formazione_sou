@@ -1,0 +1,48 @@
+
+######## 6: net-arch2  [22:06:00]
+-r--r--r-- 1 root root 33 Dec 27 21:06 /etc/machine-id
+lrwxrwxrwx 1 root root 15 Dec 15 12:04 /var/lib/dbus/machine-id -> /etc/machine-id
+Initializing machine ID from random generator.
+0641bcea06fc4e7fb78fa3f71e08515f
+ssh-keygen: generating new host keys: RSA ECDSA ED25519 MLDSA44-ED25519 
+256 SHA256:7lAMugzo9+3yO3OGWf3cpMbUvwsdf1UiYKRbBrxAC+4 root@net-arch2 (ED25519)
+
+######## 6: net-arch2, riavviata  [22:08:06]
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027002803
+    inet 192.168.10.100/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 109sec preferred_lft 109sec
+PING 192.168.10.1 (192.168.10.1) 56(84) bytes of data.
+64 bytes from 192.168.10.1: icmp_seq=1 ttl=64 time=1.96 ms
+64 bytes from 192.168.10.1: icmp_seq=2 ttl=64 time=0.980 ms
+64 bytes from 192.168.10.1: icmp_seq=3 ttl=64 time=1.64 ms
+64 bytes from 192.168.10.1: icmp_seq=4 ttl=64 time=1.26 ms
+64 bytes from 192.168.10.1: icmp_seq=5 ttl=64 time=1.33 ms
+
+--- 192.168.10.1 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4008ms
+rtt min/avg/max/mdev = 0.980/1.431/1.957/0.336 ms
+
+######## 6: Debian  [22:08:15]
+1798409399 08:00:27:00:28:03 192.168.10.100 net-arch2 ff:ed:4e:f8:d7:00:02:00:00:ab:11:31:ae:22:e1:2a:2e:f6:e0
+1798409402 08:00:27:00:0a:03 192.168.10.130 net-arch ff:ed:4e:f8:d7:00:02:00:00:ab:11:e3:49:05:54:12:01:e3:18
+192.168.10.10 lladdr 08:00:27:00:0a:03 STALE 
+192.168.10.149 FAILED 
+192.168.10.130 lladdr 08:00:27:00:0a:03 REACHABLE 
+192.168.10.100 lladdr 08:00:27:00:28:03 REACHABLE 
+DHCPREQUEST(enp0s9) 192.168.10.130 08:00:27:00:0a:03
+DHCPNAK(enp0s9) 192.168.10.130 08:00:27:00:0a:03 lease not found
+DHCPDISCOVER(enp0s9) 192.168.10.130 08:00:27:00:0a:03
+DHCPOFFER(enp0s9) 192.168.10.130 08:00:27:00:0a:03
+DHCPREQUEST(enp0s9) 192.168.10.130 08:00:27:00:0a:03
+DHCPACK(enp0s9) 192.168.10.130 08:00:27:00:0a:03 net-arch
+DHCPDISCOVER(enp0s9) 08:00:27:00:28:03
+DHCPOFFER(enp0s9) 192.168.10.100 08:00:27:00:28:03
+DHCPREQUEST(enp0s9) 192.168.10.100 08:00:27:00:28:03
+DHCPACK(enp0s9) 192.168.10.100 08:00:27:00:28:03 net-arch2
+DHCPREQUEST(enp0s9) 192.168.10.130 08:00:27:00:0a:03
+DHCPACK(enp0s9) 192.168.10.130 08:00:27:00:0a:03 net-arch
+
+real	2m20.969s
+user	0m0.562s
+sys	0m0.099s

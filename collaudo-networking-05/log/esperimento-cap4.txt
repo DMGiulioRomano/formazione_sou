@@ -1,0 +1,27 @@
+tcpdump: listening on enp0s9, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+21:31:05.211804 IP (tos 0xc0, ttl 64, id 30354, offset 0, flags [DF], proto UDP (17), length 328)
+    192.168.10.100.68 > 192.168.10.1.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300, xid 0x3c10e6c, secs 29, Flags [none]
+	  Client-IP 192.168.10.100
+	  Client-Ethernet-Address 08:00:27:00:0a:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    Hostname (12), length 8: "arch-lab"
+	    DHCP-Message (53), length 1: Request
+	    Parameter-Request (55), length 11: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), Static-Route (33), NTP (42), URL (114)
+	      Unknown (120), Classless-Static-Route (121), Unknown (162)
+	    MSZ (57), length 2: 1500
+	    Client-ID (61), length 19: hardware-type 255, ed:4e:f8:d7:00:02:00:00:ab:11:e3:49:05:54:12:01:e3:18
+21:31:05.212031 IP (tos 0xc0, ttl 64, id 796, offset 0, flags [none], proto UDP (17), length 328)
+    192.168.10.1.67 > 255.255.255.255.68: BOOTP/DHCP, Reply, length 300, xid 0x3c10e6c, secs 29, Flags [Broadcast]
+	  Client-Ethernet-Address 08:00:27:00:0a:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: NACK
+	    Server-ID (54), length 4: 192.168.10.1
+	    MSG (56), length 22: "static lease available"
+
+2 packets captured
+2 packets received by filter
+0 packets dropped by kernel

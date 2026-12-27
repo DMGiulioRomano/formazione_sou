@@ -1,0 +1,35 @@
+
+######## 2, chi risponde: Debian, tcpdump su enp0s8  [21:56:50]
+
+######## 2, chi risponde: Arch  [21:56:53]
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-27 21:56 +0000
+Pre-scan script results:
+| broadcast-dhcp-discover: 
+|   Response 1 of 1: 
+|     Interface: enp0s9
+|     IP Offered: 192.168.10.149
+|     DHCP Message Type: DHCPOFFER
+|     Server Identifier: 192.168.10.1
+|     IP Address Lease Time: 2m00s
+|     Renewal Time Value: 1m00s
+|     Rebinding Time Value: 1m45s
+|     Subnet Mask: 255.255.255.0
+|     Broadcast Address: 192.168.10.255
+|     Domain Name Server: 1.1.1.1
+|_    Router: 192.168.10.1
+WARNING: No targets were specified, so 0 hosts scanned.
+Nmap done: 0 IP addresses (0 hosts up) scanned in 10.97 seconds
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-27 21:57 +0000
+WARNING: No targets were specified, so 0 hosts scanned.
+Nmap done: 0 IP addresses (0 hosts up) scanned in 10.90 seconds
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s8, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+22:57:09.337782 08:00:27:00:0a:02 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 352: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from de:ad:c0:de:ca:fe, length 310
+
+1 packet captured
+1 packet received by filter
+0 packets dropped by kernel
+
+real	0m33.478s
+user	0m0.307s
+sys	0m0.039s

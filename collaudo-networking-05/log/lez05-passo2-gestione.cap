@@ -1,0 +1,8 @@
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s8, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+23:36:06.936873 08:00:27:00:0a:02 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 352: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from de:ad:c0:de:ca:fe, length 310
+23:36:09.941497 9e:f2:b6:90:e6:6b > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 192.168.56.1.67 > 255.255.255.255.68: BOOTP/DHCP, Reply, length 300
+
+2 packets captured
+2 packets received by filter
+0 packets dropped by kernel

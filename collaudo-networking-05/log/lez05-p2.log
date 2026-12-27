@@ -1,0 +1,142 @@
+
+######## 2: Debian, tcpdump  [21:56:24]
+tcpdump: listening on enp0s9, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+
+######## 2: Arch  [21:56:27]
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet 192.168.10.130/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 116sec preferred_lft 116sec
+default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.130 metric 1024 
+1.1.1.1 via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.130 metric 1024 
+192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.130 metric 1024 
+192.168.10.1 dev enp0s9 proto dhcp scope link src 192.168.10.130 metric 1024 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.10 
+● 4: enp0s9
+                   Link File: /usr/lib/systemd/network/99-default.link
+                Network File: /etc/systemd/network/10-lan.network
+                       State: routable (configured)
+                Online state: online
+                        Type: ether
+                        Path: pci-0000:00:09.0
+                      Driver: e1000
+                      Vendor: Intel Corporation
+                       Model: 82540EM Gigabit Ethernet Controller (QEMU Virtual Machine)
+           Alternative Names: enx080027000a03
+            Hardware Address: 08:00:27:00:0a:03 (PCS Systemtechnik GmbH)
+                         MTU: 1500 (min: 46, max: 16110)
+                       QDisc: fq_codel
+IPv6 Address Generation Mode: eui64
+    Number of Queues (Tx/Rx): 1/1
+            Auto negotiation: yes
+                       Speed: 1Gbps
+                      Duplex: full
+                        Port: tp
+                     Address: 192.168.10.130 (DHCPv4 via 192.168.10.1)
+                              fe80::a00:27ff:fe00:a03
+                     Gateway: 192.168.10.1
+                         DNS: 1.1.1.1
+           Activation Policy: up
+         Required For Online: yes
+         DHCPv4 Client State: bound
+            DHCPv4 Client ID: IAID:0xed4ef8d7/DUID
+      DHCPv4 Lease Timestamp: Sun 2026-12-27 21:56:34 UTC
+         DHCPv6 Client State: stopped
+          DHCPv6 Client DUID: DUID-EN/Vendor:0000ab11e34905541201e318
+
+Dec 27 21:55:44 net-arch systemd-networkd[229]: enp0s9: Configuring with /etc/systemd/network/10-lan.network.
+Dec 27 21:55:44 net-arch systemd-networkd[229]: enp0s9: Link UP
+Dec 27 21:55:44 net-arch systemd-networkd[229]: enp0s9: Gained carrier
+Dec 27 21:55:46 net-arch systemd-networkd[229]: enp0s9: Gained IPv6LL
+Dec 27 21:56:31 net-arch systemd-networkd[229]: enp0s9: Reconfiguring with /etc/systemd/network/10-lan.network.
+Dec 27 21:56:34 net-arch systemd-networkd[229]: enp0s9: DHCPv4 address 192.168.10.130/24, gateway 192.168.10.1 acquired from 192.168.10.1
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=254 time=3.50 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=254 time=1.85 ms
+
+--- 1.1.1.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 1.847/2.674/3.501/0.827 ms
+codice 0
+4 packets captured
+4 packets received by filter
+0 packets dropped by kernel
+
+######## 2: Debian, rilettura  [21:56:45]
+reading from file /tmp/dora.pcap, link-type EN10MB (Ethernet), snapshot length 262144
+22:56:31.740886 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+22:56:34.780731 08:00:27:00:1e:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 342: 192.168.10.1.67 > 192.168.10.130.68: BOOTP/DHCP, Reply, length 300
+22:56:34.791070 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 346: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 304
+22:56:34.805056 08:00:27:00:1e:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 344: 192.168.10.1.67 > 192.168.10.130.68: BOOTP/DHCP, Reply, length 302
+reading from file /tmp/dora.pcap, link-type EN10MB (Ethernet), snapshot length 262144
+22:56:31.740886 IP (tos 0xc0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 328)
+    0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300, xid 0xb3c33e51, secs 1, Flags [none]
+	  Client-Ethernet-Address 08:00:27:00:0a:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    Hostname (12), length 8: "net-arch"
+	    DHCP-Message (53), length 1: Discover
+	    Parameter-Request (55), length 11: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), Static-Route (33), NTP (42), URL (114)
+	      Unknown (120), Classless-Static-Route (121), Unknown (162)
+	    MSZ (57), length 2: 1500
+	    Client-ID (61), length 19: hardware-type 255, ed:4e:f8:d7:00:02:00:00:ab:11:e3:49:05:54:12:01:e3:18
+	    SLP-NA (80), length 0""
+22:56:34.780731 IP (tos 0xc0, ttl 64, id 45939, offset 0, flags [none], proto UDP (17), length 328)
+    192.168.10.1.67 > 192.168.10.130.68: BOOTP/DHCP, Reply, length 300, xid 0xb3c33e51, secs 1, Flags [none]
+	  Your-IP 192.168.10.130
+	  Server-IP 192.168.10.1
+	  Client-Ethernet-Address 08:00:27:00:0a:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Server-ID (54), length 4: 192.168.10.1
+	    Lease-Time (51), length 4: 120
+	    RN (58), length 4: 60
+	    RB (59), length 4: 105
+	    Subnet-Mask (1), length 4: 255.255.255.0
+	    BR (28), length 4: 192.168.10.255
+	    Domain-Name-Server (6), length 4: 1.1.1.1
+	    Default-Gateway (3), length 4: 192.168.10.1
+22:56:34.791070 IP (tos 0xc0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 332)
+    0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 304, xid 0xb3c33e51, secs 4, Flags [none]
+	  Client-Ethernet-Address 08:00:27:00:0a:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    Hostname (12), length 8: "net-arch"
+	    Requested-IP (50), length 4: 192.168.10.130
+	    DHCP-Message (53), length 1: Request
+	    Server-ID (54), length 4: 192.168.10.1
+	    Parameter-Request (55), length 11: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), Static-Route (33), NTP (42), URL (114)
+	      Unknown (120), Classless-Static-Route (121), Unknown (162)
+	    MSZ (57), length 2: 1500
+	    Client-ID (61), length 19: hardware-type 255, ed:4e:f8:d7:00:02:00:00:ab:11:e3:49:05:54:12:01:e3:18
+22:56:34.805056 IP (tos 0xc0, ttl 64, id 45941, offset 0, flags [none], proto UDP (17), length 330)
+    192.168.10.1.67 > 192.168.10.130.68: BOOTP/DHCP, Reply, length 302, xid 0xb3c33e51, secs 4, Flags [none]
+	  Your-IP 192.168.10.130
+	  Server-IP 192.168.10.1
+	  Client-Ethernet-Address 08:00:27:00:0a:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: ACK
+	    Server-ID (54), length 4: 192.168.10.1
+	    Lease-Time (51), length 4: 120
+	    RN (58), length 4: 60
+	    RB (59), length 4: 105
+	    Subnet-Mask (1), length 4: 255.255.255.0
+	    BR (28), length 4: 192.168.10.255
+	    Hostname (12), length 8: "net-arch"
+	    Domain-Name-Server (6), length 4: 1.1.1.1
+	    Default-Gateway (3), length 4: 192.168.10.1
+1798408714 08:00:27:00:0a:03 192.168.10.130 net-arch ff:ed:4e:f8:d7:00:02:00:00:ab:11:e3:49:05:54:12:01:e3:18
+DHCPDISCOVER(enp0s9) 08:00:27:00:0a:03
+DHCPOFFER(enp0s9) 192.168.10.130 08:00:27:00:0a:03
+DHCPREQUEST(enp0s9) 192.168.10.130 08:00:27:00:0a:03
+DHCPACK(enp0s9) 192.168.10.130 08:00:27:00:0a:03 net-arch
+
+real	0m24.297s
+user	0m0.427s
+sys	0m0.033s

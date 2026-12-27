@@ -1,0 +1,55 @@
+== indizio 1
+curl: (7) Failed to connect to 1.1.1.1:80 after 2739 ms: Could not connect to server
+000
+codice 7
+23:50:38.147601 ARP, Request who-has 192.168.1.1 tell 192.168.10.10, length 46
+23:50:38.327053 ARP, Request who-has 192.168.1.1 tell 192.168.10.10, length 46
+23:50:39.333990 ARP, Request who-has 192.168.1.1 tell 192.168.10.10, length 46
+23:50:40.357978 ARP, Request who-has 192.168.1.1 tell 192.168.10.10, length 46
+23:50:41.386215 ARP, Request who-has 192.168.1.1 tell 192.168.10.10, length 46
+23:50:42.406118 ARP, Request who-has 192.168.1.1 tell 192.168.10.10, length 46
+23:50:43.430277 ARP, Request who-has 192.168.1.1 tell 192.168.10.10, length 46
+23:50:44.458735 ARP, Request who-has 192.168.1.1 tell 192.168.10.10, length 46
+
+== indizio 2
+1.1.1.1 via 192.168.1.1 dev enp0s9 src 192.168.10.10 uid 0 
+    cache 
+default via 192.168.1.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+1.1.1.1 via 192.168.1.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+192.168.1.1 dev enp0s9 proto dhcp scope link src 192.168.10.10 metric 1024 
+192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.10 metric 1024 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.10 
+== indizio 3
+	    Magic Cookie 0x63825363
+	    Hostname (12), length 8: "net-arch"
+--
+    192.168.10.1.67 > 192.168.10.10.68: BOOTP/DHCP, Reply, length 302, xid 0x5e5394be, secs 1, Flags [none]
+	  Your-IP 192.168.10.10
+	  Server-IP 192.168.10.1
+	  Client-Ethernet-Address 08:00:27:00:0a:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: ACK
+	    Server-ID (54), length 4: 192.168.10.1
+	    Lease-Time (51), length 4: 43200
+	    RN (58), length 4: 21600
+	    RB (59), length 4: 37800
+	    Subnet-Mask (1), length 4: 255.255.255.0
+	    BR (28), length 4: 192.168.10.255
+	    Hostname (12), length 8: "net-arch"
+	    Domain-Name-Server (6), length 4: 1.1.1.1
+	    Default-Gateway (3), length 4: 192.168.1.1
+
+== riparato sul server
+dnsmasq: syntax check OK.
+== indizio 4: senza toccare la Arch
+curl: (7) Failed to connect to 1.1.1.1:80 after 2611 ms: Could not connect to server
+000
+codice 7
+== dopo reconfigure
+301
+codice 0
+
+real	0m57.652s
+user	0m0.767s
+sys	0m0.036s

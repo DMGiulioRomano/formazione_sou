@@ -1,0 +1,67 @@
+
+######## Prima di cominciare: Mac  [21:54:14]
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: pronto
+    scheda 1  nat             -          cavo off  080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            fbb6e086-cb7f-4f2c-85b1-1e8cf19263a2
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    
+mac$ NOME=inizio-05 make rete-istantanea
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: ffbc0d4f-569d-4cd9-afbc-93e6ff3cc96e
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: e220932a-af1a-4bab-b8d0-6f3e7b9eddc3
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: bb8b72ce-b065-401f-9e73-c6b869a2b524
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 812d3818-29fc-4836-bbe6-37d5ee3f83c0
+Istantanea 'inizio-05' su: net-debian net-arch net-rocky net-arch2
+mac$ QUALI="net-debian net-arch" make rete-avvia
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+
+######## Arch  [21:55:55]
+[Match]
+Name=enp0s9
+
+[Network]
+Address=192.168.10.10/24
+Gateway=192.168.10.1
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=254 time=3.76 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=254 time=1.95 ms
+
+--- 1.1.1.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1004ms
+rtt min/avg/max/mdev = 1.952/2.855/3.759/0.903 ms
+codice 0
+
+real	1m46.401s
+user	0m1.586s
+sys	0m0.394s

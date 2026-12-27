@@ -1,0 +1,25 @@
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s9, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+23:36:33.409272 08:00:27:00:0a:03 > 08:00:27:00:1e:03, ethertype IPv4 (0x0800), length 342: 192.168.10.130.68 > 192.168.10.1.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+23:36:33.426685 08:00:27:00:1e:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 344: 192.168.10.1.67 > 192.168.10.130.68: BOOTP/DHCP, Reply, length 302
+23:37:28.195864 08:00:27:00:0a:03 > 08:00:27:00:1e:03, ethertype IPv4 (0x0800), length 342: 192.168.10.130.68 > 192.168.10.1.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+23:37:28.212005 08:00:27:00:1e:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 344: 192.168.10.1.67 > 192.168.10.130.68: BOOTP/DHCP, Reply, length 302
+23:38:16.101158 08:00:27:00:0a:03 > 08:00:27:00:1e:03, ethertype IPv4 (0x0800), length 98: 192.168.10.130 > 1.1.1.1: ICMP echo request, id 47710, seq 1, length 64
+23:38:16.102007 08:00:27:00:1e:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 1.1.1.1 > 192.168.10.130: ICMP echo reply, id 47710, seq 1, length 64
+23:38:22.367778 08:00:27:00:0a:03 > 08:00:27:00:1e:03, ethertype IPv4 (0x0800), length 342: 192.168.10.130.68 > 192.168.10.1.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+23:38:22.370293 08:00:27:00:1e:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 370: 192.168.10.1 > 192.168.10.130: ICMP 192.168.10.1 udp port 67 unreachable, length 336
+23:39:08.417622 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+23:39:28.370100 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+23:39:33.225927 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+23:39:42.130254 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+23:39:57.984487 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+23:40:29.568018 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+23:41:33.908423 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+23:41:33.917338 08:00:27:00:1e:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 62: 192.168.10.1 > 192.168.10.130: ICMP echo request, id 23035, seq 0, length 28
+23:41:36.938037 08:00:27:00:1e:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 342: 192.168.10.1.67 > 192.168.10.130.68: BOOTP/DHCP, Reply, length 300
+23:41:36.950758 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 346: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 304
+23:41:36.961220 08:00:27:00:1e:03 > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 344: 192.168.10.1.67 > 192.168.10.130.68: BOOTP/DHCP, Reply, length 302
+
+19 packets captured
+19 packets received by filter
+0 packets dropped by kernel

@@ -1,0 +1,61 @@
+Dec 27 21:22:26 dnsmasq[32413]: started, version 2.91 DNS disabled
+Dec 27 21:22:26 dnsmasq[32413]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+Dec 27 21:22:26 dnsmasq-dhcp[32413]: DHCP, IP range 192.168.10.100 -- 192.168.10.199, lease time 2m
+Dec 27 21:22:26 dnsmasq-dhcp[32413]: DHCP, sockets bound exclusively to interface enp0s9
+Dec 27 21:22:33 dnsmasq-dhcp[32413]: DHCPDISCOVER(enp0s9) 08:00:27:00:0a:03 
+Dec 27 21:22:33 dnsmasq-dhcp[32413]: DHCPOFFER(enp0s9) 192.168.10.130 08:00:27:00:0a:03 
+Dec 27 21:22:33 dnsmasq-dhcp[32413]: DHCPDISCOVER(enp0s9) 08:00:27:00:0a:03 
+Dec 27 21:22:33 dnsmasq-dhcp[32413]: DHCPOFFER(enp0s9) 192.168.10.130 08:00:27:00:0a:03 
+Dec 27 21:22:33 dnsmasq-dhcp[32413]: DHCPREQUEST(enp0s9) 192.168.10.130 08:00:27:00:0a:03 
+Dec 27 21:22:33 dnsmasq-dhcp[32413]: DHCPACK(enp0s9) 192.168.10.130 08:00:27:00:0a:03 arch-lab
+Dec 27 21:23:33 dnsmasq-dhcp[32413]: DHCPREQUEST(enp0s9) 192.168.10.130 08:00:27:00:0a:03 
+Dec 27 21:23:33 dnsmasq-dhcp[32413]: DHCPACK(enp0s9) 192.168.10.130 08:00:27:00:0a:03 arch-lab
+Dec 27 21:24:16 dnsmasq[32413]: exiting on receipt of SIGTERM
+Dec 27 21:26:43 dnsmasq[32738]: started, version 2.91 DNS disabled
+Dec 27 21:26:43 dnsmasq[32738]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+Dec 27 21:26:43 dnsmasq-dhcp[32738]: DHCP, IP range 192.168.10.100 -- 192.168.10.199, lease time 2m
+Dec 27 21:26:43 dnsmasq-dhcp[32738]: DHCP, sockets bound exclusively to interface enp0s9
+Dec 27 21:27:34 dnsmasq-dhcp[32738]: DHCPDISCOVER(enp0s9) 08:00:27:00:28:03 
+Dec 27 21:27:34 dnsmasq-dhcp[32738]: DHCPOFFER(enp0s9) 192.168.10.100 08:00:27:00:28:03 
+Dec 27 21:27:34 dnsmasq-dhcp[32738]: DHCPREQUEST(enp0s9) 192.168.10.100 08:00:27:00:28:03 
+Dec 27 21:27:34 dnsmasq-dhcp[32738]: DHCPACK(enp0s9) 192.168.10.100 08:00:27:00:28:03 arch-lab
+Dec 27 21:27:37 dnsmasq-dhcp[32738]: DHCPDISCOVER(enp0s9) 192.168.10.130 08:00:27:00:0a:03 
+Dec 27 21:27:37 dnsmasq-dhcp[32738]: DHCPOFFER(enp0s9) 192.168.10.100 08:00:27:00:0a:03 
+Dec 27 21:27:37 dnsmasq-dhcp[32738]: DHCPREQUEST(enp0s9) 192.168.10.100 08:00:27:00:0a:03 
+Dec 27 21:27:37 dnsmasq-dhcp[32738]: DHCPACK(enp0s9) 192.168.10.100 08:00:27:00:0a:03 arch-lab
+Dec 27 21:28:34 dnsmasq-dhcp[32738]: DHCPREQUEST(enp0s9) 192.168.10.100 08:00:27:00:28:03 
+Dec 27 21:28:34 dnsmasq-dhcp[32738]: DHCPACK(enp0s9) 192.168.10.100 08:00:27:00:28:03 arch-lab
+Dec 27 21:28:37 dnsmasq-dhcp[32738]: DHCPREQUEST(enp0s9) 192.168.10.100 08:00:27:00:0a:03 
+Dec 27 21:28:37 dnsmasq-dhcp[32738]: DHCPACK(enp0s9) 192.168.10.100 08:00:27:00:0a:03 arch-lab
+Dec 27 21:28:53 dnsmasq-dhcp[32738]: DHCPRELEASE(enp0s9) 192.168.10.100 08:00:27:00:28:03 
+Dec 27 21:29:32 dnsmasq-dhcp[32738]: DHCPREQUEST(enp0s9) 192.168.10.100 08:00:27:00:0a:03 
+Dec 27 21:29:32 dnsmasq-dhcp[32738]: DHCPNAK(enp0s9) 192.168.10.100 08:00:27:00:0a:03 lease not found
+Dec 27 21:30:40 dnsmasq-dhcp[32738]: DHCPDISCOVER(enp0s9) 192.168.10.100 08:00:27:00:0a:03 
+Dec 27 21:30:40 dnsmasq-dhcp[32738]: DHCPOFFER(enp0s9) 192.168.10.100 08:00:27:00:0a:03 
+Dec 27 21:30:40 dnsmasq-dhcp[32738]: DHCPDISCOVER(enp0s9) 08:00:27:00:28:03 
+Dec 27 21:30:40 dnsmasq-dhcp[32738]: DHCPOFFER(enp0s9) 192.168.10.100 08:00:27:00:28:03 
+Dec 27 21:30:40 dnsmasq-dhcp[32738]: DHCPREQUEST(enp0s9) 192.168.10.100 08:00:27:00:0a:03 
+Dec 27 21:30:40 dnsmasq-dhcp[32738]: DHCPACK(enp0s9) 192.168.10.100 08:00:27:00:0a:03 arch-lab
+Dec 27 21:30:41 dnsmasq-dhcp[32738]: DHCPREQUEST(enp0s9) 192.168.10.100 08:00:27:00:28:03 
+Dec 27 21:30:41 dnsmasq-dhcp[32738]: DHCPNAK(enp0s9) 192.168.10.100 08:00:27:00:28:03 address in use
+Dec 27 21:30:45 dnsmasq-dhcp[32738]: DHCPDISCOVER(enp0s9) 08:00:27:00:28:03 
+Dec 27 21:30:45 dnsmasq-dhcp[32738]: DHCPOFFER(enp0s9) 192.168.10.101 08:00:27:00:28:03 
+Dec 27 21:30:45 dnsmasq-dhcp[32738]: DHCPREQUEST(enp0s9) 192.168.10.101 08:00:27:00:28:03 
+Dec 27 21:30:45 dnsmasq-dhcp[32738]: DHCPACK(enp0s9) 192.168.10.101 08:00:27:00:28:03 arch-lab
+Dec 27 21:31:02 dnsmasq[32738]: exiting on receipt of SIGTERM
+Dec 27 21:31:03 dnsmasq[702]: started, version 2.91 DNS disabled
+Dec 27 21:31:03 dnsmasq[702]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+Dec 27 21:31:03 dnsmasq-dhcp[702]: DHCP, IP range 192.168.10.100 -- 192.168.10.199, lease time 12h
+Dec 27 21:31:03 dnsmasq-dhcp[702]: DHCP, sockets bound exclusively to interface enp0s9
+Dec 27 21:31:05 dnsmasq-dhcp[702]: DHCPREQUEST(enp0s9) 192.168.10.100 08:00:27:00:0a:03 
+Dec 27 21:31:05 dnsmasq-dhcp[702]: DHCPNAK(enp0s9) 192.168.10.100 08:00:27:00:0a:03 static lease available
+Dec 27 21:31:41 dnsmasq-dhcp[702]: DHCPREQUEST(enp0s9) 192.168.10.100 08:00:27:00:0a:03 
+Dec 27 21:31:41 dnsmasq-dhcp[702]: DHCPNAK(enp0s9) 192.168.10.100 08:00:27:00:0a:03 static lease available
+Dec 27 21:31:45 dnsmasq-dhcp[702]: DHCPREQUEST(enp0s9) 192.168.10.101 08:00:27:00:28:03 
+Dec 27 21:31:45 dnsmasq-dhcp[702]: DHCPACK(enp0s9) 192.168.10.101 08:00:27:00:28:03 arch-lab
+Dec 27 21:32:25 dnsmasq-dhcp[702]: DHCPREQUEST(enp0s9) 192.168.10.100 08:00:27:00:0a:03 
+Dec 27 21:32:25 dnsmasq-dhcp[702]: DHCPNAK(enp0s9) 192.168.10.100 08:00:27:00:0a:03 static lease available
+Dec 27 21:32:26 dnsmasq-dhcp[702]: DHCPDISCOVER(enp0s9) 192.168.10.100 08:00:27:00:0a:03 
+Dec 27 21:32:26 dnsmasq-dhcp[702]: DHCPOFFER(enp0s9) 192.168.10.10 08:00:27:00:0a:03 
+Dec 27 21:32:26 dnsmasq-dhcp[702]: DHCPREQUEST(enp0s9) 192.168.10.10 08:00:27:00:0a:03 
+Dec 27 21:32:26 dnsmasq-dhcp[702]: DHCPACK(enp0s9) 192.168.10.10 08:00:27:00:0a:03 arch-lab

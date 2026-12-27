@@ -1,0 +1,454 @@
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s9, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+21:23:09.173251 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype ARP (0x0806), length 60: Request who-has 192.168.10.1 tell 192.168.10.130, length 46
+21:23:09.173269 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype ARP (0x0806), length 42: Reply 192.168.10.1 is-at c6:a1:38:48:c6:5a, length 28
+21:23:33.447824 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 342: 192.168.10.130.68 > 192.168.10.1.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+21:23:33.448718 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 344: 192.168.10.1.67 > 192.168.10.130.68: BOOTP/DHCP, Reply, length 302
+21:23:38.517851 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype ARP (0x0806), length 42: Request who-has 192.168.10.130 tell 192.168.10.1, length 28
+21:23:38.518494 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype ARP (0x0806), length 60: Reply 192.168.10.130 is-at 08:00:27:00:0a:03, length 46
+21:23:44.501453 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype ARP (0x0806), length 60: Request who-has 192.168.10.1 tell 192.168.10.130, length 46
+21:23:44.501468 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype ARP (0x0806), length 42: Reply 192.168.10.1 is-at c6:a1:38:48:c6:5a, length 28
+21:24:21.365427 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype ARP (0x0806), length 60: Request who-has 192.168.10.1 tell 192.168.10.130, length 46
+21:24:21.365443 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype ARP (0x0806), length 42: Reply 192.168.10.1 is-at c6:a1:38:48:c6:5a, length 28
+21:24:27.208054 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 342: 192.168.10.130.68 > 192.168.10.1.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+21:24:27.208094 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 370: 192.168.10.1 > 192.168.10.130: ICMP 192.168.10.1 udp port 67 unreachable, length 336
+21:24:32.277945 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype ARP (0x0806), length 42: Request who-has 192.168.10.130 tell 192.168.10.1, length 28
+21:24:32.278633 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype ARP (0x0806), length 60: Reply 192.168.10.130 is-at 08:00:27:00:0a:03, length 46
+21:24:56.693372 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype ARP (0x0806), length 60: Request who-has 192.168.10.1 tell 192.168.10.130, length 46
+21:24:56.693388 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype ARP (0x0806), length 42: Reply 192.168.10.1 is-at c6:a1:38:48:c6:5a, length 28
+21:25:11.545804 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+21:25:31.509124 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype ARP (0x0806), length 60: Request who-has 192.168.10.1 tell 192.168.10.130, length 46
+21:25:31.509142 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype ARP (0x0806), length 42: Reply 192.168.10.1 is-at c6:a1:38:48:c6:5a, length 28
+21:25:33.581183 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+21:25:38.430632 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+21:25:46.561666 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+21:26:01.820570 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+21:26:33.190678 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+21:27:31.301225 08:00:27:00:28:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:28:03, length 300
+21:27:31.301746 c6:a1:38:48:c6:5a > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.10.100 tell 192.168.10.1, length 28
+21:27:32.309831 c6:a1:38:48:c6:5a > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.10.100 tell 192.168.10.1, length 28
+21:27:33.333843 c6:a1:38:48:c6:5a > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.10.100 tell 192.168.10.1, length 28
+21:27:34.305414 c6:a1:38:48:c6:5a > 08:00:27:00:28:03, ethertype IPv4 (0x0800), length 62: 192.168.10.1 > 192.168.10.100: ICMP echo request, id 43232, seq 0, length 28
+21:27:34.305710 c6:a1:38:48:c6:5a > 08:00:27:00:28:03, ethertype IPv4 (0x0800), length 342: 192.168.10.1.67 > 192.168.10.100.68: BOOTP/DHCP, Reply, length 300
+21:27:34.322948 08:00:27:00:28:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 346: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:28:03, length 304
+21:27:34.323544 c6:a1:38:48:c6:5a > 08:00:27:00:28:03, ethertype IPv4 (0x0800), length 344: 192.168.10.1.67 > 192.168.10.100.68: BOOTP/DHCP, Reply, length 302
+21:27:37.827942 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300
+21:27:37.828094 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 342: 192.168.10.1.67 > 192.168.10.100.68: BOOTP/DHCP, Reply, length 300
+21:27:37.841199 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 346: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 304
+21:27:37.842065 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 344: 192.168.10.1.67 > 192.168.10.100.68: BOOTP/DHCP, Reply, length 302
+21:27:42.997831 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype ARP (0x0806), length 42: Request who-has 192.168.10.100 tell 192.168.10.1, length 28
+21:27:42.998528 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype ARP (0x0806), length 60: Reply 192.168.10.100 is-at 08:00:27:00:0a:03, length 46
+21:27:51.634221 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 1, length 64
+21:27:51.634244 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 1, length 64
+21:27:51.711028 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 1, length 64
+21:27:51.711049 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 1, length 64
+21:27:52.134397 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 2, length 64
+21:27:52.134422 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 2, length 64
+21:27:52.212452 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 2, length 64
+21:27:52.212481 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 2, length 64
+21:27:52.635631 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 3, length 64
+21:27:52.635678 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 3, length 64
+21:27:52.713558 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 3, length 64
+21:27:52.713581 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 3, length 64
+21:27:53.136520 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 4, length 64
+21:27:53.136544 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 4, length 64
+21:27:53.215209 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 4, length 64
+21:27:53.215233 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 4, length 64
+21:27:53.637668 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 5, length 64
+21:27:53.637695 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 5, length 64
+21:27:53.717612 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 5, length 64
+21:27:53.717636 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 5, length 64
+21:27:54.138638 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 6, length 64
+21:27:54.138662 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 6, length 64
+21:27:54.217559 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 6, length 64
+21:27:54.217587 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 6, length 64
+21:27:54.640029 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 7, length 64
+21:27:54.640070 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 7, length 64
+21:27:54.720595 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 7, length 64
+21:27:54.720621 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 7, length 64
+21:27:55.141240 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 8, length 64
+21:27:55.141263 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 8, length 64
+21:27:55.226066 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 8, length 64
+21:27:55.226089 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 8, length 64
+21:27:55.386937 08:00:27:00:28:03 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 60: Request who-has 192.168.10.1 tell 192.168.10.100, length 46
+21:27:55.386971 c6:a1:38:48:c6:5a > 08:00:27:00:28:03, ethertype ARP (0x0806), length 42: Reply 192.168.10.1 is-at c6:a1:38:48:c6:5a, length 28
+21:27:55.387290 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 1, length 64
+21:27:55.387306 c6:a1:38:48:c6:5a > 08:00:27:00:28:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 1, length 64
+21:27:55.464129 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 1, length 64
+21:27:55.464153 c6:a1:38:48:c6:5a > 08:00:27:00:28:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 1, length 64
+21:27:55.643339 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 9, length 64
+21:27:55.643364 c6:a1:38:48:c6:5a > 08:00:27:00:28:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 9, length 64
+21:27:55.727245 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 9, length 64
+21:27:55.727271 c6:a1:38:48:c6:5a > 08:00:27:00:28:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 9, length 64
+21:27:55.884522 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 2, length 64
+21:27:55.884548 c6:a1:38:48:c6:5a > 08:00:27:00:28:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 2, length 64
+21:27:55.965148 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 2, length 64
+21:27:55.965173 c6:a1:38:48:c6:5a > 08:00:27:00:28:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 2, length 64
+21:27:56.149629 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 10, length 64
+21:27:56.149652 c6:a1:38:48:c6:5a > 08:00:27:00:28:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 10, length 64
+21:27:56.229309 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 10, length 64
+21:27:56.229331 c6:a1:38:48:c6:5a > 08:00:27:00:28:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 10, length 64
+21:27:56.386132 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 3, length 64
+21:27:56.386155 c6:a1:38:48:c6:5a > 08:00:27:00:28:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 3, length 64
+21:27:56.466495 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 3, length 64
+21:27:56.466518 c6:a1:38:48:c6:5a > 08:00:27:00:28:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 3, length 64
+21:27:56.653434 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 11, length 64
+21:27:56.653458 c6:a1:38:48:c6:5a > 08:00:27:00:28:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 11, length 64
+21:27:56.733294 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 11, length 64
+21:27:56.733319 c6:a1:38:48:c6:5a > 08:00:27:00:28:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 11, length 64
+21:27:56.887239 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 4, length 64
+21:27:56.887264 c6:a1:38:48:c6:5a > 08:00:27:00:28:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 4, length 64
+21:27:56.917002 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype ARP (0x0806), length 60: Request who-has 192.168.10.1 tell 192.168.10.100, length 46
+21:27:56.917019 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype ARP (0x0806), length 42: Reply 192.168.10.1 is-at c6:a1:38:48:c6:5a, length 28
+21:27:56.967666 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 4, length 64
+21:27:56.967696 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 4, length 64
+21:27:57.157449 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 12, length 64
+21:27:57.157480 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 12, length 64
+21:27:57.237683 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 12, length 64
+21:27:57.237708 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 12, length 64
+21:27:57.388269 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 5, length 64
+21:27:57.388292 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 5, length 64
+21:27:57.474260 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 5, length 64
+21:27:57.474283 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 5, length 64
+21:27:57.658468 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 13, length 64
+21:27:57.658492 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 13, length 64
+21:27:57.738277 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 13, length 64
+21:27:57.738300 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 13, length 64
+21:27:57.890355 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 6, length 64
+21:27:57.890377 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 6, length 64
+21:27:57.978402 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 6, length 64
+21:27:57.978426 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 6, length 64
+21:27:58.159527 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 14, length 64
+21:27:58.159550 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 14, length 64
+21:27:58.245479 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 14, length 64
+21:27:58.245502 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 14, length 64
+21:27:58.394663 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 7, length 64
+21:27:58.394687 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 7, length 64
+21:27:58.482305 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 7, length 64
+21:27:58.482327 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 7, length 64
+21:27:58.660474 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 15, length 64
+21:27:58.660500 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 15, length 64
+21:27:58.746957 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 15, length 64
+21:27:58.746982 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 15, length 64
+21:27:58.898907 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 8, length 64
+21:27:58.898937 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 8, length 64
+21:27:58.987080 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 8, length 64
+21:27:58.987107 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 8, length 64
+21:27:59.162071 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 16, length 64
+21:27:59.162094 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 16, length 64
+21:27:59.247896 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 16, length 64
+21:27:59.247921 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 16, length 64
+21:27:59.402634 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 9, length 64
+21:27:59.402657 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 9, length 64
+21:27:59.490285 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 9, length 64
+21:27:59.490311 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 9, length 64
+21:27:59.663170 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 17, length 64
+21:27:59.663194 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 17, length 64
+21:27:59.750306 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 17, length 64
+21:27:59.750338 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 17, length 64
+21:27:59.906346 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 10, length 64
+21:27:59.906370 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 10, length 64
+21:27:59.994611 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 10, length 64
+21:27:59.994653 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 10, length 64
+21:28:00.164172 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 18, length 64
+21:28:00.164202 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 18, length 64
+21:28:00.251496 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 18, length 64
+21:28:00.251520 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 18, length 64
+21:28:00.411035 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 11, length 64
+21:28:00.411074 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 11, length 64
+21:28:00.498167 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 11, length 64
+21:28:00.498189 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 11, length 64
+21:28:00.665319 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 19, length 64
+21:28:00.665342 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 19, length 64
+21:28:00.752656 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 19, length 64
+21:28:00.752680 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 19, length 64
+21:28:00.914489 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 12, length 64
+21:28:00.914511 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 12, length 64
+21:28:01.002198 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 12, length 64
+21:28:01.002223 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 12, length 64
+21:28:01.166271 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 20, length 64
+21:28:01.166294 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 20, length 64
+21:28:01.254384 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 20, length 64
+21:28:01.254406 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 20, length 64
+21:28:01.418404 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 13, length 64
+21:28:01.418427 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 13, length 64
+21:28:01.506250 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 13, length 64
+21:28:01.506273 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 13, length 64
+21:28:01.667950 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 21, length 64
+21:28:01.667974 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 21, length 64
+21:28:01.755518 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 21, length 64
+21:28:01.755542 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 21, length 64
+21:28:01.922359 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 14, length 64
+21:28:01.922382 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 14, length 64
+21:28:02.010176 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 14, length 64
+21:28:02.010200 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 14, length 64
+21:28:02.168932 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 22, length 64
+21:28:02.168955 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 22, length 64
+21:28:02.197839 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype ARP (0x0806), length 42: Request who-has 192.168.10.100 tell 192.168.10.1, length 28
+21:28:02.198211 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype ARP (0x0806), length 60: Reply 192.168.10.100 is-at 08:00:27:00:0a:03, length 46
+21:28:02.256509 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 22, length 64
+21:28:02.256533 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 22, length 64
+21:28:02.426587 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 15, length 64
+21:28:02.426610 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 15, length 64
+21:28:02.514326 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 15, length 64
+21:28:02.514350 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 15, length 64
+21:28:02.671114 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 23, length 64
+21:28:02.671145 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 23, length 64
+21:28:02.757487 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 23, length 64
+21:28:02.757511 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 23, length 64
+21:28:02.930518 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 16, length 64
+21:28:02.930549 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 16, length 64
+21:28:03.018488 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 16, length 64
+21:28:03.018507 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 16, length 64
+21:28:03.173299 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 24, length 64
+21:28:03.173330 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 24, length 64
+21:28:03.258680 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 24, length 64
+21:28:03.258705 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 24, length 64
+21:28:03.434911 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 17, length 64
+21:28:03.434940 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 17, length 64
+21:28:03.522259 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 17, length 64
+21:28:03.522283 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 17, length 64
+21:28:03.674617 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 25, length 64
+21:28:03.674641 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 25, length 64
+21:28:03.760725 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 25, length 64
+21:28:03.760748 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 25, length 64
+21:28:03.938361 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 18, length 64
+21:28:03.938391 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 18, length 64
+21:28:04.026404 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 18, length 64
+21:28:04.026428 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 18, length 64
+21:28:04.176384 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 26, length 64
+21:28:04.176410 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 26, length 64
+21:28:04.261560 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 26, length 64
+21:28:04.261594 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 26, length 64
+21:28:04.442362 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 19, length 64
+21:28:04.442384 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 19, length 64
+21:28:04.530433 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 19, length 64
+21:28:04.530456 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 19, length 64
+21:28:04.677405 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 27, length 64
+21:28:04.677430 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 27, length 64
+21:28:04.763395 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 27, length 64
+21:28:04.763421 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 27, length 64
+21:28:04.946493 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 20, length 64
+21:28:04.946521 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 20, length 64
+21:28:05.034591 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 20, length 64
+21:28:05.034614 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 20, length 64
+21:28:05.178523 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 28, length 64
+21:28:05.178552 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 28, length 64
+21:28:05.264608 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 28, length 64
+21:28:05.264635 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 28, length 64
+21:28:05.450179 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 21, length 64
+21:28:05.450203 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 21, length 64
+21:28:05.538288 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 21, length 64
+21:28:05.538313 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 21, length 64
+21:28:05.679967 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 29, length 64
+21:28:05.679992 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 29, length 64
+21:28:05.765554 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 29, length 64
+21:28:05.765578 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 29, length 64
+21:28:05.954783 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 22, length 64
+21:28:05.954807 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 22, length 64
+21:28:06.042272 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 22, length 64
+21:28:06.042295 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 22, length 64
+21:28:06.181199 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 30, length 64
+21:28:06.181223 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 30, length 64
+21:28:06.266511 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 30, length 64
+21:28:06.266535 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 30, length 64
+21:28:06.458663 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 23, length 64
+21:28:06.458688 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 23, length 64
+21:28:06.546619 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 23, length 64
+21:28:06.546649 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 23, length 64
+21:28:06.682485 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 31, length 64
+21:28:06.682513 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 31, length 64
+21:28:06.768100 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 31, length 64
+21:28:06.768128 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 31, length 64
+21:28:06.963094 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 24, length 64
+21:28:06.963123 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 24, length 64
+21:28:07.050365 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 24, length 64
+21:28:07.050388 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 24, length 64
+21:28:07.184109 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 32, length 64
+21:28:07.184138 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 32, length 64
+21:28:07.269599 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 32, length 64
+21:28:07.269623 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 32, length 64
+21:28:07.466407 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 25, length 64
+21:28:07.466432 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 25, length 64
+21:28:07.554795 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 25, length 64
+21:28:07.554821 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 25, length 64
+21:28:07.685661 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 33, length 64
+21:28:07.685690 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 33, length 64
+21:28:07.773465 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 33, length 64
+21:28:07.773489 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 33, length 64
+21:28:07.971161 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 26, length 64
+21:28:07.971192 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 26, length 64
+21:28:08.058796 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 26, length 64
+21:28:08.058818 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 26, length 64
+21:28:08.187580 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 34, length 64
+21:28:08.187610 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 34, length 64
+21:28:08.274413 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 34, length 64
+21:28:08.274429 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 34, length 64
+21:28:08.474337 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 27, length 64
+21:28:08.474362 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 27, length 64
+21:28:08.562614 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 27, length 64
+21:28:08.562641 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 27, length 64
+21:28:08.689551 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 35, length 64
+21:28:08.689580 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 35, length 64
+21:28:08.781391 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 35, length 64
+21:28:08.781420 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 35, length 64
+21:28:08.979321 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 28, length 64
+21:28:08.979351 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 28, length 64
+21:28:09.066215 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 28, length 64
+21:28:09.066239 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 28, length 64
+21:28:09.190939 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 36, length 64
+21:28:09.190963 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 36, length 64
+21:28:09.283181 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 36, length 64
+21:28:09.283212 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 36, length 64
+21:28:09.482221 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 29, length 64
+21:28:09.482245 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 29, length 64
+21:28:09.570588 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 29, length 64
+21:28:09.570620 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 29, length 64
+21:28:09.692490 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 37, length 64
+21:28:09.692520 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 37, length 64
+21:28:09.783607 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 37, length 64
+21:28:09.783638 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 37, length 64
+21:28:09.986464 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 30, length 64
+21:28:09.986485 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 30, length 64
+21:28:10.074356 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 30, length 64
+21:28:10.074379 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 30, length 64
+21:28:10.194033 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 38, length 64
+21:28:10.194063 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 38, length 64
+21:28:10.284598 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 38, length 64
+21:28:10.284622 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 38, length 64
+21:28:10.491010 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 31, length 64
+21:28:10.491041 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 31, length 64
+21:28:10.578445 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 31, length 64
+21:28:10.578469 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 31, length 64
+21:28:10.695434 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 39, length 64
+21:28:10.695458 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 39, length 64
+21:28:10.786620 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 39, length 64
+21:28:10.786648 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 39, length 64
+21:28:10.994546 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 32, length 64
+21:28:10.994577 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 32, length 64
+21:28:11.082418 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 32, length 64
+21:28:11.082442 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 32, length 64
+21:28:11.197200 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 40, length 64
+21:28:11.197223 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 40, length 64
+21:28:11.288174 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 40, length 64
+21:28:11.288197 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 40, length 64
+21:28:11.498626 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 33, length 64
+21:28:11.498656 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 33, length 64
+21:28:11.586317 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 33, length 64
+21:28:11.586340 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 33, length 64
+21:28:11.698114 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 41, length 64
+21:28:11.698138 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 41, length 64
+21:28:11.789529 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 41, length 64
+21:28:11.789559 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 41, length 64
+21:28:12.002601 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 34, length 64
+21:28:12.002646 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 34, length 64
+21:28:12.090971 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 34, length 64
+21:28:12.091002 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 34, length 64
+21:28:12.199660 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 42, length 64
+21:28:12.199690 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 42, length 64
+21:28:12.290976 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 42, length 64
+21:28:12.291000 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 42, length 64
+21:28:12.506818 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 35, length 64
+21:28:12.506847 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 35, length 64
+21:28:12.594281 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 35, length 64
+21:28:12.594305 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 35, length 64
+21:28:12.702547 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 43, length 64
+21:28:12.702577 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 43, length 64
+21:28:12.792193 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 43, length 64
+21:28:12.792219 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 43, length 64
+21:28:13.010291 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 36, length 64
+21:28:13.010322 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 36, length 64
+21:28:13.098598 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 36, length 64
+21:28:13.098628 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 36, length 64
+21:28:13.202571 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 44, length 64
+21:28:13.202599 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 44, length 64
+21:28:13.293525 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 44, length 64
+21:28:13.293564 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 44, length 64
+21:28:13.514545 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 37, length 64
+21:28:13.514570 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 37, length 64
+21:28:13.602573 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 37, length 64
+21:28:13.602600 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 37, length 64
+21:28:13.704649 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 45, length 64
+21:28:13.704693 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 45, length 64
+21:28:13.795320 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 45, length 64
+21:28:13.795350 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 45, length 64
+21:28:14.018450 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 38, length 64
+21:28:14.018476 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 38, length 64
+21:28:14.106410 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 38, length 64
+21:28:14.106434 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 38, length 64
+21:28:14.205161 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 46, length 64
+21:28:14.205189 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 46, length 64
+21:28:14.297917 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 46, length 64
+21:28:14.297944 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 46, length 64
+21:28:14.522642 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 39, length 64
+21:28:14.522669 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 39, length 64
+21:28:14.610899 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 39, length 64
+21:28:14.610928 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 39, length 64
+21:28:14.707501 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 47, length 64
+21:28:14.707530 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 47, length 64
+21:28:14.798703 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 47, length 64
+21:28:14.798728 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 47, length 64
+21:28:15.026519 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 40, length 64
+21:28:15.026543 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 40, length 64
+21:28:15.114551 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 40, length 64
+21:28:15.114580 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 40, length 64
+21:28:15.208151 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 48, length 64
+21:28:15.208179 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 48, length 64
+21:28:15.300271 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 48, length 64
+21:28:15.300300 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 48, length 64
+21:28:15.530586 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 41, length 64
+21:28:15.530615 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 41, length 64
+21:28:15.618963 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 41, length 64
+21:28:15.618994 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 41, length 64
+21:28:15.710275 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 49, length 64
+21:28:15.710304 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 49, length 64
+21:28:15.802270 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 49, length 64
+21:28:15.802299 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 49, length 64
+21:28:16.035327 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 42, length 64
+21:28:16.035354 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 42, length 64
+21:28:16.123083 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 42, length 64
+21:28:16.123114 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 42, length 64
+21:28:16.212403 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19239, seq 50, length 64
+21:28:16.212433 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19239, seq 50, length 64
+21:28:16.303186 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19240, seq 50, length 64
+21:28:16.303213 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19240, seq 50, length 64
+21:28:16.539236 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 43, length 64
+21:28:16.539265 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 43, length 64
+21:28:16.626527 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 43, length 64
+21:28:16.626558 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 43, length 64
+21:28:16.940695 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 19241, seq 1, length 64
+21:28:16.940720 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 19241, seq 1, length 64
+21:28:17.042917 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 44, length 64
+21:28:17.042947 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 44, length 64
+21:28:17.130343 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 44, length 64
+21:28:17.130367 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 44, length 64
+21:28:17.546468 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 45, length 64
+21:28:17.546492 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 45, length 64
+21:28:17.634280 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 45, length 64
+21:28:17.634304 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 45, length 64
+21:28:18.050587 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 46, length 64
+21:28:18.050616 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 46, length 64
+21:28:18.138950 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 46, length 64
+21:28:18.138981 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 46, length 64
+21:28:18.555072 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 47, length 64
+21:28:18.555101 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 47, length 64
+21:28:18.642442 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 47, length 64
+21:28:18.642472 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 47, length 64
+21:28:19.058603 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 48, length 64
+21:28:19.058633 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 48, length 64
+21:28:19.146921 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 48, length 64
+21:28:19.146951 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 48, length 64
+21:28:19.562878 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 49, length 64
+21:28:19.562907 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 49, length 64
+21:28:19.650442 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 49, length 64
+21:28:19.650470 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 49, length 64
+21:28:20.066915 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31964, seq 50, length 64
+21:28:20.066945 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31964, seq 50, length 64
+21:28:20.154926 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31965, seq 50, length 64
+21:28:20.154953 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31965, seq 50, length 64
+21:28:20.796545 08:00:27:00:28:03 > c6:a1:38:48:c6:5a, ethertype IPv4 (0x0800), length 98: 192.168.10.100 > 192.168.10.1: ICMP echo request, id 31966, seq 1, length 64
+21:28:20.796568 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 98: 192.168.10.1 > 192.168.10.100: ICMP echo reply, id 31966, seq 1, length 64
+
+448 packets captured
+448 packets received by filter
+0 packets dropped by kernel

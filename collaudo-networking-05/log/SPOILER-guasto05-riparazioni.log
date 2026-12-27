@@ -1,0 +1,80 @@
+== corretta ==
+col guasto: curl: (7) Failed to connect to 1.1.1.1:80 after 1058 ms: Could not connect to server
+000 codice 7 default via 192.168.1.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+riavviato
+riparato: 301 codice 0 default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+Lezione 05: guasto pronto.  [password chieste: 1] rc=0 
+rifatto: curl: (7) Failed to connect to 1.1.1.1:80 after 3067 ms: Could not connect to server
+000 codice 7 default via 192.168.1.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+dhcp-range=192.168.10.100,192.168.10.199,12h dhcp-option=option:router,192.168.1.1 dhcp-host=08:00:27:00:0a:03,192.168.10.10 
+== tolta ==
+col guasto: curl: (7) Failed to connect to 1.1.1.1:80 after 3117 ms: Could not connect to server
+000 codice 7 default via 192.168.1.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+riavviato
+riparato: 301 codice 0 default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+Lezione 05: guasto pronto.  [password chieste: 1] rc=0 
+rifatto: curl: (7) Failed to connect to 1.1.1.1:80 after 3088 ms: Could not connect to server
+000 codice 7 default via 192.168.1.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+dhcp-range=192.168.10.100,192.168.10.199,12h dhcp-option=option:router,192.168.1.1 dhcp-host=08:00:27:00:0a:03,192.168.10.10 
+== numero ==
+col guasto: curl: (7) Failed to connect to 1.1.1.1:80 after 3119 ms: Could not connect to server
+000 codice 7 default via 192.168.1.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+riavviato
+riparato: 301 codice 0 default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+Lezione 05: guasto pronto.  [password chieste: 1] rc=0 
+rifatto: curl: (7) Failed to connect to 1.1.1.1:80 after 3103 ms: Could not connect to server
+000 codice 7 default via 192.168.1.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+dhcp-range=192.168.10.100,192.168.10.199,12h dhcp-option=option:router,192.168.1.1 dhcp-host=08:00:27:00:0a:03,192.168.10.10 
+
+real	2m36.820s
+user	0m2.311s
+sys	0m0.209s
+== zero ==
+col guasto: curl: (7) Failed to connect to 1.1.1.1:80 after 3104 ms: Could not connect to server
+000 codice 7 default via 192.168.1.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+riavviato
+riparato: 301 codice 0 default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+Lezione 05: guasto pronto.  [password chieste: 1] rc=0 
+rifatto: curl: (7) Failed to connect to 1.1.1.1:80 after 3122 ms: Could not connect to server
+000 codice 7 default via 192.168.1.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+dhcp-range=192.168.10.100,192.168.10.199,12h dhcp-option=option:router,192.168.1.1 dhcp-host=08:00:27:00:0a:03,192.168.10.10 
+== etichetta ==
+col guasto: curl: (7) Failed to connect to 1.1.1.1:80 after 3104 ms: Could not connect to server
+000 codice 7 default via 192.168.1.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+riavviato
+riparato: 301 codice 0 default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+Lezione 05: guasto pronto.  [password chieste: 1] rc=0 
+rifatto: curl: (7) Failed to connect to 1.1.1.1:80 after 3100 ms: Could not connect to server
+000 codice 7 default via 192.168.1.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+dhcp-range=192.168.10.100,192.168.10.199,12h dhcp-option=option:router,192.168.1.1 dhcp-host=08:00:27:00:0a:03,192.168.10.10 
+== spostata ==
+col guasto: curl: (7) Failed to connect to 1.1.1.1:80 after 3101 ms: Could not connect to server
+000 codice 7 default via 192.168.1.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+riavviato
+riparato: 301 codice 0 default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+Lezione 05: guasto pronto.  [password chieste: 1] rc=0 
+rifatto: curl: (7) Failed to connect to 1.1.1.1:80 after 3082 ms: Could not connect to server
+000 codice 7 default via 192.168.1.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+dhcp-range=192.168.10.100,192.168.10.199,12h dhcp-option=option:router,192.168.1.1 dhcp-host=08:00:27:00:0a:03,192.168.10.10 
+== forzata ==
+col guasto: curl: (7) Failed to connect to 1.1.1.1:80 after 3073 ms: Could not connect to server
+000 codice 7 default via 192.168.1.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+riavviato
+riparato: 301 codice 0 default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+Lezione 05: guasto pronto.  [password chieste: 1] rc=0 
+rifatto: curl: (7) Failed to connect to 1.1.1.1:80 after 3073 ms: Could not connect to server
+000 codice 7 default via 192.168.1.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+dhcp-range=192.168.10.100,192.168.10.199,12h dhcp-option=option:router,192.168.1.1 dhcp-host=08:00:27:00:0a:03,192.168.10.10 
+== identita ==
+col guasto: curl: (7) Failed to connect to 1.1.1.1:80 after 3098 ms: Could not connect to server
+000 codice 7 default via 192.168.1.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+riavviato
+riparato: 301 codice 0 default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+Lezione 05: guasto pronto.  [password chieste: 1] rc=0 
+rifatto: curl: (7) Failed to connect to 1.1.1.1:80 after 3122 ms: Could not connect to server
+000 codice 7 default via 192.168.1.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+dhcp-range=192.168.10.100,192.168.10.199,12h dhcp-option=option:router,192.168.1.1 dhcp-host=net-arch,192.168.10.10,infinite 
+
+real	4m19.666s
+user	0m3.751s
+sys	0m0.316s

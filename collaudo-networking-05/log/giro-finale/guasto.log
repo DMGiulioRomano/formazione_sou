@@ -1,0 +1,31 @@
+
+######## Guasto: Mac  [22:49:41]
+spawn env LEZIONE=05 make -s -C /home/user/lez rete-guasto
+Password di remoto per sudo: 
+Lezione 05: guasto pronto.
+
+[password chieste: 1] rc=0
+
+######## Guasto, il sintomo: Arch  [22:49:57]
+enp0s9           UP             192.168.10.10/24 metric 1024 
+PING 192.168.10.1 (192.168.10.1) 56(84) bytes of data.
+64 bytes from 192.168.10.1: icmp_seq=1 ttl=64 time=2.64 ms
+64 bytes from 192.168.10.1: icmp_seq=2 ttl=64 time=1.38 ms
+
+--- 192.168.10.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 1.380/2.008/2.636/0.628 ms
+codice 0
+curl: (7) Failed to connect to 1.1.1.1:80 after 3108 ms: Could not connect to server
+000
+codice 7
+
+######## Guasto, il sintomo: Debian  [22:50:06]
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=255 time=0.841 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=255 time=0.670 ms
+
+--- 1.1.1.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 0.670/0.755/0.841/0.085 ms
+codice 0

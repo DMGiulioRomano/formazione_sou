@@ -1,0 +1,104 @@
+tcpdump: listening on enp0s9, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+21:22:30.458903 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: (tos 0xc0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 328)
+    0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300, xid 0xd4cebd24, secs 1, Flags [none]
+	  Client-Ethernet-Address 08:00:27:00:0a:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    Hostname (12), length 8: "arch-lab"
+	    DHCP-Message (53), length 1: Discover
+	    Parameter-Request (55), length 11: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), Static-Route (33), NTP (42), URL (114)
+	      Unknown (120), Classless-Static-Route (121), Unknown (162)
+	    MSZ (57), length 2: 1500
+	    Client-ID (61), length 19: hardware-type 255, ed:4e:f8:d7:00:02:00:00:ab:11:e3:49:05:54:12:01:e3:18
+	    SLP-NA (80), length 0""
+21:22:30.459455 c6:a1:38:48:c6:5a > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Request who-has 192.168.10.130 tell 192.168.10.1, length 28
+21:22:30.695257 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 342: (tos 0xc0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 328)
+    0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300, xid 0xe097ffc7, secs 1, Flags [none]
+	  Client-Ethernet-Address 08:00:27:00:0a:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    Hostname (12), length 8: "arch-lab"
+	    DHCP-Message (53), length 1: Discover
+	    Parameter-Request (55), length 11: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), Static-Route (33), NTP (42), URL (114)
+	      Unknown (120), Classless-Static-Route (121), Unknown (162)
+	    MSZ (57), length 2: 1500
+	    Client-ID (61), length 19: hardware-type 255, ed:4e:f8:d7:00:02:00:00:ab:11:e3:49:05:54:12:01:e3:18
+	    SLP-NA (80), length 0""
+21:22:31.477837 c6:a1:38:48:c6:5a > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Request who-has 192.168.10.130 tell 192.168.10.1, length 28
+21:22:32.501923 c6:a1:38:48:c6:5a > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Request who-has 192.168.10.130 tell 192.168.10.1, length 28
+21:22:33.463249 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 342: (tos 0xc0, ttl 64, id 19843, offset 0, flags [none], proto UDP (17), length 328)
+    192.168.10.1.67 > 192.168.10.130.68: BOOTP/DHCP, Reply, length 300, xid 0xd4cebd24, secs 1, Flags [none]
+	  Your-IP 192.168.10.130
+	  Server-IP 192.168.10.1
+	  Client-Ethernet-Address 08:00:27:00:0a:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Server-ID (54), length 4: 192.168.10.1
+	    Lease-Time (51), length 4: 120
+	    RN (58), length 4: 60
+	    RB (59), length 4: 105
+	    Subnet-Mask (1), length 4: 255.255.255.0
+	    BR (28), length 4: 192.168.10.255
+	    Domain-Name-Server (6), length 4: 1.1.1.1
+	    Default-Gateway (3), length 4: 192.168.10.1
+21:22:33.463315 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 342: (tos 0xc0, ttl 64, id 19844, offset 0, flags [none], proto UDP (17), length 328)
+    192.168.10.1.67 > 192.168.10.130.68: BOOTP/DHCP, Reply, length 300, xid 0xe097ffc7, secs 1, Flags [none]
+	  Your-IP 192.168.10.130
+	  Server-IP 192.168.10.1
+	  Client-Ethernet-Address 08:00:27:00:0a:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Server-ID (54), length 4: 192.168.10.1
+	    Lease-Time (51), length 4: 120
+	    RN (58), length 4: 60
+	    RB (59), length 4: 105
+	    Subnet-Mask (1), length 4: 255.255.255.0
+	    BR (28), length 4: 192.168.10.255
+	    Domain-Name-Server (6), length 4: 1.1.1.1
+	    Default-Gateway (3), length 4: 192.168.10.1
+21:22:33.472548 08:00:27:00:0a:03 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 346: (tos 0xc0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 332)
+    0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 304, xid 0xe097ffc7, secs 3, Flags [none]
+	  Client-Ethernet-Address 08:00:27:00:0a:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    Hostname (12), length 8: "arch-lab"
+	    Requested-IP (50), length 4: 192.168.10.130
+	    DHCP-Message (53), length 1: Request
+	    Server-ID (54), length 4: 192.168.10.1
+	    Parameter-Request (55), length 11: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), Static-Route (33), NTP (42), URL (114)
+	      Unknown (120), Classless-Static-Route (121), Unknown (162)
+	    MSZ (57), length 2: 1500
+	    Client-ID (61), length 19: hardware-type 255, ed:4e:f8:d7:00:02:00:00:ab:11:e3:49:05:54:12:01:e3:18
+21:22:33.473012 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype IPv4 (0x0800), length 344: (tos 0xc0, ttl 64, id 19846, offset 0, flags [none], proto UDP (17), length 330)
+    192.168.10.1.67 > 192.168.10.130.68: BOOTP/DHCP, Reply, length 302, xid 0xe097ffc7, secs 3, Flags [none]
+	  Your-IP 192.168.10.130
+	  Server-IP 192.168.10.1
+	  Client-Ethernet-Address 08:00:27:00:0a:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: ACK
+	    Server-ID (54), length 4: 192.168.10.1
+	    Lease-Time (51), length 4: 120
+	    RN (58), length 4: 60
+	    RB (59), length 4: 105
+	    Subnet-Mask (1), length 4: 255.255.255.0
+	    BR (28), length 4: 192.168.10.255
+	    Hostname (12), length 8: "arch-lab"
+	    Domain-Name-Server (6), length 4: 1.1.1.1
+	    Default-Gateway (3), length 4: 192.168.10.1
+21:22:38.617833 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Request who-has 192.168.10.130 tell 192.168.10.1, length 28
+21:22:38.618274 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype ARP (0x0806), length 60: Ethernet (len 6), IPv4 (len 4), Reply 192.168.10.130 is-at 08:00:27:00:0a:03, length 46
+21:23:09.173251 08:00:27:00:0a:03 > c6:a1:38:48:c6:5a, ethertype ARP (0x0806), length 60: Ethernet (len 6), IPv4 (len 4), Request who-has 192.168.10.1 tell 192.168.10.130, length 46
+21:23:09.173269 c6:a1:38:48:c6:5a > 08:00:27:00:0a:03, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Reply 192.168.10.1 is-at c6:a1:38:48:c6:5a, length 28
+
+13 packets captured
+13 packets received by filter
+0 packets dropped by kernel

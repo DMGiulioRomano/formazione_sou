@@ -1,0 +1,131 @@
+
+######## Mac  [22:54:26]
+mac$ NOME=fine-05 make rete-istantanea
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: f20b787c-36e9-4cb6-87a4-83b219f00119
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: c5df126d-a8c4-4106-a000-351d5621905f
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 2e3011a6-3313-4040-b062-05fda80a3ee8
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: cbb3bf0c-7050-4366-afaf-0e814c43e2d7
+Istantanea 'fine-05' su: net-debian net-arch net-rocky net-arch2
+mac$ NOME=inizio-05 make rete-ripristina
+Restoring snapshot 'inizio-05' (b1a87642-4d36-4f6e-b263-59a657e73f7f)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Restoring snapshot 'inizio-05' (da304ab9-f8e1-4041-91d4-58f84599d257)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Restoring snapshot 'inizio-05' (b2f675a3-4e12-4fbe-ac6d-45cc2d33d11b)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Restoring snapshot 'inizio-05' (f80342f7-5f7d-45a7-8d88-40bac16edeb5)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Ripristinata 'inizio-05' su: net-debian net-arch net-rocky net-arch2
+mac$ QUALI="net-debian net-arch" make rete-avvia
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+
+######## Stato: Arch  [22:56:18]
+[Match]
+Name=enp0s9
+
+[Network]
+Address=192.168.10.10/24
+Gateway=192.168.10.1
+enp0s9           UP             192.168.10.10/24 
+default via 192.168.10.1 dev enp0s9 proto static 
+301
+codice 0
+
+######## Stato: Debian  [22:56:23]
+cat: /etc/dnsmasq.d/lan.conf: No such file or directory
+inactive
+active
+bash: line 2: sysctl: command not found
+mac$ make rete-spegni
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+mac$ NOME=fine-05 make rete-ripristina
+Restoring snapshot 'fine-05' (f20b787c-36e9-4cb6-87a4-83b219f00119)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Restoring snapshot 'fine-05' (c5df126d-a8c4-4106-a000-351d5621905f)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Restoring snapshot 'fine-05' (2e3011a6-3313-4040-b062-05fda80a3ee8)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Restoring snapshot 'fine-05' (cbb3bf0c-7050-4366-afaf-0e814c43e2d7)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Ripristinata 'fine-05' su: net-debian net-arch net-rocky net-arch2
+mac$ make rete-avvia
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+
+######## Stato: Arch  [22:58:24]
+[Match]
+Name=enp0s9
+
+[Network]
+DHCP=ipv4
+enp0s9           UP             192.168.10.10/24 metric 1024 
+default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+301
+codice 0
+
+######## Stato: Debian  [22:58:30]
+# DHCP della filiale, solo sulla lan
+port=0
+interface=enp0s9
+bind-interfaces
+dhcp-range=192.168.10.100,192.168.10.199,12h
+dhcp-option=option:router,192.168.10.1
+dhcp-option=option:dns-server,1.1.1.1
+# net-arch, dal MAC di enp0s9
+dhcp-host=08:00:27:00:0a:03,192.168.10.10
+active
+active
+bash: line 2: sysctl: command not found
+
+######## le tre di sempre  [22:59:16]
+mac$ make rete-stato
+net-debian   running    istantanea: fine-05
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     running    istantanea: fine-05
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    running    istantanea: fine-05
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: fine-05
+    scheda 1  nat             -          cavo off  080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            fbb6e086-cb7f-4f2c-85b1-1e8cf19263a2
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 5.231/5.231/5.231/0.000 ms
+1 packets transmitted, 1 received, 0% packet loss, time 1ms
+rtt min/avg/max/mdev = 24.755/24.755/24.755/0.000 ms
+mac$ make rete-spegni
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+net-rocky: spegnimento chiesto

@@ -1,0 +1,102 @@
+
+######## 00-percorso, passo 5  [21:51:40]
+mac$ make rete-spegni
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    non creata
+
+Reti host-only:
+    Name:            gestione
+    GUID:            fbb6e086-cb7f-4f2c-85b1-1e8cf19263a2
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    
+mac$ make rete-crea
+== Rete di gestione ==
+  'gestione' esiste già
+
+== net-debian, clone di deb-base ==
+  esiste già
+  ha già istantanee: schede lasciate come sono
+
+== net-arch, clone di lab-arch ==
+  esiste già
+  ha già istantanee: schede lasciate come sono
+
+== net-rocky, clone di lab-rocky ==
+  esiste già
+  ha già istantanee: schede lasciate come sono
+
+== net-arch2, clone di lab-arch ==
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "net-arch2"
+
+== Il banco ==
+  VM           RAM (MB)   SSH per la preparazione   gestione
+  net-debian   512        127.0.0.1:2230            192.168.56.30
+  net-arch     512        127.0.0.1:2210            192.168.56.10
+  net-rocky    1024       127.0.0.1:2220            192.168.56.20
+  net-arch2    512        127.0.0.1:2240            192.168.56.40
+
+Prossimo passo: la preparazione dentro i cloni nuovi
+(studio/lezioni/networking/00-percorso.md, «Preparare le macchine»).
+net-arch2 serve dalla lezione 05: fino ad allora resta spenta.
+mac$ QUALI=net-arch2 make rete-avvia
+Waiting for VM "net-arch2" to power on...
+VM "net-arch2" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+enp0s8           UP             192.168.56.40/24 fe80::a00:27ff:fe00:2802/64 
+mac$ QUALI=net-arch2 make rete-pronto
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 6ad9ede5-d22f-493b-909b-b19e6fc60084
+Istantanea 'pronto' su: net-arch2
+Cavo NAT staccato a: net-arch2. Si esce solo dal router.
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: pronto
+    scheda 1  nat             -          cavo off  080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            fbb6e086-cb7f-4f2c-85b1-1e8cf19263a2
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    
+
+real	2m30.854s
+user	0m3.324s
+sys	0m0.618s

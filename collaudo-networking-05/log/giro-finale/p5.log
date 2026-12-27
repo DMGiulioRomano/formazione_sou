@@ -1,0 +1,121 @@
+
+######## 5: Arch, il ping che resta acceso  [22:41:47]
+
+######## 5: Mac  [22:41:47]
+mac$ QUALI=net-arch2 make rete-avvia
+Waiting for VM "net-arch2" to power on...
+VM "net-arch2" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+1798411417.644862577
+
+######## 5: net-arch2  [22:43:37]
+enp0s9           UP             08:00:27:00:28:03 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027002803
+    inet 192.168.10.130/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 107sec preferred_lft 107sec
+PING 192.168.10.1 (192.168.10.1) 56(84) bytes of data.
+64 bytes from 192.168.10.1: icmp_seq=1 ttl=64 time=7.81 ms
+64 bytes from 192.168.10.1: icmp_seq=2 ttl=64 time=0.966 ms
+64 bytes from 192.168.10.1: icmp_seq=3 ttl=64 time=1.11 ms
+64 bytes from 192.168.10.1: icmp_seq=4 ttl=64 time=1.32 ms
+64 bytes from 192.168.10.1: icmp_seq=5 ttl=64 time=1.28 ms
+
+--- 192.168.10.1 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4009ms
+rtt min/avg/max/mdev = 0.966/2.496/7.813/2.661 ms
+5cba70c62eb7422eb20d827121983bec
+1798411427.294722460
+
+######## 5: Debian  [22:43:47]
+1798411531 08:00:27:00:0a:03 192.168.10.130 net-arch ff:ed:4e:f8:d7:00:02:00:00:ab:11:e3:49:05:54:12:01:e3:18
+192.168.10.149 FAILED 
+192.168.10.130 lladdr 08:00:27:00:28:03 REACHABLE 
+192.168.10.10 FAILED 
+DHCPDISCOVER(enp0s9) 08:00:27:00:28:03
+DHCPOFFER(enp0s9) 192.168.10.130 08:00:27:00:28:03
+DHCPREQUEST(enp0s9) 192.168.10.130 08:00:27:00:28:03
+DHCPACK(enp0s9) 192.168.10.130 08:00:27:00:28:03 net-arch2
+DHCPREQUEST(enp0s9) 192.168.10.130 08:00:27:00:0a:03
+DHCPACK(enp0s9) 192.168.10.130 08:00:27:00:0a:03 net-arch
+
+######## 5: Arch, secondo terminale  [22:43:52]
+5cba70c62eb7422eb20d827121983bec
+enp0s9           UP             08:00:27:00:0a:03 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet 192.168.10.130/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 99sec preferred_lft 99sec
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet 192.168.10.130/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 110sec preferred_lft 110sec
+PING 192.168.10.1 (192.168.10.1) 56(84) bytes of data.
+[1798411308.054102] 64 bytes from 192.168.10.1: icmp_seq=1 ttl=64 time=2.22 ms
+[1798411310.055215] 64 bytes from 192.168.10.1: icmp_seq=2 ttl=64 time=1.56 ms
+[1798411312.058031] 64 bytes from 192.168.10.1: icmp_seq=3 ttl=64 time=1.60 ms
+[1798411314.060371] 64 bytes from 192.168.10.1: icmp_seq=4 ttl=64 time=1.20 ms
+[1798411316.063835] 64 bytes from 192.168.10.1: icmp_seq=5 ttl=64 time=1.58 ms
+[1798411318.067026] 64 bytes from 192.168.10.1: icmp_seq=6 ttl=64 time=2.07 ms
+[1798411320.069694] 64 bytes from 192.168.10.1: icmp_seq=7 ttl=64 time=1.49 ms
+[1798411322.072337] 64 bytes from 192.168.10.1: icmp_seq=8 ttl=64 time=1.58 ms
+[1798411324.075112] 64 bytes from 192.168.10.1: icmp_seq=9 ttl=64 time=1.43 ms
+[1798411326.076239] 64 bytes from 192.168.10.1: icmp_seq=10 ttl=64 time=1.17 ms
+[1798411328.080107] 64 bytes from 192.168.10.1: icmp_seq=11 ttl=64 time=1.58 ms
+[1798411330.082353] 64 bytes from 192.168.10.1: icmp_seq=12 ttl=64 time=1.23 ms
+[1798411332.086315] 64 bytes from 192.168.10.1: icmp_seq=13 ttl=64 time=1.65 ms
+[1798411334.089266] 64 bytes from 192.168.10.1: icmp_seq=14 ttl=64 time=1.71 ms
+[1798411336.091702] 64 bytes from 192.168.10.1: icmp_seq=15 ttl=64 time=1.30 ms
+[1798411338.095679] 64 bytes from 192.168.10.1: icmp_seq=16 ttl=64 time=1.54 ms
+[1798411340.098814] 64 bytes from 192.168.10.1: icmp_seq=17 ttl=64 time=1.56 ms
+[1798411342.101851] 64 bytes from 192.168.10.1: icmp_seq=18 ttl=64 time=1.68 ms
+[1798411344.103266] 64 bytes from 192.168.10.1: icmp_seq=19 ttl=64 time=1.64 ms
+[1798411346.106352] 64 bytes from 192.168.10.1: icmp_seq=20 ttl=64 time=1.66 ms
+[1798411348.109549] 64 bytes from 192.168.10.1: icmp_seq=21 ttl=64 time=1.80 ms
+[1798411350.112586] 64 bytes from 192.168.10.1: icmp_seq=22 ttl=64 time=1.82 ms
+[1798411352.115221] 64 bytes from 192.168.10.1: icmp_seq=23 ttl=64 time=1.45 ms
+[1798411354.117145] 64 bytes from 192.168.10.1: icmp_seq=24 ttl=64 time=1.34 ms
+[1798411356.119930] 64 bytes from 192.168.10.1: icmp_seq=25 ttl=64 time=0.963 ms
+[1798411358.123182] 64 bytes from 192.168.10.1: icmp_seq=26 ttl=64 time=1.19 ms
+[1798411360.127031] 64 bytes from 192.168.10.1: icmp_seq=27 ttl=64 time=1.88 ms
+[1798411362.129283] 64 bytes from 192.168.10.1: icmp_seq=28 ttl=64 time=1.20 ms
+[1798411364.131914] 64 bytes from 192.168.10.1: icmp_seq=29 ttl=64 time=1.47 ms
+[1798411366.134330] 64 bytes from 192.168.10.1: icmp_seq=30 ttl=64 time=1.37 ms
+[1798411368.137701] 64 bytes from 192.168.10.1: icmp_seq=31 ttl=64 time=1.71 ms
+[1798411370.140631] 64 bytes from 192.168.10.1: icmp_seq=32 ttl=64 time=1.49 ms
+[1798411372.143136] 64 bytes from 192.168.10.1: icmp_seq=33 ttl=64 time=1.15 ms
+[1798411374.145110] 64 bytes from 192.168.10.1: icmp_seq=34 ttl=64 time=1.13 ms
+[1798411376.146327] 64 bytes from 192.168.10.1: icmp_seq=35 ttl=64 time=1.19 ms
+[1798411378.149894] 64 bytes from 192.168.10.1: icmp_seq=36 ttl=64 time=1.35 ms
+[1798411380.153844] 64 bytes from 192.168.10.1: icmp_seq=37 ttl=64 time=1.69 ms
+[1798411382.156827] 64 bytes from 192.168.10.1: icmp_seq=38 ttl=64 time=1.94 ms
+[1798411384.159142] 64 bytes from 192.168.10.1: icmp_seq=39 ttl=64 time=1.13 ms
+[1798411386.162701] 64 bytes from 192.168.10.1: icmp_seq=40 ttl=64 time=1.31 ms
+[1798411388.165337] 64 bytes from 192.168.10.1: icmp_seq=41 ttl=64 time=1.31 ms
+[1798411390.168553] 64 bytes from 192.168.10.1: icmp_seq=42 ttl=64 time=1.15 ms
+[1798411392.171901] 64 bytes from 192.168.10.1: icmp_seq=43 ttl=64 time=1.11 ms
+[1798411394.174514] 64 bytes from 192.168.10.1: icmp_seq=44 ttl=64 time=1.89 ms
+[1798411396.176912] 64 bytes from 192.168.10.1: icmp_seq=45 ttl=64 time=1.52 ms
+[1798411398.178758] 64 bytes from 192.168.10.1: icmp_seq=46 ttl=64 time=1.39 ms
+[1798411400.182189] 64 bytes from 192.168.10.1: icmp_seq=47 ttl=64 time=1.14 ms
+[1798411402.186492] 64 bytes from 192.168.10.1: icmp_seq=48 ttl=64 time=2.06 ms
+[1798411404.187851] 64 bytes from 192.168.10.1: icmp_seq=49 ttl=64 time=1.39 ms
+[1798411406.191094] 64 bytes from 192.168.10.1: icmp_seq=50 ttl=64 time=1.26 ms
+[1798411410.210538] 64 bytes from 192.168.10.1: icmp_seq=52 ttl=64 time=1.15 ms
+[1798411412.214056] 64 bytes from 192.168.10.1: icmp_seq=53 ttl=64 time=1.47 ms
+[1798411414.215131] 64 bytes from 192.168.10.1: icmp_seq=54 ttl=64 time=1.11 ms
+[1798411416.218111] 64 bytes from 192.168.10.1: icmp_seq=55 ttl=64 time=1.16 ms
+[1798411418.221801] 64 bytes from 192.168.10.1: icmp_seq=56 ttl=64 time=1.65 ms
+[1798411420.224706] 64 bytes from 192.168.10.1: icmp_seq=57 ttl=64 time=1.75 ms
+[1798411422.226690] 64 bytes from 192.168.10.1: icmp_seq=58 ttl=64 time=1.27 ms
+[1798411442.662494] 64 bytes from 192.168.10.1: icmp_seq=68 ttl=64 time=4.45 ms
+[1798411444.661758] 64 bytes from 192.168.10.1: icmp_seq=69 ttl=64 time=1.43 ms
+[1798411446.665287] 64 bytes from 192.168.10.1: icmp_seq=70 ttl=64 time=1.18 ms
+[1798411448.669681] 64 bytes from 192.168.10.1: icmp_seq=71 ttl=64 time=1.95 ms
+[1798411450.672306] 64 bytes from 192.168.10.1: icmp_seq=72 ttl=64 time=1.33 ms
+[1798411452.677024] 64 bytes from 192.168.10.1: icmp_seq=73 ttl=64 time=2.43 ms
+[1798411454.680088] 64 bytes from 192.168.10.1: icmp_seq=74 ttl=64 time=1.07 ms
+
+--- 192.168.10.1 ping statistics ---
+74 packets transmitted, 64 received, 13.5135% packet loss, time 146629ms
+rtt min/avg/max/mdev = 0.963/1.525/4.447/0.477 ms
