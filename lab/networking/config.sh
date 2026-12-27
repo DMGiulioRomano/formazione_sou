@@ -38,6 +38,11 @@ ROUTER_ID="${ROUTER_ID:-30}"
 # Ordine di accensione: prima il router
 BANCO=("$ROUTER" "$CLIENT" "$SERVER")
 
+# L'utente con cui si entra nelle VM dalla rete di gestione: quello delle
+# VM di partenza (lab/vm/config.sh). Serve ai guasti che cambiano una
+# configurazione dentro una VM.
+UTENTE="${UTENTE:-remoto}"
+
 # Istantanea delle VM di partenza da cui nascono i cloni
 ISTANTANEA_BASE="${ISTANTANEA_BASE:-base-rete}"
 # Istantanea dei cloni preparati: il punto di partenza delle lezioni
