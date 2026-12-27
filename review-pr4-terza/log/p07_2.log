@@ -1,0 +1,40 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 07 2 -> 0]
+6
+Passate: 8   Non passate: 6
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 07 2 --dettagli
+[uscita 1]
+
+#### 07_2_g_e2fsck.sh: # giusta: e2fsck -fy, i nomi dalla prima riga, l'albero rimesso con install -d
+[soluzione: uscita 0]
+    e2fsck 1.46.5 (30-Dec-2021)
+    40
+         40 root amministrazione 640
+Passate: 14   Non passate: 0
+[uscita 0]
+
+#### 07_2_i_remount.sh: # ingenua: rimonta in scrittura senza riparare
+[soluzione: uscita 0]
+  NO    in lettura e scrittura (ci si scrive davvero)
+  NO    il filesystem risulta pulito
+        atteso:   clean
+        ottenuto: clean with errors
+  NO    e senza errori registrati
+        atteso:   (niente)
+        ottenuto: 93
+  NO    il controllo completo è stato fatto dopo il danno
+  ok    lost+found è vuota
+  NO    la cartella fatture è di root, gruppo amministrazione, permessi 2770
+        atteso:   root amministrazione 2770
+        ottenuto: (niente)
+  NO    ci sono tutte le fatture, i contratti e i verbali, con il loro nome, identici
+
+Passate: 8   Non passate: 6
+[uscita 1]
+
+#### 07_2_i_senza_nomi.sh: # ingenua: ripara e lascia i nomi con il cancelletto
+[soluzione: uscita 0]
+    e2fsck 1.46.5 (30-Dec-2021)
+  NO    ci sono tutte le fatture, i contratti e i verbali, con il loro nome, identici
+
+Passate: 13   Non passate: 1
+[uscita 1]

@@ -87,8 +87,14 @@ Proposte: nel worktree `prop` dello scratchpad ci sono F1-F9 e F10 (cartelle del
 ## Esiti alle 18:55 UTC
 
 - **g10 chiuso** (04 2, 07 3, 08 2, tre giri l'uno): il kit monta sempre il suo disco, zero settori scritti sul clone, file del clone identici. Nessun reperto.
-- **F9 scartata**: risolveva un rischio che la prova non conferma, e faceva rifiutare `azzera` quando è collegato un clone, caso che oggi funziona. Tolta da `prop`; i log `*_con_F9` e `g10_clone_dopo_prop.log` sono della versione scartata. Resta l'osservazione sul messaggio «righe tue».
+- **F9 scartata**: risolveva un rischio che la prova non conferma, e faceva rifiutare `azzera` quando è collegato un clone, caso che oggi funziona. Tolta da `prop`; i log `*_con_F9` e `g10_clone_dopo_prop_con_F9.log` sono della versione scartata. Resta l'osservazione sul messaggio «righe tue».
 - g11 senza proposte: `/srv/app`, `/srv/dati`, `/srv/web` vuote dell'utente cancellate, `/srv/progetti` resta 2770 con GID orfano (R8). Con F10 tutto torna com'era.
 - 09 4 sulla 9.8 con riavvio: 11/11. 08 3 (g_grubby2) sulla 9.9: 9/9.
 - 06 3: g_backup 7/7, i_reduce bocciata 6 su 7 per il motivo giusto; g_vgck bocciata: da capire se ha torto la mia soluzione (rifaccio con l'output intero, in coda su a).
 - In coda su a: 06 3, g02 e c03 con le proposte senza F9.
+
+## Esiti alle 19:05 UTC
+
+- A secco chiuso: tutti i 41 scenari e tre `azzera` (g03a, g03c, g03d, g03b), zero settori scritti sui bersagli. Le differenze nelle impronte sono dell'impronta stessa (rpm, semanage) o di setroubleshoot.
+- g09: copia del PV di sistema su D1: azzera e 05 1 non toccano il VG rocky. VG `vgdati` dell'utente su un quarto disco: 05 2 azzera D1-D2 e poi `vgcreate` esce con 3, senza spiegazione (è R10 senza programmi finti). Sul disco dell'utente +70 e +37 settori con XFS montato: g14 stabilisce se è il kit o XFS.
+- 06 3: g_vgck era sbagliata (sintassi di pvcreate). Il correttore ha ragione. 07 1 (2 giuste, 2 ingenue) e 07 2 (1 giusta, 2 ingenue): esiti attesi. 01 pulizia 24/24.

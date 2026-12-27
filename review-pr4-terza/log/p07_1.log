@@ -1,0 +1,42 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 07 1 -> 0]
+4
+
+Passate: 1   Non passate: 4
+[uscita 1]
+
+#### 07_1_g_auto.sh: # giusta: Storage=auto con la cartella creata a mano, limite nel file principale
+[soluzione: uscita 0]
+    Dec 27 18:52:03 lab-rocky systemd-journald[17041]: Journal started
+    Dec 27 18:52:03 lab-rocky systemd-journald[17041]: System Journal (/var/log/journal/9267ca8452594a35b447445e86210252) is 16.0M, max 153.6M, 137.5M free.
+Passate: 5   Non passate: 0
+[uscita 0]
+
+#### 07_1_g_dropin.sh: # giusta: drop-in che vince in ordine alfabetico
+[soluzione: uscita 0]
+Passate: 5   Non passate: 0
+[uscita 0]
+
+#### 07_1_i_ordine.sh: # ingenua: il drop-in viene prima di quello del collega e perde
+[soluzione: uscita 0]
+  NO    la configurazione salva il journal su disco (Storage=volatile)
+  ok    e gli dà al massimo 200 MiB, in una forma che journald capisce (SystemMaxUse=200M)
+  NO    journald sta già scrivendo in /var/log/journal
+  ok    senza riavviare la macchina
+  NO    e ha annunciato il limite nuovo all'ultimo avvio del servizio (ora: )
+
+Passate: 2   Non passate: 3
+[uscita 1]
+
+#### 07_1_i_vacuum.sh: # ingenua: persistente, ma il limite è solo un vacuum fatto adesso
+[soluzione: uscita 0]
+    Vacuuming done, freed 0B of archived journals from /run/log/journal.
+    Vacuuming done, freed 0B of archived journals from /var/log/journal.
+    Vacuuming done, freed 0B of archived journals from /run/log/journal/95031e4bf6ca45fe823eae0cbc8c5538.
+    Vacuuming done, freed 0B of archived journals from /var/log/journal/9267ca8452594a35b447445e86210252.
+  NO    e gli dà al massimo 200 MiB, in una forma che journald capisce (SystemMaxUse=non impostato)
+  ok    journald sta già scrivendo in /var/log/journal
+  ok    senza riavviare la macchina
+  NO    e ha annunciato il limite nuovo all'ultimo avvio del servizio (ora: 1.7G)
+
+Passate: 3   Non passate: 2
+[uscita 1]

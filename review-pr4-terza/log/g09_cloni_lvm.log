@@ -1,0 +1,69 @@
+HOSTNAME=lab-rocky
+VERSION=1.1.1
+IDTYPE=sys_wwid IDNAME=t10.ATA_VBOX_HARDDISK_VB00000000-aaaa0000 DEVNAME=/dev/sda4 PVID=0SCvzBmCn7HxteOofto2bZR9S0o5KdbV PART=4
+
+######## copia dei primi 200 MiB del PV di sistema (/dev/sda4) su D1, e D1 aggiunto al file dei dispositivi
+  WARNING: adding device /dev/sdb with PVID 0SCvzBmCn7HxteOofto2bZR9S0o5KdbV which is already used for /dev/sda4 device_id t10.ATA_VBOX_HARDDISK_VB00000000-aaaa0000.
+  Device not added.
+Add device with duplicate PV to devices file?[n]
+  WARNING: Not using device /dev/sdb for PV 0SCvzB-mCn7-Hxte-Ooft-o2bZ-R9S0-o5KdbV.
+  WARNING: PV 0SCvzB-mCn7-Hxte-Ooft-o2bZ-R9S0-o5KdbV prefers device /dev/sda4 because device id.
+  PV         VG    Fmt  Attr PSize   PFree
+  /dev/sda4  rocky lvm2 a--  <18.92g    0 
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+2c2
+< VERSION=1.1.1
+---
+> VERSION=1.1.2
+  VG    #PV #LV #SN Attr   VSize   VFree
+  rocky   1   2   0 wz--n- <18.92g    0 
+Pronto: lezione 05, problema 1.
+[uscita 0]
+  VG    #PV #LV #SN Attr   VSize   VFree
+  rocky   1   2   0 wz--n- <18.92g    0 
+/dev/sdc: calling ioctl to re-read partition table: Success
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+
+######## VG vgdati dell'utente su un disco fuori inventario, non nel file dei dispositivi, montato
+  Physical volume "/dev/sdd" successfully created.
+  Volume group "vgdati" successfully created
+  Logical volume "lvdb" created.
+  VG    #PV #LV #SN Attr   VSize   VFree
+  rocky   1   2   0 wz--n- <18.92g    0 
+estraneo: settori scritti 167595
+  /dev/vgdati: already exists in filesystem
+  Run `vgcreate --help' for more information.
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 05 2
+Bersagli azzerati: /dev/sdb /dev/sdc
+  Physical volume "/dev/sdb" successfully created.
+[uscita 3]
+crw-------. 1 root root 10, 236 Dec 27 16:11 control
+lrwxrwxrwx. 1 root root       7 Dec 27 16:11 rocky-lvroot -> ../dm-0
+lrwxrwxrwx. 1 root root       7 Dec 27 16:11 rocky-swap -> ../dm-1
+lrwxrwxrwx. 1 root root       7 Dec 27 18:57 vgdati-lvdb -> ../dm-2
+
+/dev/vgdati/:
+total 0
+lrwxrwxrwx. 1 root root 7 Dec 27 18:57 lvdb -> ../dm-2
+TARGET   SOURCE                  FSTYPE OPTIONS
+/mnt/mio /dev/mapper/vgdati-lvdb xfs    rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
+estraneo: settori scritti 167665
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+  tolgo l'etichetta LVM da /dev/sdb
+  tolgo dal file dei dispositivi di LVM: /dev/sdb (sys_wwid t10.ATA_VBOX_HARDDISK_VB11111111-aaaa1111)
+Bersagli azzerati: /dev/sdb /dev/sdc
+[uscita 0]
+TARGET   SOURCE                  FSTYPE OPTIONS
+/mnt/mio /dev/mapper/vgdati-lvdb xfs    rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
+mio
+estraneo: settori scritti 167702
+/dev/sdd: UUID="uZ618E-GUfM-CY0B-7taf-Qwrt-LIeT-jIBFSr" TYPE="LVM2_member"
+  VG     #PV #LV #SN Attr   VSize   VFree 
+  rocky    1   2   0 wz--n- <18.92g     0 
+  vgdati   1   1   0 wz--n-  <2.00g <1.50g

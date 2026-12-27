@@ -1,0 +1,93 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 10 3 -> 0]
+inactive
+72877 146999 10240 10240 
+06 2 a secco: uscita 0 righe 62 scritti 96735 146999 10240 10240 
+06 3 a secco: uscita 0 righe 62 scritti 97345 146999 10240 10240 
+06 pulizia a secco: uscita 0 righe 59 scritti 97903 146999 10240 10240 
+07 1 a secco: uscita 0 righe 58 scritti 98271 146999 10240 10240 
+07 2 a secco: uscita 0 righe 65 scritti 99209 146999 10240 10240 
+07 3 a secco: uscita 0 righe 59 scritti 99503 146999 10240 10240 
+lanciato il controllo del filesystem, che si è fermato con un errore e gli ha suggerito
+07 4 a secco: uscita 0 righe 66 scritti 99819 146999 10240 10240 
+07 pulizia a secco: uscita 0 righe 63 scritti 100489 146999 10240 10240 
+08 1 a secco: uscita 0 righe 58 scritti 100809 146999 10240 10240 
+08 2 a secco: uscita 0 righe 59 scritti 101356 146999 10240 10240 
+08 3 a secco: uscita 0 righe 59 scritti 101642 146999 10240 10240 
+08 4 a secco: uscita 0 righe 63 scritti 102212 146999 10240 10240 
+08 pulizia a secco: uscita 0 righe 68 scritti 102533 146999 10240 10240 
+09 1 a secco: uscita 0 righe 69 scritti 102968 146999 10240 10240 
+09 2 a secco: uscita 0 righe 63 scritti 103329 146999 10240 10240 
+09 3 a secco: uscita 0 righe 68 scritti 103683 146999 10240 10240 
+09 4 a secco: uscita 0 righe 68 scritti 104105 146999 10240 10240 
+09 pulizia a secco: uscita 0 righe 80 scritti 104496 146999 10240 10240 
+10 1 a secco: uscita 0 righe 71 scritti 105016 146999 10240 10240 
+10 2 a secco: uscita 0 righe 72 scritti 105443 146999 10240 10240 
+seriale VB11111111-aaaa1111), «perché altrimenti Apache dava errore». E
+10 3 a secco: uscita 0 righe 69 scritti 105774 146999 10240 10240 
+10 4 a secco: uscita 0 righe 74 scritti 106337 146999 10240 10240 
+10 pulizia a secco: uscita 0 righe 87 scritti 106805 146999 10240 10240 
+11 1 a secco: uscita 0 righe 121 scritti 107246 146999 10240 10240 
+11 pulizia a secco: uscita 0 righe 92 scritti 107729 146999 10240 10240 
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera --a-secco
+  smonto /srv/www
++ umount /srv/www
+  tolgo da /etc/fstab: UUID=df708192-a3b4-4cc0-91d2-4d5e6f708192  /srv/www  xfs  defaults  0 0
++ (a secco) /etc/fstab non modificato
+  Attenzione: /etc/fstab è diverso da quello dell'inventario (/var/lib/lab-linux/base/fstab):
+    4a5
+    > UUID=df708192-a3b4-4cc0-91d2-4d5e6f708192  /srv/www  xfs  defaults  0 0
++ wipefs -q -a /dev/sdb1
++ wipefs -q -a /dev/sdb
++ dd if=/dev/zero of=/dev/sdb bs=1M count=4 conv=fsync status=none
++ dd if=/dev/zero of=/dev/sdb bs=1M count=1 seek=2047 conv=fsync status=none
++ blockdev --rereadpt /dev/sdb
++ wipefs -q -a /dev/sdc
++ dd if=/dev/zero of=/dev/sdc bs=1M count=4 conv=fsync status=none
++ dd if=/dev/zero of=/dev/sdc bs=1M count=1 seek=2047 conv=fsync status=none
++ blockdev --rereadpt /dev/sdc
++ wipefs -q -a /dev/sdd
++ dd if=/dev/zero of=/dev/sdd bs=1M count=4 conv=fsync status=none
++ dd if=/dev/zero of=/dev/sdd bs=1M count=1 seek=2047 conv=fsync status=none
++ blockdev --rereadpt /dev/sdd
++ rmdir /srv/www
++ sysctl -q -w vm.swappiness=60
+  tolgo /etc/httpd/conf.d/lab-sito.conf
++ rm -rf -- /etc/httpd/conf.d/lab-sito.conf
+  tolgo /etc/httpd/conf.d/lab-stato.conf
++ rm -rf -- /etc/httpd/conf.d/lab-stato.conf
++ systemctl daemon-reload
+  tolgo /etc/httpd/conf.d/lab-sito.conf: è nato dopo la fotografia di Apache e non è di un pacchetto
++ rm -f -- /etc/httpd/conf.d/lab-sito.conf
+  tolgo /etc/httpd/conf.d/lab-stato.conf: è nato dopo la fotografia di Apache e non è di un pacchetto
++ rm -f -- /etc/httpd/conf.d/lab-stato.conf
+  httpd non parte più all'avvio, come prima
++ systemctl disable -q httpd
+  fermo httpd, che prima era spento
++ systemctl stop httpd
++ systemctl reset-failed httpd
+  /etc/firewalld torna com'era
++ (a secco) /etc/firewalld non modificato
+  firewalld ricarica la configurazione permanente
++ firewall-cmd -q --reload
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+108046 146999 10240 10240 
+== differenze a -> b
+--- file-run
+> /run/setroubleshoot/setroubleshoot_server s 666 setroubleshoot setroubleshoot
+--- file-sistema
+< /var/lib/rpm/rpmdb.sqlite-shm f 644 root root 32768 1798387620.1690000000 
+> /var/lib/rpm/rpmdb.sqlite-shm f 644 root root 32768 1798397524.8470000000 
+< /var/lib/selinux/targeted/semanage.read.LOCK f 600 root root 0 1798395011.5090000000 
+> /var/lib/selinux/targeted/semanage.read.LOCK f 600 root root 0 1798397564.5040000000 
+--- settori
+< sda scritti=50634 scarti=0
+< sdb scritti=146993 scarti=4192222
+> sda scritti=108054 scarti=0
+> sdb scritti=146999 scarti=4192222
+--- unita
+< dbus-:1.1-org.fedoraproject.SetroubleshootPrivileged@0.service loaded active running
+--- unita-file
+< dbus-:1.1-org.fedoraproject.SetroubleshootPrivileged@0.service transient
+== fine differenze
