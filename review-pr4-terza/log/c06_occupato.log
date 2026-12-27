@@ -1,0 +1,29 @@
+
+######## prima-3bbfbb9: dmsetup linear su D1
+
+$ /home/pino/kit/prima-3bbfbb9/prepara.sh azzera
+wipefs: error: /dev/sdb: probing initialization failed: Device or resource busy
+[uscita 1]
+mio	(253:2)
+mio2	(253:3)
+rocky-lvroot	(253:0)
+rocky-swap	(253:1)
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+
+######## PR: dmsetup linear su D1
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+Sui dischi dedicati resta acceso qualcosa che non è del kit:
+    /dev/mapper/mio dm
+/dev/mapper/mio2 dm
+Spegnilo a mano (mdadm --stop, cryptsetup close, dmsetup remove) e rilancia.
+[uscita 1]
+mio	(253:2)
+mio2	(253:3)
+rocky-lvroot	(253:0)
+rocky-swap	(253:1)
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+
+######## PR: scenario 05 2 montato e un dm su D3: cosa è già successo quando si ferma?

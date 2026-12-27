@@ -1,0 +1,21 @@
+
+######## copia del disco dello scenario 04 2, poi lo stesso scenario
+[/home/pino/formazione_sou/lab/linux/prepara.sh 04 2 -> 0]
+copio /dev/sdb
+sdb                                         
+└─sdb1 3b7c8d9e-0f1a-4b2c-9d3e-4f5a6b7c8d9e /srv/dati
+sdc                                         
+sdd                                         
+└─sdd1 3b7c8d9e-0f1a-4b2c-9d3e-4f5a6b7c8d9e 
+total 0
+lrwxrwxrwx. 1 root root 10 Dec 27 16:43 3b7c8d9e-0f1a-4b2c-9d3e-4f5a6b7c8d9e -> ../../sdd1
+estraneo: settori scritti 4194304
+RIFIUTO: in /etc/fstab ci sono righe tue su punti che servono al kit (/srv/archivio /srv/app /srv/log /srv/indici /srv/posta /srv/scambio /srv/dati /srv/backup /srv/progetti /srv/db /srv/app-prima /srv/www /srv/web):
+    UUID=3b7c8d9e-0f1a-4b2c-9d3e-4f5a6b7c8d9e  /srv/dati  xfs  defaults  0 0
+Spostale su un altro punto (o commentale) e rilancia. Non ho toccato niente.
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 04 2
+[uscita 3]
+estraneo: settori scritti 4194304
+/srv/dati /dev/sdb1 xfs rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
+/dev/sdd: calling ioctl to re-read partition table: Success

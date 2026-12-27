@@ -1,0 +1,51 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 03 4 -> 0]
+7
+Passate: 3   Non passate: 7
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 03 4 --dettagli
+[uscita 1]
+
+#### 03_4_g_acl.sh: # giusta: proprietario root, ACL predefinite in più, montaggio con l'unità di systemd
+[soluzione: uscita 0]
+    default:group:sviluppo:rwx
+    default:mask::rwx
+    default:other::---
+    
+Passate: 20   Non passate: 0
+[uscita 0]
+
+#### 03_4_g_root.sh: # giusta: root:sviluppo 3770, montato con mount -a
+[soluzione: uscita 0]
+    drwxrws--T. 2 root sviluppo 6 Dec 27 16:38 /srv/progetti
+Passate: 20   Non passate: 0
+[uscita 0]
+
+#### 03_4_i_anna.sh: # ingenua: la cartella è di anna (b0afe31)
+[soluzione: uscita 0]
+  NO    anna non può cancellare il file di luca
+  NO    né rinominarlo
+  ok    marco non può elencare la cartella
+
+Passate: 18   Non passate: 2
+[uscita 1]
+
+#### 03_4_i_luca.sh: # ingenua: la cartella è di luca
+[soluzione: uscita 0]
+  NO    luca non può cancellare il file di anna
+  NO    né rinominarlo
+  ok    anna non può cancellare il file di luca
+  ok    né rinominarlo
+  ok    marco non può elencare la cartella
+--
+Passate: 18   Non passate: 2
+[uscita 1]
+
+#### 03_4_i_nosticky.sh: # ingenua: 2770 senza sticky
+[soluzione: uscita 0]
+  NO    luca non può cancellare il file di anna
+  NO    né rinominarlo
+  NO    anna non può cancellare il file di luca
+  NO    né rinominarlo
+  ok    marco non può elencare la cartella
+
+Passate: 16   Non passate: 4
+[uscita 1]

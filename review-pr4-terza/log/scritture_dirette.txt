@@ -1,0 +1,229 @@
+Scritture che non passano da `fai`, con la funzione e il controllo su A_SECCO che le contiene (generato da un conteggio dei blocchi, poi riletto a mano)
+
+prepara.sh:   76 FUORI   fotografa_base               mkdir -p "$BASE"
+prepara.sh:   77 FUORI   fotografa_base               cp -p /etc/fstab "$BASE/fstab"
+prepara.sh:   81 FUORI   fotografa_base               cp -- /etc/sysctl.conf "$BASE/sysctl.conf" 2>/dev/null || true
+prepara.sh:  114 FUORI   inventario                   mkdir -p "$STATO" "$IMMAGINI"
+prepara.sh:  115 FUORI   inventario                   chmod 700 "$STATO"
+prepara.sh:  160 FUORI   inventario                   rm -f "$nuovo"
+prepara.sh:  165 FUORI   inventario                   rm -f "$nuovo"
+prepara.sh:  170 FUORI   inventario                   mv "$nuovo" "$BERSAGLI"
+prepara.sh:  177 FUORI   inventario                   losetup -d "$l" || errore "Non riesco a staccare $l ($img): staccalo a mano."
+prepara.sh:  228 FUORI   fstab_sui_punti_del_kit      printf '    %s\n' "${altrui[@]}" >&2
+prepara.sh:  242 FUORI   pulisci_fstab                printf '%s\n' "$riga" >>"$nuovo"
+prepara.sh:  272 FUORI   pulisci_fstab                printf '%s\n' "$riga" >>"$nuovo"
+prepara.sh:  279 dentro  pulisci_fstab                cp -p /etc/fstab "$STATO/fstab.prima-di-azzera.$(date +%Y%m%d-%H%M%S)"
+prepara.sh:  283 dentro  pulisci_fstab                systemctl daemon-reload
+prepara.sh:  286 FUORI   pulisci_fstab                rm -f "$nuovo"
+prepara.sh:  433 FUORI   riporta_sysctl               rm -f -- "$t"
+prepara.sh:  483 dentro  copia_di_sicurezza           mkdir -p "$COPIA_ORA"
+prepara.sh:  504 dentro  fotografa_avvio              rm -rf "$f"
+prepara.sh:  505 dentro  fotografa_avvio              mkdir -p "$f/voci"
+prepara.sh:  506 dentro  fotografa_avvio              cp -p /etc/systemd/journald.conf "$f/journald.conf"
+prepara.sh:  510 dentro  fotografa_avvio              cp -p /etc/default/grub "$f/grub"
+prepara.sh:  513 dentro  fotografa_avvio              cp -p /boot/grub2/grub.cfg "$f/grub.cfg"
+prepara.sh:  515 dentro  fotografa_avvio              cp -p "$VOCI"/*.conf "$f/voci/"
+prepara.sh:  516 dentro  fotografa_avvio              mv "$f" "$AVVIO"
+prepara.sh:  621 dentro  riporta_avvio                rm -f "$tmp"
+prepara.sh:  739 dentro  fotografa_servizi            rm -rf "$f"
+prepara.sh:  740 dentro  fotografa_servizi            mkdir -p "$f"
+prepara.sh:  745 dentro  fotografa_servizi            mv "$f" "$SERVIZI"
+prepara.sh:  754 FUORI   zone_delle_connessioni       printf '%s\t%s\t%s\n' "$uuid" "$dev" "$(nmcli -g connection.zone connection show "$uuid" 2>/dev/null)"
+prepara.sh:  761 dentro  fotografa_web                rm -rf "$WEB/httpd.nuova" "$WEB/firewalld.nuova" "$WEB/selinux.nuova"
+prepara.sh:  763 dentro  fotografa_web                mkdir -p "$WEB/httpd.nuova"
+prepara.sh:  764 dentro  fotografa_web                cp -p /etc/httpd/conf/httpd.conf "$WEB/httpd.nuova/httpd.conf"
+prepara.sh:  768 dentro  fotografa_web                mv "$WEB/httpd.nuova" "$WEB/httpd"
+prepara.sh:  771 dentro  fotografa_web                mkdir -p "$WEB/firewalld.nuova"
+prepara.sh:  772 dentro  fotografa_web                cp -a /etc/firewalld "$WEB/firewalld.nuova/etc"
+prepara.sh:  775 dentro  fotografa_web                mv "$WEB/firewalld.nuova" "$WEB/firewalld"
+prepara.sh:  784 dentro  fotografa_web                mkdir -p "$WEB/selinux.nuova"
+prepara.sh:  787 dentro  fotografa_web                cp -p /etc/selinux/config "$WEB/selinux.nuova/config"
+prepara.sh:  790 dentro  fotografa_web                mv "$WEB/selinux.nuova" "$WEB/selinux"
+prepara.sh:  957 dentro  riporta_firewalld            rm -rf /etc/firewalld.kit
+prepara.sh:  958 dentro  riporta_firewalld            cp -a "$WEB/firewalld/etc" /etc/firewalld.kit
+prepara.sh:  959 dentro  riporta_firewalld            rm -rf /etc/firewalld
+prepara.sh:  960 dentro  riporta_firewalld            mv /etc/firewalld.kit /etc/firewalld
+prepara.sh:  998 dentro  riporta_selinux              mkdir -p "$COPIA_ORA/selinux"
+prepara.sh: 1007 dentro  riporta_selinux              mkdir -p "$COPIA_ORA/selinux"
+prepara.sh: 1017 dentro  riporta_selinux              mkdir -p "$COPIA_ORA/selinux"
+prepara.sh: 1047 dentro  riporta_lvm                  sed -i 's/^\([[:space:]]*\)use_devicesfile[[:space:]]*=[[:space:]]*0\b/\1# use_devicesfile = 1/' /etc/lvm/lvm.
+prepara.sh: 1118 FUORI   togli_lvm                    pvid=$(sed -n 's/.* PVID=\([^ ]*\).*/\1/p' <<<"$riga")
+prepara.sh: 1153 dentro  riga_fstab                   printf '%s\n' "$*" >>/etc/fstab
+prepara.sh: 1156 dentro  riga_fstab                   systemctl daemon-reload
+prepara.sh: 1238 FUORI   azzera                       rm -f "$ids"
+prepara.sh: 1265 FUORI   azzera                       rm -f "$ids"
+prepara.sh: 1274 dentro  azzera                       printf '    %s\n' "$sopra" >&2
+prepara.sh: 1368 FUORI   in_palestra                  rm -f -- "$1"
+prepara.sh: 1370 FUORI   in_palestra                  chown -h "$(utente_vero)" "$1" 2>/dev/null || true
+prepara.sh: 1396 dentro  l01_p1                       printf 'Disco di Sara per il nuovo monitoraggio. Non formattare.\n' >"$PROVA/collega/LEGGIMI.txt"
+prepara.sh: 1398 dentro  l01_p1                       umount "$PROVA/collega"
+prepara.sh: 1462 dentro  l01_p3                       mkfs.ext4 -q -F -L ARCHIVIO -U "$UUID_ARCHIVIO" "$p1"
+prepara.sh: 1466 dentro  l01_p3                       mkdir -p "$STATO/l01"
+prepara.sh: 1577 dentro  l02_p2                       mkfs.ext4 -q -F -b 4096 -i 65536 -L POSTA -U "$UUID_POSTA" "$p1"
+prepara.sh: 1579 dentro  l02_p2                       mkdir -p /srv/posta/maildrop
+prepara.sh: 1585 dentro  l02_p2                       chown -R 89:90 /srv/posta/maildrop
+prepara.sh: 1592 dentro  l02_p2                       mkdir -p "$STATO/l02"
+prepara.sh: 1630 dentro  l02_p3                       sfdisk -q --wipe always "$l" <<EOF
+prepara.sh: 1636 dentro  l02_p3                       mkfs.xfs -q -f -L APPDATI -m uuid="$UUID_APP" "${l}p1"
+prepara.sh: 1637 dentro  l02_p3                       losetup -d "$l"
+prepara.sh: 1644 dentro  l02_p3                       mkdir -p "$STATO/l02"
+prepara.sh: 1684 dentro  l02_p4                       mkfs.ext4 -q -F -L LOG -U "$UUID_LOG" "$p1"
+prepara.sh: 1685 dentro  l02_p4                       mkfs.xfs -q -f -L INDICI -m uuid="$UUID_INDICI" "$p2"
+prepara.sh: 1693 dentro  l02_p4                       rm -f /srv/log/.riempitivo
+prepara.sh: 1696 dentro  l02_p4                       mkdir -p "$STATO/l02"
+prepara.sh: 1745 dentro  l03_p1                       mkfs.xfs -q -f -L ARCHIVIO -m uuid="$UUID_ARCHIVIO3" "$p1"
+prepara.sh: 1748 dentro  l03_p1                       mkdir -p "$STATO/l03"
+prepara.sh: 1783 dentro  l03_p2                       mkfs.xfs -q -f -L VECCHI -m uuid="$UUID_VECCHI" "$pv"
+prepara.sh: 1784 dentro  l03_p2                       mkfs.xfs -q -f -L DATI -m uuid="$UUID_DATI" "$pd"
+prepara.sh: 1785 dentro  l03_p2                       mkdir -p "$STATO/l03"
+prepara.sh: 1789 dentro  l03_p2                       umount "$PROVA/vecchi"
+prepara.sh: 1793 dentro  l03_p2                       umount "$PROVA/dati"
+prepara.sh: 1796 dentro  l03_p2                       mkdir -p /srv/dati
+prepara.sh: 1797 dentro  l03_p2                       mount /srv/dati
+prepara.sh: 1827 dentro  l03_p3                       mkfs.ext4 -q -F -L BACKUP -U "$UUID_BACKUP" "$p1"
+prepara.sh: 1830 dentro  l03_p3                       umount "$PROVA/backup"
+prepara.sh: 1905 dentro  l04_p1                       mkfs.xfs -q -f -L DB -m uuid="$UUID_DB" "$p1"
+prepara.sh: 1908 dentro  l04_p1                       mkdir -p "$STATO/l04"
+prepara.sh: 1931 FUORI   l04_p1                       swapon --show                    la mostra con priorità 10
+prepara.sh: 1939 dentro  l04_dati                     mkfs.xfs -q -f -L DATI -m uuid="$UUID_DATI4" "$p1"
+prepara.sh: 1941 dentro  l04_dati                     mkdir -p /srv/dati
+prepara.sh: 1942 dentro  l04_dati                     mount /srv/dati
+prepara.sh: 1967 FUORI   l04_p2                       swapon --show                    lo mostra con priorità 5
+prepara.sh: 1984 dentro  l04_p3                       mkswap -U "$UUID_SWAP4" "$p2" >/dev/null
+prepara.sh: 1986 dentro  l04_p3                       chmod 600 /srv/dati/swapfile
+prepara.sh: 1987 dentro  l04_p3                       mkswap /srv/dati/swapfile >/dev/null
+prepara.sh: 1990 dentro  l04_p3                       swapon -a
+prepara.sh: 2019 FUORI   vg_con_lv                    vg_con_lv() {
+prepara.sh: 2026 dentro  vg_con_lv                    mkfs.xfs -q -f -L "$et" -m uuid="$u" "/dev/$vg/$lv"
+prepara.sh: 2028 dentro  vg_con_lv                    mkdir -p "$punto"
+prepara.sh: 2029 dentro  vg_con_lv                    mount "$punto"
+prepara.sh: 2037 dentro  dati_db                      mkdir -p "$STATO/l$LEZIONE"
+prepara.sh: 2078 FUORI   l05_p2                       vg_con_lv vgdati lvdb 1.5G DB "$UUID_DB5" /srv/db "$a"
+prepara.sh: 2104 FUORI   l05_p3                       vg_con_lv vgdati lvdb 2.5G DB "$UUID_DB5" /srv/db "$a" "$b"
+prepara.sh: 2147 dentro  l05_p4                       mkfs.xfs -q -f -L ARCHIVIO -m uuid="$UUID_ARCH5" /dev/vgvecchio/lvdati
+prepara.sh: 2151 dentro  l05_p4                       mkdir -p "$STATO/l05"
+prepara.sh: 2153 dentro  l05_p4                       umount "$PROVA/vecchio"
+prepara.sh: 2185 FUORI   app_su_lvm                   vg_con_lv vgapp lvapp 1G APP "$UUID_APP6" /srv/app "$a" "$b"
+prepara.sh: 2190 dentro  app_su_lvm                   mkdir -p "$STATO/l06"
+prepara.sh: 2204 FUORI   l06_p1                       vgapp). Prima vogliamo una fotografia del volume, da tenere fino a domani:
+prepara.sh: 2252 FUORI   l06_p3                       vg_con_lv vgdati lvdb 2.5G DB "$UUID_DB5" /srv/db "$a" "$b"
+prepara.sh: 2255 dentro  l06_p3                       pvuuid=$(pvs --noheadings -o pv_uuid "$b" | tr -d ' ')
+prepara.sh: 2259 dentro  l06_p3                       umount /srv/db
+prepara.sh: 2260 dentro  l06_p3                       vgchange -q -an vgdati
+prepara.sh: 2262 dentro  l06_p3                       wipefs -q -a "$b"
+prepara.sh: 2314 FUORI   fotografa_dati               mkdir -p "$STATO/l$LEZIONE"
+prepara.sh: 2322 FUORI   genera_fatture               mkdir -p "$1"
+prepara.sh: 2329 FUORI   genera_fatture               printf "Fattura n. %s\nCliente: cliente%03d\nImporto: %d,%02d EUR\n", num, rnd(500), rnd(9000) + 100, rnd(100)
+prepara.sh: 2341 dentro  l07_p1                       cat >"$DROPIN_JOURNAL/10-spazio.conf" <<'EOF'
+prepara.sh: 2373 dentro  l07_p2                       mkfs.ext4 -q -F -L ARCHIVIO -U "$UUID_ARCHIVIO7" "$p1"
+prepara.sh: 2375 dentro  l07_p2                       mkdir -p /srv/archivio
+prepara.sh: 2376 dentro  l07_p2                       mount /srv/archivio
+prepara.sh: 2378 dentro  l07_p2                       chown -R root:amministrazione /srv/archivio/fatture
+prepara.sh: 2379 dentro  l07_p2                       chmod 2770 /srv/archivio/fatture
+prepara.sh: 2380 dentro  l07_p2                       chmod 640 /srv/archivio/fatture/*
+prepara.sh: 2388 dentro  l07_p2                       umount /srv/archivio
+prepara.sh: 2389 dentro  l07_p2                       debugfs -w -R "clri <$ino>" "$p1" >/dev/null 2>&1
+prepara.sh: 2390 dentro  l07_p2                       mount /srv/archivio
+prepara.sh: 2424 dentro  l07_p3                       mkfs.xfs -q -f -L INDICI -m uuid="$UUID_INDICI7" "$p1"
+prepara.sh: 2426 dentro  l07_p3                       mkdir -p /srv/indici
+prepara.sh: 2427 dentro  l07_p3                       mount /srv/indici
+prepara.sh: 2436 dentro  l07_p3                       xfs_io -x -c shutdown /srv/indici
+prepara.sh: 2437 dentro  l07_p3                       umount /srv/indici
+prepara.sh: 2465 dentro  l07_p4                       mkfs.xfs -q -f -L DATI -m uuid="$UUID_DATI7" "$p1"
+prepara.sh: 2466 dentro  l07_p4                       mkdir -p /srv/dati
+prepara.sh: 2467 dentro  l07_p4                       mount "$p1" /srv/dati
+prepara.sh: 2537 dentro  l08_p2                       mkfs.ext4 -q -F -L DATI -U "$UUID_DATI8" "$p1"
+prepara.sh: 2539 dentro  l08_p2                       mkdir -p /srv/dati
+prepara.sh: 2540 dentro  l08_p2                       mount /srv/dati
+prepara.sh: 2545 dentro  l08_p2                       mkdir -p "$DROPIN_JOURNAL"
+prepara.sh: 2546 dentro  l08_p2                       printf '# Creato da prepara.sh 08 2: azzera lo toglie.\n[Journal]\nStorage=persistent\n' >"$DROPIN_JOURNAL/90-
+prepara.sh: 2547 dentro  l08_p2                       systemctl restart systemd-journald
+prepara.sh: 2613 FUORI   crea_kernel_finto            printf '%s\n' "/boot/vmlinuz-$KERNEL_FINTO" "/boot/initramfs-$KERNEL_FINTO.img" "$VOCE_FINTA" >"$FINTO"
+prepara.sh: 2614 FUORI   crea_kernel_finto            cp "/boot/vmlinuz-$KERNEL_BUONO" "/boot/vmlinuz-$KERNEL_FINTO"
+prepara.sh: 2618 FUORI   crea_kernel_finto            printf '%s\n' "${testo//"$KERNEL_BUONO"/"$KERNEL_FINTO"}" >"$VOCE_FINTA"
+prepara.sh: 2619 FUORI   crea_kernel_finto            chmod --reference="$voce" "$VOCE_FINTA"
+prepara.sh: 2663 dentro  scrivi                       cat >"$1"
+prepara.sh: 2664 dentro  scrivi                       chmod "$2" "$1"
+prepara.sh: 2749 dentro  disco_app                    mkfs.xfs -q -f -L APP -m uuid="$UUID_APP9" "$p1"
+prepara.sh: 2751 dentro  disco_app                    mkdir -p /srv/app
+prepara.sh: 2752 dentro  disco_app                    mount /srv/app
+prepara.sh: 2753 dentro  disco_app                    mkdir -p /srv/app/dati
+prepara.sh: 2754 dentro  disco_app                    chown labapp: /srv/app/dati
+prepara.sh: 2903 FUORI   l09_p4                       mkdir -p /var/lib/lab-sincro
+prepara.sh: 2979 dentro  serve_web                    systemctl start firewalld
+prepara.sh: 2997 FUORI   genera_sito                  mkdir -p "$dir/documenti" "$dir/listino"
+prepara.sh: 2999 FUORI   genera_sito                  printf '<!doctype html>\n<html lang="it"><head><meta charset="utf-8"><title>%s</title></head>\n<body><h1>%s</h
+prepara.sh: 3039 dentro  sito_www                     mkfs.xfs -q -f -L WWW -m uuid="$UUID_WWW" "$p1"
+prepara.sh: 3041 dentro  sito_www                     mkdir -p /srv/www
+prepara.sh: 3042 dentro  sito_www                     mount /srv/www
+prepara.sh: 3112 dentro  l10_p2                       mkfs.xfs -q -f -L WEB -m uuid="$UUID_WEB" "$p1"
+prepara.sh: 3114 dentro  l10_p2                       mkdir -p /srv/web
+prepara.sh: 3115 dentro  l10_p2                       mount /srv/web
+prepara.sh: 3118 dentro  l10_p2                       chown -R marco: /srv/web/sito/listino
+prepara.sh: 3119 dentro  l10_p2                       chmod 700 /srv/web/sito/listino
+prepara.sh: 3120 dentro  l10_p2                       chmod 600 /srv/web/sito/listino/*
+prepara.sh: 3160 dentro  l10_p3                       mkdir -p /srv/www/stato
+prepara.sh: 3161 dentro  l10_p3                       printf '<!doctype html>\n<html lang="it"><head><meta charset="utf-8"><title>Stato</title></head>\n<body><h1>Co
+prepara.sh: 3285 FUORI   macchina_in_servizio         vg_con_lv vgdati dati 1G DATI "$UUID_DATI11" /srv/dati "$p"
+prepara.sh: 3288 dentro  macchina_in_servizio         mkfs.xfs -q -f -L WEB -m uuid="$UUID_WEB11" /dev/vgdati/web
+prepara.sh: 3290 dentro  macchina_in_servizio         mkdir -p /srv/web
+prepara.sh: 3291 dentro  macchina_in_servizio         mount /srv/web
+prepara.sh: 3294 dentro  macchina_in_servizio         mkdir -p "$STATO/l11"
+prepara.sh: 3351 dentro  l11_p1                       mkfs.xfs -q -f -L LOG -m uuid="$UUID_LOG11" "$p"
+prepara.sh: 3353 dentro  l11_p1                       mkdir -p /srv/log
+prepara.sh: 3354 dentro  l11_p1                       mount "$p" /srv/log
+prepara.sh: 3452 dentro  l01_ppulizia                 mkfs.ext4 -q -F -L DATIDB "$p1"
+prepara.sh: 3485 dentro  l02_ppulizia                 mkfs.xfs -q -f -L APPDATI "$p"
+prepara.sh: 3488 dentro  l02_ppulizia                 mkfs.ext4 -q -F -m 1 -L LOG "$p"
+prepara.sh: 3491 dentro  l02_ppulizia                 mkfs.vfat -F 32 -n SCAMBIO "$p" >/dev/null
+prepara.sh: 3519 dentro  l03_ppulizia                 mkfs.xfs -q -f -L ARCHIVIO -m uuid="$UUID_ARCHIVIO3" "$p"
+prepara.sh: 3521 dentro  l03_ppulizia                 mkfs.xfs -q -f -L DATI -m uuid="$UUID_DATI" "$p"
+prepara.sh: 3523 dentro  l03_ppulizia                 mkfs.ext4 -q -F -L BACKUP -U "$UUID_BACKUP" "$p"
+prepara.sh: 3524 dentro  l03_ppulizia                 mkdir -p /srv/archivio /srv/dati /srv/backup
+prepara.sh: 3528 dentro  l03_ppulizia                 mount /srv/archivio
+prepara.sh: 3529 dentro  l03_ppulizia                 mount /srv/dati
+prepara.sh: 3530 dentro  l03_ppulizia                 mount /srv/backup
+prepara.sh: 3557 dentro  l04_ppulizia                 mkswap -U "$UUID_SWAP4" "$p2" >/dev/null
+prepara.sh: 3559 dentro  l04_ppulizia                 chmod 600 /srv/dati/swapfile
+prepara.sh: 3560 dentro  l04_ppulizia                 mkswap /srv/dati/swapfile >/dev/null
+prepara.sh: 3563 dentro  l04_ppulizia                 swapon -a
+prepara.sh: 3584 FUORI   l05_ppulizia                 vg_con_lv vgdati lvdb 2.5G DB "$UUID_DB5" /srv/db "$a" "$b"
+prepara.sh: 3585 FUORI   l05_ppulizia                 vg_con_lv vgvecchio lvdati 800M ARCHIVIO "$UUID_ARCH5" /srv/archivio "$c"
+prepara.sh: 3606 dentro  l06_ppulizia                 mkdir -p /srv/app-prima
+prepara.sh: 3607 dentro  l06_ppulizia                 mount -o ro,nouuid /dev/vgapp/lvapp-prima /srv/app-prima
+prepara.sh: 3636 dentro  l07_ppulizia                 mkfs.ext4 -q -F -L ARCHIVIO -U "$UUID_ARCHIVIO7" "$p"
+prepara.sh: 3639 dentro  l07_ppulizia                 mkfs.xfs -q -f -L INDICI -m uuid="$UUID_INDICI7" "$p"
+prepara.sh: 3642 dentro  l07_ppulizia                 mkfs.xfs -q -f -L DATI -m uuid="$UUID_DATI7" "$p"
+prepara.sh: 3644 dentro  l07_ppulizia                 mkdir -p /srv/archivio /srv/indici /srv/dati
+prepara.sh: 3645 dentro  l07_ppulizia                 mount /srv/archivio
+prepara.sh: 3646 dentro  l07_ppulizia                 mount /srv/indici
+prepara.sh: 3647 dentro  l07_ppulizia                 mount /srv/dati
+prepara.sh: 3677 dentro  l08_ppulizia                 mkfs.ext4 -q -F -L DATI -U "$UUID_DATI8" "$p1"
+prepara.sh: 3679 dentro  l08_ppulizia                 mkdir -p /srv/dati
+prepara.sh: 3680 dentro  l08_ppulizia                 mount /srv/dati
+prepara.sh: 3770 dentro  l09_ppulizia                 mkdir -p /run/systemd/system/lab-report.service.d
+prepara.sh: 3771 dentro  l09_ppulizia                 printf '[Service]\nExecStartPre=/bin/false\n' >/run/systemd/system/lab-report.service.d/lab-guasto.conf
+prepara.sh: 3772 dentro  l09_ppulizia                 systemctl daemon-reload
+prepara.sh: 3773 dentro  l09_ppulizia                 systemctl start lab-report.service 2>/dev/null || true
+prepara.sh: 3774 dentro  l09_ppulizia                 rm -rf /run/systemd/system/lab-report.service.d
+prepara.sh: 3775 dentro  l09_ppulizia                 systemctl daemon-reload
+prepara.sh: 3802 dentro  l10_ppulizia                 mkdir -p "$STATO/l10"
+prepara.sh: 3812 dentro  l10_ppulizia                 mkdir -p /srv/www/stato
+prepara.sh: 3821 dentro  l10_ppulizia                 mkfs.xfs -q -f -L WEB -m uuid="$UUID_WEB" "$p1"
+prepara.sh: 3823 dentro  l10_ppulizia                 mkdir -p /srv/web
+prepara.sh: 3824 dentro  l10_ppulizia                 mount /srv/web
+prepara.sh: 3887 dentro  l11_ppulizia                 mkdir -p "$STATO/l11"
+prepara.sh: 3907 dentro  l11_ppulizia                 mkfs.xfs -q -f -L LOG -m uuid="$UUID_LOG11" "$p"
+prepara.sh: 3909 dentro  l11_ppulizia                 mkdir -p /srv/log
+prepara.sh: 3910 dentro  l11_ppulizia                 mount /srv/log
+prepara.sh: 3913 dentro  l11_ppulizia                 mkswap -U "$UUID_SWAP11_NUOVA" "$p" >/dev/null
+prepara.sh: 3915 dentro  l11_ppulizia                 swapon "$p"
+prepara.sh: 4031 dentro  prepara                      mkdir -p "$PALESTRA/l$LEZIONE" "$PROVA"
+prepara.sh: 4032 dentro  prepara                      chown "$(utente_vero)" "$PALESTRA" "$PALESTRA/l$LEZIONE" 2>/dev/null || true
+prepara.sh: 4038 dentro  prepara                      mkdir -p "$STATO/l$LEZIONE"
+prepara.sh: 4039 dentro  prepara                      cp -p /etc/fstab "$STATO/l$LEZIONE/ppulizia.fstab"
+prepara.sh: 4102 dentro  al_massimo                   debugfs xfs_io fsfreeze grubby grub2-editenv grub2-mkconfig journalctl restorecon setpriv pgrep
+lib/comune.sh:   41 FUORI   righe_dispositivi_di         lvmdevices 2>/dev/null | grep '^ *Device ' | while read -r riga; do
+lib/comune.sh:  168 FUORI   ricollega_loop               losetup -f -P "$id"
+lib/dati.sh:    7 FUORI   genera_file                  mkdir -p "$1"
+lib/dati.sh:   15 FUORI   genera_file                  printf "Oggetto: %s n. %d\nDa: servizio%02d@esempio.it\n\n", t, i, rnd(40) > f

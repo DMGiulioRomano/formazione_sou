@@ -62,3 +62,11 @@ $ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
   tolgo l'etichetta LVM da /dev/sdb
   tolgo dal file dei dispositivi di LVM: /dev/sdb (sys_wwid t10.ATA_VBOX_HARDDISK_VB11111111-aaaa1111)
   tolgo da /etc/fstab: UUID=5d9e0f1a-2b3c-4d4e-9f5a-6b7c8d9e0f1a  /srv/db  xfs  defaults  0 0
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+[uscita 0]
+
+######## file PID rovinato
+[uscita 0]
+[uscita 0]
+[uscita 0]

@@ -28,3 +28,22 @@ Passate: 6   Non passate: 0
              =                       sectsz=512   sunit=0 blks, lazy-count=1
     realtime =none                   extsz=4096   blocks=0, rtextents=0
     data blocks changed from 393216 to 742400
+  NO    il filesystem usa tutto lo spazio nuovo, al MiB (2900 MiB su 3072)
+  ok    il servizio non si è mai fermato (stesso processo)
+  ok    i dati sono intatti
+
+Passate: 5   Non passate: 1
+[uscita 1]
+
+#### 05_2_i_solo_lv.sh: # ingenua: solo il LV
+[soluzione: uscita 0]
+      Physical volume "/dev/sdc" successfully created.
+      Volume group "vgdati" successfully extended
+      Size of logical volume vgdati/lvdb changed from 1.50 GiB (384 extents) to 3.00 GiB (768 extents).
+      Logical volume vgdati/lvdb successfully resized.
+  NO    il filesystem usa tutto lo spazio nuovo, al MiB (1536 MiB su 3072)
+  ok    il servizio non si è mai fermato (stesso processo)
+  ok    i dati sono intatti
+
+Passate: 5   Non passate: 1
+[uscita 1]
