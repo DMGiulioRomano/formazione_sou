@@ -1,0 +1,61 @@
+Il ticket è anche in /home/pino/formazione_sou/lab/linux/palestra/l05/ticket-4.txt
+Pronto: lezione 05, problema 4.
+[uscita 0]
+  VG    #PV #LV #SN Attr   VSize   VFree
+  rocky   1   2   0 wz--n- <18.92g    0 
+  VG        #PV #LV #SN Attr   VSize   VFree
+  rocky       1   2   0 wz--n- <18.92g    0 
+  vgvecchio   1   1   0 wz--n-  <2.00g 1.21g
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 05 4 --dettagli
+[uscita 1]
+  VG        #PV #LV #SN Attr   VSize   VFree
+  rocky       1   2   0 wz--n- <18.92g    0 
+  vgvecchio   1   1   0 wz--n-  <2.00g 1.21g
+  LV     VG        Attr       LSize   Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert Attr      
+  lvdati vgvecchio -wi------- 800.00m                                                     -wi-------
+  1 logical volume(s) in volume group "vgvecchio" now active
+
+$ /home/pino/formazione_sou/lab/linux/verifica.sh 05 4 --dettagli
+
+== Lezione 05, problema 4 ==
+
+Passate: 12   Non passate: 0
+[uscita 0]
+
+######## pulizia
+Il ticket è anche in /home/pino/formazione_sou/lab/linux/palestra/l05/ticket-pulizia.txt
+Pronto: lezione 05, problema pulizia.
+[uscita 0]
+NAME               MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sda                  8:0    0   20G  0 disk 
+├─sda1               8:1    0    2M  0 part 
+├─sda2               8:2    0  100M  0 part /boot/efi
+├─sda3               8:3    0 1000M  0 part /boot
+└─sda4               8:4    0 18.9G  0 part 
+  ├─rocky-lvroot   253:0    0 17.9G  0 lvm  /
+  └─rocky-swap     253:1    0    1G  0 lvm  [SWAP]
+sdb                  8:16   0    2G  0 disk 
+└─vgdati-lvdb      253:2    0  2.5G  0 lvm  /srv/db
+sdc                  8:32   0    2G  0 disk 
+└─vgdati-lvdb      253:2    0  2.5G  0 lvm  /srv/db
+sdd                  8:48   0    2G  0 disk 
+└─vgvecchio-lvdati 253:3    0  800M  0 lvm  /srv/archivio
+  Logical volume "lvdb" successfully removed.
+  Volume group "vgdati" successfully removed
+  Logical volume "lvdati" successfully removed.
+  Volume group "vgvecchio" successfully removed
+  Labels on physical volume "/dev/sdb" successfully wiped.
+  Labels on physical volume "/dev/sdc" successfully wiped.
+  Labels on physical volume "/dev/sdd" successfully wiped.
+  Device /dev/sda4 IDTYPE=sys_wwid IDNAME=t10.ATA_VBOX_HARDDISK_VB00000000-aaaa0000 DEVNAME=/dev/sda4 PVID=0SCvzBmCn7HxteOofto2bZR9S0o5KdbV PART=4
+
+$ /home/pino/formazione_sou/lab/linux/verifica.sh 05 pulizia --dettagli
+
+== Lezione 05, problema pulizia ==
+
+Passate: 24   Non passate: 0
+[uscita 0]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+7
