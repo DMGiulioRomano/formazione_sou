@@ -128,3 +128,9 @@ Proposte: nel worktree `prop` dello scratchpad ci sono F1-F9 e F10 (cartelle del
 - 02 1, 02 3, 02 4, 03 3, 10 4: giuste piene, ingenue bocciate per il motivo giusto.
 - 09 2: la mia «giusta» cadeva nella trappola del problema (ordine dei drop-in): ribattezzata ingenua, bocciata per il motivo giusto. La giusta vera è in coda su b.
 - r01 PROP in corso: 03 4, 05 pulizia, 06 3, 08 4, 09 1, 10 2 si preparano (uscita 0).
+
+## Esiti alle 20:15 UTC
+
+- 03 1, 03 2, 04 1, 04 2, 06 1, 06 2 (due giuste diverse), 09 3: esiti attesi, nessun difetto nei correttori.
+- lez08_2: primo tentativo fallito per colpa mia (Esc premuto prima che GRUB partisse); ora aspetta «Restarting system» sulla seriale. Rilanciata in fondo alla coda di b.
+- r01 PROP: tutti gli scenari preparati con uscita 0, manca il confronto finale delle impronte.

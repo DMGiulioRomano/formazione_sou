@@ -1,0 +1,28 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 04 1 -> 0]
+9
+Passate: 4   Non passate: 9
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 04 1 --dettagli
+[uscita 1]
+
+#### 04_1_g_sfdisk.sh: # giusta: sfdisk --append con il disco in uso, partx, swapon da systemd
+[soluzione: uscita 0]
+    no label, UUID=7205c933-079c-4b81-b099-ee535b154ca7
+    NAME      TYPE       SIZE USED PRIO
+    /dev/dm-1 partition 1024M   0B   -2
+    /dev/sdb2 partition  512M   0B   10
+Passate: 13   Non passate: 0
+[uscita 0]
+
+#### 04_1_i_dopo.sh: # ingenua: accesa a mano, fstab senza priorità
+[soluzione: uscita 0]
+    The kernel still uses the old table. The new table will be used at the next reboot or after you run partprobe(8) or partx(8).
+    Syncing disks.
+    Setting up swapspace version 1, size = 512 MiB (536866816 bytes)
+    no label, UUID=cb31ad42-4a0a-4fde-910e-28a542210217
+  NO    con priorità 10
+  ok    findmnt --verify la trova corretta
+  ok    systemd ha riletto /etc/fstab
+  ok    e l'unità della swap nasce da /etc/fstab
+--
+Passate: 12   Non passate: 1
+[uscita 1]

@@ -10,8 +10,8 @@ foto() { $B mon "$v" "screendump $R/$1_$v.ppm" >/dev/null; sleep 1; }
 con() { python3 "$P/console.py" "$v" "$@"; }
 { $B mon "$v" "loadvm pulita" >/dev/null; $B wait "$v" 60; $B ssh "$v" "sudo date -s @$(date +%s) >/dev/null; cat /etc/redhat-release"
   echo 'zitto $K/prepara.sh 08 2; verifica 08 2 | tail -2; sync' | r
-  $B ssh "$v" 'sudo systemctl reboot'; sleep 12
-  for i in $(seq 60); do k esc; done; foto grub1; k e; sleep 2; foto grub2; k down down down ctrl-e; scrivi ' systemd.unit=rescue.target'; sleep 1; foto grub3; k ctrl-x
+  $B ssh "$v" 'sudo systemctl reboot'; con 'aspetta:Restarting system|reboot:.*machine restart:300'
+  for i in $(seq 70); do k esc; done; foto grub1; k e; sleep 2; foto grub2; k down down down ctrl-e; scrivi ' systemd.unit=rescue.target'; sleep 1; foto grub3; k ctrl-x
   con 'aspetta:Give root password|Press Enter for maintenance|login\::500' 'dormi:2' 'invia:radice\r' 'dormi:8' \
     'invia:cat /proc/cmdline; systemctl is-active rescue.target; umount /srv/dati; e2fsck -f -y $(blkid -L DATI); echo finito-$?\r' 'aspetta:finito-[0-9]:200' 'invia:systemctl reboot\r'
   tail -c 5000 $R/$v.log | tr -d '\r' | sed 's/\x1b\[[0-9;?]*[A-Za-z]//g' | grep -a -A25 'Give root'

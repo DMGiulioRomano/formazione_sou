@@ -1,0 +1,38 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 06 2 -> 0]
+2
+
+Passate: 2   Non passate: 2
+[uscita 1]
+
+#### 06_2_g_merge.sh: # giusta: merge a volume smontato
+[soluzione: uscita 0]
+      Merging of volume vgapp/lvapp-prima started.
+      vgapp/lvapp: Merged: 100.00%
+      LV    VG    Attr       LSize Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+      lvapp vgapp -wi-a----- 1.00g                                                    
+Passate: 4   Non passate: 0
+[uscita 0]
+
+#### 06_2_g_rsync.sh: # giusta e diversa: copia dallo snapshot, poi lo toglie, senza merge
+[soluzione: uscita 0]
+      Logical volume "lvapp-prima" successfully removed.
+      LV    VG    Attr       LSize Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+      lvapp vgapp -wi-ao---- 1.00g                                                    
+Passate: 4   Non passate: 0
+[uscita 0]
+
+#### 06_2_i_merge_montato.sh: # ingenua: merge con il volume montato, resta in sospeso
+[soluzione: uscita 0]
+      Merging of snapshot vgapp/lvapp-prima will occur on next activation of vgapp/lvapp.
+      LV            VG    Attr       LSize   Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+      lvapp         vgapp Owi-aos---   1.00g                                                    
+      [lvapp-prima] vgapp Swi-a-s--- 500.00m      lvapp  6.21                                   
+  NO    lo snapshot lvapp-prima non esiste più
+        atteso:   (niente)
+        ottenuto: [lvapp-prima]
+  NO    e non c'è un ritorno indietro rimasto in sospeso
+  ok    /srv/app è montato da lvapp
+  NO    e mostra i dati di prima dell'aggiornamento, senza un file in più né in meno
+
+Passate: 1   Non passate: 3
+[uscita 1]

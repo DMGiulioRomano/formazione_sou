@@ -1,0 +1,25 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 03 2 -> 0]
+5
+Passate: 5   Non passate: 5
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 03 2 --dettagli
+[uscita 1]
+
+#### 03_2_g_label.sh: # giusta: per etichetta, montato da systemd
+[soluzione: uscita 0]
+    Success, no errors or warnings detected
+    TARGET    SOURCE    FSTYPE OPTIONS
+    /srv/dati /dev/sdc1 xfs    rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
+Passate: 13   Non passate: 0
+[uscita 0]
+
+#### 03_2_i_nome.sh: # ingenua: il nome del dispositivo di oggi
+[soluzione: uscita 0]
+    TARGET    SOURCE    FSTYPE OPTIONS
+    /srv/dati /dev/sdc1 xfs    rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
+  NO    la riga trova il filesystem da qualcosa scritto sul disco (ora: /dev/sdc1)
+  ok    e quel qualcosa porta proprio a DATI
+  ok    findmnt --verify la trova corretta
+  ok    findmnt --verify non trova errori in tutto /etc/fstab, come chiede il ticket
+--
+Passate: 12   Non passate: 1
+[uscita 1]

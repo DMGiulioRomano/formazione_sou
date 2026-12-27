@@ -1,0 +1,30 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 06 1 -> 0]
+5
+Passate: 3   Non passate: 5
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 06 1 --dettagli
+[uscita 1]
+
+#### 06_1_g_percento.sh: # giusta: dimensione in percentuale dell'origine, UUID nuovo invece di nouuid
+[soluzione: uscita 0]
+      lvapp       vgapp owi-aos---   1.00g                                                    
+      lvapp-prima vgapp swi-aos--- 420.00m      lvapp  15.30                                  
+    TARGET         SOURCE                         FSTYPE OPTIONS
+    /srv/app-prima /dev/mapper/vgapp-lvapp--prima xfs    ro,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
+Passate: 8   Non passate: 0
+[uscita 0]
+
+#### 06_1_i_scrittura.sh: # ingenua: 200 MiB e montato in scrittura
+[soluzione: uscita 0]
+      lvapp       vgapp owi-aos---   1.00g                                                    
+      lvapp-prima vgapp swi-aos--- 200.00m      lvapp  1.01                                   
+    TARGET         SOURCE                         FSTYPE OPTIONS
+    /srv/app-prima /dev/mapper/vgapp-lvapp--prima xfs    rw,relatime,seclabel,nouuid,attr2,inode64,logbufs=8,logbsize=32k,noquota
+  NO    con almeno 300 MiB per le modifiche (200 MiB)
+  ok    /srv/app-prima è montato dallo snapshot
+  NO    in sola lettura
+  ok    e mostra i file di lvapp
+  ok    non è in /etc/fstab: è temporaneo
+  ok    /srv/app è ancora montato da lvapp
+--
+Passate: 6   Non passate: 2
+[uscita 1]

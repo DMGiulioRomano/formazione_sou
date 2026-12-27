@@ -1,0 +1,29 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 04 2 -> 0]
+8
+Passate: 2   Non passate: 8
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 04 2 --dettagli
+[uscita 1]
+
+#### 04_2_g_mkswap.sh: # giusta: fallocate su XFS, umask
+[soluzione: uscita 0]
+    no label, UUID=2fb987d7-69c2-48b9-a179-c192ad424b98
+    NAME               TYPE       SIZE USED PRIO
+    /dev/dm-1          partition 1024M   0B   -2
+    /srv/dati/swapfile file       256M   0B    5
+Passate: 10   Non passate: 0
+[uscita 0]
+
+#### 04_2_i_sparso.sh: # ingenua: file sparso con truncate
+[soluzione: uscita 0]
+    
+    Setting up swapspace version 1, size = 256 MiB (268431360 bytes)
+    no label, UUID=6ae028cd-44cb-418a-858d-25051a761bfc
+    swapon: /srv/dati/swapfile: skipping - it appears to have holes.
+  NO    senza buchi: tutto lo spazio è già allocato
+  NO    è attivo come swap, con priorità 5
+        atteso:   file 5
+        ottenuto: (niente)
+  ok    in /etc/fstab c'è una riga per lui
+--
+Passate: 8   Non passate: 2
+[uscita 1]

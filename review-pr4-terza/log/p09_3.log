@@ -1,0 +1,31 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 09 3 -> 0]
+15
+Passate: 4   Non passate: 15
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 09 3 --dettagli
+[uscita 1]
+
+#### 09_3_g_timer.sh: # giusta: OnCalendar con il fuso, servizio come labapp, ricalcolo con systemd-run --unit sul servizio
+[soluzione: uscita 0]
+    Running timer as unit: ricalcolo.timer
+    Will run service as unit: ricalcolo.service
+    Sun 2026-12-27 22:30:00 UTC 2h 27min left -                           -           ricalcolo.timer              ricalcolo.service
+    Mon 2026-12-28 12:13:14 UTC 16h left      -                           -           lab-report.timer             lab-report.service
+Passate: 20   Non passate: 0
+[uscita 0]
+
+#### 09_3_i_utc.sh: # ingenua: l'ora di New York tradotta a mano in quella della macchina, senza fuso
+[soluzione: uscita 0]
+    Running timer as unit: ricalcolo.timer
+    Will run service as unit: ricalcolo.service
+    Sun 2026-12-27 22:30:00 UTC 2h 26min left -                           -           ricalcolo.timer              ricalcolo.service
+    Mon 2026-12-28 12:03:12 UTC 15h left      -                           -           lab-report.timer             lab-report.service
+  NO    anche fra quattro mesi, con l'ora legale o senza
+        atteso:   Tue 2027-04-27 11:00,Wed 2027-04-28 11:00,Thu 2027-04-29 11:00,Fri 2027-04-30 11:00,Mon 2027-05-03 11:00
+        ottenuto: Tue 2027-04-27 12:00,Wed 2027-04-28 12:00,Thu 2027-04-29 12:00,Fri 2027-04-30 12:00,Mon 2027-05-03 12:00
+  NO    e fra otto mesi
+        atteso:   Wed 2027-08-25 11:00,Thu 2027-08-26 11:00,Fri 2027-08-27 11:00,Mon 2027-08-30 11:00,Tue 2027-08-31 11:00
+        ottenuto: Wed 2027-08-25 12:00,Thu 2027-08-26 12:00,Fri 2027-08-27 12:00,Mon 2027-08-30 12:00,Tue 2027-08-31 12:00
+  ok    nessuna partenza legata all'avvio o al tempo trascorso
+--
+Passate: 18   Non passate: 2
+[uscita 1]
