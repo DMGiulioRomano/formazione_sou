@@ -17,14 +17,16 @@ Ho esaminato `4de1cf7`. Banco: Rocky 9.9 e 9.8 in QEMU senza KVM, controller AHC
 | 7 | Bassa | `prepara.sh:1271-1276` | 3bbfbb9 dice che cosa tiene occupato un disco, ma solo dopo aver smontato, tolto i VG e le righe di fstab. | Con la 05 2 preparata, un `dmsetup create` su D3 e `azzera`. Log `c06_occupato` | Spostare il controllo prima di qualsiasi scrittura |
 | 8 | Bassa | `prepara.sh:1861-1863`, `1295` | Una `/srv/progetti` dell'utente resta con gruppo e permessi del kit, e dopo `azzera` con un GID senza nome. Le cartelle vuote con il nome di un punto del kit vengono cancellate. | Log `g05_utente` | Fotografarle all'inventario e riportarle com'erano |
 | 9 | Bassa | `lib/comune.sh:136` | Se l'inventario cita due volte lo stesso disco (solo ritoccandolo a mano), `azzera` non finisce mai: `lsblk` di util-linux 2.37.4 entra in un ciclo infinito. | `lsblk -nrpo NAME,TYPE /dev/sdb /dev/sdb`. Log `g04_inventario_rovinato` | Togliere i doppioni in `tutti_i_bersagli` |
+| 10 | Bassa | `prepara.sh`, `alla_fine` | Se un programma chiamato dal kit fallisce a metà scenario con 1, 3 o 4, il kit esce con quel codice e senza spiegare. Per il kit 3 vuol dire «rifiutato, non ho toccato niente», ma i dischi sono già azzerati. | `mkfs.xfs` finto che esce con 3, poi `prepara.sh 04 3`. Log `g06_errore_a_meta` | Scrivere «Mi sono fermato a metà» per ogni uscita che il kit non ha già spiegato |
+| 11 | Bassa | `verifica.sh:1684` | Dopo il riavvio finale la 11 1 può dare un NO a chi non ha toccato niente: all'avvio `man-db-restart-cache-update.service` si disabilita da solo e cambia `multi-user.target.wants`. Succede se il riavvio precedente ha interrotto l'indice di `man`; riavviando ancora passa. | Lezione 11 sulla 9.8: 57 controlli su 58. Log `lez11_z` | Escludere la data di quella cartella, non i link che contiene |
 
-[ATTESA: g10 cloni; g06 errori a metà; g03 a secco; g09]
+[ATTESA: g09; resto di g03b; g13 tracce a secco]
 
 **shellcheck.** Con la 0.11.0 i due SC2094 (`lib/comune.sh:90` e `97`) sono falsi allarmi: il file si legge e si scrive sotto lo stesso `flock`, e `9>>` lo apre senza svuotarlo. La frase «shellcheck è pulito» nella descrizione però è falsa con quella versione: basta un `disable` motivato, incluso nel diff.
 
 ### I 16 commit
 
-In tutti e 16 il difetto si riproduce sul commit precedente e sparisce con la correzione. [ATTESA 9b0cc8c 11 1] Due sono chiusi a metà: 6d63fd1 (reperto 1) e 3bbfbb9 (reperto 7). 4d64338 lascia un residuo: con il VG spento, una swap scritta come `/dev/VG/LV` resta in fstab, e `azzera` lo segnala.
+In tutti e 16 il difetto si riproduce sul commit precedente e, nel caso descritto dal messaggio, sparisce con la correzione. Due sono chiusi a metà: 6d63fd1 (reperto 1) e 3bbfbb9 (reperto 7). 4d64338 lascia un residuo: con il VG spento, una swap scritta come `/dev/VG/LV` resta in fstab, e `azzera` lo segnala.
 
 ### Cosa ho provato
 
