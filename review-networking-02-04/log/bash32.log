@@ -1,0 +1,8 @@
+bash 3.2.57(1)-release -n ok: corr/lab/networking/guasti/01.sh
+bash 3.2.57(1)-release -n ok: corr/lab/networking/guasti/02.sh
+bash 3.2.57(1)-release -n ok: corr/lab/networking/guasti/03.sh
+bash 3.2.57(1)-release -n ok: corr/lab/networking/guasti/04.sh
+bash 3.2.57(1)-release -n ok: corr/lab/networking/rete.sh
+bash 3.2.57(1)-release -n ok: lez/lab/networking/guasti/02.sh
+bash 3.2.57(1)-release -n ok: lez/lab/networking/guasti/03.sh
+bash 3.2.57(1)-release -n ok: lez/lab/networking/guasti/04.sh

@@ -1,0 +1,6 @@
+### 04 con un errore di sintassi altrove nel file
+[0;1;31mJob for nftables.service failed because the control process exited with error code.[0m
+Il guasto non è pronto (codice 4): se la password era sbagliata, rilancia.
+regole in memoria: [0] righe; file: 		ip saddr 192.168.10.0/24 oifname "enp0s3" masquerade
+Il guasto non è pronto (codice 4): se la password era sbagliata, rilancia.
+		oifname "enp0s3" masquerade

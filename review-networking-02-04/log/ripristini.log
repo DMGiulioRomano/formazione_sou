@@ -1,0 +1,42 @@
+### ripristino con VM accese (rifiuto atteso)
+'net-arch' è 'running': prima make rete-spegni, poi controlla con make rete-stato
+make: *** [Makefile:166: rete-ripristina] Error 1
+### inizio-03
+Ripristinata 'inizio-03' su: net-debian net-arch net-rocky
+net-debian   poweroff   istantanea: inizio-03
+    scheda 3  intnet          lan        cavo on   080027001E03
+net-arch     poweroff   istantanea: inizio-03
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-03
+    scheda 3  intnet          lan        cavo on   080027001403
+### inizio-02 solo Arch e Rocky
+Ripristinata 'inizio-02' su: net-arch net-rocky
+net-debian   poweroff   istantanea: inizio-03
+    scheda 3  intnet          lan        cavo on   080027001E03
+net-arch     poweroff   istantanea: inizio-02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-02
+    scheda 3  intnet          lan        cavo on   080027001403
+### inizio-04
+Ripristinata 'inizio-04' su: net-debian net-arch net-rocky
+net-debian   poweroff   istantanea: inizio-04
+    scheda 3  intnet          lan        cavo on   080027001E03
+net-arch     poweroff   istantanea: inizio-04
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-04
+    scheda 3  intnet          srv        cavo on   080027001403
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+### inizio-04 ripristinata: lo stato è quello di fine lezione 03?
+default via 192.168.10.1 dev enp0s9 proto static 
+default via 192.168.20.1 dev enp0s9 proto static metric 101 
+default via 10.0.2.2 dev enp0s3 
+net.ipv4.ip_forward = 1
+[]
+0
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+ 1  192.168.10.1  6.619 ms  5.977 ms  5.298 ms
+ 2  192.168.20.20  9.841 ms !X  9.679 ms !X  11.609 ms !X
+### rp_filter 0/1/2 sul router, con il NAT del passo 2
+rp_filter=0: 0% packet loss 0% packet loss  0% packet loss
+rp_filter=1: 0% packet loss 0% packet loss  0% packet loss
+rp_filter=2: 0% packet loss 0% packet loss  0% packet loss

@@ -1,0 +1,39 @@
+== A: tolta la condizione dalla riga
+   server esce dopo la riparazione: 301
+   rifai il guasto: Lezione 04: guasto pronto.
+   server esce adesso: 000   (atteso 000)
+== B: insieme delle due reti
+   server esce dopo la riparazione: 301
+   rifai il guasto: Lezione 04: guasto pronto.
+   server esce adesso: 000   (atteso 000)
+== C: seconda regola per 192.168.20.0/24
+   server esce dopo la riparazione: 301
+   rifai il guasto: Lezione 04: guasto pronto.
+   server esce adesso: 000   (atteso 000)
+== D: regola giusta nel kernel, poi salvata con tee -a come al passo 5
+   server esce dopo la riparazione: 301
+   rifai il guasto: Lezione 04: guasto pronto.
+   server esce adesso: 000   (atteso 000)
+   rifatto il passo 5 come dice il messaggio: Lezione 04: guasto pronto.
+   righe masquerade nel file: 1
+== E: snat to 10.0.2.15
+   server esce dopo la riparazione: 301
+   rifai il guasto: Lezione 04: guasto pronto.
+   server esce adesso: 000   (atteso 000)
+### 04 corretto: doppio lancio, sintassi rotta, passo 5 non fatto, servizio spento, bash 3.2
+Lezione 04: guasto pronto.
+Lezione 04: guasto pronto.
+1
+755 root
+6c5aedb113020ee5392ab6d1bc64013a  -
+Il router non è come alla fine del passo 5 della lezione 04: rifai il passo 5, poi rilancia.
+6c5aedb113020ee5392ab6d1bc64013a  -
+in memoria: 1
+Il router non è come alla fine del passo 5 della lezione 04: rifai il passo 5, poi rilancia.
+Il router non è come alla fine del passo 5 della lezione 04: rifai il passo 5, poi rilancia.
+--- riparazione canonica e riavvio
+dopo il riavvio della Debian il server esce: 301
+### tabella doppia nel file, guasto, riparazione canonica
+Lezione 04: guasto pronto.
+guasto: 000
+riparato: 301

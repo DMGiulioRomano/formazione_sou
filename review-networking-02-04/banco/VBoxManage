@@ -803,6 +803,10 @@ def main():
              "_sim": cmd_sim}
     if cmd == "showvminfo":
         v = find_vm(s, a[1]); showvminfo(s, v, "--machinereadable" in a); return
+    if cmd == "discardstate":
+        v = find_vm(s, a[1])
+        if v["state"] != "saved": err("Machine '%s' is not in the saved state" % a[1])
+        v["state"] = "poweroff"; save(s); return
     if cmd not in table:
         err("Unknown command '%s' (simulatore)" % cmd)
     table[cmd](s, a[1:])

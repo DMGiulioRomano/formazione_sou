@@ -1,0 +1,23 @@
+### stanze del passo 1 (03) aggiunte due volte
+ifup: interface enp0s9 already configured
+ifup: interface enp0s10 already configured
+ifup a schede accese: 0
+Error: ipv4: Address not found.
+Error: ipv4: Address already assigned.
+ifup: failed to bring up enp0s9
+ifup dopo ifdown: 1
+enp0s9           UP             192.168.10.1/24 fe80::a00:27ff:fe00:1e03/64 
+Job for networking.service failed because the control process exited with error code.
+See "systemctl status networking.service" and "journalctl -xeu networking.service" for details.
+networking: 1 failed
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           DOWN           
+enp0s8           UP             192.168.56.30/24 fe80::a00:27ff:fe00:1e02/64 
+enp0s9           UP             192.168.10.1/24 fe80::a00:27ff:fe00:1e03/64 
+enp0s10          UP             192.168.20.1/24 fe80::a00:27ff:fe00:1e04/64 
+Job for networking.service failed because the control process exited with error code.
+See "systemctl status networking.service" and "journalctl -xeu networking.service" for details.
+lo               UNKNOWN        127.0.0.1/8 
+enp0s8           UP             192.168.56.30/24 
+enp0s9           UP             192.168.10.1/24 
+enp0s10          UP             192.168.20.1/24 

@@ -1,0 +1,10 @@
+### variabili: rete di gestione e numeri sbagliati
+SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@10.9.9.20, poi rilancia.
+real	0m0.113s
+Il router non è come alla fine del passo 5 della lezione 04: rifai il passo 5, poi rilancia.
+Il router non è come alla fine del passo 5 della lezione 04: rifai il passo 5, poi rilancia.
+### ^C dopo la password (03), poi rilancio
+ritardo 0.5: rc=2; ultime: ^CSSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+profilo [] kernel []
+Lezione 03: guasto pronto.
+profilo [192.168.10.0/24 192.168.20.254] kernel [192.168.10.0/24 via 192.168.20.254 dev enp0s9 proto static metric 101 ]

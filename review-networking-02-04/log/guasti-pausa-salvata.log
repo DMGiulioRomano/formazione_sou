@@ -1,0 +1,23 @@
+### pause
+net-rocky    paused     istantanea: inizio-04
+Il banco deve essere acceso: QUALI="net-arch net-rocky" make rete-avvia, poi rilancia.
+make: *** [Makefile:169: rete-guasto] Error 1
+[password chieste: 0] rc=2
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:169: rete-guasto] Error 1
+[password chieste: 0] rc=2
+net-rocky: era in pausa, ripresa
+Già accese: net-debian net-arch net-rocky
+net-rocky    running    istantanea: inizio-04
+### savestate
+net-rocky    saved      istantanea: inizio-04
+Il banco deve essere acceso: QUALI="net-arch net-rocky" make rete-avvia, poi rilancia.
+make: *** [Makefile:169: rete-guasto] Error 1
+[password chieste: 0] rc=2
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:169: rete-guasto] Error 1
+[password chieste: 0] rc=2
+'net-rocky' ha lo stato salvato: ripartirebbe da lì, non da un avvio pulito.
+  Per spegnerla davvero: VBoxManage discardstate net-rocky
+make: *** [Makefile:151: rete-avvia] Error 1
+net-rocky    saved      istantanea: inizio-04

@@ -1,0 +1,79 @@
+diff --git a/studio/glossario.md b/studio/glossario.md
+index eff66f6..f383ad8 100644
+--- a/studio/glossario.md
++++ b/studio/glossario.md
+@@ -162,7 +162,7 @@ aliases:
+ 
+ **Tabella, catena e regola (table, chain, rule):** in nftables la tabella raccoglie le catene di una famiglia (`ip`, `inet`…); la catena è agganciata a un hook con un tipo e una priorità; la regola è una condizione e un'azione → [[04-il-nat|Networking 04]].
+ 
+-**postrouting:** l'hook di netfilter dopo la decisione d'instradamento, appena prima che il pacchetto esca: lì si fa lo SNAT, perché solo lì si conosce la scheda d'uscita → [[04-il-nat|Networking 04]].
++**postrouting:** l'hook di netfilter dopo la decisione d'instradamento, l'ultimo prima che il pacchetto esca: lì si fa lo SNAT, quando rotte e filtri hanno già visto l'origine vera → [[04-il-nat|Networking 04]].
+ 
+ **conntrack (connection tracking):** la parte di netfilter che registra ogni flusso con due tuple, il pacchetto com'è partito e la risposta attesa; il NAT si appoggia a lei. Il comando `conntrack -L` la elenca → [[04-il-nat|Networking 04]].
+ 
+diff --git a/studio/lezioni/networking/02-indirizzi-maschere.md b/studio/lezioni/networking/02-indirizzi-maschere.md
+index 7941e27..f2f295a 100644
+--- a/studio/lezioni/networking/02-indirizzi-maschere.md
++++ b/studio/lezioni/networking/02-indirizzi-maschere.md
+@@ -47,7 +47,7 @@ Poi apri tre terminali, come nella lezione 01: il Mac; la Arch con `ssh remoto@1
+ 
+ > [!example]- Sul Mac: il punto di partenza
+ > ```sh
+-> for h in 10 20; do ssh remoto@192.168.56.$h 'hostname; ip -br addr show enp0s9'; done
++> for h in 10 20; do ssh remoto@192.168.56.$h 'uname -n; ip -br addr show enp0s9'; done
+ > ```
+ >
+ > Devono comparire `192.168.10.10/24` sulla Arch e `192.168.10.20/24` sulla Rocky. Se manca un indirizzo, rifai il passo 4 della lezione 01.
+diff --git a/studio/lezioni/networking/03-il-router.md b/studio/lezioni/networking/03-il-router.md
+index 3a6313a..437eae9 100644
+--- a/studio/lezioni/networking/03-il-router.md
++++ b/studio/lezioni/networking/03-il-router.md
+@@ -58,7 +58,7 @@ Sulla Debian l'utente normale non ha `/usr/sbin` nel `PATH`: per questo anche `s
+ 
+ > [!example]- Sul Mac: il punto di partenza
+ > ```sh
+-> for h in 10 20 30; do ssh remoto@192.168.56.$h 'hostname; ip -br addr show enp0s9'; done
++> for h in 10 20 30; do ssh remoto@192.168.56.$h 'uname -n; ip -br addr show enp0s9'; done
+ > ```
+ >
+ > La Arch deve avere `192.168.10.10/24`, la Rocky ancora `192.168.10.20/24`. La Debian non ha indirizzi su `enp0s9`: glieli dai al passo 1.
+diff --git a/studio/lezioni/networking/04-il-nat.md b/studio/lezioni/networking/04-il-nat.md
+index c0e85ee..87d6e2d 100644
+--- a/studio/lezioni/networking/04-il-nat.md
++++ b/studio/lezioni/networking/04-il-nat.md
+@@ -59,7 +59,7 @@ Sulla Debian l'utente normale non ha `/usr/sbin` nel `PATH`: per questo `nft` e
+ 
+ > [!example]- Sul Mac: il punto di partenza
+ > ```sh
+-> for h in 10 20 30; do ssh remoto@192.168.56.$h 'hostname; ip route show default'; done
++> for h in 10 20 30; do ssh remoto@192.168.56.$h 'uname -n; ip route show default'; done
+ > ```
+ >
+ > La Arch deve avere `default via 192.168.10.1`, la Rocky `default via 192.168.20.1`, la Debian `default via 10.0.2.2 dev enp0s3`. Se manca una delle tre, la lezione 03 non è finita: torna alla sua ultima sezione.
+@@ -123,7 +123,7 @@ Sulla Debian l'utente normale non ha `/usr/sbin` nel `PATH`: per questo `nft` e
+ > - **NAT** (*Network Address Translation*, «traduzione degli indirizzi di rete», RFC 3022): il router cambia gli indirizzi nell'intestazione dei pacchetti che passano. Qui cambia l'origine: si chiama **SNAT** (*source NAT*).
+ > - **`masquerade`** («mascheramento»): uno SNAT che usa l'indirizzo che la scheda d'uscita ha in quel momento, invece di uno scritto nella regola. Il nome viene da *IP Masquerade* di Linux 2.0, a metà degli anni '90, quando si usciva da un modem con un indirizzo diverso a ogni chiamata.
+ > - **netfilter** e **nftables**: netfilter sono i punti del kernel da cui passa ogni pacchetto, gli *hook* («ganci»); nftables, dal 2014, è il linguaggio delle regole che ci si appendono, e `nft` il suo comando. Una **tabella** raccoglie le **catene**; una catena è agganciata a un hook; una **regola** è una condizione e un'azione. Il resto arriva con il firewall, nella lezione 08.
+-> - **`postrouting`**: l'hook dopo la decisione d'instradamento, appena prima che il pacchetto esca. Solo lì si sa da quale scheda esce, quindi solo lì ha senso scegliere l'origine.
++> - **`postrouting`**: l'hook dopo la decisione d'instradamento, l'ultimo prima che il pacchetto esca. La scheda d'uscita è decisa, e chi doveva guardare l'origine vera (rotte, filtri) l'ha già fatto: per questo l'origine si cambia lì.
+ >
+ > **Perché conta.** Il NAT è il motivo per cui le reti private funzionano su internet. È anche il motivo per cui da fuori non si entra.
+ 
+@@ -256,7 +256,7 @@ Sulla Debian l'utente normale non ha `/usr/sbin` nel `PATH`: per questo `nft` e
+ > [!check]- Verifica
+ > L'intervallo della Arch è `32768	60999`: 40000 ci sta dentro, ma qui l'hai scelta tu. Tutti e due i `curl` stampano `301 porta 40000`: ogni macchina ha usato davvero la 40000. In conntrack le due voci hanno `sport=40000` nella prima tupla. Nella seconda, quella della prima macchina ha `dport=40000`; quella della seconda un altro numero: il router, trovando la coppia `10.0.2.15:40000` già occupata, ha cambiato anche la porta. Nel collaudo era 8867. `1.1.1.1` ha visto due connessioni da `10.0.2.15`, da due porte diverse, e nient'altro.
+ >
+-> Se tra i due `curl` passano più di due minuti la prima voce è scaduta, e la seconda macchina tiene la 40000: rifai i due comandi più vicini. Se `curl` risponde `bind failed` con `Address already in use`, è la macchina stessa che tiene ancora la sua vecchia connessione dalla 40000: aspetta un minuto e rilancia.
++> Se tra i due `curl` passano più di due minuti la prima voce è scaduta, e la seconda macchina tiene la 40000: rifai i due comandi più vicini. Se `curl` esce con il codice 45 (`bind failed … Address already in use` sulla Rocky, `Failed binding local connection end` sulla Arch, che ha un `curl` più recente), è la macchina stessa che tiene ancora la sua vecchia connessione dalla 40000: aspetta un minuto e rilancia.
+ 
+ ---
+ 
+@@ -286,6 +286,8 @@ Sulla Debian l'utente normale non ha `/usr/sbin` nel `PATH`: per questo `nft` e
+ > ```
+ >
+ > `nft list table` stampa la tabella nella stessa sintassi del file, e `tee -a` la aggiunge in fondo. `-c` (*check*) controlla il file senza caricarlo. `enable --now` accende il servizio all'avvio e lo avvia subito.
++>
++> `tee -a` aggiunge ogni volta: se rifai il passo, prima `grep -c masquerade /etc/nftables.conf`. Se non stampa `0` la tabella nel file c'è già: salta quella riga, o la avrai due volte.
+ 
+ > [!example]- Dopo il riavvio
+ > Sulla Debian, rientrato con SSH:

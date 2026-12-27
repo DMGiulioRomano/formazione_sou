@@ -1,0 +1,15 @@
+Ripristinata 'inizio-04' su: net-debian net-arch net-rocky
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+192.168.56.30 su
+192.168.56.20 su
+192.168.56.10 su
+== guasto, due volte
+Lezione 03: guasto pronto.
+  ping dalla Arch: 100% packet loss  routes=[192.168.10.0/24 192.168.20.254]
+Lezione 03: guasto pronto.
+  ping dalla Arch: 100% packet loss  routes=[192.168.10.0/24 192.168.20.254]
+== A: tolta la rotta
+  ping dalla Arch: 0% packet loss  routes=[]
+Lezione 03: guasto pronto.
+  ping dalla Arch: 100% packet loss  routes=[192.168.10.0/24 192.168.20.254]
+== B: rotta verso il router giusto

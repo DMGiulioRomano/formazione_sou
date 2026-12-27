@@ -1,0 +1,15 @@
+== guasto
+Lezione 02: guasto pronto.
+   .10 / .150: 0% packet loss 100% packet loss lan:enp0s9
+== A: /24 nel profilo
+   riparato: 0% packet loss 0% packet loss lan:enp0s9
+Lezione 02: guasto pronto.
+   .10 / .150: 0% packet loss 100% packet loss lan:enp0s9
+== B: rotta verso l'altra metà
+   riparato: 0% packet loss 0% packet loss lan:enp0s9
+Lezione 02: guasto pronto.
+   .10 / .150: 0% packet loss 0% packet loss lan:enp0s9
+== C: profilo rifatto con un altro nome
+   riparato: 0% packet loss 0% packet loss server-lan:enp0s9
+Il banco non è come alla fine della lezione 01: rifai il passo 4 della lezione 01, poi rilancia.
+   .10 / .150: 0% packet loss 0% packet loss server-lan:enp0s9

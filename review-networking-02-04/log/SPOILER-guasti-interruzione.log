@@ -1,0 +1,14 @@
+### passo 5 lanciato due volte, poi il guasto (mai preparato prima)
+nft -c: 0
+2
+Il router non è come alla fine del passo 5 della lezione 04: rifai il passo 5, poi rilancia.
+### interruzione 04
+ritardo 0.3: rc=2; ultime: SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.30, poi rilancia.
+file:  oifname "enp0s3" masquerade | kernel:  oifname "enp0s3" masquerade
+ritardo 0.6: rc=2; ultime: SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.30, poi rilancia.
+file:  oifname "enp0s3" masquerade | kernel:  oifname "enp0s3" masquerade
+### interruzione 03
+ritardo 0.7: rc=2; ultime: SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+profilo [] kernel []
+ritardo 1.2: rc=2; ultime: SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+profilo [] kernel []
