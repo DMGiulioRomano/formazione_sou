@@ -1,0 +1,23 @@
+Rocky Linux release 9.8 (Blue Onyx)
+[/home/pino/formazione_sou/lab/linux/prepara.sh 07 4 -> 0]
+Passate: 13   Non passate: 4
+[uscita 1]
+#### # giusta: riga corretta con l'etichetta, prima del riavvio
+Success, no errors or warnings detected
+[tornata in rete]
+
+$ /home/pino/formazione_sou/lab/linux/verifica.sh 07 4 --dettagli
+
+== Lezione 07, problema 4 ==
+
+Passate: 17   Non passate: 0
+[uscita 0]
+5.14.0-687.10.1.el9_8.0.1.x86_64
+starting
+-- azzera
+  tolgo da /etc/fstab: LABEL=DATI /srv/dati  xfs  defaults  0 0
+/dev/sdd: calling ioctl to re-read partition table: Success
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+multi-user.target
+2

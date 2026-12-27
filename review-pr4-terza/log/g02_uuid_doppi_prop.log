@@ -1,0 +1,85 @@
+
+######## copia del disco dello scenario 04 2, poi lo stesso scenario
+[/home/pino/formazione_sou/lab/linux/prepara.sh 04 2 -> 0]
+copio /dev/sdb
+sdb                                         
+└─sdb1 3b7c8d9e-0f1a-4b2c-9d3e-4f5a6b7c8d9e /srv/dati
+sdc                                         
+sdd                                         
+└─sdd1 3b7c8d9e-0f1a-4b2c-9d3e-4f5a6b7c8d9e 
+total 0
+lrwxrwxrwx. 1 root root 10 Dec 27 17:47 3b7c8d9e-0f1a-4b2c-9d3e-4f5a6b7c8d9e -> ../../sdd1
+estraneo: settori scritti 4194304
+RIFIUTO: /dev/sdd1 ha lo stesso UUID di un filesystem degli esercizi (3b7c8d9e-0f1a-4b2c-9d3e-4f5a6b7c8d9e), ma /dev/sdd non è un disco dedicato: sembra la copia di un disco del kit. Scollegalo, o cambiagli UUID (xfs_admin -U generate, tune2fs -U random), e rilancia.
+Non ho toccato niente. Controlla con: lsblk -o NAME,SIZE,MODEL,SERIAL,MOUNTPOINTS
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 04 2
+[uscita 3]
+estraneo: settori scritti 4194304
+/srv/dati /dev/sdb1 xfs rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
+/dev/sdd: calling ioctl to re-read partition table: Success
+[/home/pino/formazione_sou/lab/linux/prepara.sh azzera -> 0]
+
+######## copia del disco dello scenario 03 2, poi lo stesso scenario
+[/home/pino/formazione_sou/lab/linux/prepara.sh 03 2 -> 0]
+copio /dev/sdc
+sdb                                         
+└─sdb1 8b2c3d4e-5f60-4172-8384-a5b6c7d8e9f0 /srv/dati
+sdc                                         
+└─sdc1 9c3d4e5f-6071-4283-9495-b6c7d8e9f0a1 
+sdd                                         
+└─sdd1 9c3d4e5f-6071-4283-9495-b6c7d8e9f0a1 
+total 0
+lrwxrwxrwx. 1 root root 10 Dec 27 17:50 8b2c3d4e-5f60-4172-8384-a5b6c7d8e9f0 -> ../../sdb1
+lrwxrwxrwx. 1 root root 10 Dec 27 17:52 9c3d4e5f-6071-4283-9495-b6c7d8e9f0a1 -> ../../sdd1
+estraneo: settori scritti 8388633
+RIFIUTO: /dev/sdd1 ha lo stesso UUID di un filesystem degli esercizi (9c3d4e5f-6071-4283-9495-b6c7d8e9f0a1), ma /dev/sdd non è un disco dedicato: sembra la copia di un disco del kit. Scollegalo, o cambiagli UUID (xfs_admin -U generate, tune2fs -U random), e rilancia.
+Non ho toccato niente. Controlla con: lsblk -o NAME,SIZE,MODEL,SERIAL,MOUNTPOINTS
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 03 2
+[uscita 3]
+estraneo: settori scritti 8388633
+/srv/dati /dev/sdb1 xfs rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
+/dev/sdd: calling ioctl to re-read partition table: Success
+[/home/pino/formazione_sou/lab/linux/prepara.sh azzera -> 0]
+
+######## copia del disco dello scenario 07 3, poi lo stesso scenario
+[/home/pino/formazione_sou/lab/linux/prepara.sh 07 3 -> 0]
+copio /dev/sdc
+sdb                                         
+sdc                                         
+└─sdc1 9b3c4d5e-6f70-4b8c-8d9e-0f1a2b3c4d5e 
+sdd                                         
+└─sdd1 9b3c4d5e-6f70-4b8c-8d9e-0f1a2b3c4d5e 
+total 0
+lrwxrwxrwx. 1 root root 10 Dec 27 17:57 9b3c4d5e-6f70-4b8c-8d9e-0f1a2b3c4d5e -> ../../sdd1
+estraneo: settori scritti 12582962
+RIFIUTO: /dev/sdd1 ha lo stesso UUID di un filesystem degli esercizi (9b3c4d5e-6f70-4b8c-8d9e-0f1a2b3c4d5e), ma /dev/sdd non è un disco dedicato: sembra la copia di un disco del kit. Scollegalo, o cambiagli UUID (xfs_admin -U generate, tune2fs -U random), e rilancia.
+Non ho toccato niente. Controlla con: lsblk -o NAME,SIZE,MODEL,SERIAL,MOUNTPOINTS
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 07 3
+[uscita 3]
+estraneo: settori scritti 12582962
+/dev/sdd: calling ioctl to re-read partition table: Success
+[/home/pino/formazione_sou/lab/linux/prepara.sh azzera -> 0]
+
+######## copia del disco dello scenario 08 2, poi lo stesso scenario
+[/home/pino/formazione_sou/lab/linux/prepara.sh 08 2 -> 0]
+copio /dev/sdb
+sdb                                         
+└─sdb1 bd5e6f70-8192-4dae-8fb0-2b3c4d5e6f70 /srv/dati
+sdc                                         
+sdd                                         
+└─sdd1 bd5e6f70-8192-4dae-8fb0-2b3c4d5e6f70 
+total 0
+lrwxrwxrwx. 1 root root 10 Dec 27 18:01 bd5e6f70-8192-4dae-8fb0-2b3c4d5e6f70 -> ../../sdd1
+estraneo: settori scritti 16777291
+RIFIUTO: /dev/sdd1 ha lo stesso UUID di un filesystem degli esercizi (bd5e6f70-8192-4dae-8fb0-2b3c4d5e6f70), ma /dev/sdd non è un disco dedicato: sembra la copia di un disco del kit. Scollegalo, o cambiagli UUID (xfs_admin -U generate, tune2fs -U random), e rilancia.
+Non ho toccato niente. Controlla con: lsblk -o NAME,SIZE,MODEL,SERIAL,MOUNTPOINTS
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 08 2
+[uscita 3]
+estraneo: settori scritti 16777291
+/srv/dati /dev/sdb1 ext4 rw,relatime,seclabel
+/dev/sdd: calling ioctl to re-read partition table: Success
+[/home/pino/formazione_sou/lab/linux/prepara.sh azzera -> 0]

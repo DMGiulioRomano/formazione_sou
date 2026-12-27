@@ -68,3 +68,11 @@ Proposte: nel worktree `prop` dello scratchpad ci sono F1-F9 e F10 (cartelle del
 - **R6** confermato (g06): mkfs/sfdisk/useradd che escono con 1, 3 o 4 a metà scenario danno solo il loro messaggio, e il 3 si legge «rifiutato, non ho toccato niente» con i dischi già azzerati. Bassa. F5.
 - g03c (a secco, 04 3 - 06 3 e azzera): nessuna scrittura del kit; i 3 settori su sdb sono del filesystem XFS montato dallo scenario di partenza, non aumentano nei giri seguenti.
 - In coda: g13 (tracce di --a-secco in /run e sui loop), lez11 con le proposte su b (9.9), g01 con le proposte.
+
+## Esiti alle 18:15 UTC
+
+- g10, primo caso (04 2, clone ricollegato dopo azzera, tre giri): il kit monta il suo disco, zero settori scritti sul clone, file del clone identici. In corso 07 3 e 08 2.
+- g03d (a secco, 02 3 - 04 pulizia, azzera): nessuna scrittura.
+- 07 4 sulla 9.8 con riavvio: 17/17.
+- g06, disco di sistema pieno: fstab non si rovina, azzera torna allo stato di prima.
+- F9 provata su g02: quattro casi su quattro con il messaggio giusto e zero settori sul clone.
