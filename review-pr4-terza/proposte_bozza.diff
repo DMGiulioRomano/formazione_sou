@@ -66,7 +66,7 @@ index a9df896..2ec9b4e 100644
  fai() {
      if ((A_SECCO)); then
 diff --git a/lab/linux/prepara.sh b/lab/linux/prepara.sh
-index aae1966..c420c9e 100755
+index aae1966..42926b9 100755
 --- a/lab/linux/prepara.sh
 +++ b/lab/linux/prepara.sh
 @@ -27,11 +27,12 @@ source "$RADICE/lib/dati.sh" || { echo "Non trovo $RADICE/lib/dati.sh: lancia il
@@ -223,7 +223,7 @@ index aae1966..c420c9e 100755
      registra_kit utente "$1"
      fai useradd -M -s /sbin/nologin -c "$COMMENTO_UTENTI" ${2:+-G "$2"} "$1"
  }
-@@ -1156,6 +1182,32 @@ riga_fstab() {
+@@ -1156,6 +1182,18 @@ riga_fstab() {
      systemctl daemon-reload
  }
  
@@ -239,34 +239,18 @@ index aae1966..c420c9e 100755
 +    exit 3
 +}
 +
-+# Gli scenari danno ai filesystem UUID fissi e li montano per UUID: se un disco fuori
-+# dall'inventario ne ha uno uguale (la copia di un disco del kit), si monterebbe quello.
-+uuid_del_kit_altrove() {
-+    local v dev uuid x
-+    local -A fissi=()
-+    for v in $(compgen -A variable UUID_); do [[ -z ${!v} ]] || fissi[${!v}]=1; done
-+    while read -r dev uuid; do
-+        [[ -n $uuid && -n ${fissi[$uuid]:-} ]] || continue
-+        for x in $(disco_di "$dev"); do
-+            e_bersaglio "$x" || rifiuta "$dev ha lo stesso UUID di un filesystem degli esercizi ($uuid), ma $x non è un disco dedicato: sembra la copia di un disco del kit. Scollegalo, o cambiagli UUID (xfs_admin -U generate, tune2fs -U random), e rilancia."
-+        done
-+    done < <(lsblk -nrpo NAME,UUID)
-+}
-+
  azzera() {
      local d dischi=() u
      ricollega_loop
-@@ -1163,7 +1215,9 @@ azzera() {
-     ((${#dischi[@]} > 0)) || { errore "Nessun bersaglio collegato: lancia prima sudo ./prepara.sh dischi"; exit 2; }
+@@ -1164,6 +1202,7 @@ azzera() {
      # Tutti i controlli prima di qualsiasi scrittura.
      for d in "${dischi[@]}"; do ammesso "$d"; done
-+    uuid_del_kit_altrove
      fstab_sui_punti_del_kit
 +    niente_di_estraneo_acceso "${dischi[@]}"
  
      for u in $(unita_del_kit); do fai systemctl stop "$u"; fai systemctl reset-failed "$u" 2>/dev/null || true; done
      # Le unità del kit e Apache possono tenere occupati i punti del kit: si fermano prima
-@@ -1291,9 +1345,19 @@ azzera() {
+@@ -1291,9 +1330,19 @@ azzera() {
      done
      udevadm settle 2>/dev/null || true
  
@@ -288,7 +272,7 @@ index aae1966..c420c9e 100755
      done
      togli_utenti_del_kit
      riporta_sysctl
-@@ -1310,7 +1374,7 @@ azzera() {
+@@ -1310,7 +1359,7 @@ azzera() {
      elif ((httpd_fermato)); then
          riaccendi start httpd || errore "  httpd non riparte: controlla a mano (systemctl status httpd)"
      fi
@@ -297,7 +281,7 @@ index aae1966..c420c9e 100755
      echo "Bersagli azzerati: ${dischi[*]}"
      ((!AZZERA_INCOMPLETO)) || errore "azzera non ha potuto togliere tutto: leggi i messaggi sopra."
  }
-@@ -3977,13 +4041,13 @@ nascondi_comandi_lvm() { # SEGNO: il file creato all'inizio di prepara
+@@ -3977,13 +4026,13 @@ nascondi_comandi_lvm() { # SEGNO: il file creato all'inizio di prepara
      done
  }
  
@@ -313,7 +297,7 @@ index aae1966..c420c9e 100755
      while ((${#da_vedere[@]})); do
          f=${da_vedere[0]} da_vedere=("${da_vedere[@]:1}")
          [[ -z ${visti[$f]:-} ]] || continue
-@@ -3991,6 +4055,7 @@ requisiti() {
+@@ -3991,6 +4040,7 @@ requisiti() {
          local corpo
          corpo=$(declare -f "$f" | tail -n +2)
          servono+=" $(grep -oE 'bersaglio D[0-9]+' <<<"$corpo" | cut -d' ' -f2 | paste -sd' ' - || true)"
@@ -321,7 +305,7 @@ index aae1966..c420c9e 100755
          [[ $corpo != *serve_password_root* ]] || root=1
          while read -r t; do
              if [[ $t != l[0-9]*_p* ]] && declare -F "$t" >/dev/null; then da_vedere+=("$t"); fi
-@@ -4002,6 +4067,9 @@ requisiti() {
+@@ -4002,6 +4052,9 @@ requisiti() {
              exit 2
          }
      done
@@ -331,7 +315,7 @@ index aae1966..c420c9e 100755
      ((!root)) || serve_password_root
  }
  
-@@ -4038,10 +4106,13 @@ prepara() {
+@@ -4038,10 +4091,13 @@ prepara() {
          mkdir -p "$STATO/l$LEZIONE"
          cp -p /etc/fstab "$STATO/l$LEZIONE/ppulizia.fstab"
      fi
@@ -346,7 +330,7 @@ index aae1966..c420c9e 100755
      echo "Pronto: lezione $LEZIONE, problema $PROBLEMA."
  }
  
-@@ -4068,7 +4139,7 @@ al_massimo() {
+@@ -4068,7 +4124,7 @@ al_massimo() {
  case ${1:-} in
      "" | -h | --help)
          sed -n '2,17s/^# \{0,1\}//p' "$0"

@@ -1,0 +1,22 @@
+Rocky Linux release 9.8 (Blue Onyx)
+[/home/pino/formazione_sou/lab/linux/prepara.sh 09 4 -> 0]
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 09 4 --dettagli
+[uscita 1]
+#### # giusta: drop-in con ExecStartPre vuoto e network-online
+[tornata in rete]
+
+$ /home/pino/formazione_sou/lab/linux/verifica.sh 09 4 --dettagli
+
+== Lezione 09, problema 4 ==
+
+Passate: 11   Non passate: 0
+[uscita 0]
+5.14.0-687.10.1.el9_8.0.1.x86_64
+starting
+-- azzera
+  tolgo /usr/lib/systemd/system/lab-sincro.service
+  tolgo /var/lib/lab-sincro
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+multi-user.target
+2

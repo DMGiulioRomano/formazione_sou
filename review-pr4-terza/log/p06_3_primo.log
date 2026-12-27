@@ -1,0 +1,60 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 06 3 -> 0]
+6
+Passate: 1   Non passate: 6
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 06 3 --dettagli
+[uscita 1]
+
+#### 06_3_g_backup.sh: # giusta: UUID dalla copia dei metadati, pvcreate --uuid --restorefile, vgcfgrestore
+[soluzione: uscita 0]
+      Restored volume group vgdati.
+      1 logical volume(s) in volume group "vgdati" now active
+      VG     #PV #LV #SN Attr   VSize VFree
+      vgdati   2   1   0 wz--n- 3.99g 1.49g
+Passate: 7   Non passate: 0
+[uscita 0]
+
+#### 06_3_g_vgck.sh: # giusta: pvcreate con l'UUID, poi vgcfgrestore senza file, montaggio con systemd
+[soluzione: uscita 1]
+      WARNING: VG vgdati is missing PV dgrNr7-c0i6-9sP1-UV2p-wLUB-xOH2-8AMsQ9 (last written to /dev/sdc).
+      Refusing activation of partial LV vgdati/lvdb.  Use '--activationmode partial' to override.
+      0 logical volume(s) in volume group "vgdati" now active
+    A dependency job for srv-db.mount failed. See 'journalctl -xe' for details.
+  NO    vgdati è completo: nessun PV mancante
+  NO    con i suoi due dischi
+        atteso:   /dev/sdb /dev/sdc
+        ottenuto: /dev/sdb [unknown]
+  NO    e il PV del disco cancellato ha la sua identità di prima
+        atteso:   dgrNr7-c0i6-9sP1-UV2p-wLUB-xOH2-8AMsQ9
+        ottenuto: (niente)
+  ok    lvdb ha la dimensione di prima
+  NO    ed è attivo
+  NO    /srv/db è montato da lvdb
+        atteso:   /dev/mapper/vgdati-lvdb
+        ottenuto: (niente)
+  NO    i dati sono intatti
+
+Passate: 1   Non passate: 6
+[uscita 1]
+
+#### 06_3_i_reduce.sh: # ingenua: toglie il PV mancante
+[soluzione: uscita 0]
+      Logical volume "lvdb" successfully removed.
+      Wrote out consistent volume group vgdati.
+      VG     #PV #LV #SN Attr   VSize  VFree 
+      vgdati   1   0   0 wz--n- <2.00g <2.00g
+  NO    con i suoi due dischi
+        atteso:   /dev/sdb /dev/sdc
+        ottenuto: /dev/sdb
+  NO    e il PV del disco cancellato ha la sua identità di prima
+        atteso:   dgrNr7-c0i6-9sP1-UV2p-wLUB-xOH2-8AMsQ9
+        ottenuto: (niente)
+  NO    lvdb ha la dimensione di prima
+        atteso:   2684354560
+        ottenuto: (niente)
+  NO    ed è attivo
+  NO    /srv/db è montato da lvdb
+        il dispositivo che dovrebbe essere montato non c'è (filesystem o volume mancante, o non attivo)
+  NO    i dati sono intatti
+
+Passate: 1   Non passate: 6
+[uscita 1]

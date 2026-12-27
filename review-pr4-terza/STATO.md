@@ -83,3 +83,12 @@ Proposte: nel worktree `prop` dello scratchpad ci sono F1-F9 e F10 (cartelle del
 - g10: 07 3 e i primi due giri della 08 2 senza un settore scritto sul clone. R4 scende a rischio teorico (il kit monta per UUID subito dopo mkfs, e conta sul fatto che udev abbia già spostato il link).
 - 08 4 sulla 9.8 con riavvio: 8/8. 08 3: 8/9, ma il NO è giusto: nel banco (immagine cloud) manca `GRUB_CMDLINE_LINUX` e la mia soluzione non toccava `GRUB_CMDLINE_LINUX_DEFAULT`. Rifatta in `08_3_g_grubby2`, in coda su a.
 - g03b (a secco, 06 2 - 09 1): nessuna scrittura finora.
+
+## Esiti alle 18:55 UTC
+
+- **g10 chiuso** (04 2, 07 3, 08 2, tre giri l'uno): il kit monta sempre il suo disco, zero settori scritti sul clone, file del clone identici. Nessun reperto.
+- **F9 scartata**: risolveva un rischio che la prova non conferma, e faceva rifiutare `azzera` quando è collegato un clone, caso che oggi funziona. Tolta da `prop`; i log `*_con_F9` e `g10_clone_dopo_prop.log` sono della versione scartata. Resta l'osservazione sul messaggio «righe tue».
+- g11 senza proposte: `/srv/app`, `/srv/dati`, `/srv/web` vuote dell'utente cancellate, `/srv/progetti` resta 2770 con GID orfano (R8). Con F10 tutto torna com'era.
+- 09 4 sulla 9.8 con riavvio: 11/11. 08 3 (g_grubby2) sulla 9.9: 9/9.
+- 06 3: g_backup 7/7, i_reduce bocciata 6 su 7 per il motivo giusto; g_vgck bocciata: da capire se ha torto la mia soluzione (rifaccio con l'output intero, in coda su a).
+- In coda su a: 06 3, g02 e c03 con le proposte senza F9.

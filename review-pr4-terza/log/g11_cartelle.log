@@ -1,0 +1,14 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh dischi --rifai --seriali=VB11111111-aaaa1111,VB22222222-bbbb2222,VB33333333-cccc3333 -> 0]
+drwxr-xr-x. 2 1000 1000  6 Dec 27 18:32 /srv/app
+drwxr-xr-x. 2    0    0  6 Dec 27 18:32 /srv/dati
+drwxr-xr-x. 2 1000 1000 17 Dec 27 18:32 /srv/progetti
+drwxr-xr-x. 2    0    0  6 Dec 27 18:32 /srv/web
+cat: /var/lib/lab-linux/base/punti: No such file or directory
+[/home/pino/formazione_sou/lab/linux/prepara.sh 03 4 -> 0]
+drwxrws---. 2 1000 1001 17 Dec 27 18:32 /srv/progetti
+  tolgo l'utente marco
+  tolgo il gruppo sviluppo
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+drwxrws---. 2 1000 1001 17 Dec 27 18:32 /srv/progetti
+a
