@@ -1,0 +1,85 @@
+
+######## PRIMA di 9f401ab: azzera --secco
+[/home/pino/kit/prima-9f401ab/prepara.sh 01 3 -> 0]
+sdc    
+└─sdc1 ext4
+
+$ /home/pino/kit/prima-9f401ab/prepara.sh azzera --secco
+  smonto /srv/archivio
+/dev/sdc: calling ioctl to re-read partition table: Success
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+sdc  
+
+######## DOPO: ogni argomento sbagliato esce con 2 e non scrive
+[/home/pino/formazione_sou/lab/linux/prepara.sh 01 3 -> 0]
+82291 30720 140680 30720 
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera --secco
+Opzione sconosciuta: --secco. Non ho toccato niente.
+[uscita 2]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera -a-secco
+Opzione sconosciuta: -a-secco. Non ho toccato niente.
+[uscita 2]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera –a-secco
+Argomenti in più: –a-secco. Non ho toccato niente.
+[uscita 2]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera --a_secco
+Opzione sconosciuta: --a_secco. Non ho toccato niente.
+[uscita 2]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera --loop
+Argomenti in più: --loop. Non ho toccato niente.
+[uscita 2]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera --rifai
+Argomenti in più: --rifai. Non ho toccato niente.
+[uscita 2]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera 01
+Argomenti in più: 01. Non ho toccato niente.
+[uscita 2]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 01 1 2
+Argomenti in più: 2. Non ho toccato niente.
+[uscita 2]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 01 --loop
+Problema sconosciuto: lezione 01, problema --loop (lezioni: 01 02 03 04 05 06 07 08 09 10 11)
+[uscita 2]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 01 1 --secco
+Opzione sconosciuta: --secco. Non ho toccato niente.
+[uscita 2]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 01 9
+Problema sconosciuto: lezione 01, problema 9 (lezioni: 01 02 03 04 05 06 07 08 09 10 11)
+[uscita 2]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 1 1
+Uso: sudo /home/pino/formazione_sou/lab/linux/prepara.sh dischi | NN [P] | azzera | stato   (lezioni: 01 02 03 04 05 06 07 08 09 10 11)
+[uscita 2]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 12
+Problema sconosciuto: lezione 12, problema 1 (lezioni: 01 02 03 04 05 06 07 08 09 10 11)
+[uscita 2]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh dischi --a-secco
+L'inventario non ha una prova a secco: scrive solo in /var/lib/lab-linux, non sui dischi.
+[uscita 2]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh dischi --boh
+Opzione sconosciuta: --boh. Non ho toccato niente.
+[uscita 2]
+  D3  seriale  VB33333333-cccc3333      oggi: /dev/sdd
+Per rifarlo: sudo ./prepara.sh azzera, poi sudo ./prepara.sh dischi --rifai
+[uscita 0]
+non porti a nulla di montato fuori dai punti del kit. Se un controllo fallisce, si
+ferma con codice 3 senza toccare niente.
+[uscita 2]
+non porti a nulla di montato fuori dai punti del kit. Se un controllo fallisce, si
+ferma con codice 3 senza toccare niente.
+[uscita 0]
+Preparato ora: 01 3
+Unità del kit attive: lab-occupa-archivio.service
+[uscita 0]
+Non capisco: 01 3 4. Uso: sudo /home/pino/formazione_sou/lab/linux/verifica.sh NN [P] [--dettagli] | NN pulizia | stato
+[uscita 2]
+Non capisco: 01 --boh. Uso: sudo /home/pino/formazione_sou/lab/linux/verifica.sh NN [P] [--dettagli] | NN pulizia | stato
+[uscita 2]
+Uso: sudo /home/pino/formazione_sou/lab/linux/verifica.sh NN [P] [--dettagli] | NN pulizia | stato
+[uscita 2]
+Uso: sudo /home/pino/formazione_sou/lab/linux/verifica.sh NN [P] [--dettagli] | NN pulizia | stato
+[uscita 2]
+Non capisco: --help. Uso: sudo /home/pino/formazione_sou/lab/linux/verifica.sh NN [P] [--dettagli] | NN pulizia | stato
+[uscita 2]
+Preparato ora: 01 3
+[uscita 0]

@@ -1,0 +1,2 @@
+# ingenua: extent predefiniti da 4 MiB
+a=$(lsblk -dnpo NAME,SERIAL | awk '/1111/{print $1}') b=$(lsblk -dnpo NAME,SERIAL | awk '/2222/{print $1}'); parted -s $a mklabel gpt mkpart pv 1MiB 100% set 1 lvm on; wipefs -a ${b}1 $b; blockdev --rereadpt $b; vgcreate -y vgdati ${a}1 $b; lvcreate -y -L 2.5G -n lvdb vgdati; mkfs.xfs -L DB /dev/vgdati/lvdb; echo 'LABEL=DB /srv/db xfs defaults 0 0' >>/etc/fstab; mkdir -p /srv/db; systemctl daemon-reload; mount /srv/db

@@ -1,0 +1,29 @@
+
+######## prima-4de1cf7: VG esportato
+[/home/pino/kit/prima-4de1cf7/prepara.sh 05 2 -> 0]
+  0 logical volume(s) in volume group "vgdati" now active
+  Volume group "vgdati" successfully exported
+  VG     Attr  
+  rocky  wz--n-
+  vgdati wzx-n-
+
+$ /home/pino/kit/prima-4de1cf7/prepara.sh azzera
+  tolgo il VG vgdati
+  Volume group vgdati is exported
+[uscita 5]
+  PV         VG     Fmt  Attr PSize   PFree  
+  /dev/sda4  rocky  lvm2 a--  <18.92g      0 
+  /dev/sdb   vgdati lvm2 ax-   <2.00g 508.00m
+[/home/pino/formazione_sou/lab/linux/prepara.sh azzera -> 0]
+
+######## PR: VG esportato
+[/home/pino/formazione_sou/lab/linux/prepara.sh 05 2 -> 0]
+  0 logical volume(s) in volume group "vgdati" now active
+  Volume group "vgdati" successfully exported
+  VG     Attr  
+  rocky  wz--n-
+  vgdati wzx-n-
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+  tolgo il VG vgdati
+  tolgo l'etichetta LVM da /dev/sdb

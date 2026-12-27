@@ -1,0 +1,2 @@
+# giusta secondo il ticket: fdisk com'è su un disco vuoto (tabella dos), tipo 8e «Linux LVM»
+a=$(lsblk -dnpo NAME,SERIAL | awk '/1111/{print $1}') b=$(lsblk -dnpo NAME,SERIAL | awk '/2222/{print $1}'); printf 'n\n\n\n\n\nt\n8e\np\nw\n' | fdisk $a | grep -i 'lvm\|type'; wipefs -a ${b}1 $b; blockdev --rereadpt $b; vgcreate -y -s 8M vgdati ${a}1 $b; lvcreate -y -L 2.5G -n lvdb vgdati; mkfs.xfs -L DB /dev/vgdati/lvdb; echo '/dev/vgdati/lvdb /srv/db xfs defaults 0 0' >>/etc/fstab; mkdir -p /srv/db; systemctl daemon-reload; mount /srv/db; vgs vgdati

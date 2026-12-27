@@ -1,0 +1,2 @@
+# giusta: proprietario root, ACL predefinite in più, montaggio con l'unità di systemd
+u=$(blkid -L PROGETTI | xargs blkid -s UUID -o value); echo "UUID=$u /srv/progetti auto defaults,nosuid,nodev,noexec 0 2" >>/etc/fstab; systemctl daemon-reload; systemctl start srv-progetti.mount; chgrp sviluppo /srv/progetti; chmod u=rwx,g=rwxs,o=,+t /srv/progetti; setfacl -d -m g:sviluppo:rwX /srv/progetti; getfacl /srv/progetti
