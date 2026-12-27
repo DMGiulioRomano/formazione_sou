@@ -26,19 +26,19 @@ Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
 [uscita 0]
 
 ######## cartelle dell'utente con i nomi dei punti del kit, già sul disco di sistema
-drwxr-xr-x. 2 pino pino unconfined_u:object_r:var_t:s0  6 Dec 27 18:17 /srv/app
-drwxr-xr-x. 2 root root unconfined_u:object_r:var_t:s0 17 Dec 27 18:17 /srv/dati
-drwxr-xr-x. 2 pino pino unconfined_u:object_r:var_t:s0 17 Dec 27 18:17 /srv/progetti
-drwxr-xr-x. 2 root root unconfined_u:object_r:var_t:s0  6 Dec 27 18:17 /srv/web
-drwxr-xr-x. 2 root root unconfined_u:object_r:var_t:s0 17 Dec 27 18:17 /srv/www
+drwxr-xr-x. 2 pino pino unconfined_u:object_r:var_t:s0  6 Dec 27 20:34 /srv/app
+drwxr-xr-x. 2 root root unconfined_u:object_r:var_t:s0 17 Dec 27 20:34 /srv/dati
+drwxr-xr-x. 2 pino pino unconfined_u:object_r:var_t:s0 17 Dec 27 20:34 /srv/progetti
+drwxr-xr-x. 2 root root unconfined_u:object_r:var_t:s0  6 Dec 27 20:34 /srv/web
+drwxr-xr-x. 2 root root unconfined_u:object_r:var_t:s0 17 Dec 27 20:34 /srv/www
 [/home/pino/formazione_sou/lab/linux/prepara.sh 03 4 -> 0]
-drwxr-xr-x. 2 root root     17 Dec 27 18:17 /srv/dati
-drwxrws---. 2 pino sviluppo 17 Dec 27 18:17 /srv/progetti
-drwxr-xr-x. 2 root root     17 Dec 27 18:17 /srv/www
+drwxr-xr-x. 2 root root     17 Dec 27 20:34 /srv/dati
+drwxrws---. 2 pino sviluppo 17 Dec 27 20:34 /srv/progetti
+drwxr-xr-x. 2 root root     17 Dec 27 20:34 /srv/www
 [/home/pino/formazione_sou/lab/linux/prepara.sh azzera -> 0]
-drwxr-xr-x. 2 root root unconfined_u:object_r:var_t:s0 17 Dec 27 18:17 /srv/dati
-drwxrws---. 2 pino 1001 unconfined_u:object_r:var_t:s0 17 Dec 27 18:17 /srv/progetti
-drwxr-xr-x. 2 root root unconfined_u:object_r:var_t:s0 17 Dec 27 18:17 /srv/www
+drwxr-xr-x. 2 root root unconfined_u:object_r:var_t:s0 17 Dec 27 20:34 /srv/dati
+drwxrws---. 2 pino 1001 unconfined_u:object_r:var_t:s0 17 Dec 27 20:34 /srv/progetti
+drwxr-xr-x. 2 root root unconfined_u:object_r:var_t:s0 17 Dec 27 20:34 /srv/www
 b
 a
 c

@@ -1,0 +1,64 @@
+Rocky Linux release 9.9 (Blue Onyx)
+[/home/pino/formazione_sou/lab/linux/prepara.sh 08 2 -> 0]
+Passate: 14   Non passate: 2
+[uscita 1]
+Connection to 127.0.0.1 closed by remote host.
+visto 'Restarting system|reboot:.*machine restart'
+visto 'Give root password|Press Enter for maintenance|login\\:'
+inviato 'radice\\r'
+inviato 'cat /proc/cmdline; systemctl is-active rescue.target; umount /srv/dati; e2fsck -f -y $(blkid -L DATI); echo finito-$?\\r'
+visto 'finito-[0-9]'
+inviato 'systemctl reboot\\r'
+Give root password for maintenance
+(or press Control-D to continue): 
+[root@lab-rocky ~]# [  107.979783] iTCO_vendor_support: vendor-support=0
+[  108.012152] ppdev: user-space parallel port driver
+[  108.179693] iTCO_wdt iTCO_wdt.1.auto: Found a ICH9 TCO device (Version=2, TCOBASE=0x0660)
+[  108.196899] iTCO_wdt iTCO_wdt.1.auto: initton is disabled
+cat /proc/cmdline; systemctl is-active rescue.target; umount /srv/dati; e2fsck -f -y $(blkid -L DATI); echo finito-$?
+BOOT_IMAGE=(hd0,gpt3)/vmlinuz-5.14.0-741.22.1.el9_9.x86_64 console=ttyS0,115200n8 no_timer_check crashkernel=1G-4G:192M,4G-64G:256M,64G-:512M net.ifnames=0 root=UUID=22164ede9-3ad9-444e-b1c1-ea9312928237 systemd.unit=rescue.target
+active
+[  118.091605] EXT4-fs (sdb1): unmounting filesystem bd5e6f70-8192-4dae-8fb0-2b3c4d5e6f70.
+e2fsck 1.46.5 (30-Dec-2021)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+DATI: 212/131072 files (0.0% non-contiguous), 18167/524027 blocks
+finito-0
+
+[root@lab-rocky ~]# systemctl reboot
+[tornata in rete]
+
+$ /home/pino/formazione_sou/lab/linux/verifica.sh 08 2 --dettagli
+
+== Lezione 08, problema 2 ==
+  ok    dopo la preparazione c'è un avvio in modalità di soccorso, chiesto dalla riga del kernel
+  ok    il controllo completo di /srv/dati è avvenuto durante quell'avvio
+  ok    l'avvio di adesso è normale: la riga del kernel non chiede il soccorso
+  ok    e rescue.target non è attivo
+  ok    il target predefinito non è cambiato
+  ok    nessuna voce del menu avvia in soccorso
+  ok    e nemmeno i kernel futuri
+  ok    né /etc/default/grub, da cui grub2-mkconfig rifà le voci
+  ok    /srv/dati è montato dalla partizione del disco dedicato
+  ok    in /etc/fstab c'è una sola riga per /srv/dati
+  ok    la riga trova la partizione per UUID o etichetta (ora: UUID=bd5e6f70-8192-4dae-8fb0-2b3c4d5e6f70)
+  ok    e porta proprio lì
+  ok    findmnt --verify la trova corretta
+  ok    systemd ha riletto /etc/fstab
+  ok    e l'unità di /srv/dati nasce da /etc/fstab
+  ok    i dati sono intatti
+
+Passate: 16   Non passate: 0
+[uscita 0]
+  tolgo da /etc/fstab: UUID=bd5e6f70-8192-4dae-8fb0-2b3c4d5e6f70  /srv/dati  ext4  defaults  0 2
+/dev/sda: calling ioctl to re-read partition table: Success
+Bersagli azzerati: /dev/sda /dev/sdc /dev/sdd
+[uscita 0]
+/dev/rocky/lvroot / xfs defaults 0 1
+UUID=bf561be7-f6f0-475f-9a36-6be64b1a82dd /boot xfs defaults 0 0
+UUID=EC04-E03C /boot/efi vfat defaults,umask=0077,shortname=winnt 0 0
+/dev/mapper/rocky-swap none swap defaults 0 0
+ls: cannot access '/etc/systemd/journald.conf.d': No such file or directory

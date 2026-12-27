@@ -1,0 +1,18 @@
+all'inizio: active
+01 1: dopo prepara active, dopo azzera active
+03 2: dopo prepara active, dopo azzera active
+05 2: dopo prepara active, dopo azzera active
+07 3: dopo prepara active, dopo azzera active
+
+######## lo stesso con un umount qualsiasi, senza il kit
+montato: active
+umount di una riga di fstab: active
+
+######## effetti
+active
+running
+crond riparte
+active
+httpd parte
+systemd-run ok
+active

@@ -142,3 +142,9 @@ Proposte: nel worktree `prop` dello scratchpad ci sono F1-F9 e F10 (cartelle del
 - 02 2, 09 2 (g_ultimo 10/10), 10 3 (g_zona 19/19): esiti attesi. 08 3 ingenua sulla 9.8: bocciata 7/9 per il motivo giusto.
 - `proposte.diff` generato: si applica a 4de1cf7, bash -n e shellcheck 0.11.0 puliti. In coda le prove sulla versione definitiva: g13, g05, c03 (c), g07, g11, g16 (a). Poi 01 2 (c) e 05 4 (a) con le ingenue.
 - Manca: lez08_2 (b), ingenue 08 4, 07 4, 09 4 con riavvio (z).
+
+## Esiti alle 20:45 UTC
+
+- **08 2 dal menu di GRUB sulla 9.9: 16/16.** Dopo il riavvio i dischi hanno cambiato nome (D1 = /dev/sda, sistema altrove): azzera ha lavorato sui tre seriali giusti e il sistema è intatto.
+- 08 4 ingenua sulla 9.8: bocciata 6/8. Versione definitiva del diff: g13, g05, g07, g11 confermate.
+- g16: con 01 1, 03 2, 05 2, 07 3 `local-fs.target` resta attivo; un umount qualsiasi non lo spegne (la mia ipotesi era sbagliata). L'orario in r01 cade nella 06 3: g17 lo prova sul kit della PR (b).

@@ -1,0 +1,24 @@
+Rocky Linux release 9.8 (Blue Onyx)
+[/home/pino/formazione_sou/lab/linux/prepara.sh 07 4 -> 0]
+Passate: 13   Non passate: 4
+[uscita 1]
+#### # ingenua: nofail, la riga resta sbagliata nel principio
+[tornata in rete]
+
+$ /home/pino/formazione_sou/lab/linux/verifica.sh 07 4 --dettagli
+
+== Lezione 07, problema 4 ==
+  NO    senza nofail: se il disco manca, la macchina se ne accorge
+  NO    e lo monta l'avvio, che senza il disco si ferma (local-fs.target lo richiede)
+
+Passate: 15   Non passate: 2
+[uscita 1]
+5.14.0-687.10.1.el9_8.0.1.x86_64
+starting
+-- azzera
+  tolgo da /etc/fstab: UUID=ac4d5e6f-7081-4c9d-9eaf-1a2b3c4d5e6f /srv/dati xfs defaults,nofail  0 0
+/dev/sdd: calling ioctl to re-read partition table: Success
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+multi-user.target
+2
