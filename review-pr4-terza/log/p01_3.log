@@ -1,0 +1,60 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 01 3 -> 0]
+5
+Passate: 5   Non passate: 5
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 01 3 --dettagli
+[uscita 1]
+
+#### 01_3_g_fdisk.sh: # giusta: fdisk interattivo (n, w), poi il nome con x n / sfdisk --part-label
+[soluzione: uscita 0]
+    NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+    sdc      8:32   0    2G  0 disk 
+    ├─sdc1   8:33   0  512M  0 part /srv/archivio
+    └─sdc2   8:34   0    1G  0 part 
+Passate: 10   Non passate: 0
+[uscita 0]
+
+#### 01_3_g_sgdisk.sh: # giusta: sgdisk su disco in uso, poi partprobe
+[soluzione: uscita 0]
+    NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+    sdc      8:32   0    2G  0 disk 
+    ├─sdc1   8:33   0  512M  0 part /srv/archivio
+    └─sdc2   8:34   0    1G  0 part 
+Passate: 10   Non passate: 0
+[uscita 0]
+
+#### 01_3_i_nokernel.sh: # ingenua: sfdisk --no-tell-kernel, il kernel non lo sa
+[soluzione: uscita 0]
+    /dev/sdc1     2048 1050623 1048576  512M Linux filesystem
+    /dev/sdc2  1050624 3147775 2097152    1G Linux filesystem
+    
+    The partition table has been altered.
+  NO    il kernel vede la 2, come sul disco
+        atteso:   1050624 2097152
+        ottenuto: (niente)
+  ok    /srv/archivio è montato dalla partizione 1
+--
+Passate: 9   Non passate: 1
+[uscita 1]
+
+#### 01_3_i_riparti.sh: # ingenua: rifà la tabella con parted mklabel (cambia i GUID)
+[soluzione: uscita 0]
+    Error: Partition(s) on /dev/sdc are being used.
+  NO    ci sono due partizioni
+        atteso:   2
+        ottenuto: 1
+  NO    la 2 inizia subito dopo la 1, al MiB
+        atteso:   1050624
+        ottenuto: (niente)
+  NO    ed è da 1 GiB esatto
+        atteso:   2097152
+        ottenuto: (niente)
+  NO    con il nome indici e il tipo Linux filesystem
+        atteso:   indici 0FC63DAF-8483-4772-8E79-3D69D8477DE4
+        ottenuto:  
+  NO    il kernel vede la 2, come sul disco
+        atteso:   1050624 2097152
+        ottenuto: (niente)
+  ok    /srv/archivio è montato dalla partizione 1
+--
+Passate: 5   Non passate: 5
+[uscita 1]

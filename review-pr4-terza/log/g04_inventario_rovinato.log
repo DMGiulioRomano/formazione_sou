@@ -3,3 +3,142 @@
 ######## seriale vuoto
 D1 seriale $
 D2 seriale VB22222222-bbbb2222$
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+Bersagli azzerati: /dev/sdc
+[uscita 0]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 01 1
+Il bersaglio D1 non è collegato (o la sua riga in /var/lib/lab-linux/bersagli non si legge): ricollegalo e rilancia. Non ho toccato niente.
+[uscita 2]
+Bersagli:
+  D1  seriale                           oggi: (non collegato)
+  D2  seriale  VB22222222-bbbb2222      oggi: /dev/sdc
+Preparato ora: nessuno
+Unità del kit attive: 
+[uscita 0]
+86733 0 10240 0 
+
+######## disco di sistema
+D1 seriale VB00000000-aaaa0000$
+D2 seriale VB22222222-bbbb2222$
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+RIFIUTO: /dev/sda è più grande di 16 GiB: non sembra un disco del laboratorio.
+Non ho toccato niente. Controlla con: lsblk -o NAME,SIZE,MODEL,SERIAL,MOUNTPOINTS
+[uscita 3]
+RIFIUTO: /dev/sda è più grande di 16 GiB: non sembra un disco del laboratorio.
+Non ho toccato niente. Controlla con: lsblk -o NAME,SIZE,MODEL,SERIAL,MOUNTPOINTS
+[uscita 3]
+Bersagli:
+  D1  seriale  VB00000000-aaaa0000      oggi: /dev/sda
+  D2  seriale  VB22222222-bbbb2222      oggi: /dev/sdc
+Preparato ora: nessuno
+Unità del kit attive: 
+[uscita 0]
+86882 0 10240 0 
+
+######## file vuoto
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+Nessun bersaglio collegato: lancia prima sudo ./prepara.sh dischi
+[uscita 2]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 01 1
+Manca l'inventario: lancia prima sudo ./prepara.sh dischi
+[uscita 2]
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh stato
+Nessun inventario.
+[uscita 0]
+86885 0 10240 0 
+
+######## tipo sconosciuto
+D1 boh VB11111111-aaaa1111$
+D2 seriale VB22222222-bbbb2222$
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+Bersagli azzerati: /dev/sdc
+[uscita 0]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 01 1
+Il bersaglio D1 non è collegato (o la sua riga in /var/lib/lab-linux/bersagli non si legge): ricollegalo e rilancia. Non ho toccato niente.
+[uscita 2]
+Bersagli:
+  D1  boh      VB11111111-aaaa1111      oggi: (non collegato)
+  D2  seriale  VB22222222-bbbb2222      oggi: /dev/sdc
+Preparato ora: nessuno
+Unità del kit attive: 
+[uscita 0]
+87094 0 20480 0 
+
+######## loop vuoto
+D1 loop $
+D2 seriale VB22222222-bbbb2222$
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+RIFIUTO: manca l'immagine  di D1: rifai l'inventario con prepara.sh dischi --loop.
+Non ho toccato niente. Controlla con: lsblk -o NAME,SIZE,MODEL,SERIAL,MOUNTPOINTS
+[uscita 3]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 01 1
+Il bersaglio D1 non è collegato (o la sua riga in /var/lib/lab-linux/bersagli non si legge): ricollegalo e rilancia. Non ho toccato niente.
+[uscita 2]
+Bersagli:
+  D1  loop                              oggi: (non collegato)
+  D2  seriale  VB22222222-bbbb2222      oggi: /dev/sdc
+Preparato ora: nessuno
+Unità del kit attive: 
+[uscita 0]
+87249 0 20480 0 
+
+######## loop su un file qualsiasi
+D1 loop /etc/passwd$
+D2 loop /dev/sda$
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+RIFIUTO: l'inventario dice che D1 è /etc/passwd, che non è un'immagine del kit (/var/lib/lab-linux/immagini/*.img).
+Non ho toccato niente. Controlla con: lsblk -o NAME,SIZE,MODEL,SERIAL,MOUNTPOINTS
+[uscita 3]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 01 1
+Il bersaglio D1 non è collegato (o la sua riga in /var/lib/lab-linux/bersagli non si legge): ricollegalo e rilancia. Non ho toccato niente.
+[uscita 2]
+Bersagli:
+  D1  loop     /etc/passwd              oggi: (non collegato)
+  D2  loop     /dev/sda                 oggi: (non collegato)
+Preparato ora: nessuno
+Unità del kit attive: 
+[uscita 0]
+87312 0 20480 0 
+
+######## CRLF
+D1 seriale VB11111111-aaaa1111^M$
+D2 seriale VB22222222-bbbb2222^M$
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+Nessun bersaglio collegato: lancia prima sudo ./prepara.sh dischi
+[uscita 2]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 01 1
+Il bersaglio D1 non è collegato (o la sua riga in /var/lib/lab-linux/bersagli non si legge): ricollegalo e rilancia. Non ho toccato niente.
+[uscita 2]
+Bersagli:
+  D1  seriale  VB11111111-aaaa1111     oggi: (non collegato)
+  D2  seriale  VB22222222-bbbb2222     oggi: (non collegato)
+Preparato ora: nessuno
+Unità del kit attive: 
+[uscita 0]
+87320 0 20480 0 
+
+######## troncato a meta riga
+D1 seriale VB11111111-aaaa1111$
+D2 seriale VB2222
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+Bersagli azzerati: /dev/sdb
+[uscita 0]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 01 1
+Il bersaglio D2 non è collegato (o la sua riga in /var/lib/lab-linux/bersagli non si legge): ricollegalo e rilancia. Non ho toccato niente.
+[uscita 2]
+$ /home/pino/formazione_sou/lab/linux/prepara.sh stato
+Bersagli:
+  D1  seriale  VB11111111-aaaa1111      oggi: /dev/sdb
+Preparato ora: nessuno
+Unità del kit attive: 
+[uscita 0]
+87830 10240 20480 0 
+
+######## stesso disco due volte
+D1 seriale VB11111111-aaaa1111$
+D2 seriale VB11111111-aaaa1111$

@@ -45,3 +45,42 @@ estraneo: settori scritti 8388633
 ######## copia del disco dello scenario 07 3, poi lo stesso scenario
 [/home/pino/formazione_sou/lab/linux/prepara.sh 07 3 -> 0]
 copio /dev/sdc
+sdb                                         
+sdc                                         
+└─sdc1 9b3c4d5e-6f70-4b8c-8d9e-0f1a2b3c4d5e 
+sdd                                         
+└─sdd1 9b3c4d5e-6f70-4b8c-8d9e-0f1a2b3c4d5e 
+total 0
+lrwxrwxrwx. 1 root root 10 Dec 27 16:52 9b3c4d5e-6f70-4b8c-8d9e-0f1a2b3c4d5e -> ../../sdd1
+estraneo: settori scritti 12582962
+RIFIUTO: in /etc/fstab ci sono righe tue su punti che servono al kit (/srv/archivio /srv/app /srv/log /srv/indici /srv/posta /srv/scambio /srv/dati /srv/backup /srv/progetti /srv/db /srv/app-prima /srv/www /srv/web):
+    UUID=9b3c4d5e-6f70-4b8c-8d9e-0f1a2b3c4d5e  /srv/indici  xfs  defaults  0 0
+Spostale su un altro punto (o commentale) e rilancia. Non ho toccato niente.
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 07 3
+[uscita 3]
+estraneo: settori scritti 12582962
+/dev/sdd: calling ioctl to re-read partition table: Success
+[/home/pino/formazione_sou/lab/linux/prepara.sh azzera -> 0]
+
+######## copia del disco dello scenario 08 2, poi lo stesso scenario
+[/home/pino/formazione_sou/lab/linux/prepara.sh 08 2 -> 0]
+copio /dev/sdb
+sdb                                         
+└─sdb1 bd5e6f70-8192-4dae-8fb0-2b3c4d5e6f70 /srv/dati
+sdc                                         
+sdd                                         
+└─sdd1 bd5e6f70-8192-4dae-8fb0-2b3c4d5e6f70 
+total 0
+lrwxrwxrwx. 1 root root 10 Dec 27 16:56 bd5e6f70-8192-4dae-8fb0-2b3c4d5e6f70 -> ../../sdd1
+estraneo: settori scritti 16777291
+RIFIUTO: in /etc/fstab ci sono righe tue su punti che servono al kit (/srv/archivio /srv/app /srv/log /srv/indici /srv/posta /srv/scambio /srv/dati /srv/backup /srv/progetti /srv/db /srv/app-prima /srv/www /srv/web):
+    UUID=bd5e6f70-8192-4dae-8fb0-2b3c4d5e6f70  /srv/dati  ext4  defaults  0 2
+Spostale su un altro punto (o commentale) e rilancia. Non ho toccato niente.
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 08 2
+[uscita 3]
+estraneo: settori scritti 16777291
+/srv/dati /dev/sdb1 ext4 rw,relatime,seclabel
+/dev/sdd: calling ioctl to re-read partition table: Success
+[/home/pino/formazione_sou/lab/linux/prepara.sh azzera -> 0]

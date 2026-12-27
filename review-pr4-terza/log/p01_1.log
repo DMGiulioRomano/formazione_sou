@@ -1,0 +1,60 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 01 1 -> 0]
+7
+Passate: 5   Non passate: 7
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 01 1 --dettagli
+[uscita 1]
+
+#### 01_1_g_parted.sh: # giusta: parted in una riga, tipo predefinito
+[soluzione: uscita 0]
+    last-lba: 4194270
+    sector-size: 512
+    
+    /dev/sdc1 : start=        2048, size=     2097152, type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, uuid=0F19992F-05C5-4137-B92F-C52F90FA2B22, name="dati-db"
+Passate: 12   Non passate: 0
+[uscita 0]
+
+#### 01_1_g_sgdisk.sh: # giusta: sgdisk
+[soluzione: uscita 0]
+    Creating new GPT entries in memory.
+    Setting name!
+    partNum is 0
+    The operation has completed successfully.
+Passate: 12   Non passate: 0
+[uscita 0]
+
+#### 01_1_i_fdisk_dos.sh: # ingenua: fdisk senza g (tabella dos)
+[soluzione: uscita 0]
+    Command (m for help): The partition table has been altered.
+    Calling ioctl() to re-read partition table.
+    Syncing disks.
+    
+  NO    il disco del database ha una tabella GPT
+        atteso:   gpt
+        ottenuto: dos
+  ok    con una sola partizione
+--
+  NO    con il nome dati-db
+        atteso:   dati-db
+        ottenuto: (niente)
+  NO    e il tipo Linux filesystem
+        atteso:   0FC63DAF-8483-4772-8E79-3D69D8477DE4
+        ottenuto: 83
+  ok    il kernel la vede con gli stessi settori
+--
+Passate: 9   Non passate: 3
+[uscita 1]
+
+#### 01_1_i_gb.sh: # ingenua: 1 GB decimale invece di 1 GiB
+[soluzione: uscita 0]
+  NO    ed è da 1 GiB esatto (2097152 settori)
+        atteso:   2097152
+        ottenuto: 1951744
+  ok    con il nome dati-db
+--
+  NO    il kernel la vede con gli stessi settori
+        atteso:   2048 2097152
+        ottenuto: 2048 1951744
+  ok    e sopra non c'è un filesystem (lo crea Sara)
+--
+Passate: 10   Non passate: 2
+[uscita 1]

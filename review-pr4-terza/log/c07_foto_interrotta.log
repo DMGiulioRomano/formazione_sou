@@ -11,3 +11,61 @@ interrotto: 137
 /var/lib/lab-linux/base/servizi/crond.attivo
 /var/lib/lab-linux/base/servizi/crond.locali
 /var/lib/lab-linux/base/servizi/crond.service
+10 1: 0
+azzera: 0
+  httpd non parte più all'avvio, come prima
+  firewalld non parte più all'avvio, come prima
+cat: /var/lib/lab-linux/base/web/firewalld/attivo: No such file or directory
+  spengo firewalld, che prima era spento
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+disabled enabled disabled
+inactive active inactive
+/var/lib/lab-linux/base/servizi:
+crond.attivo
+crond.locali
+crond.service
+
+/var/lib/lab-linux/base/web:
+firewalld
+httpd
+selinux
+
+######## fotografia interrotta: /home/pino/formazione_sou/lab/linux
+enabled enabled
+/tmp/caso.sh: line 17: 11606 Killed                  PATH=$F:$PATH $k 10 1 > /dev/null 2>&1 < /dev/null
+interrotto: 137
+/var/lib/lab-linux/base/web/firewalld.nuova
+/var/lib/lab-linux/base/web/httpd
+==> /var/lib/lab-linux/base/web/firewalld.nuova/abilitato <==
+interrotto: 137
+/tmp/caso.sh: line 17: 12044 Killed                  PATH=$F:$PATH $k 09 2 > /dev/null 2>&1 < /dev/null
+/var/lib/lab-linux/base/servizi.nuova/crond.attivo
+/var/lib/lab-linux/base/servizi.nuova/crond.locali
+/var/lib/lab-linux/base/servizi.nuova/crond.service
+10 1: 0
+azzera: 0
+/dev/sdb: calling ioctl to re-read partition table: Success
+  tolgo /etc/httpd/conf.d/lab-sito.conf
+  httpd non parte più all'avvio, come prima
+  firewalld ricarica la configurazione permanente
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+enabled enabled disabled
+active active inactive
+ls: cannot access '/var/lib/lab-linux/base/servizi': No such file or directory
+/var/lib/lab-linux/base/web:
+firewalld
+httpd
+selinux
+
+######## PR: lo spegnimento durante la fotografia lascia una cartella .nuova: il giro dopo la rifa?
+[uscita 0]
+avvio
+fstab
+gruppi
+servizi
+swappiness
+sysctl.conf
+sysctl.d
+system.devices
+utenti
+web

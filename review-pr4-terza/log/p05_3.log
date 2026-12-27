@@ -5,3 +5,24 @@ Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cerc
 [uscita 1]
 
 #### 05_3_g_pvmove.sh: # giusta: vgextend, pvmove -n, vgreduce, pvremove, lvmdevices
+[soluzione: uscita 0]
+      PV         VG     Fmt  Attr PSize   PFree
+      /dev/sda4  rocky  lvm2 a--  <18.92g    0 
+      /dev/sdc   vgdati lvm2 a--   <2.00g 1.49g
+      /dev/sdd   vgdati lvm2 a--   <2.00g    0 
+Passate: 8   Non passate: 0
+[uscita 0]
+
+#### 05_3_i_devices.sh: # ingenua: pvremove ma il disco resta nel file dei dispositivi
+[soluzione: uscita 0]
+      /dev/sdb: Moved: 100.00%
+      Removed "/dev/sdb" from volume group "vgdati"
+      Labels on physical volume "/dev/sdb" successfully wiped.
+    IDTYPE=sys_wwid IDNAME=t10.ATA_VBOX_HARDDISK_VB11111111-aaaa1111 DEVNAME=/dev/sdb PVID=.
+  NO    e LVM non lo cerca più (file dei dispositivi)
+  ok    lvdb ha la dimensione di prima
+  ok    /srv/db è montato da lvdb
+  ok    il servizio non si è mai fermato (stesso processo)
+--
+Passate: 7   Non passate: 1
+[uscita 1]

@@ -40,3 +40,11 @@ Proposte: nel worktree `prop` dello scratchpad ci sono F1-F9 e F10 (cartelle del
 - Proposta F5 estesa: `alla_fine` parla anche con i codici 2-4 usciti da un comando e non dal kit.
 - Bozza del commento: `commento_bozza.md`. Restano da inserire gli esiti di g10 (cloni), g07 (riga dell'utente su /srv/backup), g06 (errori a metà), g03 (a secco), c07-c10, lez11, riavvii sulla 9.8 e le prove delle proposte (`*_prop.log`).
 - Scritture dirette (senza `fai`): elenco in `log/scritture_dirette.txt`; quelle fuori da un controllo su A_SECCO sono inventario, file temporanei e funzioni chiamate solo dentro un controllo. Eccezioni: il file PID e `losetup` in `ricollega_loop` (F7).
+
+## Esiti alle 17:05 UTC
+
+- bbce48a: prima riprodotto (dopo l'interruzione firewalld e crond restavano disabilitati), PR corretta (`log/c07_foto_interrotta.log`).
+- 407954d: prima riprodotto, PR corretta (`c10`, parte sulla 01 4).
+- g02 (clone di un disco del kit collegato con lo scenario in piedi): rifiuto con 3 e nessun settore scritto sul clone, ma il messaggio dice «righe tue» di una riga scritta dal kit. Il caso con il clone ricollegato dopo azzera è `g10`, in coda.
+- g04 (inventario rovinato): nessuna scrittura fuori dai bersagli nei casi letti. `azzera` con un bersaglio che non si legge azzera gli altri ed esce con 0 senza dirlo (minore).
+- Correttori sulla 9.8: 01 1 (2 giuste, 2 ingenue), 05 3 (1 e 1), 04 3 (vedi R12), 03 4 (2 e 3), 05 2: esiti attesi tranne R12.
