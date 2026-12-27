@@ -19,3 +19,24 @@ Passate: 15   Non passate: 0
     Discarding blocks...Done.
       VG     #PV #LV #SN Attr   VSize VFree
       vgdati   2   1   0 wz--n- 3.98g 1.48g
+  NO    il disco 1 ha una sola partizione, di tipo Linux LVM
+        atteso:   1 E6D6D379-F507-44C2-A23C-238F2A3DF928
+        ottenuto: 1 8e
+  ok    e arriva in fondo al disco
+--
+Passate: 14   Non passate: 1
+[uscita 1]
+
+#### 05_1_i_extent.sh: # ingenua: extent predefiniti da 4 MiB
+[soluzione: uscita 0]
+    log      =internal log           bsize=4096   blocks=16384, version=2
+             =                       sectsz=512   sunit=0 blks, lazy-count=1
+    realtime =none                   extsz=4096   blocks=0, rtextents=0
+    Discarding blocks...Done.
+  NO    il VG vgdati ha extent da 8 MiB
+        atteso:   8388608
+        ottenuto: 4194304
+  ok    e i due PV: la partizione del disco 1 e il disco 2 intero
+--
+Passate: 14   Non passate: 1
+[uscita 1]

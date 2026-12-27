@@ -1,0 +1,2 @@
+# giusta: sfdisk --append con il disco in uso, partx, swapon da systemd
+d=$(lsblk -dnpo NAME,SERIAL | awk '/1111/{print $1}'); echo ',512M,S' | sfdisk --append --no-reread $d; partx -u $d; udevadm settle; mkswap ${d}2; u=$(blkid -s UUID -o value ${d}2); echo "UUID=$u none swap sw,pri=10 0 0" >>/etc/fstab; systemctl daemon-reload; systemctl start "$(systemd-escape -p --suffix=swap /dev/disk/by-uuid/$u)"; swapon --show

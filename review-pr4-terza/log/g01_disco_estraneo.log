@@ -1,0 +1,14 @@
+D1 seriale VB11111111-aaaa1111
+D2 seriale VB22222222-bbbb2222
+
+######## VG a cavallo di D1 e del disco dell'utente
+  Physical volume "/dev/sdb" successfully created.
+  Physical volume "/dev/sdd" successfully created.
+  Volume group "vgmio" successfully created
+  Logical volume "dati" created.
+estraneo: settori scritti 837
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+RIFIUTO: il VG vgmio usa /dev/sdb ma anche /dev/sdd, che non è un bersaglio.
+Non ho toccato niente. Controlla con: lsblk -o NAME,SIZE,MODEL,SERIAL,MOUNTPOINTS
+[uscita 3]
