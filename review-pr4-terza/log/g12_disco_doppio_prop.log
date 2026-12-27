@@ -1,0 +1,6 @@
+Bersagli azzerati: /dev/sdb
+uscita 0 (124 = fermato dopo 120 s)
++ blockdev --rereadpt /dev/sdb
++ sysctl -q -w vm.swappiness=60
+Bersagli azzerati: /dev/sdb
+a secco: uscita 0

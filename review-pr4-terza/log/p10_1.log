@@ -1,0 +1,28 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 10 1 -> 0]
+6
+
+Passate: 11   Non passate: 6
+[uscita 1]
+
+#### 10_1_g_porta.sh: # giusta: la porta 80/tcp invece del servizio, runtime e poi permanente
+[soluzione: uscita 0]
+      forward-ports: 
+      source-ports: 
+      icmp-blocks: 
+      rich rules: 
+Passate: 17   Non passate: 0
+[uscita 0]
+
+#### 10_1_i_attiva.sh: # ingenua: solo la configurazione attiva
+[soluzione: uscita 0]
+    success
+    success
+  NO    configurazione attiva e permanente coincidono
+  ok    il sito (http, 80/tcp) è aperto adesso
+  NO    e nella configurazione permanente
+  ok    la 3306 è chiusa adesso
+  ok    e nella configurazione permanente
+  ok    SSH è aperto adesso e nella configurazione permanente
+--
+Passate: 15   Non passate: 2
+[uscita 1]

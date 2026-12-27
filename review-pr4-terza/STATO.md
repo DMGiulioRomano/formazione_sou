@@ -114,3 +114,10 @@ Proposte: nel worktree `prop` dello scratchpad ci sono F1-F9 e F10 (cartelle del
 - 09 1: esiti attesi. 10 3: g_ricca 19/19, i_aperta bocciata; g_zona 18/19, da capire (rifaccio con l'output intero su a).
 - Aggiunte prove per 02 1, 02 3, 02 4, 03 1, 03 2, 03 3, 06 1, 09 3 (a e b) e 08 2 dal menu di GRUB (`prove/lez08_2.sh`, b).
 - In coda: r01 PROP (c); g13, g12, g01 (a, b); 10 1, 10 4, 09 2, 06 2, 04 1, 04 2, 02 2 e quattro ingenue con riavvio (z).
+
+## Esiti alle 19:56 UTC
+
+- F12 provata (g12 PROP: disco doppio nell'inventario, azzera finisce). g01 con le proposte: stessi rifiuti della PR, zero scritture sul disco estraneo; i settori in più con vgsuo montato sono di XFS (vedi g14).
+- g13 sulla PR: unica traccia di --a-secco è `/run/lab-linux.pid`, vuoto. F7 in coda.
+- 10 1: esiti attesi. 10 3 g_zona: la mia soluzione usava opzioni di firewall-cmd incompatibili; corretta e in coda su b.
+- **Sospetto R15** (da g13): inventario `--loop` e macchina riavviata: `prepara.sh NN P` si ferma in `requisiti` («D1 non è collegato») perché `ricollega_loop` gira solo dentro azzera e verifica. g15 lo prova (a), F15 lo corregge chiamando `ricollega_loop` prima di `requisiti`. Bassa: le lezioni non usano --loop.

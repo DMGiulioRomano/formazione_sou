@@ -1,0 +1,33 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 10 3 -> 0]
+10
+Passate: 9   Non passate: 10
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 10 3 --dettagli
+[uscita 1]
+
+#### 10_3_g_zona.sh: # giusta e diversa: una zona per la rete del monitoraggio
+[soluzione: uscita 0]
+    success
+    usage: 'firewall-cmd --help' for usage information or see firewall-cmd(1) man page
+    firewall-cmd: error: argument --add-service: not allowed with argument --add-source
+    success
+    monitoraggio
+      target: default
+      icmp-block-inversion: no
+      interfaces: 
+      sources: 
+      services: 
+      ports: 
+      protocols: 
+      forward: no
+      masquerade: no
+      forward-ports: 
+      source-ports: 
+      icmp-blocks: 
+      rich rules: 
+  NO    dalla rete del monitoraggio la console risponde
+  ok    da un'altra rete la console non si raggiunge
+  ok    il sito sulla 80 risponde dalla rete del monitoraggio
+  ok    e da un'altra rete
+--
+Passate: 18   Non passate: 1
+[uscita 1]

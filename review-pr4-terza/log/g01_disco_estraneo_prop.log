@@ -1,0 +1,88 @@
+D1 seriale VB11111111-aaaa1111
+D2 seriale VB22222222-bbbb2222
+
+######## VG a cavallo di D1 e del disco dell'utente
+  Physical volume "/dev/sdb" successfully created.
+  Physical volume "/dev/sdd" successfully created.
+  Volume group "vgmio" successfully created
+  Logical volume "dati" created.
+estraneo: settori scritti 837
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+RIFIUTO: il VG vgmio usa /dev/sdb ma anche /dev/sdd, che non è un bersaglio.
+Non ho toccato niente. Controlla con: lsblk -o NAME,SIZE,MODEL,SERIAL,MOUNTPOINTS
+[uscita 3]
+RIFIUTO: il VG vgmio usa /dev/sdb ma anche /dev/sdd, che non è un bersaglio.
+Non ho toccato niente. Controlla con: lsblk -o NAME,SIZE,MODEL,SERIAL,MOUNTPOINTS
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 01 1
+[uscita 3]
+RIFIUTO: il VG vgmio usa /dev/sdb ma anche /dev/sdd, che non è un bersaglio.
+Non ho toccato niente. Controlla con: lsblk -o NAME,SIZE,MODEL,SERIAL,MOUNTPOINTS
+$ /home/pino/formazione_sou/lab/linux/verifica.sh 01 1
+[uscita 3]
+estraneo: settori scritti 837
+  VG    #PV #LV #SN Attr   VSize VFree   
+  vgmio   2   1   0 wz--n- 3.99g 1016.00m
+
+######## lo stesso, con il disco dell'utente staccato
+  0 logical volume(s) in volume group "vgmio" now active
+sda  VB00000000-aaaa0000
+sdb  VB11111111-aaaa1111
+sdc  VB22222222-bbbb2222
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+RIFIUTO: il VG vgmio usa /dev/sdb ma gli manca il PV HSvfB0-aMS7-S2cN-s7zB-o7AK-hBPX-3xY927, che potrebbe stare su un disco che non è un bersaglio: ricollegalo, o togli il VG a mano.
+[uscita 3]
+Non ho toccato niente. Controlla con: lsblk -o NAME,SIZE,MODEL,SERIAL,MOUNTPOINTS
+RIFIUTO: il VG vgmio usa /dev/sdb ma gli manca il PV HSvfB0-aMS7-S2cN-s7zB-o7AK-hBPX-3xY927, che potrebbe stare su un disco che non è un bersaglio: ricollegalo, o togli il VG a mano.
+Non ho toccato niente. Controlla con: lsblk -o NAME,SIZE,MODEL,SERIAL,MOUNTPOINTS
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 01 1
+[uscita 3]
+sda  VB00000000-aaaa0000
+sdb  VB11111111-aaaa1111
+sdc  VB22222222-bbbb2222
+sdd  VB33333333-cccc3333
+  VG    #PV #LV #SN Attr   VSize VFree   
+  vgmio   2   1   0 wz--n- 3.99g 1016.00m
+
+######## VG solo sul disco dell'utente, con un LV montato a mano su /srv/dati e una swap dentro
+  Logical volume "dati" successfully removed.
+  Volume group "vgmio" successfully removed
+  Labels on physical volume "/dev/sdb" successfully wiped.
+  Labels on physical volume "/dev/sdd" successfully wiped.
+  Physical volume "/dev/sdd" successfully created.
+  Volume group "vgsuo" successfully created
+  Logical volume "dati" created.
+  Logical volume "sw" created.
+estraneo: settori scritti 137461
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+  tolgo dal file dei dispositivi di LVM: /dev/sdb (sys_wwid t10.ATA_VBOX_HARDDISK_VB11111111-aaaa1111)
+Bersagli azzerati: /dev/sdb /dev/sdc
+[uscita 0]
+TARGET    SOURCE                 FSTYPE OPTIONS
+/srv/dati /dev/mapper/vgsuo-dati xfs    rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
+NAME      TYPE       SIZE USED PRIO
+/dev/dm-1 partition 1024M   0B   -2
+/dev/dm-3 partition  128M   0B   -3
+mio
+estraneo: settori scritti 137530
+
+######## e ora uno scenario che monta su /srv/dati (04 3)
+Pronto: lezione 04, problema 3.
+[uscita 0]
+TARGET    SOURCE                 FSTYPE OPTIONS
+/srv/dati /dev/mapper/vgsuo-dati xfs    rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
+/srv/dati /dev/sdb1              xfs    rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
+estraneo: settori scritti 137568
+report
+swapfile
+/dev/sdb: calling ioctl to re-read partition table: Success
+Bersagli azzerati: /dev/sdb /dev/sdc
+[uscita 0]
+TARGET    SOURCE                 FSTYPE OPTIONS
+/srv/dati /dev/mapper/vgsuo-dati xfs    rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
+mio
+estraneo: settori scritti 137568

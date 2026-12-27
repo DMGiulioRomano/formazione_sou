@@ -66,7 +66,7 @@ index a9df896..2ec9b4e 100644
  fai() {
      if ((A_SECCO)); then
 diff --git a/lab/linux/prepara.sh b/lab/linux/prepara.sh
-index aae1966..42926b9 100755
+index aae1966..83e6aec 100755
 --- a/lab/linux/prepara.sh
 +++ b/lab/linux/prepara.sh
 @@ -27,11 +27,12 @@ source "$RADICE/lib/dati.sh" || { echo "Non trovo $RADICE/lib/dati.sh: lancia il
@@ -315,7 +315,16 @@ index aae1966..42926b9 100755
      ((!root)) || serve_password_root
  }
  
-@@ -4038,10 +4091,13 @@ prepara() {
+@@ -4016,6 +4069,8 @@ prepara() {
+         errore "$PALESTRA/l$LEZIONE è un link simbolico: toglilo e rilancia."
+         exit 2
+     fi
++    # Dopo un riavvio i loop dell'inventario non ci sono: senza, requisiti li direbbe scollegati.
++    ricollega_loop
+     requisiti "l${LEZIONE}_p$PROBLEMA"
+     local segno=$STATO/inizio-prepara
+     ((A_SECCO)) || touch "$segno"
+@@ -4038,10 +4093,13 @@ prepara() {
          mkdir -p "$STATO/l$LEZIONE"
          cp -p /etc/fstab "$STATO/l$LEZIONE/ppulizia.fstab"
      fi
@@ -330,7 +339,7 @@ index aae1966..42926b9 100755
      echo "Pronto: lezione $LEZIONE, problema $PROBLEMA."
  }
  
-@@ -4068,7 +4124,7 @@ al_massimo() {
+@@ -4068,7 +4126,7 @@ al_massimo() {
  case ${1:-} in
      "" | -h | --help)
          sed -n '2,17s/^# \{0,1\}//p' "$0"
