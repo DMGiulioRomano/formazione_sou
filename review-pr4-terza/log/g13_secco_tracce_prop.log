@@ -8,12 +8,12 @@ Inventario salvato:
   D2  loop     /var/lib/lab-linux/immagini/d2.img oggi: /dev/loop1
   D3  loop     /var/lib/lab-linux/immagini/d3.img oggi: /dev/loop2
 -- a secco
-Il bersaglio D1 non è collegato (o la sua riga in /var/lib/lab-linux/bersagli non si legge): ricollegalo e rilancia. Non ho toccato niente.
+D1 (/var/lib/lab-linux/immagini/d1.img) non è collegato, e una prova a secco non lo collega: lancia prima sudo ./prepara.sh azzera, poi riprova.
 
 ######## un azzera vero li ricollega
 Bersagli azzerati: /dev/loop0 /dev/loop1 /dev/loop2
 [uscita 0]
-/dev/loop1: [64768]:8404639 (/var/lib/lab-linux/immagini/d2.img)
-/dev/loop2: [64768]:8404640 (/var/lib/lab-linux/immagini/d3.img)
-/dev/loop0: [64768]:8404638 (/var/lib/lab-linux/immagini/d1.img)
+/dev/loop1: [64768]:16917614 (/var/lib/lab-linux/immagini/d2.img)
+/dev/loop2: [64768]:16917615 (/var/lib/lab-linux/immagini/d3.img)
+/dev/loop0: [64768]:16917613 (/var/lib/lab-linux/immagini/d1.img)
 Pronto: lezione 01, problema 1.
