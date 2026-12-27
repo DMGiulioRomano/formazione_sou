@@ -1,0 +1,4 @@
+# giusta: OnCalendar con il fuso, servizio come labapp, ricalcolo con systemd-run --unit sul servizio
+printf '[Unit]\nDescription=Report\n[Service]\nType=oneshot\nUser=labapp\nExecStart=/opt/lab-report/report.sh\n' >/etc/systemd/system/lab-report.service
+printf '[Unit]\nDescription=Timer del report\n[Timer]\nOnCalendar=Mon-Fri 07:00 America/New_York\nRandomizedDelaySec=900\nPersistent=true\n[Install]\nWantedBy=timers.target\n' >/etc/systemd/system/lab-report.timer
+systemctl daemon-reload; systemctl enable --now lab-report.timer; t=$(sed -n 's/^STRAORDINARIO=//p' /var/lib/lab-linux/atteso | tr -d "'\""); [ -n "$t" ] || t=$(grep -o 'STRAORDINARIO.*' /var/lib/lab-linux/atteso | grep -oE '[0-9]{9,}'); systemd-run --on-calendar="$(date -d @$t '+%F %T')" --unit=ricalcolo /usr/bin/systemctl start lab-report.service; systemctl list-timers --all | grep -i 'report\|ricalcolo'

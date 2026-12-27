@@ -1,0 +1,23 @@
+  Physical volume "/dev/sdd" successfully created.
+  Volume group "vgdati" successfully created
+  Logical volume "lvdb" created.
+
+######## controllo: montato in scrittura, senza lanciare il kit
+subito: settori scritti 136875
+dopo 45 s: settori scritti 136942
+dopo 90 s: settori scritti 136948
+
+######## montato in sola lettura, poi 05 2 e azzera
+prima: settori scritti 136953
+  Physical volume "/dev/sdb" successfully created.
+  /dev/vgdati: already exists in filesystem
+  Run `vgcreate --help' for more information.
+Mi sono fermato a metà: il comando qui sopra è uscito con 3. Lo scenario non è pronto: rilancia, e se si ripete segnalalo con l'output.
+uscita 1
+dopo 05 2: settori scritti 136953
+  tolgo dal file dei dispositivi di LVM: /dev/sdb (sys_wwid t10.ATA_VBOX_HARDDISK_VB11111111-aaaa1111)
+Bersagli azzerati: /dev/sdb /dev/sdc
+[uscita 0]
+dopo azzera: settori scritti 136953
+/mnt/mio ro,relatime,seclabel,attr2,inode64,logbufs=8,logbsi
+disco dell'utente identico

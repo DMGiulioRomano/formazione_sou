@@ -1,0 +1,40 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 10 3 -> 0]
+10
+Passate: 9   Non passate: 10
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 10 3 --dettagli
+[uscita 1]
+
+#### 10_3_g_ricca.sh: # giusta: regola ricca per la rete del monitoraggio
+[soluzione: uscita 0]
+    success
+    SELinux Port Type              Proto    Port Number
+    
+    http_port_t                    tcp      8081
+Passate: 19   Non passate: 0
+[uscita 0]
+
+#### 10_3_g_zona.sh: # giusta e diversa: una zona per la rete del monitoraggio
+[soluzione: uscita 0]
+      forward-ports: 
+      source-ports: 
+      icmp-blocks: 
+      rich rules: 
+  NO    dalla rete del monitoraggio la console risponde
+  ok    da un'altra rete la console non si raggiunge
+  ok    il sito sulla 80 risponde dalla rete del monitoraggio
+  ok    e da un'altra rete
+--
+Passate: 18   Non passate: 1
+[uscita 1]
+
+#### 10_3_i_aperta.sh: # ingenua: 8081 aperta a tutti
+[soluzione: uscita 0]
+    success
+    success
+  NO    da un'altra rete la console non si raggiunge
+  ok    il sito sulla 80 risponde dalla rete del monitoraggio
+  ok    e da un'altra rete
+  ok    SSH si raggiunge da entrambe, come prima
+--
+Passate: 18   Non passate: 1
+[uscita 1]

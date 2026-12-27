@@ -1,0 +1,26 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 09 1 -> 0]
+13
+Passate: 2   Non passate: 13
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 09 1 --dettagli
+[uscita 1]
+
+#### 09_1_g_mount.sh: # giusta: Requires e After sul montaggio, copia a mano fermata
+[soluzione: uscita 0]
+         Loaded: loaded (/etc/systemd/system/lab-app.service; enabled; preset: disabled)
+         Active: active (running) since Sun 2026-12-27 19:29:52 UTC; 3s ago
+       Main PID: 17579 (lab-app)
+          Tasks: 2 (limit: 10706)
+Passate: 16   Non passate: 0
+[uscita 0]
+
+#### 09_1_i_senza_disco.sh: # ingenua: nessun legame con il disco
+[soluzione: uscita 0]
+    Created symlink /etc/systemd/system/multi-user.target.wants/lab-app.service → /etc/systemd/system/lab-app.service.
+  NO    dichiara di aver bisogno di /srv/app (e parte dopo il montaggio)
+  ok    ucciso con SIGKILL, systemd lo fa ripartire da solo
+  NO    avviato con /srv/app smontato, il servizio lo rimonta prima di partire
+  NO    se /srv/app non si può montare, il servizio non parte nemmeno
+  ok    alla fine è di nuovo attivo
+
+Passate: 13   Non passate: 3
+[uscita 1]

@@ -1,0 +1,108 @@
+
+######## mkfs.xfs esce con 1 a metà scenario: cosa vede chi studia?
+
+== mkfs.xfs esce con 1
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+mkfs.xfs: guasto finto
+Mi sono fermato a metà: il comando qui sopra è uscito con 1. Lo scenario non è pronto: rilancia, e se si ripete segnalalo con l'output.
+uscita 1
+
+== mkfs.xfs esce con 3
+  tolgo il gruppo sviluppo
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+mkfs.xfs: guasto finto
+Mi sono fermato a metà: il comando qui sopra è uscito con 3. Lo scenario non è pronto: rilancia, e se si ripete segnalalo con l'output.
+uscita 1
+
+== mkfs.xfs esce con 4
+  tolgo il gruppo sviluppo
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+mkfs.xfs: guasto finto
+Mi sono fermato a metà: il comando qui sopra è uscito con 4. Lo scenario non è pronto: rilancia, e se si ripete segnalalo con l'output.
+uscita 1
+
+== mkfs.xfs esce con 5
+  tolgo il gruppo sviluppo
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+mkfs.xfs: guasto finto
+Mi sono fermato a metà: il comando qui sopra è uscito con 5. Lo scenario non è pronto: rilancia, e se si ripete segnalalo con l'output.
+uscita 1
+
+== sfdisk esce con 1
+  tolgo il gruppo sviluppo
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+sfdisk: guasto finto
+Mi sono fermato a metà: il comando qui sopra è uscito con 1. Lo scenario non è pronto: rilancia, e se si ripete segnalalo con l'output.
+uscita 1
+
+== sfdisk esce con 3
+  tolgo il gruppo sviluppo
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+sfdisk: guasto finto
+Mi sono fermato a metà: il comando qui sopra è uscito con 3. Lo scenario non è pronto: rilancia, e se si ripete segnalalo con l'output.
+uscita 1
+
+== sfdisk esce con 4
+  tolgo il gruppo sviluppo
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+sfdisk: guasto finto
+Mi sono fermato a metà: il comando qui sopra è uscito con 4. Lo scenario non è pronto: rilancia, e se si ripete segnalalo con l'output.
+uscita 1
+
+== sfdisk esce con 5
+  tolgo il gruppo sviluppo
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+sfdisk: guasto finto
+Mi sono fermato a metà: il comando qui sopra è uscito con 5. Lo scenario non è pronto: rilancia, e se si ripete segnalalo con l'output.
+uscita 1
+
+== useradd esce con 1
+  tolgo il gruppo sviluppo
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+useradd: guasto finto
+Mi sono fermato a metà: il comando qui sopra è uscito con 1. Lo scenario non è pronto: rilancia, e se si ripete segnalalo con l'output.
+uscita 1
+
+== useradd esce con 3
+  tolgo il gruppo sviluppo
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+useradd: guasto finto
+Mi sono fermato a metà: il comando qui sopra è uscito con 3. Lo scenario non è pronto: rilancia, e se si ripete segnalalo con l'output.
+uscita 1
+
+== useradd esce con 4
+  tolgo il gruppo sviluppo
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+useradd: guasto finto
+Mi sono fermato a metà: il comando qui sopra è uscito con 4. Lo scenario non è pronto: rilancia, e se si ripete segnalalo con l'output.
+uscita 1
+
+== useradd esce con 5
+  tolgo il gruppo sviluppo
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+useradd: guasto finto
+Mi sono fermato a metà: il comando qui sopra è uscito con 5. Lo scenario non è pronto: rilancia, e se si ripete segnalalo con l'output.
+uscita 1
+
+######## disco di sistema pieno
+dd: error writing '/riempi': No space left on device
+/dev/mapper/rocky-lvroot   18G   18G  584K 100% /
+
+Il ticket è anche in /home/pino/formazione_sou/lab/linux/palestra/l04/ticket-3.txt
+Pronto: lezione 04, problema 3.
+[uscita 0]
+cmp: EOF on /root/fstab.ok after byte 218, line 4
+401 /etc/fstab
+  tolgo da /etc/fstab: UUID=4c8d9e0f-1a2b-4c3d-8e4f-5a6b7c8d9e0f  none  swap  pri=10  0 0
+  tolgo da /etc/fstab: /srv/dati/swapfile  none  swap  pri=5  0 0
+/dev/sdb: calling ioctl to re-read partition table: Success
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+218 /etc/fstab
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+/dev/rocky/lvroot / xfs defaults 0 1
+UUID=bf561be7-f6f0-475f-9a36-6be64b1a82dd /boot xfs defaults 0 0
+UUID=EC04-E03C /boot/efi vfat defaults,umask=0077,shortname=winnt 0 0
+/dev/mapper/rocky-swap none swap defaults 0 0

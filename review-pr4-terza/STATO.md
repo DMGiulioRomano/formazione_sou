@@ -105,3 +105,12 @@ Proposte: nel worktree `prop` dello scratchpad ci sono F1-F9 e F10 (cartelle del
 - g02 con le proposte senza F9: stessi esiti della PR, zero settori sul clone.
 - 07 3, 08 1, 10 2: giuste piene, ingenue bocciate per il motivo giusto. 01 pulizia 24/24, `man -k` pieno dopo l'indice.
 - In corso o in coda: lez11 PROP (b), c03 e g14 (a), r01, g12, g13, g01 (c), 10 3 e seguenti (z).
+
+## Esiti alle 19:50 UTC
+
+- **g14 chiude il dubbio di g09**: disco dell'utente in sola lettura, 05 2 e azzera non ci scrivono un settore e l'sha256 dell'intero disco è identico; senza lanciare il kit, con XFS montato in scrittura, il contatore cresce da solo di 70 e passa settori. L'invariante «nessuna scrittura fuori inventario» regge in tutti gli stati provati.
+- F5 provata del tutto (g06 PROP: mkfs, sfdisk, useradd con 1, 3, 4, 5).
+- lez11 con le proposte sulla 9.9: 58/58 (F13 provata; il correttore senza F13, nello stesso stato, dà ancora il NO).
+- 09 1: esiti attesi. 10 3: g_ricca 19/19, i_aperta bocciata; g_zona 18/19, da capire (rifaccio con l'output intero su a).
+- Aggiunte prove per 02 1, 02 3, 02 4, 03 1, 03 2, 03 3, 06 1, 09 3 (a e b) e 08 2 dal menu di GRUB (`prove/lez08_2.sh`, b).
+- In coda: r01 PROP (c); g13, g12, g01 (a, b); 10 1, 10 4, 09 2, 06 2, 04 1, 04 2, 02 2 e quattro ingenue con riavvio (z).
