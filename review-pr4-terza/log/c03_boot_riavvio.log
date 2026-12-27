@@ -1,0 +1,38 @@
+Rocky Linux release 9.9 (Blue Onyx)
+UUID=bf561be7-f6f0-475f-9a36-6be64b1a82dd /boot xfs defaults,nodev 0 0
+/dev/sda3 /boot
+1048576000 bytes (1.0 GB, 1000 MiB) copied, 13.173 s, 79.6 MB/s
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+  tolgo da /etc/fstab: UUID=bf561be7-f6f0-475f-9a36-6be64b1a82dd /boot xfs defaults,nodev 0 0
+  Attenzione: /etc/fstab è diverso da quello dell'inventario (/var/lib/lab-linux/base/fstab):
+    2d1
+    < UUID=bf561be7-f6f0-475f-9a36-6be64b1a82dd /boot xfs defaults 0 0
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+righe di /boot in fstab: 0
+13
+[tornata in rete]
+/boot montata da: niente
+boot.automount not-found inactive dead    boot.automount
+boot-efi.mount loaded    active   mounted /boot/efi
+boot.mount     not-found inactive dead    boot.mount
+/dev/sda2 on /boot/efi type vfat (rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro)
+file in /boot: 1
+efi
+starting
+NAME             PARTTYPENAME        UUID                                   MOUNTPOINTS
+sda                                                                         
+├─sda1           BIOS boot                                                  
+├─sda2           EFI System          EC04-E03C                              /efi
+│                                                                           /boot/efi
+├─sda3           Linux extended boot bf561be7-f6f0-475f-9a36-6be64b1a82dd   
+└─sda4           Linux root (x86-64) 0SCvzB-mCn7-Hxte-Ooft-o2bZ-R9S0-o5KdbV 
+  ├─rocky-lvroot                     2164ede9-3ad9-444e-b1c1-ea9312928237   /
+  └─rocky-swap                       957fd246-b50f-4691-99b6-80579df4b7a6   [SWAP]
+sdb                                                                         
+sdc                                                                         
+sdd                                                                         
+grep: /boot/grub2/grubenv: No such file or directory
+
+grubby: 0

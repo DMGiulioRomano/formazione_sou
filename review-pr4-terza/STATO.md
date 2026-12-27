@@ -21,5 +21,5 @@
 - [x] Lezioni 01, 05 e 11 dall'inizio alla fine
 - [x] Merge con `main`
 - [x] `proposte.diff` collaudato, con regressione su otto scenari
-- [ ] Riavvio dopo il reperto 1 (`prove/boot_riavvio.sh`)
+- [x] Riavvio dopo il reperto 1 (`prove/boot_riavvio.sh`): `/boot` non montata
 - [ ] Commento pubblicato
