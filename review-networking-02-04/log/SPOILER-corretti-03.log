@@ -13,3 +13,18 @@ Lezione 03: guasto pronto.
 Lezione 03: guasto pronto.
   ping dalla Arch: 100% packet loss  routes=[192.168.10.0/24 192.168.20.254]
 == B: rotta verso il router giusto
+  ping dalla Arch: 0% packet loss  routes=[192.168.10.0/24 192.168.20.1]
+Lezione 03: guasto pronto.
+  ping dalla Arch: 100% packet loss  routes=[192.168.10.0/24 192.168.20.254]
+  ping dalla Arch: 0% packet loss  routes=[]
+== stanze doppie sulla Debian, riavvio
+192.168.56.30 su
+activating
+lo               UNKNOWN        127.0.0.1/8 
+enp0s3           UP             10.0.2.15/24 
+enp0s8           UP             192.168.56.30/24 
+enp0s9           UP             192.168.10.1/24 
+enp0s10          UP             192.168.20.1/24 
+default via 10.0.2.2 dev enp0s3 
+  ping dalla Arch: 0% packet loss  routes=[]
+FINE

@@ -28,6 +28,8 @@
 - [x] Correttezza tecnica, fonti
 - [x] Glossario, mappa, link sull'albero unito a `main`
 - [x] Diff proposti, collaudati con le stesse prove
-- [ ] Commento sulla PR
+- [x] Commento sulla PR
+
+Stanze di `interfaces` doppie sulla Debian: `networking` va in errore, ma dopo il riavvio la rete funziona. Non è un reperto.
 
 Nota: un primo giro delle prove sulle correzioni di 02 e 03 si era sovrapposto a un altro comando. Quei log li ho buttati e ho rifatto le prove una alla volta.
