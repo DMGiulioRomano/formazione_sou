@@ -15,3 +15,32 @@
   ok    vm.swappiness vale 10 adesso
   NO    e varrà 10 a ogni avvio (ultimo valore nella configurazione di sysctl)
 [uscita 1]
+[/home/pino/kit/prima-27e19cc/prepara.sh azzera -> 0]
+99-lab.conf
+99-sysctl.conf
+60
+
+######## prima-27e19cc: -vm.swappiness=10
+[/home/pino/kit/prima-27e19cc/prepara.sh 04 3 -> 0]
+10
+  ok    vm.swappiness vale 10 adesso
+  NO    e varrà 10 a ogni avvio (ultimo valore nella configurazione di sysctl)
+[uscita 1]
+[/home/pino/kit/prima-27e19cc/prepara.sh azzera -> 0]
+99-lab.conf
+99-sysctl.conf
+60
+
+######## PR: vm.swappiness = 10
+[/home/pino/formazione_sou/lab/linux/prepara.sh 04 3 -> 0]
+10
+  ok    vm.swappiness vale 10 adesso
+  ok    e varrà 10 a ogni avvio (ultimo valore nella configurazione di sysctl)
+[uscita 1]
+[/home/pino/formazione_sou/lab/linux/prepara.sh azzera -> 0]
+99-sysctl.conf
+60
+
+######## PR: vm/swappiness = 10
+[/home/pino/formazione_sou/lab/linux/prepara.sh 04 3 -> 0]
+10

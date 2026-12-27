@@ -27,3 +27,94 @@ $ /home/pino/kit/prima-4de1cf7/prepara.sh azzera
 $ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
   tolgo il VG vgdati
   tolgo l'etichetta LVM da /dev/sdb
+  tolgo dal file dei dispositivi di LVM: /dev/sdb (sys_wwid t10.ATA_VBOX_HARDDISK_VB11111111-aaaa1111)
+  tolgo da /etc/fstab: UUID=5d9e0f1a-2b3c-4d4e-9f5a-6b7c8d9e0f1a  /srv/db  xfs  defaults  0 0
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+  PV         VG    Fmt  Attr PSize   PFree
+  /dev/sda4  rocky lvm2 a--  <18.92g    0 
+[/home/pino/formazione_sou/lab/linux/prepara.sh azzera -> 0]
+
+######## prima-a6c0c1f: riga di fstab senza dispositivo, su un punto del kit
+/home/pino/kit/prima-a6c0c1f/prepara.sh: line 193: dev: unbound variable
+
+$ /home/pino/kit/prima-a6c0c1f/prepara.sh azzera
+[uscita 1]
+/dev/vgx/lvx /srv/dati xfs defaults,nofail 0 0
+
+######## PR: riga di fstab senza dispositivo, su un punto del kit
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+  tolgo da /etc/fstab: /dev/vgx/lvx /srv/dati xfs defaults,nofail 0 0
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+
+######## prima-4d64338: swap /dev/VG/LV e /dev/mapper/VG-LV in fstab
+  Physical volume "/dev/sdb" successfully created.
+  Volume group "vgs" successfully created
+  Logical volume "sw" created.
+  Logical volume "sw2" created.
+swapon: /dev/sdc: read swap header failed
+
+$ /home/pino/kit/prima-4d64338/prepara.sh azzera
+  tolgo la swap /dev/dm-2
+  tolgo la swap /dev/dm-3
+  tolgo il VG vgs
+  tolgo l'etichetta LVM da /dev/sdb
+  tolgo dal file dei dispositivi di LVM: /dev/sdb (sys_wwid t10.ATA_VBOX_HARDDISK_VB11111111-aaaa1111)
+  tolgo da /etc/fstab: /dev/mapper/vgs-sw2 none swap defaults 0 0
+  tolgo da /etc/fstab: /dev/disk/by-id/ata-VBOX_HARDDISK_VB22222222-bbbb2222 none swap defaults,nofail 0 0
+  Attenzione: /etc/fstab è diverso da quello dell'inventario (/var/lib/lab-linux/base/fstab):
+    4a5
+    > /dev/vgs/sw none swap defaults 0 0
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+UUID=bf561be7-f6f0-475f-9a36-6be64b1a82dd /boot xfs defaults 0 0
+UUID=EC04-E03C /boot/efi vfat defaults,umask=0077,shortname=winnt 0 0
+/dev/mapper/rocky-swap none swap defaults 0 0
+/dev/vgs/sw none swap defaults 0 0
+NAME      TYPE       SIZE USED PRIO
+/dev/dm-1 partition 1024M   0B   -2
+
+######## PR: swap /dev/VG/LV e /dev/mapper/VG-LV in fstab
+  Physical volume "/dev/sdb" successfully created.
+  Volume group "vgs" successfully created
+  Logical volume "sw" created.
+  Logical volume "sw2" created.
+swapon: /dev/sdc: read swap header failed
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+  tolgo la swap /dev/dm-2
+  tolgo la swap /dev/dm-3
+  tolgo il VG vgs
+  tolgo l'etichetta LVM da /dev/sdb
+  tolgo dal file dei dispositivi di LVM: /dev/sdb (sys_wwid t10.ATA_VBOX_HARDDISK_VB11111111-aaaa1111)
+  tolgo da /etc/fstab: /dev/vgs/sw none swap defaults 0 0
+  tolgo da /etc/fstab: /dev/mapper/vgs-sw2 none swap defaults 0 0
+  tolgo da /etc/fstab: /dev/disk/by-id/ata-VBOX_HARDDISK_VB22222222-bbbb2222 none swap defaults,nofail 0 0
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+/dev/rocky/lvroot / xfs defaults 0 1
+UUID=bf561be7-f6f0-475f-9a36-6be64b1a82dd /boot xfs defaults 0 0
+UUID=EC04-E03C /boot/efi vfat defaults,umask=0077,shortname=winnt 0 0
+/dev/mapper/rocky-swap none swap defaults 0 0
+NAME      TYPE       SIZE USED PRIO
+/dev/dm-1 partition 1024M   0B   -2
+
+######## PR: swap /dev/VG/LV con il VG spento (i nomi non ci sono)
+  Physical volume "/dev/sdb" successfully created.
+  Volume group "vgs" successfully created
+  Logical volume "sw" created.
+  0 logical volume(s) in volume group "vgs" now active
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+  tolgo il VG vgs
+  tolgo l'etichetta LVM da /dev/sdb
+  tolgo dal file dei dispositivi di LVM: /dev/sdb (sys_wwid t10.ATA_VBOX_HARDDISK_VB11111111-aaaa1111)
+  Attenzione: /etc/fstab è diverso da quello dell'inventario (/var/lib/lab-linux/base/fstab):
+    4a5
+    > /dev/vgs/sw none swap defaults 0 0
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+/dev/mapper/rocky-swap none swap defaults 0 0
+/dev/vgs/sw none swap defaults 0 0

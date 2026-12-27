@@ -83,3 +83,16 @@ Non capisco: --help. Uso: sudo /home/pino/formazione_sou/lab/linux/verifica.sh N
 [uscita 2]
 Preparato ora: 01 3
 [uscita 0]
+Il problema preparato ora è «01 3», non «02 3». Lancia prima: sudo ./prepara.sh 02 3
+[uscita 2]
+Non c'è un problema 9 nella lezione 01.
+[uscita 2]
+105859 30720 140680 30720 
+== differenze a -> b
+--- file-sistema
+< /var/lib/selinux/targeted/semanage.read.LOCK f 600 root root 0 1798388335.6050000000 
+> /var/lib/selinux/targeted/semanage.read.LOCK f 600 root root 0 1798388508.5760000000 
+--- settori
+< sda scritti=59500 scarti=0
+> sda scritti=105863 scarti=0
+== fine differenze

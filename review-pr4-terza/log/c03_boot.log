@@ -1,0 +1,7 @@
+
+######## prima-6d63fd1: /boot copiata con dd su D1
+/dev/sdb: LABEL="BOOT" UUID="bf561be7-f6f0-475f-9a36-6be64b1a82dd" TYPE="xfs"
+/dev/sda3: LABEL="BOOT" UUID="bf561be7-f6f0-475f-9a36-6be64b1a82dd" TYPE="xfs" PARTLABEL="p.lxboot" PARTUUID="ae14db74-bf47-4836-89ed-b52e13a188da"
+
+$ /home/pino/kit/prima-6d63fd1/prepara.sh azzera
+  tolgo da /etc/fstab: UUID=bf561be7-f6f0-475f-9a36-6be64b1a82dd /boot xfs defaults 0 0

@@ -1,0 +1,2 @@
+# giusta: UUID dalla copia dei metadati, pvcreate --uuid --restorefile, vgcfgrestore
+f=/etc/lvm/backup/vgdati; ls -l /etc/lvm/backup /etc/lvm/archive; m=$(vgs vgdati 2>&1 | grep -o 'uuid [^ ]*' | head -1 | cut -d' ' -f2 | tr -d .); grep -c -- "$m" $f; b=$(lsblk -dnpo NAME,SERIAL | awk '/2222/{print $1}'); pvcreate -y --uuid $m --restorefile $f $b; vgcfgrestore -f $f vgdati; vgchange -ay vgdati; mount /srv/db; vgs vgdati

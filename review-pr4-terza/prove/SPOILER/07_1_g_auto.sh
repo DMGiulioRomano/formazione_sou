@@ -1,0 +1,2 @@
+# giusta: Storage=auto con la cartella creata a mano, limite nel file principale
+rm -f /etc/systemd/journald.conf.d/10-spazio.conf; mkdir -p /var/log/journal; systemd-tmpfiles --create --prefix /var/log/journal; sed -i 's/^#*SystemMaxUse=.*/SystemMaxUse=0.15G/' /etc/systemd/journald.conf; systemctl restart systemd-journald; journalctl --flush; journalctl -b -u systemd-journald | grep -i 'max\|journal' | tail -2

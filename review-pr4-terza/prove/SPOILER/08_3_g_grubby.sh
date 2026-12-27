@@ -1,0 +1,2 @@
+# giusta: grubby su tutte le voci, default/grub e grub.cfg
+grubby --update-kernel=ALL --args=transparent_hugepage=never; grep THP /etc/default/grub; sed -i 's/^GRUB_TIMEOUT=.*/GRUB_TIMEOUT=10/' /etc/default/grub; grep -q hugepage /etc/default/grub || sed -i 's/^\(GRUB_CMDLINE_LINUX="[^"]*\)"/\1 transparent_hugepage=never"/' /etc/default/grub; grub2-editenv - unset menu_auto_hide; grub2-mkconfig -o /boot/grub2/grub.cfg; [ -f /etc/kernel/cmdline ] && ! grep -q hugepage /etc/kernel/cmdline && sed -i 's/$/ transparent_hugepage=never/' /etc/kernel/cmdline; cat /etc/kernel/cmdline
