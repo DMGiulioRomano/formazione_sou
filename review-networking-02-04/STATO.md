@@ -29,6 +29,9 @@
 - [x] Glossario, mappa, link sull'albero unito a `main`
 - [x] Diff proposti, collaudati con le stesse prove
 - [x] Commento sulla PR
+- [x] Correzioni applicate al branch della PR su richiesta del proprietario (`b07e211` testi, `91e6f99` script): sono i due diff di questa cartella, senza altre modifiche
+- [ ] Unione con squash e messaggio riscritto (la fa il proprietario)
+- [ ] `CHECKLIST-MAC.md` su VirtualBox
 
 Stanze di `interfaces` doppie sulla Debian: `networking` va in errore, ma dopo il riavvio la rete funziona. Non è un reperto.
 
