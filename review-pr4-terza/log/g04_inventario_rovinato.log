@@ -142,3 +142,6 @@ Unità del kit attive:
 ######## stesso disco due volte
 D1 seriale VB11111111-aaaa1111$
 D2 seriale VB11111111-aaaa1111$
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+[uscita 143]

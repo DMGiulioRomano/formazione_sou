@@ -1,0 +1,57 @@
+
+######## 407954d: 01 4 con uno script che non scrive niente
+[/home/pino/formazione_sou/lab/linux/prepara.sh 01 4 -> 0]
+== /home/pino/kit/prima-407954d
+  ok    GUID del disco nuovo
+jq: invalid JSON text passed to --argjson
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://stedolan.github.io/jq
+  NO    nessun GUID di partizione in comune con la sorgente
+  NO    GUID tutti diversi fra loro
+  ok    identificativo MBR nuovo
+Passate: 15   Non passate: 14
+== /home/pino/formazione_sou/lab/linux
+  NO    GUID del disco nuovo
+  NO    nessun GUID di partizione in comune con la sorgente
+  NO    GUID tutti diversi fra loro
+  NO    identificativo MBR nuovo
+Passate: 13   Non passate: 16
+
+######## b0afe31: 03 4 con la cartella di anna
+[/home/pino/formazione_sou/lab/linux/prepara.sh 03 4 -> 0]
+== /home/pino/kit/prima-b0afe31
+Passate: 17   Non passate: 0
+== /home/pino/formazione_sou/lab/linux
+  NO    anna non può cancellare il file di luca
+  NO    né rinominarlo
+  ok    marco non può elencare la cartella
+
+Passate: 18   Non passate: 2
+
+######## 711a424 e 9b0cc8c: 05 2 con il filesystem cresciuto in parte, e poi tutto
+[/home/pino/formazione_sou/lab/linux/prepara.sh 05 2 -> 0]
+  Physical volume "/dev/sdc" successfully created.
+  Volume group "vgdati" successfully extended
+  Size of logical volume vgdati/lvdb changed from 1.50 GiB (384 extents) to 3.00 GiB (768 extents).
+  Logical volume vgdati/lvdb successfully resized.
+== /home/pino/kit/prima-711a424
+Passate: 6   Non passate: 0
+== /home/pino/kit/prima-9b0cc8c
+  NO    il filesystem usa tutto lo spazio nuovo, al MiB (2900 MiB su 3072)
+  ok    il servizio non si è mai fermato (stesso processo)
+  ok    i dati sono intatti
+--
+Passate: 5   Non passate: 1
+== /home/pino/formazione_sou/lab/linux
+  NO    il filesystem usa tutto lo spazio nuovo, al MiB (2900 MiB su 3072)
+  ok    il servizio non si è mai fermato (stesso processo)
+  ok    i dati sono intatti
+--
+Passate: 5   Non passate: 1
+-- cresciuto tutto
+== /home/pino/kit/prima-711a424
+Passate: 6   Non passate: 0
+== /home/pino/kit/prima-9b0cc8c
+Passate: 6   Non passate: 0
+== /home/pino/formazione_sou/lab/linux
+Passate: 6   Non passate: 0

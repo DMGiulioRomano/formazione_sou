@@ -48,3 +48,6 @@ Proposte: nel worktree `prop` dello scratchpad ci sono F1-F9 e F10 (cartelle del
 - g02 (clone di un disco del kit collegato con lo scenario in piedi): rifiuto con 3 e nessun settore scritto sul clone, ma il messaggio dice «righe tue» di una riga scritta dal kit. Il caso con il clone ricollegato dopo azzera è `g10`, in coda.
 - g04 (inventario rovinato): nessuna scrittura fuori dai bersagli nei casi letti. `azzera` con un bersaglio che non si legge azzera gli altri ed esce con 0 senza dirlo (minore).
 - Correttori sulla 9.8: 01 1 (2 giuste, 2 ingenue), 05 3 (1 e 1), 04 3 (vedi R12), 03 4 (2 e 3), 05 2: esiti attesi tranne R12.
+- 75463e4, b0afe31, 711a424, 9b0cc8c (parte 05 2): prima riprodotto, PR corretta (`c08`, `c10`). La parte 11 1 di 9b0cc8c si prova in fondo a `lez11`.
+- **R13** (bassa) stesso disco su due righe dell'inventario: `azzera` appeso su `lsblk` (util-linux 2.37.4 va in ciclo infinito con un argomento ripetuto). Solo con il file modificato a mano. F12 in `tutti_i_bersagli`.
+- Proposte provate: F1 (05 1, `p05_1_prop.log`: MBR e GPT 16/16, ingenua bocciata).

@@ -1,5 +1,5 @@
 diff --git a/lab/linux/lib/comune.sh b/lab/linux/lib/comune.sh
-index a9df896..3f72cac 100644
+index a9df896..2ec9b4e 100644
 --- a/lab/linux/lib/comune.sh
 +++ b/lab/linux/lib/comune.sh
 @@ -16,6 +16,7 @@ BERSAGLI=$STATO/bersagli      # righe "D1 seriale VB..." oppure "D1 loop /var/li
@@ -31,7 +31,20 @@ index a9df896..3f72cac 100644
      {
          flock 9
          read -r pid quando chi <"$IN_CORSO" || true
-@@ -165,6 +171,10 @@ ricollega_loop() {
+@@ -133,9 +139,11 @@ percorso_bersaglio() {
+ 
+ seriale_di() { lsblk -dno SERIAL "$1" 2>/dev/null | sed 's/ *$//'; }
+ 
++# Ogni disco una volta sola, anche se l'inventario è rovinato e lo cita due volte: a lsblk
++# (util-linux 2.37) lo stesso disco passato due volte fa girare un ciclo infinito.
+ tutti_i_bersagli() {
+     local n
+-    for n in $(bersagli_registrati); do percorso_bersaglio "$n"; done
++    for n in $(bersagli_registrati); do percorso_bersaglio "$n"; done | awk '!visto[$0]++'
+ }
+ 
+ # Nome (D1, D2, ...) del bersaglio che oggi si chiama DISCO.
+@@ -165,6 +173,10 @@ ricollega_loop() {
          [[ ! -e $id ]] || immagine_del_kit "$id" || rifiuta "l'inventario dice che $n è $id, che non è un'immagine del kit ($IMMAGINI/*.img)."
          [[ -n $(losetup -nO NAME -j "$id" 2>/dev/null) ]] && continue
          [[ -f $id ]] || rifiuta "manca l'immagine $id di $n: rifai l'inventario con prepara.sh dischi --loop."
@@ -42,7 +55,7 @@ index a9df896..3f72cac 100644
          losetup -f -P "$id"
      done <"$BERSAGLI"
      udevadm settle 2>/dev/null || true
-@@ -228,7 +238,8 @@ ammesso() {
+@@ -228,7 +240,8 @@ ammesso() {
      return 0
  }
  

@@ -1,0 +1,11 @@
+
+######## /home/pino/kit/prima-75463e4/prepara.sh
+-rw-r--r--. 1 root root 0 Dec 27 17:10 stamp-lab-report.timer
+stamp-lab-report.timer
+report scritti appena abilitato il timer: 1; prossima: Mon 2026-12-28 12:02:24 UTC
+
+######## /home/pino/formazione_sou/lab/linux/prepara.sh
+-rw-r--r--. 1 root root 0 Dec 27 17:15 stamp-lab-report.timer
+  tolgo /var/lib/systemd/timers/stamp-lab-report.timer
+nessuna data di lab-report
+report scritti appena abilitato il timer: 0; prossima: Mon 2026-12-28 12:13:07 UTC

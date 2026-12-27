@@ -1,0 +1,42 @@
+tar: prepara.sh: time stamp 2026-12-27 16:49:09 is 1450.66359168 s in the future
+tar: verifica.sh: time stamp 2026-12-27 16:49:48 is 1489.6487773 s in the future
+tar: lib/comune.sh: time stamp 2026-12-27 16:28:13 is 194.63449889 s in the future
+tar: lib/dati.sh: time stamp 2026-12-27 16:25:52 is 53.62526844 s in the future
+tar: lib: time stamp 2026-12-27 16:25:52 is 53.62246787 s in the future
+[/home/pino/formazione_sou/lab/linux/prepara.sh 05 1 -> 0]
+14
+Passate: 2   Non passate: 14
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 05 1 --dettagli
+[uscita 1]
+
+#### 05_1_g_gpt.sh: # giusta: GPT con parted
+[soluzione: uscita 0]
+    log      =internal log           bsize=4096   blocks=16384, version=2
+             =                       sectsz=512   sunit=0 blks, lazy-count=1
+    realtime =none                   extsz=4096   blocks=0, rtextents=0
+    Discarding blocks...Done.
+Passate: 16   Non passate: 0
+[uscita 0]
+
+#### 05_1_g_mbr.sh: # giusta secondo il ticket: fdisk com'è su un disco vuoto (tabella dos), tipo 8e «Linux LVM»
+[soluzione: uscita 0]
+    realtime =none                   extsz=4096   blocks=0, rtextents=0
+    Discarding blocks...Done.
+      VG     #PV #LV #SN Attr   VSize VFree
+      vgdati   2   1   0 wz--n- 3.98g 1.48g
+Passate: 16   Non passate: 0
+[uscita 0]
+
+#### 05_1_i_extent.sh: # ingenua: extent predefiniti da 4 MiB
+[soluzione: uscita 0]
+    log      =internal log           bsize=4096   blocks=16384, version=2
+             =                       sectsz=512   sunit=0 blks, lazy-count=1
+    realtime =none                   extsz=4096   blocks=0, rtextents=0
+    Discarding blocks...Done.
+  NO    il VG vgdati ha extent da 8 MiB
+        atteso:   8388608
+        ottenuto: 4194304
+  ok    e i due PV: la partizione del disco 1 e il disco 2 intero
+--
+Passate: 15   Non passate: 1
+[uscita 1]

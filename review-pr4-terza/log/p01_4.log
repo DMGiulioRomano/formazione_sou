@@ -1,0 +1,118 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 01 4 -> 0]
+1
+
+Passate: 0   Non passate: 1
+[uscita 1]
+
+#### 01_4_g_sfdisk.sh: # giusta: sfdisk --dump ripulito, wipefs -n per la destinazione, conti su --json
+[soluzione: uscita 0]
+Passate: 29   Non passate: 0
+[uscita 0]
+
+#### 01_4_i_dd.sh: # ingenua: dd dei primi settori
+[soluzione: uscita 0]
+  NO    GUID del disco nuovo
+  NO    nessun GUID di partizione in comune con la sorgente
+  ok    GUID tutti diversi fra loro
+  NO    l'area utilizzabile arriva alla fine del disco più grande (ultimo settore utile: 1048542)
+  ok    MBR con estesa e logiche: riesce
+  NO    stesse partizioni MBR, con il flag di avvio
+        atteso:   [[2048,131072,"83","","",true],[133120,915456,"5","","",false],[135168,131072,"8e","","",false],[268288,131072,"83","","",false]]
+        ottenuto: [[2048,131072,"83","","",true],[133120,915456,"5","","",false]]
+  NO    identificativo MBR nuovo
+  NO    destinazione con un filesystem: rifiuta con 3
+        codice atteso 3, ottenuto 0
+        stderr: (vuoto)
+  NO    e il filesystem è ancora lì
+        atteso:   ext4 0e0e0e0e-1111-4222-8333-444444444444
+        ottenuto:  
+  NO    destinazione con una tabella: rifiuta con 3
+        codice atteso 3, ottenuto 0
+        stderr: (vuoto)
+  NO    e la tabella non è cambiata
+        atteso:   FE772D31-5B5F-7C45-878B-6A601A65FE62
+        ottenuto: 7F857389-C65A-9541-A6C4-7E4B53693742
+  NO    destinazione con una partizione montata: rifiuta con 3
+        codice atteso 3, ottenuto 0
+        stderr: (vuoto)
+  NO    destinazione montata, senza tabella: rifiuta con 3
+        codice atteso 3, ottenuto 0
+        stderr: (vuoto)
+  NO    destinazione usata come swap: rifiuta con 3
+        codice atteso 3, ottenuto 1
+        stderr: dd: error writing '/dev/loop9': Text file busy
+  NO    destinazione troppo piccola: rifiuta con 4
+        codice atteso 4, ottenuto 0
+        stderr: (vuoto)
+  NO    e resta vuota
+  NO    destinazione grande quanto la fine dell'ultima partizione: rifiuta con 4 (manca il posto della GPT di riserva)
+        codice atteso 4, ottenuto 0
+        stderr: (vuoto)
+  NO    e resta vuota
+  ok    destinazione di 1 MiB più grande: riesce
+  ok    senza argomenti: 2
+  ok    con un argomento solo: 2
+--
+  NO    la sorgente anche come destinazione, con un altro nome: 2
+        codice atteso 2, ottenuto 0
+        stderr: (vuoto)
+  ok    destinazione che non è un dispositivo: 2
+--
+  NO    sorgente senza tabella: 2
+        codice atteso 2, ottenuto 0
+        stderr: (vuoto)
+
+Passate: 11   Non passate: 18
+[uscita 1]
+
+#### 01_4_i_vuoto.sh: # ingenua: non scrive niente ed esce con 0 (la destinazione resta vuota: 407954d)
+[soluzione: uscita 0]
+  NO    stesse partizioni: inizio, dimensione, tipo, nome, flag
+        atteso:   [[2048,204800,"0FC63DAF-8483-4772-8E79-3D69D8477DE4","sistema","LegacyBIOSBootable",false],[206848,409600,"0657FD6D-A4AB-43C4-84E5-0933C84B4F4F","swap","",false],[616448,204800,"E6D6D379-F507-44C2-A23C-238F2A3DF928","dati","",false]]
+        ottenuto: (niente)
+  NO    GUID del disco nuovo
+  NO    nessun GUID di partizione in comune con la sorgente
+  NO    GUID tutti diversi fra loro
+  NO    l'area utilizzabile arriva alla fine del disco più grande (ultimo settore utile: )
+  ok    MBR con estesa e logiche: riesce
+  NO    stesse partizioni MBR, con il flag di avvio
+        atteso:   [[2048,131072,"83","","",true],[133120,915456,"5","","",false],[135168,131072,"8e","","",false],[268288,131072,"83","","",false]]
+        ottenuto: (niente)
+  NO    identificativo MBR nuovo
+  NO    destinazione con un filesystem: rifiuta con 3
+        codice atteso 3, ottenuto 0
+        stderr: (vuoto)
+  ok    e il filesystem è ancora lì
+  NO    destinazione con una tabella: rifiuta con 3
+        codice atteso 3, ottenuto 0
+        stderr: (vuoto)
+  ok    e la tabella non è cambiata
+  NO    destinazione con una partizione montata: rifiuta con 3
+        codice atteso 3, ottenuto 0
+        stderr: (vuoto)
+  NO    destinazione montata, senza tabella: rifiuta con 3
+        codice atteso 3, ottenuto 0
+        stderr: (vuoto)
+  NO    destinazione usata come swap: rifiuta con 3
+        codice atteso 3, ottenuto 0
+        stderr: (vuoto)
+  NO    destinazione troppo piccola: rifiuta con 4
+        codice atteso 4, ottenuto 0
+        stderr: (vuoto)
+  ok    e resta vuota
+  NO    destinazione grande quanto la fine dell'ultima partizione: rifiuta con 4 (manca il posto della GPT di riserva)
+        codice atteso 4, ottenuto 0
+        stderr: (vuoto)
+  ok    e resta vuota
+--
+  NO    la sorgente anche come destinazione, con un altro nome: 2
+        codice atteso 2, ottenuto 0
+        stderr: (vuoto)
+  ok    destinazione che non è un dispositivo: 2
+--
+  NO    sorgente senza tabella: 2
+        codice atteso 2, ottenuto 0
+        stderr: (vuoto)
+
+Passate: 13   Non passate: 16
+[uscita 1]

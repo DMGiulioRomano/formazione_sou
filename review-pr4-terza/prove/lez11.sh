@@ -18,5 +18,5 @@ con() { python3 "$P/console.py" "$v" "$@"; }
   tail -c 6000 /home/user/banco/run/$v.log | tr -d '\r' | sed 's/\x1b\[[0-9;?]*[A-Za-z]//g' | tail -60
   $B wait "$v" 300; sed '/^#DOPO/,$d' "$P/SPOILER/11_1_g_studente.sh" | r
   echo "#### riavvio finale"; $B ssh "$v" 'sudo systemctl reboot'; sleep 20; $B wait "$v" 500 && echo "[tornata in rete da sola]"
-  echo 'verifica 11 1 --dettagli; systemctl is-system-running; journalctl --list-boots; systemd-analyze | head -3; prepara azzera | tail -5; ls /boot/loader/entries /boot/vmlinuz*; systemctl --failed --plain --no-legend; cat /etc/fstab' | r
+  echo 'verifica 11 1 --dettagli; for v in prima-711a424 prima-9b0cc8c; do echo "== correttore $v"; /home/pino/kit/$v/verifica.sh 11 1 --dettagli </dev/null 2>&1 | grep -A2 "^  NO\|Passate"; done; systemctl is-system-running; journalctl --list-boots; systemd-analyze | head -3; prepara azzera | tail -5; ls /boot/loader/entries /boot/vmlinuz*; systemctl --failed --plain --no-legend; cat /etc/fstab' | r
 } >"$L" 2>&1; echo "lez11 su $v: $(grep -o 'Passate: .*' "$L" | tail -1)"; mv -f "$L" /home/user/rev/review-pr4-terza/log/
