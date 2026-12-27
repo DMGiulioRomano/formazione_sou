@@ -58,7 +58,7 @@ Sulla Debian l'utente normale non ha `/usr/sbin` nel `PATH`: per questo anche `s
 
 > [!example]- Sul Mac: il punto di partenza
 > ```sh
-> for h in 10 20 30; do ssh remoto@192.168.56.$h 'hostname; ip -br addr show enp0s9'; done
+> for h in 10 20 30; do ssh remoto@192.168.56.$h 'uname -n; ip -br addr show enp0s9'; done
 > ```
 >
 > La Arch deve avere `192.168.10.10/24`, la Rocky ancora `192.168.10.20/24`. La Debian non ha indirizzi su `enp0s9`: glieli dai al passo 1.

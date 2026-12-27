@@ -162,7 +162,7 @@ aliases:
 
 **Tabella, catena e regola (table, chain, rule):** in nftables la tabella raccoglie le catene di una famiglia (`ip`, `inet`…); la catena è agganciata a un hook con un tipo e una priorità; la regola è una condizione e un'azione → [[04-il-nat|Networking 04]].
 
-**postrouting:** l'hook di netfilter dopo la decisione d'instradamento, appena prima che il pacchetto esca: lì si fa lo SNAT, perché solo lì si conosce la scheda d'uscita → [[04-il-nat|Networking 04]].
+**postrouting:** l'hook di netfilter dopo la decisione d'instradamento, l'ultimo prima che il pacchetto esca: lì si fa lo SNAT, quando rotte e filtri hanno già visto l'origine vera → [[04-il-nat|Networking 04]].
 
 **conntrack (connection tracking):** la parte di netfilter che registra ogni flusso con due tuple, il pacchetto com'è partito e la risposta attesa; il NAT si appoggia a lei. Il comando `conntrack -L` la elenca → [[04-il-nat|Networking 04]].
 

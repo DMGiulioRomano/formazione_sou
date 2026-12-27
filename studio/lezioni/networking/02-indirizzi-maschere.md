@@ -47,7 +47,7 @@ Poi apri tre terminali, come nella lezione 01: il Mac; la Arch con `ssh remoto@1
 
 > [!example]- Sul Mac: il punto di partenza
 > ```sh
-> for h in 10 20; do ssh remoto@192.168.56.$h 'hostname; ip -br addr show enp0s9'; done
+> for h in 10 20; do ssh remoto@192.168.56.$h 'uname -n; ip -br addr show enp0s9'; done
 > ```
 >
 > Devono comparire `192.168.10.10/24` sulla Arch e `192.168.10.20/24` sulla Rocky. Se manca un indirizzo, rifai il passo 4 della lezione 01.
