@@ -440,4 +440,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[03-il-router|Lezione 03 — Il router]] · → Lezione 05 — DHCP (in preparazione) · ↑ [[networking/00-percorso|Il percorso]] · [[mappa-networking|Networking]]
+← [[03-il-router|Lezione 03 — Il router]] · → [[05-dhcp|Lezione 05 — DHCP]] · ↑ [[networking/00-percorso|Il percorso]] · [[mappa-networking|Networking]]

@@ -7,21 +7,24 @@ aliases:
 ---
 # Networking — Il percorso
 
-Le reti si imparano costruendole: qui tre VM diventano un piccolo ufficio, con un client, un router e un server. Ogni lezione parte da un caso da sistemista. Prima di ogni comando dici cosa succederà: quale pacchetto vedrai, da quale scheda uscirà, chi risponderà. Poi lo osservi. Lo scarto fra previsione e osservazione è ciò che impari.
+Le reti si imparano costruendole: qui tre VM diventano un piccolo ufficio, con un client, un router e un server; nella lezione 05 si aggiunge un secondo client. Ogni lezione parte da un caso da sistemista. Prima di ogni comando dici cosa succederà: quale pacchetto vedrai, da quale scheda uscirà, chi risponderà. Poi lo osservi. Lo scarto fra previsione e osservazione è ciò che impari.
 
 Ogni lezione ha due parti. Nei passi guidati vale la «Modalità lezione» di `CLAUDE.md`: una domanda, la correzione, la spiegazione, poi il comando. Nel guasto valgono «Indizi» e «Comandi e soluzioni» della «Modalità problema»: lo trovi tu, con un indizio alla volta.
 
 ## Il banco di lavoro
 
-Tre VM, una per distribuzione, ognuna con il suo modo di configurare la rete. Sono **cloni collegati** (*linked clone*): dischi che registrano solo le differenze da un'istantanea della VM di partenza. Si creano in pochi secondi, occupano poco disco, e `lab-rocky` resta intatta per le lezioni di scripting.
+Tre VM, una per distribuzione, ognuna con il suo modo di configurare la rete, più una quarta che serve dalla lezione 05. Sono **cloni collegati** (*linked clone*): dischi che registrano solo le differenze da un'istantanea della VM di partenza. Si creano in pochi secondi, occupano poco disco, e `lab-rocky` resta intatta per le lezioni di scripting.
 
 | VM | Ruolo | Clone di | Rete configurata da | RAM |
 |---|---|---|---|---|
 | `net-arch` | client | `lab-arch` | `systemd-networkd` | 512 MB |
 | `net-debian` | router | `deb-base`, da installare | da verificare: `ifupdown` o `systemd-networkd` | 512 MB |
 | `net-rocky` | server | `lab-rocky` | NetworkManager (`nmcli`) | 1 GB |
+| `net-arch2` | secondo client, dalla lezione 05 | `lab-arch` | `systemd-networkd` | 512 MB |
 
-Il Mac ha 8 GB di RAM e 2 core: si accendono al massimo tre VM insieme, tutte senza interfaccia (*headless*) e con una CPU ciascuna.
+Il Mac ha 8 GB di RAM e 2 core: si accendono al massimo tre VM insieme, tutte senza interfaccia (*headless*) e con una CPU ciascuna. `make rete-avvia` accende le prime tre della tabella. Per accendere `net-arch2` serve spegnerne una e dirlo: `QUALI=net-arch2 make rete-avvia`.
+
+`net-arch2` nasce dalla stessa istantanea di `net-arch`: due macchine uguali in tutto, tranne che nelle schede di rete. È il caso della lezione 05, e per questo le altre lezioni la lasciano spenta.
 
 ```text
                                    internet
@@ -36,20 +39,22 @@ Il Mac ha 8 GB di RAM e 2 core: si accendono al massimo tre VM insieme, tutte se
             gestione 192.168.56.0/24 (schede enp0s8), Mac 192.168.56.1
 ```
 
-| Scheda | In Linux | `net-arch` | `net-debian` | `net-rocky` |
-|---|---|---|---|---|
-| 1 | `enp0s3` | NAT, cavo staccato | NAT: l'uscita su internet | NAT, cavo staccato |
-| 2 | `enp0s8` | `gestione`, `.10` | `gestione`, `.30` | `gestione`, `.20` |
-| 3 | `enp0s9` | `lan`, `192.168.10.10` | `lan`, `192.168.10.1` | `lan` (`.20`) nelle lezioni 01-02, poi `srv`, `192.168.20.20` |
-| 4 | `enp0s10` | — | `srv`, `192.168.20.1` | — |
+`net-arch2` sta accanto a `net-arch`: `.40` su `gestione`, e sulla `lan` l'indirizzo che le darà il DHCP.
+
+| Scheda | In Linux | `net-arch` | `net-debian` | `net-rocky` | `net-arch2` |
+|---|---|---|---|---|---|
+| 1 | `enp0s3` | NAT, cavo staccato | NAT: l'uscita su internet | NAT, cavo staccato | NAT, cavo staccato |
+| 2 | `enp0s8` | `gestione`, `.10` | `gestione`, `.30` | `gestione`, `.20` | `gestione`, `.40` |
+| 3 | `enp0s9` | `lan`, `192.168.10.10`: scritto a mano fino alla 04, dal DHCP dalla 05 | `lan`, `192.168.10.1` | `lan` (`.20`) nelle lezioni 01-02, poi `srv`, `192.168.20.20` | `lan`, dal DHCP |
+| 4 | `enp0s10` | — | `srv`, `192.168.20.1` | — | — |
 
 - **`gestione`**: una rete *host-only* di VirtualBox, che comprende anche il Mac. Serve solo per entrare con SSH e non ha gateway: un guasto sulle reti di lavoro non ti chiude fuori.
 - **`lan`** e **`srv`**: reti interne (*intnet*), che esistono solo fra le VM. Sono le reti delle lezioni: i loro indirizzi li configuri tu.
-- **NAT**: il client e il server hanno la scheda 1 come le VM di partenza, ma con il cavo virtuale staccato. Si riattacca solo per installare pacchetti, così l'unica strada verso internet passa dal router: `NODO=net-arch CAVO=on make rete-nat` lo riattacca, `CAVO=off` lo stacca; a VM accesa il cambio è immediato.
+- **NAT**: i client e il server hanno la scheda 1 come le VM di partenza, ma con il cavo virtuale staccato. Si riattacca solo per installare pacchetti, così l'unica strada verso internet passa dal router: `NODO=net-arch CAVO=on make rete-nat` lo riattacca, `CAVO=off` lo stacca; a VM accesa il cambio è immediato.
 
 ### Preparare le macchine
 
-Una volta sola, prima della lezione 01. Un clone porta con sé nome, chiavi SSH e `machine-id` della VM di partenza: vedi [[clonazione-vm-cloud-init|Clonazione VM e cloud-init]]. Il nome qui si cambia; il resto conta nella lezione 05.
+I passi da 1 a 4 si fanno una volta sola, prima della lezione 01; il passo 5 prima della lezione 05. Un clone porta con sé nome, chiavi SSH e `machine-id` della VM di partenza: vedi [[clonazione-vm-cloud-init|Clonazione VM e cloud-init]]. Il nome qui si cambia; il resto conta nella lezione 05.
 
 **1. Debian.** `deb-base` si installa dalla ISO netinst, con la finestra.
 
@@ -69,7 +74,9 @@ Durante l'installazione: nome della macchina `deb-base`, dominio vuoto. **Lascia
 > make rete-avvia
 > ```
 >
-> `rete-crea` fa un'istantanea `base-rete` di `lab-arch`, `lab-rocky` e `deb-base`, crea la rete `gestione` e i tre cloni, e collega le schede come nella tabella. Si può rilanciare: ciò che c'è già non si ricrea, e le schede dei cloni spenti tornano come nella tabella. Dopo il passo 4, con l'istantanea `pronto`, un rilancio non tocca più i cloni. Il cavo NAT, per ora, è attaccato a tutti.
+> `rete-crea` fa un'istantanea `base-rete` di `lab-arch`, `lab-rocky` e `deb-base`, crea la rete `gestione` e i quattro cloni, e collega le schede come nella tabella. Si può rilanciare: ciò che c'è già non si ricrea, e le schede dei cloni spenti tornano come nella tabella. Un clone che ha già un'istantanea, come `pronto` del passo 4, non viene più toccato. Il cavo NAT, per ora, è attaccato a tutti.
+>
+> `rete-avvia` accende le prime tre VM. `net-arch2` resta spenta e com'è nata fino alla lezione 05.
 >
 > Prima di creare `gestione`, `rete-crea` guarda le reti host-only che ci sono già. Si ferma se un'altra rete copre `192.168.56.0`, anche con una maschera più larga, o se `gestione` esiste con un intervallo diverso: con due reti sovrapposte il Mac non sa da quale interfaccia raggiungere le VM, e con un intervallo più ampio il DHCP può dare a un'altra VM un indirizzo del banco. Gli indirizzi del banco sono scritti nelle lezioni, quindi a spostarsi è l'altra rete: togli quella che non usi più con `VBoxManage hostonlynet remove --name=<nome>`, oppure correggi `gestione` con il comando che `rete-crea` stampa.
 
@@ -130,7 +137,7 @@ Durante l'installazione: nome della macchina `deb-base`, dominio vuoto. **Lascia
 > ssh remoto@192.168.56.10
 > ```
 >
-> `rete-pronto` vuole le VM spente: `rete-spegni` chiede lo spegnimento e torna subito, quindi controlla con `make rete-stato`. Poi stacca il cavo NAT del client e del server e fa l'istantanea `pronto`. Da qui in avanti si entra dalla rete di gestione.
+> `rete-pronto` vuole le VM spente: `rete-spegni` chiede lo spegnimento e torna subito, quindi controlla con `make rete-stato`. Poi stacca il cavo NAT del client e del server e fa l'istantanea `pronto` delle tre VM. Da qui in avanti si entra dalla rete di gestione.
 >
 > Una VM chiusa con «Salva lo stato» non è spenta: ripartirebbe con la memoria di quel momento, e l'istantanea la conserverebbe. `rete-pronto`, `rete-istantanea`, `rete-crea` e `rete-avvia` la rifiutano e stampano il comando che butta via lo stato salvato, `VBoxManage discardstate <vm>`.
 
@@ -139,6 +146,45 @@ Durante l'installazione: nome della macchina `deb-base`, dominio vuoto. **Lascia
 **Da verificare al primo giro.** Che il DHCP della rete `gestione` (lo fa il framework `vmnet` di macOS, non VirtualBox) non consegni un gateway. Che la quarta scheda si chiami `enp0s10` (`ip -br link`). Quale servizio gestisce la rete su Debian. I nomi dei pacchetti di Arch e Debian, se uno non si trova. Sulla Arch, se `systemd-networkd-wait-online` fa aspettare l'avvio come sulla Rocky, per via di `20-wired.network` su `enp0s9`.
 
 Già provato in emulazione, con una Rocky 9.9 da immagine cloud e le schede negli slot di VirtualBox: le schede si chiamano `enp0s3`, `enp0s8` ed `enp0s9`; i pacchetti della Rocky si trovano tutti; partendo da una 9.9 `dnf` installa solo i pacchetti nuovi e le loro dipendenze; `nmcli connection delete labnet` senza il profilo esce con un errore e non cambia niente; dopo un riavvio vince `gestione`, e nessuna rotta `default` arriva da `enp0s8`. Da confermare sul Mac.
+
+**5. Il secondo client, prima della lezione 05.** `net-arch2` riceve solo ciò che serve per entrarci dalla rete di gestione: il nome e un indirizzo fisso su `enp0s8`. Il resto rimane come nel clone, perché è l'argomento della lezione. Si fa da soli con lei, a VM spente.
+
+> [!example]- Sul Mac: crearla, se manca, e accenderla
+> ```sh
+> make rete-spegni
+> make rete-stato
+> ```
+>
+> Quando `rete-stato` dà tutte `poweroff`:
+>
+> ```sh
+> make rete-crea
+> QUALI=net-arch2 make rete-avvia
+> ssh -p 2240 remoto@127.0.0.1
+> ```
+>
+> Se il banco è nato quando le VM erano tre, `rete-crea` aggiunge la quarta e lascia le altre com'erano, istantanee comprese. Se `net-arch2` c'è già non cambia niente.
+>
+> SSH non ha mai visto `[127.0.0.1]:2240` e chiede conferma. Leggi il messaggio per intero prima di rispondere `yes`: dice qualcosa che nella lezione 05 torna.
+
+> [!example]- Sulla `net-arch2`, come root
+> ```sh
+> hostnamectl hostname net-arch2
+> rm -f /etc/systemd/network/10-labnet.network
+> printf '[Match]\nName=enp0s8\n\n[Network]\nAddress=192.168.56.40/24\n' \
+>     > /etc/systemd/network/10-gestione.network
+> networkctl reload
+> ip -br addr show enp0s8
+> poweroff
+> ```
+
+> [!example]- Sul Mac, quando `make rete-stato` la dà spenta
+> ```sh
+> QUALI=net-arch2 make rete-pronto
+> make rete-stato
+> ```
+>
+> `rete-pronto` stacca il suo cavo NAT e fa la sua istantanea `pronto`, da cui può ripartire anche da sola: `QUALI=net-arch2 make rete-ripristina`.
 
 ### Tornare allo stato di partenza
 
@@ -157,7 +203,9 @@ Quando il banco non serve più, nell'ordine:
 > VBoxManage hostonlynet remove --name=gestione
 > ```
 >
-> Prima i cloni, poi l'istantanea da cui nascono: finché esiste un clone collegato, l'istantanea della sua VM di partenza non si tocca.
+> `rete-distruggi` elenca le VM del banco che trova, `net-arch2` compresa se l'hai creata, e chiede conferma. Con `QUALI=net-arch2` cancella solo lei; un nome che non è del banco lo rifiuta.
+>
+> Prima i cloni, poi l'istantanea da cui nascono: finché esiste un clone collegato, l'istantanea della sua VM di partenza non si tocca. `base-rete` di `lab-arch` regge due cloni, `net-arch` e `net-arch2`.
 
 ## La mappa
 
@@ -169,7 +217,7 @@ Quando il banco non serve più, nell'ordine:
 | 2 | 02 | [[02-indirizzi-maschere\|Indirizzi e maschere]] | Il server nuovo risponde a tutti, tranne a uno | come la 01 | 01; consigliato [[14-aritmetica\|Scripting 14]], problema 1 | — |
 | 3 | 03 | [[03-il-router\|Il router]] | Due reti in filiale: i pacchetti partono e non tornano | base, senza NAT | 02; [[27-rotte-ping\|Scripting 27]], problema 0 | — |
 | 4 | 04 | [[04-il-nat\|Il NAT fatto da te]] | L'ufficio esce su internet con un solo indirizzo | base | 03; [[nat-port-forwarding\|NAT e inoltro di porta]] | — |
-| 5 | 05 | DHCP | Il portatile clonato prende l'indirizzo di un altro | base più `arch2`; `rocky` spenta | 04 | — |
+| 5 | 05 | [[05-dhcp\|DHCP]] | Il portatile clonato prende l'indirizzo di un altro | base più `arch2`; `rocky` spenta | 04 | — |
 | 6 | 06 | DNS | Con l'indirizzo il sito si apre, con il nome no | base | 05; [[nss-utenti\|Le fonti degli utenti]] | — |
 | 7 | 07 | Porte, TCP e UDP | Il servizio è acceso, ma da fuori non risponde | base | 06; [[ss-porte\|Leggere ss]] | — |
 | 8 | — | [[laboratorio-port-scanner\|Port scanner con nc]] | L'esercizio del tutor: cosa è raggiungibile? | la sua: `rock_clone` e `deb_clone` su `labnet` | 07 | — |
@@ -240,7 +288,7 @@ I concetti riusabili vanno nelle note di [[mappa-networking|Networking]], i term
 | Fonte | Versione | Per cosa |
 |---|---|---|
 | [VirtualBox User Guide](https://download.virtualbox.org/virtualbox/7.2.22/UserManual.pdf) | 7.2.22, ottobre 2026 | Modalità di rete (cap. 9), `clonevm` (15.8), `hostonlynet` (15.27), limiti su macOS (13.7.9) |
-| Pagine di manuale, [man7.org](https://man7.org/linux/man-pages/) e quelle delle VM | quelle installate | `ip`, `ip-route`, `ip-neighbour`, `ss`, `nft`, `tcpdump`, `nmcli`, `systemd.network` |
+| Pagine di manuale, [man7.org](https://man7.org/linux/man-pages/) e quelle delle VM | quelle installate | `ip`, `ip-route`, `ip-neighbour`, `ss`, `nft`, `tcpdump`, `nmcli`, `systemd.network`, `dnsmasq` |
 | Arch Wiki: *Network configuration*, *Ethernet*, *systemd-networkd*, *nftables* | dicembre 2026 | Il client Arch e nftables |
 | Rocky Documentation: *Network Configuration*; *Rocky Linux Admin Guide*, cap. 13 | Rocky 10; esempi di Rocky 8 | NetworkManager e `nmcli` sul server |
 | [Debian Reference, cap. 5](https://www.debian.org/doc/manuals/debian-reference/ch05.en.html) | — | La rete di Debian, il router |
