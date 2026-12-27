@@ -1,0 +1,34 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 04 3 -> 0]
+6
+Passate: 4   Non passate: 6
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 04 3 --dettagli
+[uscita 1]
+
+#### 04_3_g_barra.sh: # giusta: vm/swappiness in un file tutto suo (27e19cc)
+[soluzione: uscita 0]
+    net.ipv4.conf.eth0.rp_filter = 1
+    net.ipv4.conf.lo.rp_filter = 1
+    vm.swappiness = 10
+Passate: 10   Non passate: 0
+[uscita 0]
+
+#### 04_3_g_sysctlconf.sh: # giusta: in /etc/sysctl.conf, con il trattino
+[soluzione: uscita 0]
+    vm.swappiness = 10
+Passate: 10   Non passate: 0
+[uscita 0]
+
+#### 04_3_i_memoria.sh: # ingenua: solo in memoria, con sysctl -w
+[soluzione: uscita 0]
+    vm.swappiness = 10
+  NO    e varrà 10 a ogni avvio (ultimo valore nella configurazione di sysctl)
+        atteso:   10
+        ottenuto: (niente)
+  ok    systemd ha riletto /etc/fstab
+--
+Passate: 9   Non passate: 1
+[uscita 1]
+
+#### 04_3_i_ordine.sh: # ingenua: 10 in un file che un altro, dopo in ordine alfabetico, sovrascrive
+[soluzione: uscita 0]
+    vm.swappiness = 10

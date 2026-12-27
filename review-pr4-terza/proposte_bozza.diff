@@ -1,0 +1,350 @@
+diff --git a/lab/linux/lib/comune.sh b/lab/linux/lib/comune.sh
+index a9df896..3f72cac 100644
+--- a/lab/linux/lib/comune.sh
++++ b/lab/linux/lib/comune.sh
+@@ -16,6 +16,7 @@ BERSAGLI=$STATO/bersagli      # righe "D1 seriale VB..." oppure "D1 loop /var/li
+ IMMAGINI=$STATO/immagini
+ BASE=$STATO/base              # fotografia del sistema al momento dell'inventario
+ CORRENTE=$STATO/corrente      # "NN P": lezione e problema preparati ora
++A_META=$STATO/a-meta          # lo scenario che si è interrotto mentre si preparava
+ ESITI=$STATO/esiti            # una riga per ogni verifica: lezione, problema, esito, data
+ PROVA=/run/lab-linux          # montaggi temporanei del kit e del correttore
+ IN_CORSO=/run/lab-linux.pid   # chi sta lavorando adesso: PID, istante in cui è nato, script
+@@ -53,7 +54,8 @@ righe_dispositivi_di() {
+ UTENTI_KIT=$STATO/utenti-kit  # utenti e gruppi creati dagli scenari: righe "utente NOME" o "gruppo NOME"
+ PV_TOLTI=$STATO/pv-tolti      # UUID dei PV che uno scenario ha cancellato apposta (06 3)
+ 
+-errore() { printf '%s\n' "$*" >&2; }
++DETTO=0                       # il kit ha già spiegato un errore? (alla_fine, in prepara.sh)
++errore() { DETTO=1; printf '%s\n' "$*" >&2; }
+ 
+ rifiuta() {
+     errore "RIFIUTO: $*"
+@@ -85,6 +87,10 @@ nato() { sed 's/.*) //' "/proc/$1/stat" 2>/dev/null | cut -d' ' -f20; }
+ # PID che non c'è più, o che oggi è un altro processo, non conta.
+ uno_alla_volta() {
+     local pid="" quando="" chi=""
++    # Una prova a secco non crea nemmeno questo file: se non c'è, non lavora nessuno.
++    if ((A_SECCO)) && [[ ! -e $IN_CORSO ]]; then return 0; fi
++    # Il file si legge e si scrive sotto lo stesso blocco, e 9>> lo apre senza svuotarlo.
++    # shellcheck disable=SC2094
+     {
+         flock 9
+         read -r pid quando chi <"$IN_CORSO" || true
+@@ -165,6 +171,10 @@ ricollega_loop() {
+         [[ ! -e $id ]] || immagine_del_kit "$id" || rifiuta "l'inventario dice che $n è $id, che non è un'immagine del kit ($IMMAGINI/*.img)."
+         [[ -n $(losetup -nO NAME -j "$id" 2>/dev/null) ]] && continue
+         [[ -f $id ]] || rifiuta "manca l'immagine $id di $n: rifai l'inventario con prepara.sh dischi --loop."
++        if ((A_SECCO)); then
++            errore "$n ($id) non è collegato, e una prova a secco non lo collega: lancia prima sudo ./prepara.sh azzera, poi riprova."
++            exit 2
++        fi
+         losetup -f -P "$id"
+     done <"$BERSAGLI"
+     udevadm settle 2>/dev/null || true
+@@ -228,7 +238,8 @@ ammesso() {
+     return 0
+ }
+ 
+-# fai COMANDO...: esegue, o con --a-secco stampa soltanto. Tutte le scritture passano da qui.
++# fai COMANDO...: esegue, o con --a-secco stampa soltanto. Una scrittura che non passa da qui
++# (mkfs, i dati degli scenari) sta dentro un controllo su A_SECCO, su un disco dato da `bersaglio`.
+ A_SECCO=0
+ fai() {
+     if ((A_SECCO)); then
+diff --git a/lab/linux/prepara.sh b/lab/linux/prepara.sh
+index aae1966..be3707f 100755
+--- a/lab/linux/prepara.sh
++++ b/lab/linux/prepara.sh
+@@ -27,11 +27,12 @@ source "$RADICE/lib/dati.sh" || { echo "Non trovo $RADICE/lib/dati.sh: lancia il
+ PALESTRA=${PALESTRA:-$RADICE/palestra}
+ 
+ # Un comando che fallisce ferma lo script con il codice suo: fuori da quelli documentati
+-# (LVM esce con 5) diventa 1, e si dice che lo scenario non è pronto. Da 128 in su è un
+-# segnale, per esempio Ctrl-C: resta com'è.
++# (LVM esce con 5) diventa 1, e si dice che lo scenario non è pronto. Con 1 (mkfs, sfdisk,
++# systemctl) si dice solo se il kit non ha già spiegato perché. Da 128 in su è un segnale,
++# per esempio Ctrl-C: resta com'è.
+ alla_fine() {
+     local codice=$?
+-    ((codice > 4 && codice < 128)) || return 0
++    ((codice > 4 && codice < 128)) || ((codice == 1 && !DETTO)) || return 0
+     errore "Mi sono fermato a metà: il comando qui sopra è uscito con $codice. Lo scenario non è pronto: rilancia, e se si ripete segnalalo con l'output."
+     exit 1
+ }
+@@ -81,6 +82,11 @@ fotografa_base() {
+     cp -- /etc/sysctl.conf "$BASE/sysctl.conf" 2>/dev/null || true
+     sysctl -n vm.swappiness >"$BASE/swappiness"
+     if [[ -f $FILE_DISPOSITIVI ]]; then cp -p "$FILE_DISPOSITIVI" "$BASE/system.devices"; fi
++    # Le cartelle con il nome di un punto del kit che c'erano già sono dell'utente.
++    local p
++    for p in "${PUNTI_KIT[@]}"; do
++        if [[ -d $p ]] && ! mountpoint -q "$p"; then stat -c '%a %u:%g %n' "$p"; fi
++    done >"$BASE/punti"
+ }
+ 
+ inventario() {
+@@ -101,8 +107,8 @@ inventario() {
+     fi
+     # m4: con uno scenario in piedi l'inventario nuovo rinumererebbe i bersagli, e utenti e
+     # righe di fstab del kit finirebbero nella fotografia «di base».
+-    if ((rifai)) && [[ -s $CORRENTE || -s $DA_RIPORTARE ]]; then
+-        errore "C'è ancora uno scenario preparato ($(corrente || echo 'parti da riportare')): lancia prima sudo ./prepara.sh azzera."
++    if ((rifai)) && [[ -s $CORRENTE || -s $DA_RIPORTARE || -s $A_META ]]; then
++        errore "C'è ancora uno scenario preparato ($(corrente || cat "$A_META" 2>/dev/null || echo 'parti da riportare')): lancia prima sudo ./prepara.sh azzera."
+         exit 2
+     fi
+     # Senza terminale la domanda sul seriale non può arrivare a nessuno.
+@@ -188,23 +194,39 @@ inventario() {
+ 
+ unita_del_kit() { systemctl list-units --all --plain --no-legend 'lab-occupa-*' 2>/dev/null | awk '{ print $1 }'; }
+ 
++# I dispositivi a cui porta oggi la sorgente di una riga di fstab; niente se non c'è.
++dispositivi_di_sorgente() {
++    local f1=${1//\"/}
++    case $f1 in
++        /dev/*) [[ ! -b $f1 ]] || realpath -- "$f1" ;;
++        UUID=* | LABEL=* | PARTUUID=* | PARTLABEL=*) blkid -c /dev/null -o device -t "$f1" 2>/dev/null || true ;;
++    esac
++}
++
++# Una riga dell'utente su un punto del kit, con il dispositivo oggi scollegato (il disco di
++# backup che va e viene): c'era già all'inventario, quindi non è il resto di un esercizio.
++fstab_di_prima_senza_disco() { # RIGA SORGENTE
++    grep -qsxF -- "$1" "$BASE/fstab" || return 1
++    case ${2//\"/} in
++        UUID=* | LABEL=* | PARTUUID=* | PARTLABEL=* | /dev/*) [[ -z $(dispositivi_di_sorgente "$2") ]] ;;
++        *) return 1 ;;
++    esac
++}
++
+ # Toglie da fstab le righe che citano i bersagli o i punti del kit.
+ # La riga di fstab con questa sorgente (primo campo) monta qualcosa che non è del kit?
+ # Vero se la sorgente porta oggi a un dispositivo fuori dai bersagli, se è un filesystem
+ # senza dispositivo (tmpfs, NFS…) o un bind da fuori dai punti del kit. Una sorgente che
+ # non porta a niente è il resto di un esercizio: non è di nessuno.
+ fstab_altrui() {
+-    # dev parte vuota: con una sorgente /dev/… che non c'è più non la assegna nessuno.
+-    local f1=${1//\"/} dev="" x p
++    local f1=${1//\"/} dev x p
+     case $f1 in
+         UUID=* | LABEL=* | PARTUUID=* | PARTLABEL=* | /dev/*)
+-            if [[ $f1 == /dev/* ]]; then
+-                [[ -b $f1 ]] && dev=$(realpath -- "$f1")
+-            else
+-                dev=$(findfs "$f1" 2>/dev/null) || dev=
+-            fi
+-            [[ -n $dev ]] || return 1
+-            for x in $(disco_di "$dev"); do e_bersaglio "$x" || return 0; done
++            # Tutti i dispositivi con quell'identificativo, non solo il primo che trova findfs:
++            # una partizione di sistema copiata su un bersaglio ha lo stesso UUID dell'originale.
++            for dev in $(dispositivi_di_sorgente "$f1"); do
++                for x in $(disco_di "$dev"); do e_bersaglio "$x" || return 0; done
++            done
+             return 1 ;;
+         /*)
+             for p in "${PUNTI_KIT[@]}"; do [[ $f1 == "$p"/* ]] && return 1; done
+@@ -221,7 +243,8 @@ fstab_sui_punti_del_kit() {
+     while IFS= read -r riga || [[ -n $riga ]]; do
+         [[ $riga =~ ^[[:space:]]*(#|$) ]] && continue
+         read -r f1 f2 _ <<<"$riga"
+-        if punto_del_kit "$f2" && fstab_altrui "$f1"; then altrui+=("$riga"); fi
++        punto_del_kit "$f2" || continue
++        if fstab_altrui "$f1" || fstab_di_prima_senza_disco "$riga" "$f1"; then altrui+=("$riga"); fi
+     done </etc/fstab
+     ((${#altrui[@]} == 0)) && return 0
+     errore "RIFIUTO: in /etc/fstab ci sono righe tue su punti che servono al kit (${PUNTI_KIT[*]}):"
+@@ -249,11 +272,11 @@ pulisci_fstab() {
+         case $f1 in
+             UUID=* | PARTUUID=*)
+                 chiave=${f1%%=*} valore=${f1#*=} valore=${valore//\"/}
+-                grep -qixF -- "$chiave=$valore" "$id_file" && via=1 ;;
++                grep -qixF -- "$chiave=$valore" "$id_file" && ! fstab_altrui "$f1" && via=1 ;;
+             LABEL=* | PARTLABEL=*)
+                 # Le etichette distinguono le maiuscole: «backup» non è «BACKUP».
+                 chiave=${f1%%=*} valore=${f1#*=} valore=${valore//\"/}
+-                grep -qxF -- "$chiave=$valore" "$id_file" && via=1 ;;
++                grep -qxF -- "$chiave=$valore" "$id_file" && ! fstab_altrui "$f1" && via=1 ;;
+             /dev/*)
+                 reale=$(realpath -q -- "$f1" || echo "$f1")
+                 grep -qxF -- "DEV=$reale" "$id_file" && via=1
+@@ -374,11 +397,20 @@ togli_utenti_del_kit() {
+     fi
+ }
+ 
++# Il nome serve a uno scenario: se è di un utente o di un gruppo che non è del kit, rifiuta.
++nome_libero() { # utente|gruppo NOME
++    local db=group
++    [[ $1 == gruppo ]] || db=passwd
++    getent "$db" "$2" >/dev/null || return 0
++    grep -qxF -- "$1 $2" "$UTENTI_KIT" 2>/dev/null && return 0
++    [[ $1 != utente || $(getent passwd "$2" | cut -d: -f5) != "$COMMENTO_UTENTI" ]] ||
++        rifiuta "esiste già un utente $2 con il commento del kit, ma il kit non l'ha registrato (forse la macchina si è spenta durante un prepara): se non è tuo, toglilo con sudo userdel $2 e rilancia."
++    rifiuta "questo problema crea un $1 che si chiama $2, ma su questa macchina ce n'è già uno che non è del kit. Rinominalo (usermod -l o groupmod -n) o salta il problema."
++}
++
+ gruppo_kit() {
+-    if getent group "$1" >/dev/null; then
+-        grep -qxF -- "gruppo $1" "$UTENTI_KIT" 2>/dev/null || rifiuta "esiste già un gruppo $1 che non è del kit."
+-        return 0
+-    fi
++    nome_libero gruppo "$1"
++    ! getent group "$1" >/dev/null || return 0
+     registra_kit gruppo "$1"
+     fai groupadd "$1"
+ }
+@@ -392,14 +424,8 @@ registra_kit() { # utente|gruppo NOME
+ }
+ 
+ utente_kit() { # NOME [GRUPPO]
+-    if getent passwd "$1" >/dev/null; then
+-        if ! grep -qxF -- "utente $1" "$UTENTI_KIT" 2>/dev/null; then
+-            [[ $(getent passwd "$1" | cut -d: -f5) == "$COMMENTO_UTENTI" ]] &&
+-                rifiuta "esiste già un utente $1 con il commento del kit, ma il kit non l'ha registrato (forse la macchina si è spenta durante un prepara): se non è tuo, toglilo con sudo userdel $1 e rilancia."
+-            rifiuta "esiste già un utente $1 che non è del kit."
+-        fi
+-        return 0
+-    fi
++    nome_libero utente "$1"
++    ! getent passwd "$1" >/dev/null || return 0
+     registra_kit utente "$1"
+     fai useradd -M -s /sbin/nologin -c "$COMMENTO_UTENTI" ${2:+-G "$2"} "$1"
+ }
+@@ -1156,6 +1182,32 @@ riga_fstab() {
+     systemctl daemon-reload
+ }
+ 
++# Un livello che il kit non costruisce (RAID di mdadm, cryptsetup) sui bersagli: azzera non lo
++# sa spegnere, e si fermerebbe dopo aver già smontato i dischi e tolto LVM e le righe di fstab.
++niente_di_estraneo_acceso() { # DISCHI...
++    local sopra
++    sopra=$(lsblk -nrpo NAME,TYPE "$@" | awk '$2 !~ /^(disk|part|loop|lvm)$/ { print $1 " (" $2 ")" }' | sort -u)
++    [[ -n $sopra ]] || return 0
++    errore "RIFIUTO: sui dischi dedicati è acceso qualcosa che non è del kit:"
++    printf '    %s\n' "$sopra" >&2
++    errore "Spegnilo a mano (mdadm --stop, cryptsetup close, dmsetup remove) e rilancia. Non ho toccato niente."
++    exit 3
++}
++
++# Gli scenari danno ai filesystem UUID fissi e li montano per UUID: se un disco fuori
++# dall'inventario ne ha uno uguale (la copia di un disco del kit), si monterebbe quello.
++uuid_del_kit_altrove() {
++    local v dev uuid x
++    local -A fissi=()
++    for v in $(compgen -A variable UUID_); do [[ -z ${!v} ]] || fissi[${!v}]=1; done
++    while read -r dev uuid; do
++        [[ -n $uuid && -n ${fissi[$uuid]:-} ]] || continue
++        for x in $(disco_di "$dev"); do
++            e_bersaglio "$x" || rifiuta "$dev ha lo stesso UUID di un filesystem degli esercizi ($uuid), ma $x non è un disco dedicato: sembra la copia di un disco del kit. Scollegalo, o cambiagli UUID (xfs_admin -U generate, tune2fs -U random), e rilancia."
++        done
++    done < <(lsblk -nrpo NAME,UUID)
++}
++
+ azzera() {
+     local d dischi=() u
+     ricollega_loop
+@@ -1163,7 +1215,9 @@ azzera() {
+     ((${#dischi[@]} > 0)) || { errore "Nessun bersaglio collegato: lancia prima sudo ./prepara.sh dischi"; exit 2; }
+     # Tutti i controlli prima di qualsiasi scrittura.
+     for d in "${dischi[@]}"; do ammesso "$d"; done
++    uuid_del_kit_altrove
+     fstab_sui_punti_del_kit
++    niente_di_estraneo_acceso "${dischi[@]}"
+ 
+     for u in $(unita_del_kit); do fai systemctl stop "$u"; fai systemctl reset-failed "$u" 2>/dev/null || true; done
+     # Le unità del kit e Apache possono tenere occupati i punti del kit: si fermano prima
+@@ -1291,9 +1345,19 @@ azzera() {
+     done
+     udevadm settle 2>/dev/null || true
+ 
+-    # Cartelle dei punti del kit, solo se vuote.
++    # Cartelle dei punti del kit: via quelle vuote. Quelle che c'erano già all'inventario
++    # restano, con il proprietario e i permessi di allora.
++    local modo di_chi
+     for p in "${PUNTI_KIT[@]}"; do
+-        if [[ -d $p ]]; then fai rmdir "$p" 2>/dev/null || true; fi
++        [[ -d $p ]] || continue
++        read -r modo di_chi < <(awk -v p="$p" '$3 == p { print $1, $2 }' "$BASE/punti" 2>/dev/null; echo) || true
++        if [[ -z $modo ]]; then
++            fai rmdir "$p" 2>/dev/null || true
++        elif ! mountpoint -q "$p" && [[ $(stat -c '%a %u:%g' "$p") != "$modo $di_chi" ]]; then
++            echo "  riporto proprietario e permessi di $p: $di_chi $modo"
++            fai chown "$di_chi" "$p"
++            fai chmod "00$modo" "$p"  # con 00 cade anche il setgid
++        fi
+     done
+     togli_utenti_del_kit
+     riporta_sysctl
+@@ -1310,7 +1374,7 @@ azzera() {
+     elif ((httpd_fermato)); then
+         riaccendi start httpd || errore "  httpd non riparte: controlla a mano (systemctl status httpd)"
+     fi
+-    ((A_SECCO)) || rm -f "$CORRENTE" "$DA_RIPORTARE"
++    ((A_SECCO)) || rm -f "$CORRENTE" "$DA_RIPORTARE" "$A_META"
+     echo "Bersagli azzerati: ${dischi[*]}"
+     ((!AZZERA_INCOMPLETO)) || errore "azzera non ha potuto togliere tutto: leggi i messaggi sopra."
+ }
+@@ -3977,13 +4041,13 @@ nascondi_comandi_lvm() { # SEGNO: il file creato all'inizio di prepara
+     done
+ }
+ 
+-# requisiti FUNZ: i dischi e la password di root che FUNZ chiederà, cercati nel suo corpo e
++# requisiti FUNZ: i dischi, gli utenti e la password di root che FUNZ chiederà, cercati nel suo corpo e
+ # in quello delle funzioni che chiama. Si controllano prima di azzera, così un prerequisito
+ # che manca non lascia la macchina già azzerata a metà strada (m6).
+ requisiti() {
+     # Non si scende in prepara (la parola compare nei ticket), azzera e negli altri problemi.
+     local -A visti=([prepara]=1 [requisiti]=1 [azzera]=1)
+-    local da_vedere=("$1") f t servono="" root=0
++    local da_vedere=("$1") f t servono="" nomi="" root=0
+     while ((${#da_vedere[@]})); do
+         f=${da_vedere[0]} da_vedere=("${da_vedere[@]:1}")
+         [[ -z ${visti[$f]:-} ]] || continue
+@@ -3991,6 +4055,7 @@ requisiti() {
+         local corpo
+         corpo=$(declare -f "$f" | tail -n +2)
+         servono+=" $(grep -oE 'bersaglio D[0-9]+' <<<"$corpo" | cut -d' ' -f2 | paste -sd' ' - || true)"
++        nomi+=$'\n'$(grep -oE '(utente|gruppo)_kit [a-z][a-z0-9]*' <<<"$corpo" | sed 's/_kit//' || true)
+         [[ $corpo != *serve_password_root* ]] || root=1
+         while read -r t; do
+             if [[ $t != l[0-9]*_p* ]] && declare -F "$t" >/dev/null; then da_vedere+=("$t"); fi
+@@ -4002,6 +4067,9 @@ requisiti() {
+             exit 2
+         }
+     done
++    while read -r t f; do
++        [[ -z $t ]] || nome_libero "$t" "$f"
++    done < <(sort -u <<<"$nomi")
+     ((!root)) || serve_password_root
+ }
+ 
+@@ -4038,10 +4106,13 @@ prepara() {
+         mkdir -p "$STATO/l$LEZIONE"
+         cp -p /etc/fstab "$STATO/l$LEZIONE/ppulizia.fstab"
+     fi
++    # Se lo scenario si interrompe qui, l'inventario non si rifà finché azzera non lo toglie:
++    # utenti e righe di fstab del kit finirebbero nella fotografia «di base».
++    ((A_SECCO)) || echo "$LEZIONE $PROBLEMA, interrotto a metà" >"$A_META"
+     "l${LEZIONE}_p$PROBLEMA"
+     nascondi_comandi_lvm "$segno"
+     ((A_SECCO)) || [[ $PROBLEMA != pulizia ]] || ricorda_per_la_pulizia
+-    ((A_SECCO)) || echo "$LEZIONE $PROBLEMA" >"$CORRENTE"
++    ((A_SECCO)) || { echo "$LEZIONE $PROBLEMA" >"$CORRENTE"; rm -f "$A_META"; }
+     echo "Pronto: lezione $LEZIONE, problema $PROBLEMA."
+ }
+ 
+diff --git a/lab/linux/verifica.sh b/lab/linux/verifica.sh
+index f6b2b50..a8353ce 100755
+--- a/lab/linux/verifica.sh
++++ b/lab/linux/verifica.sh
+@@ -779,7 +779,9 @@ p_05_1() {
+     a=$(disco D1)
+     b=$(disco D2)
+     p=$(jpart "$a" 1)
+-    uguale "il disco 1 ha una sola partizione, di tipo Linux LVM" "1 $GUID_LVM" "$(jt "$a" '.partitiontable.partitions | length') $(campo "$p" type)"
++    # Il ticket non chiede una GPT: il tipo «Linux LVM» in una tabella MBR è 8e.
++    uguale "il disco 1 ha una sola partizione" 1 "$(jt "$a" '.partitiontable.partitions | length')"
++    vero "di tipo Linux LVM (ora: $(campo "$p" type))" grep -qixE "$GUID_LVM|8e" <<<"$(campo "$p" type)"
+     fine=$(($(campo "$p" start) + $(campo "$p" size) - 1))
+     vero "e arriva in fondo al disco" test "$fine" -ge $(($(settori "$a") - 34 - 2048))
+     vero "il disco 2 non ha una tabella delle partizioni" test -z "$(tab "$b")"

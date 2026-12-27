@@ -20,3 +20,18 @@
 - [ ] proposte.diff: scritte in un worktree, da collaudare (caso.sh con PROP=cartella)
 - [ ] Lezioni 01, 05, 11 da studente
 - [ ] Commento
+
+## Aggiornamento 27 dicembre, 16:50 UTC
+
+Reperti confermati in VM (gli appunti completi andranno nel commento):
+
+- **R1** riga di `/boot` tolta da fstab se ritoccata dopo l'inventario e se una copia di /boot sta su un bersaglio (`log/c03_boot.log`).
+- **R2** utente `marco` già presente: `prepara.sh 03 4` e `10 2` scrivono «Non ho toccato niente», poi azzerano D1-D3, escono con 3 e lasciano gli utenti di prova già creati (`log/g05_utente.log`).
+- **R3** 05 1 con tabella MBR e tipo 8e bocciata 14/15 (`log/p05_1.log`).
+- **R9bis** `/srv/progetti` dell'utente resta con gruppo e permessi del kit dopo azzera, con un GID orfano (1001); `/srv/app` e `/srv/web` vuote e già presenti vengono cancellate (`log/g05_utente.log`). Il caso con le cartelle già nell'inventario è `g11`.
+- **R8** con un dm su D3, azzera smonta, toglie VG e righe di fstab e solo dopo si ferma con 1 (`log/c06_occupato.log`).
+- Residuo minore di 4d64338: `/dev/VG/LV` swap con il VG spento resta in fstab, ma azzera avvisa (`log/c02*.log`).
+
+Chiuso senza reperto: c04 («uscita 1» era della prova, che non risolve tutto il ticket; la soluzione completa passa 10/10 sulla 9.8), c05 (d1a0a36), g01 (guardia con VG a cavallo, disco staccato, VG dell'utente su /srv/dati).
+
+Proposte: nel worktree `prop` dello scratchpad ci sono F1-F9 e F10 (cartelle dell'utente nei punti del kit). Le prove con `PROP=` sono in coda (log con suffisso `_prop`).
