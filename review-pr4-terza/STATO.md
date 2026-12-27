@@ -148,3 +148,9 @@ Proposte: nel worktree `prop` dello scratchpad ci sono F1-F9 e F10 (cartelle del
 - **08 2 dal menu di GRUB sulla 9.9: 16/16.** Dopo il riavvio i dischi hanno cambiato nome (D1 = /dev/sda, sistema altrove): azzera ha lavorato sui tre seriali giusti e il sistema è intatto.
 - 08 4 ingenua sulla 9.8: bocciata 6/8. Versione definitiva del diff: g13, g05, g07, g11 confermate.
 - g16: con 01 1, 03 2, 05 2, 07 3 `local-fs.target` resta attivo; un umount qualsiasi non lo spegne (la mia ipotesi era sbagliata). L'orario in r01 cade nella 06 3: g17 lo prova sul kit della PR (b).
+
+## Esiti alle 20:53 UTC
+
+- c03 con la versione definitiva: fstab intatto in tutti i casi. 01 2: g_sfdisk 20/20, ingenua 16/20. Con riavvio sulla 9.8: 07 4 ingenua 15/17, 09 4 ingenua 6/11, bocciate per il motivo giusto. La coda di z è finita.
+- g17: sul kit della PR 05 pulizia e 06 3 non spengono local-fs.target. g18 ripete tre volte la sequenza di r01: PR su b, proposte su c.
+- Manca solo 05 4 (a) e g18, poi si pubblica.

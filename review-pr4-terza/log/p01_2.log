@@ -1,0 +1,41 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh 01 2 -> 0]
+20
+Passate: 0   Non passate: 20
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 01 2 --dettagli
+[uscita 1]
+
+#### 01_2_g_sfdisk.sh: # giusta e diversa: sfdisk con uno script
+[soluzione: uscita 0]
+    ├─sdb3   8:19   0  512M  0 part 
+    ├─sdb4   8:20   0    1K  0 part 
+    ├─sdb5   8:21   0  256M  0 part 
+    └─sdb6   8:22   0  256M  0 part 
+Passate: 20   Non passate: 0
+[uscita 0]
+
+#### 01_2_i_senza_tipi.sh: # ingenua: dimensioni giuste, ma tipi e partizione attiva dimenticati
+[soluzione: uscita 0]
+    ├─sdb3   8:19   0  512M  0 part 
+    ├─sdb4   8:20   0    1K  0 part 
+    ├─sdb5   8:21   0  256M  0 part 
+    └─sdb6   8:22   0  256M  0 part 
+  NO    la 2 ha tipo 82
+        atteso:   82
+        ottenuto: 83
+  ok    la 3 è da 512 MiB
+--
+  NO    la 5 ha tipo 8e
+        atteso:   8e
+        ottenuto: 83
+  ok    la 6 è da 256 MiB
+--
+  NO    solo la 1 è avviabile
+        atteso:   1
+        ottenuto: 0
+  NO    la 1 è quella avviabile
+        atteso:   true
+        ottenuto: (niente)
+  ok    la 4 è una partizione estesa (tipo 5, f o 85)
+--
+Passate: 16   Non passate: 4
+[uscita 1]

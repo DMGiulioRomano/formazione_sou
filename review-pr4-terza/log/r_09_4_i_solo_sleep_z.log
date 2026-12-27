@@ -1,0 +1,30 @@
+Rocky Linux release 9.8 (Blue Onyx)
+[/home/pino/formazione_sou/lab/linux/prepara.sh 09 4 -> 0]
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 09 4 --dettagli
+[uscita 1]
+#### # ingenua: toglie l'attesa e basta
+[tornata in rete]
+
+$ /home/pino/formazione_sou/lab/linux/verifica.sh 09 4 --dettagli
+
+== Lezione 09, problema 4 ==
+  NO    in questo avvio è riuscito
+        atteso:   active success
+        ottenuto: failed exit-code
+  NO    e ha sincronizzato in questo avvio
+  NO    ha tenuto fermo l'avvio meno di 15 secondi (non è ancora arrivato in fondo)
+  NO    chiede la rete configurata (Wants o Requires network-online.target)
+  NO    e parte dopo che c'è (After)
+
+Passate: 6   Non passate: 5
+[uscita 1]
+5.14.0-687.10.1.el9_8.0.1.x86_64
+starting
+lab-sincro.service loaded failed failed Sincronizzazione del catalogo del fornitore
+-- azzera
+  tolgo /opt/lab-sincro
+  tolgo /usr/lib/systemd/system/lab-sincro.service
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+multi-user.target
+2
