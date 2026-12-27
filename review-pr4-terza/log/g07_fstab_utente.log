@@ -1,0 +1,25 @@
+[/home/pino/formazione_sou/lab/linux/prepara.sh dischi --rifai --seriali=VB11111111-aaaa1111,VB22222222-bbbb2222,VB33333333-cccc3333 -> 0]
+1
+
+######## /home/pino/formazione_sou/lab/linux
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 01 1
+  tolgo da /etc/fstab: UUID=11112222-3333-4444-5555-666677778888 /srv/backup xfs defaults,nofail,x-systemd.device-timeout=10 0 0
+  Attenzione: /etc/fstab è diverso da quello dell'inventario (/var/lib/lab-linux/base/fstab):
+    5d4
+    < UUID=11112222-3333-4444-5555-666677778888 /srv/backup xfs defaults,nofail,x-systemd.device-timeout=10 0 0
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+
+  │ TICKET 4711 — Disco per il database
+  │ Da: Sara (gruppo database)
+  │ 
+  │ Ciao, sulla macchina sono arrivati dei dischi nuovi da 2 GiB. Quello per il database
+  │ è quello con seriale VB22222222-bbbb2222. Quello con seriale VB11111111-aaaa1111
+  │ è mio, per il monitoraggio: ci ho già messo dei dati, non toccarlo. Gli altri non
+RIGA DELL'UTENTE TOLTA
+$ /home/pino/formazione_sou/lab/linux/prepara.sh azzera
+  Attenzione: /etc/fstab è diverso da quello dell'inventario (/var/lib/lab-linux/base/fstab):
+    5d4
+    < UUID=11112222-3333-4444-5555-666677778888 /srv/backup xfs defaults,nofail,x-systemd.device-timeout=10 0 0
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]

@@ -1,0 +1,58 @@
+tar: prepara.sh: time stamp 2026-12-27 16:49:09 is 1449.95495137 s in the future
+tar: verifica.sh: time stamp 2026-12-27 16:49:48 is 1488.92695819 s in the future
+tar: lib/comune.sh: time stamp 2026-12-27 16:28:13 is 193.91956113 s in the future
+tar: lib/dati.sh: time stamp 2026-12-27 16:25:52 is 52.91821998 s in the future
+tar: lib: time stamp 2026-12-27 16:25:52 is 52.91732901 s in the future
+[/home/pino/formazione_sou/lab/linux/prepara.sh 04 3 -> 0]
+6
+Passate: 5   Non passate: 6
+Non ho stampato i controlli uno per uno né i valori attesi. Se li hai già cercati da te: sudo /home/pino/formazione_sou/lab/linux/verifica.sh 04 3 --dettagli
+[uscita 1]
+
+#### 04_3_g_barra.sh: # giusta: vm/swappiness in un file tutto suo (27e19cc)
+[soluzione: uscita 0]
+    net.ipv4.conf.eth0.rp_filter = 1
+    net.ipv4.conf.lo.rp_filter = 1
+    vm.swappiness = 10
+Passate: 11   Non passate: 0
+[uscita 0]
+
+#### 04_3_g_sysctlconf.sh: # giusta: in /etc/sysctl.conf, con il trattino
+[soluzione: uscita 0]
+    vm.swappiness = 10
+Passate: 11   Non passate: 0
+[uscita 0]
+
+#### 04_3_i_memoria.sh: # ingenua: solo in memoria, con sysctl -w
+[soluzione: uscita 0]
+    vm.swappiness = 10
+  NO    e varrà 10 a ogni avvio (ultimo valore nella configurazione di sysctl)
+        atteso:   10
+        ottenuto: (niente)
+  ok    systemd ha riletto /etc/fstab
+--
+Passate: 10   Non passate: 1
+[uscita 1]
+
+#### 04_3_i_ordine.sh: # ingenua: 10 in un file che un altro, dopo in ordine alfabetico, sovrascrive
+[soluzione: uscita 0]
+    vm.swappiness = 10
+  NO    e varrà 10 a ogni avvio (ultimo valore nella configurazione di sysctl)
+        atteso:   10
+        ottenuto: 60
+  ok    systemd ha riletto /etc/fstab
+--
+Passate: 10   Non passate: 1
+[uscita 1]
+
+#### 04_3_i_pri.sh: # ingenua: riscrive la riga della partizione e perde pri=10 (resta attiva ora, non al prossimo avvio)
+[soluzione: uscita 0]
+    /dev/mapper/rocky-swap none swap defaults 0 0
+    UUID=4c8d9e0f-1a2b-4c3d-8e4f-5a6b7c8d9e0f  none  swap  defaults  0 0
+  NO    con la stessa priorità
+  ok    vm.swappiness vale 10 adesso
+  ok    e varrà 10 a ogni avvio (ultimo valore nella configurazione di sysctl)
+  ok    systemd ha riletto /etc/fstab
+--
+Passate: 10   Non passate: 1
+[uscita 1]

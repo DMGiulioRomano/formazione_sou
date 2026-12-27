@@ -1,0 +1,27 @@
+
+######## 09 1 con un less aperto sul programma
+[/home/pino/formazione_sou/lab/linux/prepara.sh 09 1 -> 0]
+== /home/pino/kit/prima-4ca26b6
+  NO    gira una copia sola di lab-app
+        atteso:   1
+--
+Passate: 15   Non passate: 1
+== /home/pino/formazione_sou/lab/linux
+  ok    gira una copia sola di lab-app
+  ok    i suoi messaggi sono nel journal del servizio
+--
+Passate: 16   Non passate: 0
+== seconda copia vera, lanciata in altri modi: deve essere contata
+8841 tail -f /opt/lab-app/lab-app
+9552 /usr/bin/python3 /opt/lab-app/lab-app
+  ok    gira una copia sola di lab-app
+  ok    i suoi messaggi sono nel journal del servizio
+
+######## 09 4: correttore prima del riavvio e a servizio mai finito
+[/home/pino/formazione_sou/lab/linux/prepara.sh 09 4 -> 0]
+== /home/pino/kit/prima-3855c5a
+  NO    ha tenuto fermo l'avvio meno di 15 secondi (questa volta: 999 s)
+Passate: 4   Non passate: 7
+== /home/pino/formazione_sou/lab/linux
+  NO    ha tenuto fermo l'avvio meno di 15 secondi (non è ancora arrivato in fondo)
+Passate: 4   Non passate: 7

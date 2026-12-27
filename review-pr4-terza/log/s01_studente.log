@@ -1,0 +1,83 @@
+17
+Command (m for help): The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+
+NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sdb      8:16   0    2G  0 disk 
+├─sdb1   8:17   0  256M  0 part 
+├─sdb2   8:18   0  256M  0 part 
+├─sdb3   8:19   0  512M  0 part 
+├─sdb4   8:20   0    1K  0 part 
+├─sdb5   8:21   0  256M  0 part 
+└─sdb6   8:22   0  256M  0 part 
+
+$ /home/pino/formazione_sou/lab/linux/verifica.sh 01 2 --dettagli
+
+== Lezione 01, problema 2 ==
+
+Passate: 20   Non passate: 0
+[uscita 0]
+
+######## pulizia
+
+$ /home/pino/formazione_sou/lab/linux/prepara.sh 01 pulizia
+/dev/sdb: calling ioctl to re-read partition table: Device or resource busy
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+
+  │ TICKET 4790 — Restituire i dischi
+  │ Da: responsabile dell'infrastruttura
+  │ 
+  │ La lezione è finita: tutti i dischi dedicati tornano in magazzino e devono uscire puliti,
+  │ come nuovi. Su questa macchina qualcuno li sta ancora usando.
+  │ 
+  │ - Niente di montato dai dischi dedicati, nessun servizio che li tenga occupati.
+  │ - Nessuna firma: né tabelle delle partizioni, né filesystem.
+  │ - /etc/fstab resta com'era prima della lezione.
+  │ - Il disco di sistema non si tocca.
+  │ 
+  │ Prima di chiudere il ticket: sudo ./verifica.sh 01 pulizia deve uscire con 0.
+
+Il ticket è anche in /home/pino/formazione_sou/lab/linux/palestra/l01/ticket-pulizia.txt
+Pronto: lezione 01, problema pulizia.
+[uscita 0]
+NAME             FSTYPE      FSVER    LABEL  UUID                                   FSAVAIL FSUSE% MOUNTPOINTS
+sda                                                                                                
+├─sda1                                                                                             
+├─sda2           vfat        FAT16    EFI    EC04-E03C                                88.7M    11% /boot/efi
+├─sda3           xfs                  BOOT   bf561be7-f6f0-475f-9a36-6be64b1a82dd      643M    31% /boot
+└─sda4           LVM2_member LVM2 001        0SCvzB-mCn7-Hxte-Ooft-o2bZ-R9S0-o5KdbV                
+  ├─rocky-lvroot xfs                  rocky  2164ede9-3ad9-444e-b1c1-ea9312928237     16.6G     7% /
+  └─rocky-swap   swap        1               957fd246-b50f-4691-99b6-80579df4b7a6                  [SWAP]
+sdb                                                                                                
+└─sdb1           ext4        1.0      DATIDB e44ec0a5-219f-40a3-81f2-57690a7abc5e    906.1M     0% /srv/archivio
+sdc                                                                                                
+├─sdc1                                                                                             
+└─sdc2                                                                                             
+sdd                                                                                                
+lab-occupa-archivio.service loaded active running /bin/sleep infinity
+wipefs: error: /dev/sdb: probing initialization failed: Device or resource busy
+wipefs in uso: 1
+/dev/sdb: 2 bytes were erased at offset 0x000001fe (PMBR): 55 aa
+/dev/sdb: calling ioctl to re-read partition table: Success
+/dev/sdc: 2 bytes were erased at offset 0x000001fe (dos): 55 aa
+/dev/sdc: calling ioctl to re-read partition table: Device or resource busy
+blockdev: ioctl error on BLKRRPART: Device or resource busy
+wipefs: error: /dev/sdd[0-9]*: probing initialization failed: No such file or directory
+
+$ /home/pino/formazione_sou/lab/linux/verifica.sh 01 pulizia --dettagli
+
+== Lezione 01, problema pulizia ==
+  NO    /dev/sdc non ha partizioni per il kernel
+
+Passate: 23   Non passate: 1
+[uscita 1]
+
+######## gabbia del 01 4: gli esempi della lezione
+/dev/loop0
+0
+partition: nothing appropriate.
+7
+5
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]

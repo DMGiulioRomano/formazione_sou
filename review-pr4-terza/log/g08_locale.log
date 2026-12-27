@@ -1,0 +1,30 @@
+dnf 0
+it_IT
+it_IT.utf8
+it_IT@euro
+ls: impossibile accedere a '/nonesiste': File o directory non esistente
+== 03 4: [uscita 0]
+Passate: 3   Non passate: 7
+[uscita 1]
+== 05 2: [uscita 0]
+Passate: 3   Non passate: 3
+[uscita 1]
+== 08 3: [uscita 0]
+Passate: 1   Non passate: 8
+[uscita 1]
+== 09 1: [uscita 0]
+Passate: 2   Non passate: 13
+[uscita 1]
+== 10 1: [uscita 0]
+Passate: 11   Non passate: 6
+[uscita 1]
+== 11 1: [uscita 0]
+  │ - durante il lavoro sui dati ha fermato lab-app, e si è assicurato che non ripartisse;
+Passate: 37   Non passate: 21
+[uscita 1]
+  le personalizzazioni di SELinux (semanage) tornano com'erano: ci vuole qualche secondo
+  SELinux torna Enforcing
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+[uscita 0]
+fstab uguale
+running

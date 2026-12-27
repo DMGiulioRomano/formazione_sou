@@ -51,3 +51,12 @@ Proposte: nel worktree `prop` dello scratchpad ci sono F1-F9 e F10 (cartelle del
 - 75463e4, b0afe31, 711a424, 9b0cc8c (parte 05 2): prima riprodotto, PR corretta (`c08`, `c10`). La parte 11 1 di 9b0cc8c si prova in fondo a `lez11`.
 - **R13** (bassa) stesso disco su due righe dell'inventario: `azzera` appeso su `lsblk` (util-linux 2.37.4 va in ciclo infinito con un argomento ripetuto). Solo con il file modificato a mano. F12 in `tutti_i_bersagli`.
 - Proposte provate: F1 (05 1, `p05_1_prop.log`: MBR e GPT 16/16, ingenua bocciata).
+
+## Esiti alle 17:36 UTC
+
+- **R5** confermato: riga di fstab dell'utente su `/srv/backup` (nofail, disco scollegato), già all'inventario: `prepara.sh 01 1` la toglie (`log/g07_fstab_utente.log`). Media. F3 la copre, prova in coda.
+- 4ca26b6 e 3855c5a: prima riprodotto, PR corretta (`log/c09_correttori.log`). Con questi, dei 16 commit manca solo la parte 11 1 di 9b0cc8c.
+- g08 (LANG=it_IT.UTF-8 su sei problemi): nessun difetto.
+- F11 provata (`log/p04_3_prop.log`): giuste 11/11, ingenue bocciate, compresa quella che perde la priorità.
+- s01: 01 2 con fdisk interattivo 20/20; pulizia 23/24 per un limite della mia prova (tabella riletta con il disco ancora aperto), da rifare con un'attesa.
+- lez11 sulla 9.8: kernel panic, reset, menu con Esc e scelta del kernel buono (`log/lez11_menu_grub*.png`); il resto in corso.
