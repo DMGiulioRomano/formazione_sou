@@ -1,0 +1,96 @@
+
+######## 6: Arch, senza TTL  [14:03:08]
+sito.filiale.internal.	0	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 0	IN	A	192.168.20.20
+sito.filiale.internal.	0	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 0	IN	A	192.168.20.20
+---- porta 53, dal router
+15:03:14.793725 enp0s10 In  IP 192.168.20.20.54057 > 192.168.20.1.53: 50023+ PTR? 77.20.168.192.in-addr.arpa. (44)
+15:03:14.795811 enp0s10 Out IP 192.168.20.1.53 > 192.168.20.20.54057: 50023 NXDomain* 0/0/0 (44)
+15:03:15.617827 enp0s9 In  IP 192.168.10.10.58652 > 192.168.10.1.53: 60160+ [1au] A? sito.filiale.internal. (50)
+15:03:15.619646 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.58652: 60160* 2/0/1 CNAME net-rocky.filiale.internal., A 192.168.20.20 (106)
+15:03:16.016642 enp0s9 In  IP 192.168.10.10.60534 > 192.168.10.1.53: 65117+ [1au] A? sito.filiale.internal. (50)
+15:03:16.018206 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.60534: 65117* 2/0/1 CNAME net-rocky.filiale.internal., A 192.168.20.20 (106)
+
+######## 6: Debian, local-ttl  [14:03:21]
+
+######## 6: Arch  [14:03:34]
+sito.filiale.internal.	120	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 120	IN	A	192.168.20.20
+sito.filiale.internal.	114	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 114	IN	A	192.168.20.20
+sito.filiale.internal: 192.168.20.20                        -- link: enp0s9
+                       (net-rocky.filiale.internal)
+
+-- Information acquired via protocol DNS in 31.0ms.
+-- Data is authenticated: no; Data was acquired via local or encrypted transport: no
+-- Data from: cache network
+sito.filiale.internal.	120	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 120	IN	A	192.168.20.20
+sito.filiale.internal.	120	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 120	IN	A	192.168.20.20
+
+######## 6: Rocky  [14:03:47]
+sito.filiale.internal.	120	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 120	IN	A	192.168.20.20
+sito.filiale.internal.	120	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 120	IN	A	192.168.20.20
+---- porta 53, dal router
+15:03:40.715155 enp0s9 In  IP 192.168.10.10.51447 > 192.168.10.1.53: 8030+ [1au] A? sito.filiale.internal. (50)
+15:03:40.726199 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.51447: 8030* 2/0/1 CNAME net-rocky.filiale.internal., A 192.168.20.20 (106)
+15:03:46.771406 enp0s9 In  IP 192.168.10.10.35287 > 192.168.10.1.53: 37256+ [1au] AAAA? net-rocky.filiale.internal. (55)
+15:03:46.775703 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.35287: 37256 0/0/1 (55)
+15:03:47.192646 enp0s9 In  IP 192.168.10.10.37817 > 192.168.10.1.53: 36255+ [1au] A? sito.filiale.internal. (50)
+15:03:47.194278 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.37817: 36255* 2/0/1 CNAME net-rocky.filiale.internal., A 192.168.20.20 (106)
+15:03:47.604602 enp0s9 In  IP 192.168.10.10.44966 > 192.168.10.1.53: 44021+ [1au] A? sito.filiale.internal. (62)
+15:03:47.606442 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.44966: 44021* 2/0/1 CNAME net-rocky.filiale.internal., A 192.168.20.20 (106)
+15:03:54.084673 enp0s10 In  IP 192.168.20.20.39775 > 192.168.20.1.53: 39573+ [1au] A? sito.filiale.internal. (62)
+15:03:54.085959 enp0s10 Out IP 192.168.20.1.53 > 192.168.20.20.39775: 39573* 2/0/1 CNAME net-rocky.filiale.internal., A 192.168.20.20 (106)
+15:03:59.228312 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.60277: 39333 NXDomain 0/1/1 (125)
+15:03:59.232929 lo    In  IP 127.0.0.1.53 > 127.0.0.1.51707: 52655 NXDomain 0/1/0 (114)
+15:03:59.235413 lo    In  IP 127.0.0.1.53 > 127.0.0.1.51707: 4611 NXDomain 0/1/0 (114)
+15:03:59.247886 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.38754: 9550 NXDomain 0/1/1 (125)
+15:03:59.247900 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.46881: 4493 NXDomain 0/1/1 (125)
+15:03:59.248770 lo    In  IP 127.0.0.1.53 > 127.0.0.1.40799: 25210 NXDomain 0/1/0 (114)
+15:03:59.249983 lo    In  IP 127.0.0.1.53 > 127.0.0.1.40799: 50471 NXDomain 0/1/0 (114)
+15:03:59.258830 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.59189: 15088 NXDomain 0/1/1 (125)
+15:03:59.259520 lo    In  IP 127.0.0.1.53 > 127.0.0.1.40499: 33750 NXDomain 0/1/0 (114)
+15:03:59.260278 lo    In  IP 127.0.0.1.53 > 127.0.0.1.40499: 58021 NXDomain 0/1/0 (114)
+15:03:59.267529 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.59313: 12567 NXDomain 0/1/1 (125)
+15:03:59.268124 lo    In  IP 127.0.0.1.53 > 127.0.0.1.46664: 48560 NXDomain 0/1/0 (114)
+15:03:59.268994 lo    In  IP 127.0.0.1.53 > 127.0.0.1.46664: 23242 NXDomain 0/1/0 (114)
+15:03:59.275107 lo    In  IP 127.0.0.1.53 > 127.0.0.1.42443: 54183 NXDomain 0/1/0 (114)
+15:03:59.276033 lo    In  IP 127.0.0.1.53 > 127.0.0.1.42443: 30921 NXDomain 0/1/0 (114)
+15:03:59.287712 lo    In  IP 127.0.0.1.53 > 127.0.0.1.37056: 29748 NXDomain 0/1/0 (114)
+15:03:59.290261 lo    In  IP 127.0.0.1.53 > 127.0.0.1.37056: 47380 NXDomain 0/1/0 (114)
+15:03:59.302247 lo    In  IP 127.0.0.1.53 > 127.0.0.1.55281: 22338 NXDomain 0/1/0 (114)
+15:03:59.303310 lo    In  IP 127.0.0.1.53 > 127.0.0.1.55281: 55137 NXDomain 0/1/0 (114)
+15:03:59.312830 lo    In  IP 127.0.0.1.53 > 127.0.0.1.52241: 20549 NXDomain 0/1/0 (114)
+15:03:59.314566 lo    In  IP 127.0.0.1.53 > 127.0.0.1.52241: 54946 NXDomain 0/1/0 (114)
+15:03:59.326257 lo    In  IP 127.0.0.1.53 > 127.0.0.1.47863: 23264 NXDomain 0/1/0 (114)
+15:03:59.328336 lo    In  IP 127.0.0.1.53 > 127.0.0.1.47863: 3515 NXDomain 0/1/0 (114)
+15:03:59.337067 lo    In  IP 127.0.0.1.53 > 127.0.0.1.55386: 23980 NXDomain 0/1/0 (114)
+15:03:59.339943 lo    In  IP 127.0.0.1.53 > 127.0.0.1.55386: 63073 NXDomain 0/1/0 (114)
+15:03:59.621180 enp0s10 In  IP 192.168.20.20.52013 > 192.168.20.1.53: 40560+ [1au] A? sito.filiale.internal. (62)
+15:03:59.622801 enp0s10 Out IP 192.168.20.1.53 > 192.168.20.20.52013: 40560* 2/0/1 CNAME net-rocky.filiale.internal., A 192.168.20.20 (106)
+15:03:59.815829 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.52807: 24562 NXDomain 0/1/1 (123)
+15:03:59.816939 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.60977: 7829 NXDomain 0/1/1 (123)
+15:03:59.818019 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.37785: 32104 NXDomain 0/1/1 (123)
+15:03:59.844638 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.45143: 23905 NXDomain 0/1/1 (123)
+15:03:59.847043 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.59947: 49384 NXDomain 0/1/1 (123)
+15:03:59.847775 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.38715: 29123 NXDomain 0/1/1 (123)
+15:03:59.848477 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.60393: 15972 NXDomain 0/1/1 (123)
+15:03:59.889659 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.36084: 58994 NXDomain 0/1/1 (123)
+15:03:59.890706 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.47273: 12703 NXDomain 0/1/1 (123)
+15:03:59.891186 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.49967: 12041 NXDomain 0/1/1 (123)
+15:03:59.919179 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.33036: 17711 NXDomain 0/1/1 (123)
+15:03:59.919934 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.50969: 61357 NXDomain 0/1/1 (123)
+15:03:59.920310 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.41986: 18143 NXDomain 0/1/1 (123)
+
+######## 6: Arch, i due TTL  [14:04:08]
+64 bytes from 192.168.20.20: icmp_seq=1 ttl=63 time=8.67 ms
+sito.filiale.internal.	92	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 92	IN	A	192.168.20.20
+64 bytes from 192.168.20.20: icmp_seq=1 ttl=63 time=6.32 ms
+sito.filiale.internal.	81	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 81	IN	A	192.168.20.20

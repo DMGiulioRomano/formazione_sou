@@ -1,0 +1,35 @@
+
+######## 8: Arch  [14:13:51]
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 28495
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+example.com.		300	IN	A	23.192.228.80
+example.com.		300	IN	A	23.192.228.84
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 36274
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+example.com.		295	IN	A	23.192.228.80
+example.com.		295	IN	A	23.192.228.84
+2600:1406:bc00:53::b81e:94c8 example.com
+2600:1406:bc00:53::b81e:94ce example.com
+23.192.228.84   STREAM example.com
+23.192.228.84   DGRAM  
+23.192.228.84   RAW    
+23.192.228.80   STREAM 
+23.192.228.80   DGRAM  
+23.192.228.80   RAW    
+---- porta 53, dal router
+15:13:59.336821 enp0s9 In  IP 192.168.10.10.57193 > 192.168.10.1.53: 28495+ [1au] A? example.com. (52)
+15:13:59.340538 enp0s3 Out IP 10.0.2.15.43811 > 1.1.1.1.53: 38689+ [1au] A? example.com. (52)
+15:13:59.342006 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.43811: 38689 2/0/1 A 23.192.228.80, A 23.192.228.84 (72)
+15:13:59.343612 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.57193: 28495 2/0/1 A 23.192.228.80, A 23.192.228.84 (72)
+15:14:04.975095 enp0s9 In  IP 192.168.10.10.37248 > 192.168.10.1.53: 36274+ [1au] A? example.com. (52)
+15:14:04.977485 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.37248: 36274 2/0/1 A 23.192.228.80, A 23.192.228.84 (72)
+15:14:05.240726 enp0s9 In  IP 192.168.10.10.34223 > 192.168.10.1.53: 58277+ [1au] AAAA? example.com. (40)
+15:14:05.242773 enp0s3 Out IP 10.0.2.15.59430 > 1.1.1.1.53: 20715+ [1au] AAAA? example.com. (40)
+15:14:05.243874 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.59430: 20715 2/0/1 AAAA 2600:1406:bc00:53::b81e:94c8, AAAA 2600:1406:bc00:53::b81e:94ce (96)
+15:14:05.245894 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.34223: 58277 2/0/1 AAAA 2600:1406:bc00:53::b81e:94c8, AAAA 2600:1406:bc00:53::b81e:94ce (96)
+15:14:05.467408 enp0s9 In  IP 192.168.10.10.50845 > 192.168.10.1.53: 53872+ [1au] A? example.com. (40)
+15:14:05.469393 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.50845: 53872 2/0/1 A 23.192.228.84, A 23.192.228.80 (72)
+./lez06.sh: line 60: syntax error near unexpected token `}'
+./lez06.sh: line 60: `}'

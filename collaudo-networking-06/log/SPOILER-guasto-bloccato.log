@@ -1,0 +1,25 @@
+
+######## Guasto, il sintomo: Rocky  [15:01:47]
+curl: (6) Could not resolve host: sito.filiale.internal
+codice 6
+Sito della filiale
+codice 0
+
+######## Guasto, il sintomo: Arch  [15:02:00]
+Sito della filiale
+codice 0
+
+######## Guasto, Verifica: Rocky  [15:02:07]
+curl: (28) Resolving timed out after 5000 milliseconds
+codice 28
+net-arch: codice 2
+net-debian: codice 2
+net-rocky: codice 2
+sito: codice 2
+192.168.10.10: codice 2
+192.168.10.1: codice 2
+192.168.20.1    _gateway
+192.168.56.20   net-rocky
+192.168.20.20   net-rocky
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/14)
+nameserver 1.1.1.1

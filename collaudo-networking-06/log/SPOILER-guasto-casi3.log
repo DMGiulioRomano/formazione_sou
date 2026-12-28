@@ -1,0 +1,20 @@
+== Ctrl+C dopo 1.5 s
+f87c7540 90-dns.conf 99-nomi.conf 1 
+ritardo 1.5: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+f87c7540 90-dns.conf 99-nomi.conf 1 
+== Ctrl+C dopo 2 s
+f87c7540 90-dns.conf 99-nomi.conf 1 
+ritardo 2: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+f87c7540 90-dns.conf 99-nomi.conf 1 
+== Ctrl+C dopo 2.5 s
+f87c7540 90-dns.conf 99-nomi.conf 1 
+ritardo 2.5: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+f87c7540 90-dns.conf 99-nomi.conf 1 
+== Ctrl+C dopo 3.5 s
+f87c7540 90-dns.conf 99-nomi.conf 1 
+ritardo 3.5: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+f87c7540 90-dns.conf 99-nomi.conf 1 
+poi rilanciato:
+Password di remoto per sudo: 
+Lezione 06: guasto pronto.
+[password chieste: 1] rc=0

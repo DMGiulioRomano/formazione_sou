@@ -1,0 +1,34 @@
+== net-rocky in pausa
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+== net-debian in pausa
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+== net-rocky salvata
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+== net-rocky spenta
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+== net-rocky in avvio
+SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+== net-debian spenta
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+== net-debian in avvio
+Password di remoto per sudo: 
+Il guasto non è pronto: net-debian non risponde con i nomi della filiale. Se si sta avviando aspetta un minuto e rilancia; altrimenti rifai i passi 3 e 4, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+== poi, accese:
+Password di remoto per sudo: 
+Lezione 06: guasto pronto.
+[password chieste: 1] rc=0
+curl: (6) Could not resolve host: sito.filiale.internal 000 codice 6 

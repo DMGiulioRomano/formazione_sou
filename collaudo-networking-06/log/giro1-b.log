@@ -1,0 +1,281 @@
+
+######## 3: Debian  [13:59:10]
+# DHCP della filiale, solo sulla lan; DNS sulla lan e su srv
+interface=enp0s9
+interface=enp0s10
+no-dhcp-interface=enp0s10
+bind-interfaces
+dhcp-range=192.168.10.100,192.168.10.199,12h
+dhcp-option=option:router,192.168.10.1
+dhcp-option=option:dns-server,1.1.1.1
+# net-arch, dal MAC di enp0s9
+dhcp-host=08:00:27:00:0a:03,192.168.10.10
+# I nomi della filiale
+domain=filiale.internal
+local=/filiale.internal/
+host-record=net-debian.filiale.internal,192.168.10.1
+host-record=net-debian.filiale.internal,192.168.20.1
+host-record=net-rocky.filiale.internal,192.168.20.20
+cname=sito.filiale.internal,net-rocky.filiale.internal
+local-ttl=0
+# Tutto il resto lo sa qualcun altro
+no-hosts
+no-resolv
+server=1.1.1.1
+bogus-priv
+dnsmasq: syntax check OK.
+codice 0
+active
+Netid State  Recv-Q Send-Q                      Local Address:Port Peer Address:PortProcess                           
+udp   UNCONN 0      0                               127.0.0.1:53        0.0.0.0:*    users:(("dnsmasq",pid=972,fd=10))
+udp   UNCONN 0      0                            192.168.10.1:53        0.0.0.0:*    users:(("dnsmasq",pid=972,fd=8)) 
+udp   UNCONN 0      0                            192.168.20.1:53        0.0.0.0:*    users:(("dnsmasq",pid=972,fd=6)) 
+udp   UNCONN 0      0                                   [::1]:53           [::]:*    users:(("dnsmasq",pid=972,fd=16))
+udp   UNCONN 0      0       [fe80::a00:27ff:fe00:1e03]%enp0s9:53           [::]:*    users:(("dnsmasq",pid=972,fd=14))
+udp   UNCONN 0      0      [fe80::a00:27ff:fe00:1e04]%enp0s10:53           [::]:*    users:(("dnsmasq",pid=972,fd=12))
+tcp   LISTEN 0      32                           192.168.20.1:53        0.0.0.0:*    users:(("dnsmasq",pid=972,fd=7)) 
+tcp   LISTEN 0      32                           192.168.10.1:53        0.0.0.0:*    users:(("dnsmasq",pid=972,fd=9)) 
+tcp   LISTEN 0      32                              127.0.0.1:53        0.0.0.0:*    users:(("dnsmasq",pid=972,fd=11))
+tcp   LISTEN 0      32                                  [::1]:53           [::]:*    users:(("dnsmasq",pid=972,fd=17))
+tcp   LISTEN 0      32     [fe80::a00:27ff:fe00:1e04]%enp0s10:53           [::]:*    users:(("dnsmasq",pid=972,fd=13))
+tcp   LISTEN 0      32      [fe80::a00:27ff:fe00:1e03]%enp0s9:53           [::]:*    users:(("dnsmasq",pid=972,fd=15))
+
+######## 3: Arch  [13:59:25]
+
+; <<>> DiG 9.20.32 <<>> @192.168.10.1 sito.filiale.internal
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 23573
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; QUESTION SECTION:
+;sito.filiale.internal.		IN	A
+
+;; ANSWER SECTION:
+sito.filiale.internal.	0	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 0	IN	A	192.168.20.20
+
+;; Query time: 10 msec
+;; SERVER: 192.168.10.1#53(192.168.10.1) (UDP)
+;; WHEN: Mon Dec 28 13:59:31 UTC 2026
+;; MSG SIZE  rcvd: 106
+
+
+; <<>> DiG 9.20.32 <<>> @192.168.10.1 stio.filiale.internal
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 55440
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; QUESTION SECTION:
+;stio.filiale.internal.		IN	A
+
+;; Query time: 8 msec
+;; SERVER: 192.168.10.1#53(192.168.10.1) (UDP)
+;; WHEN: Mon Dec 28 13:59:32 UTC 2026
+;; MSG SIZE  rcvd: 50
+
+
+; <<>> DiG 9.20.32 <<>> @192.168.10.1 net-rocky.filiale.internal AAAA
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 35619
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; QUESTION SECTION:
+;net-rocky.filiale.internal.	IN	AAAA
+
+;; Query time: 7 msec
+;; SERVER: 192.168.10.1#53(192.168.10.1) (UDP)
+;; WHEN: Mon Dec 28 13:59:32 UTC 2026
+;; MSG SIZE  rcvd: 55
+
+
+; <<>> DiG 9.20.32 <<>> @192.168.10.1 -x 192.168.20.20
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 58217
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; QUESTION SECTION:
+;20.20.168.192.in-addr.arpa.	IN	PTR
+
+;; ANSWER SECTION:
+20.20.168.192.in-addr.arpa. 0	IN	PTR	net-rocky.filiale.internal.
+
+;; Query time: 11 msec
+;; SERVER: 192.168.10.1#53(192.168.10.1) (UDP)
+;; WHEN: Mon Dec 28 13:59:33 UTC 2026
+;; MSG SIZE  rcvd: 95
+
+---- porta 53, dal router
+14:59:31.822657 enp0s9 In  IP 192.168.10.10.56132 > 192.168.10.1.53: 23573+ [1au] A? sito.filiale.internal. (62)
+14:59:31.828054 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.56132: 23573* 2/0/1 CNAME net-rocky.filiale.internal., A 192.168.20.20 (106)
+14:59:32.215639 enp0s9 In  IP 192.168.10.10.37743 > 192.168.10.1.53: 55440+ [1au] A? stio.filiale.internal. (62)
+14:59:32.219892 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.37743: 55440 NXDomain 0/0/1 (50)
+14:59:32.584212 enp0s9 In  IP 192.168.10.10.55731 > 192.168.10.1.53: 35619+ [1au] AAAA? net-rocky.filiale.internal. (67)
+14:59:32.586911 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.55731: 35619 0/0/1 (55)
+14:59:32.957541 enp0s9 In  IP 192.168.10.10.44862 > 192.168.10.1.53: 58217+ [1au] PTR? 20.20.168.192.in-addr.arpa. (67)
+14:59:32.964141 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.44862: 58217* 1/0/1 PTR net-rocky.filiale.internal. (95)
+
+######## 4: Debian  [13:59:41]
+dhcp-option=option:dns-server,192.168.10.1
+
+######## 4: Arch  [13:59:48]
+Link 4 (enp0s9)
+    Current Scopes: DNS LLMNR/IPv4 LLMNR/IPv6
+         Protocols: +DefaultRoute +LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 192.168.10.1
+       DNS Servers: 192.168.10.1
+     Default Route: yes
+hosts: mymachines resolve [!UNAVAIL=return] files myhostname dns
+# This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).
+# Do not edit.
+#
+# This file might be symlinked as /etc/resolv.conf. If you're looking at
+# /etc/resolv.conf and seeing this text, you have followed the symlink.
+#
+# This is a dynamic resolv.conf file for connecting local clients to the
+# internal DNS stub resolver of systemd-resolved. This file lists all
+# configured search domains.
+#
+# Run "resolvectl status" to see details about the uplink DNS servers
+# currently in use.
+#
+# Third party programs should typically not access this file directly, but only
+# through the symlink at /etc/resolv.conf. To manage man:resolv.conf(5) in a
+# different way, replace this symlink by a static file or a different symlink.
+#
+# See man:systemd-resolved.service(8) for details about the supported modes of
+# operation for /etc/resolv.conf.
+
+nameserver 127.0.0.53
+options edns0 trust-ad
+search .
+192.168.20.20   net-rocky.filiale.internal
+codice 0
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 63315
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+Sito della filiale
+codice 0
+---- porta 53, dal router
+14:59:55.788225 enp0s3 In  IP 8.8.8.8.53 > 10.0.2.15.58761: 37226 NXDomain 0/0/1 (48)
+14:59:55.788552 enp0s9 Out IP 8.8.8.8.53 > 192.168.10.10.58761: 37226 NXDomain 0/0/1 (48)
+14:59:55.789946 enp0s3 In  IP 8.8.8.8.53 > 10.0.2.15.51655: 11625 NXDomain 0/0/1 (48)
+14:59:55.790164 enp0s9 Out IP 8.8.8.8.53 > 192.168.10.10.51655: 11625 NXDomain 0/0/1 (48)
+14:59:55.944426 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.37330: 46010 NXDomain 0/1/1 (123)
+14:59:55.951683 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.52876: 16632 NXDomain 0/1/1 (123)
+14:59:55.954282 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.35223: 26305 NXDomain 0/1/1 (123)
+14:59:56.908816 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.36939: 27271 NXDomain 0/1/1 (123)
+14:59:56.910336 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.50519: 8356 NXDomain 0/1/1 (123)
+14:59:56.910948 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.52628: 56264 NXDomain 0/1/1 (123)
+14:59:56.938153 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.37006: 43582 NXDomain 0/1/1 (123)
+14:59:56.939298 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.52012: 6450 NXDomain 0/1/1 (123)
+14:59:56.939999 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.60349: 26151 NXDomain 0/1/1 (123)
+14:59:56.959155 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.50965: 42824 NXDomain 0/1/0 (114)
+14:59:56.959815 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.50965: 38562 NXDomain 0/1/0 (114)
+14:59:56.963507 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.56630: 8787 NXDomain 0/1/1 (123)
+14:59:56.964210 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.51935: 19970 NXDomain 0/1/1 (123)
+14:59:56.964621 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.45732: 46696 NXDomain 0/1/1 (123)
+14:59:56.971602 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.42645: 24139 NXDomain 0/1/0 (114)
+14:59:56.972029 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.42645: 16160 NXDomain 0/1/0 (114)
+14:59:56.979496 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.42137: 48525 NXDomain 0/1/0 (114)
+14:59:56.979810 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.42137: 16984 NXDomain 0/1/0 (114)
+14:59:56.989449 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.59166: 50882 NXDomain 0/1/0 (114)
+14:59:56.994806 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.59166: 47329 NXDomain 0/1/0 (114)
+14:59:57.003493 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.57230: 7829 NXDomain 0/1/0 (114)
+14:59:57.003656 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.57230: 18863 NXDomain 0/1/0 (114)
+14:59:57.012538 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.40831: 35989 NXDomain 0/1/0 (114)
+14:59:57.012686 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.40831: 34673 NXDomain 0/1/0 (114)
+14:59:57.023648 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.55145: 44731 NXDomain 0/1/0 (114)
+14:59:57.024233 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.55145: 61128 NXDomain 0/1/0 (114)
+14:59:57.039164 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.49378: 53453 NXDomain 0/1/0 (114)
+14:59:57.039664 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.49378: 15337 NXDomain 0/1/0 (114)
+14:59:57.047502 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.55654: 62436 NXDomain 0/1/0 (114)
+14:59:57.047506 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.55654: 263 NXDomain 0/1/0 (114)
+14:59:57.056319 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.35050: 44078 NXDomain 0/1/0 (114)
+14:59:57.056524 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.35050: 43854 NXDomain 0/1/0 (114)
+15:00:03.098745 enp0s9 In  IP 192.168.10.10.46243 > 192.168.10.1.53: 18538+ [1au] AAAA? sito.filiale.internal. (50)
+15:00:03.100624 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.46243: 18538* 1/0/1 CNAME net-rocky.filiale.internal. (90)
+15:00:03.107303 enp0s9 In  IP 192.168.10.10.34237 > 192.168.10.1.53: 65522+ [1au] AAAA? net-rocky.filiale.internal. (55)
+15:00:03.108873 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.34237: 65522 0/0/1 (55)
+15:00:03.135221 enp0s9 In  IP 192.168.10.10.40380 > 192.168.10.1.53: 21928+ [1au] A? sito.filiale.internal. (50)
+15:00:03.137064 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.40380: 21928* 2/0/1 CNAME net-rocky.filiale.internal., A 192.168.20.20 (106)
+15:00:03.784040 enp0s9 In  IP 192.168.10.10.34449 > 192.168.10.1.53: 3696+ [1au] A? sito.filiale.internal. (50)
+15:00:03.785758 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.34449: 3696* 2/0/1 CNAME net-rocky.filiale.internal., A 192.168.20.20 (106)
+15:00:04.234327 enp0s9 In  IP 192.168.10.10.46412 > 192.168.10.1.53: 27180+ [1au] A? sito.filiale.internal. (50)
+15:00:04.236113 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.46412: 27180* 2/0/1 CNAME net-rocky.filiale.internal., A 192.168.20.20 (106)
+15:00:04.241300 enp0s9 In  IP 192.168.10.10.51310 > 192.168.10.1.53: 16828+ [1au] AAAA? sito.filiale.internal. (50)
+15:00:04.242508 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.51310: 16828* 1/0/1 CNAME net-rocky.filiale.internal. (90)
+15:00:04.250158 enp0s9 In  IP 192.168.10.10.41532 > 192.168.10.1.53: 4334+ [1au] AAAA? net-rocky.filiale.internal. (55)
+15:00:04.251108 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.41532: 4334 0/0/1 (55)
+
+######## 4: Debian, stop  [14:00:15]
+
+######## 4: Arch, server spento  [14:00:25]
+Sito della filiale
+codice 0
+curl: (6) Could not resolve host: sito.filiale.internal
+codice 6
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 30514
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; communications error to 192.168.10.1#53: connection refused
+
+; <<>> DiG 9.20.32 <<>> @192.168.10.1 +tries=1 sito.filiale.internal
+; (1 server found)
+;; global options: +cmd
+;; no servers could be reached
+codice 9
+---- porta 53, dal router
+15:00:27.205895 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.60062: 43841 NXDomain 0/1/0 (114)
+15:00:27.210817 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.60062: 20793 NXDomain 0/1/0 (114)
+15:00:27.220573 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.50206: 18901 NXDomain 0/1/0 (114)
+15:00:27.223889 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.50206: 38810 NXDomain 0/1/0 (114)
+15:00:27.231855 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.35660: 8558 NXDomain 0/1/0 (114)
+15:00:27.232396 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.35660: 40506 NXDomain 0/1/0 (114)
+15:00:27.244120 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.58636: 33098 NXDomain 0/1/0 (114)
+15:00:27.245299 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.58636: 15232 NXDomain 0/1/0 (114)
+15:00:27.251726 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.49307: 19103 NXDomain 0/1/0 (114)
+15:00:27.252446 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.49307: 40176 NXDomain 0/1/0 (114)
+15:00:27.263849 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.36166: 17610 NXDomain 0/1/0 (114)
+15:00:27.264433 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.36166: 11193 NXDomain 0/1/0 (114)
+15:00:27.276016 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.36568: 35393 NXDomain 0/1/0 (114)
+15:00:27.276725 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.36568: 54924 NXDomain 0/1/0 (114)
+15:00:27.287826 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.49435: 22248 NXDomain 0/1/0 (114)
+15:00:27.288488 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.49435: 24738 NXDomain 0/1/0 (114)
+15:00:27.303603 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.49996: 7209 NXDomain 0/1/0 (114)
+15:00:27.304481 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.49996: 60640 NXDomain 0/1/0 (114)
+15:00:27.320543 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.45560: 54082 NXDomain 0/1/0 (114)
+15:00:27.321765 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.45560: 14322 NXDomain 0/1/0 (114)
+15:00:36.890156 enp0s9 In  IP 192.168.10.10.47246 > 192.168.10.1.53: 29857+ [1au] AAAA? sito.filiale.internal. (50)
+15:00:36.897430 enp0s9 In  IP 192.168.10.10.42501 > 192.168.10.1.53: 21791+ [1au] A? sito.filiale.internal. (50)
+15:00:37.620294 enp0s3 Out IP 10.0.2.15.57697 > 10.0.2.3.53: 14012+ SRV? _https._tcp.metadata.ftp-master.debian.org. (60)
+15:00:37.622104 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.57697: 14012 NXDomain 0/1/0 (135)
+15:00:37.649880 enp0s3 Out IP 10.0.2.15.37182 > 10.0.2.3.53: 64433+ A? metadata.ftp-master.debian.org. (48)
+15:00:37.650969 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.37182: 64433 NXDomain 0/1/0 (123)
+15:00:37.650989 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.37182: 50628 NXDomain 0/1/0 (123)
+15:00:37.656791 enp0s3 Out IP 10.0.2.15.56150 > 10.0.2.3.53: 14585+ A? metadata.ftp-master.debian.org. (48)
+15:00:37.657719 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.56150: 14585 NXDomain 0/1/0 (123)
+15:00:37.658027 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.56150: 19649 NXDomain 0/1/0 (123)
+15:00:37.703487 enp0s9 In  IP 192.168.10.10.58344 > 192.168.10.1.53: 9111+ [1au] A? sito.filiale.internal. (50)
+15:00:38.459501 enp0s9 In  IP 192.168.10.10.34763 > 192.168.10.1.53: 41469+ [1au] A? sito.filiale.internal. (62)
+15:00:38.672688 enp0s3 Out IP 10.0.2.15.39535 > 10.0.2.3.53: 62534+ SRV? _https._tcp.metadata.ftp-master.debian.org. (60)
+15:00:38.674445 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.39535: 62534 NXDomain 0/1/0 (135)
+15:00:40.687499 enp0s3 Out IP 10.0.2.15.41421 > 10.0.2.3.53: 19481+ SRV? _https._tcp.metadata.ftp-master.debian.org. (60)
+15:00:40.688322 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.41421: 19481 NXDomain 0/1/0 (135)
+15:00:44.773790 enp0s3 Out IP 10.0.2.15.33061 > 10.0.2.3.53: 3060+ SRV? _https._tcp.metadata.ftp-master.debian.org. (60)
+15:00:44.775289 enp0s3 In  IP 10.0.2.3.53 > 10.0.2.15.33061: 3060 NXDomain 0/1/0 (135)
+
+######## 4: Debian, start  [14:00:45]

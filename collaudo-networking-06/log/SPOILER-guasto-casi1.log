@@ -1,0 +1,15 @@
+== password sbagliata tre volte
+ffe1d894 99-nomi.conf 1 
+Password di remoto per sudo: 
+Sorry, try again.
+Password di remoto per sudo: 
+Sorry, try again.
+Password di remoto per sudo: 
+sudo: 3 incorrect password attempts
+Il guasto non è pronto (codice 1): se la password era sbagliata, rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 3] rc=2
+ffe1d894 99-nomi.conf 1 
+== Ctrl+C alla password
+ffe1d894 99-nomi.conf 1 
+Password di remoto per sudo: 

@@ -1,0 +1,84 @@
+
+######## 7, di fretta: Debian  [14:04:45]
+host-record=net-debian.filiale.internal,192.168.10.1
+host-record=net-debian.filiale.internal,192.168.20.1
+host-record=net-rocky.filiale.internal,192.168.20.20
+host-record=nuovo.filiale.internal,192.168.20.21
+cname=sito.filiale.internal,nuovo.filiale.internal
+sito.filiale.internal.	120	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	120	IN	A	192.168.20.21
+
+######## 7, di fretta: Rocky  [14:04:56]
+Connection successfully reapplied to device 'enp0s9'.
+enp0s9           UP             192.168.20.21/24 
+
+######## 7, di fretta: Arch  [14:05:06]
+sito.filiale.internal.	38	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 38	IN	A	192.168.20.20
+sito.filiale.internal.	120	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	120	IN	A	192.168.20.21
+di fretta, l'utente:
+     13 192.168.20.20 200
+     13  000
+      1 192.168.20.21 200
+13
+14:04:45  192.168.20.20 200
+14:05:49  192.168.20.21 200
+
+######## 7, con metodo, 1: Rocky  [14:05:53]
+Connection successfully reapplied to device 'enp0s9'.
+enp0s9           UP             192.168.20.21/24 192.168.20.20/24 
+
+######## 7, 2: Debian  [14:06:04]
+sito.filiale.internal.	5	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	120	IN	A	192.168.20.21
+
+######## 7, 3: Arch  [14:06:11]
+Sito della filiale
+codice 0
+sito.filiale.internal.	84	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	84	IN	A	192.168.20.21
+sito.filiale.internal.	74	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	74	IN	A	192.168.20.21
+sito.filiale.internal.	63	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	63	IN	A	192.168.20.21
+sito.filiale.internal.	53	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	53	IN	A	192.168.20.21
+sito.filiale.internal.	42	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	42	IN	A	192.168.20.21
+sito.filiale.internal.	31	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	31	IN	A	192.168.20.21
+sito.filiale.internal.	20	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	20	IN	A	192.168.20.21
+sito.filiale.internal.	9	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	9	IN	A	192.168.20.21
+sito.filiale.internal.	5	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	120	IN	A	192.168.20.21
+
+######## 7, 4: Debian  [14:07:51]
+14:07:58
+
+######## 7, 5: Rocky  [14:08:08]
+Connection successfully reapplied to device 'enp0s9'.
+enp0s9           UP             192.168.20.20/24 
+
+######## 7, 6: Debian  [14:08:18]
+# I nomi della filiale
+domain=filiale.internal
+local=/filiale.internal/
+host-record=net-debian.filiale.internal,192.168.10.1
+host-record=net-debian.filiale.internal,192.168.20.1
+host-record=net-rocky.filiale.internal,192.168.20.20
+cname=sito.filiale.internal,net-rocky.filiale.internal
+local-ttl=300
+# Tutto il resto lo sa qualcun altro
+no-hosts
+no-resolv
+server=1.1.1.1
+bogus-priv
+sito.filiale.internal.	300	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 300	IN	A	192.168.20.20
+con metodo, l'utente:
+     81 192.168.20.21 200
+     22 192.168.20.20 200
+      1 

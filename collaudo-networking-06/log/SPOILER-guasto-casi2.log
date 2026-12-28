@@ -1,0 +1,80 @@
+== Ctrl+C alla password
+ffe1d894 99-nomi.conf 1 
+Password di remoto per sudo: 
+sudo: a password is required
+Il guasto non è pronto (codice 1): se la password era sbagliata, rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+ffe1d894 99-nomi.conf 1 
+== Ctrl+C dopo 0.3 s
+ffe1d894 99-nomi.conf 1 
+ritardo 0.3: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+ffe1d894 99-nomi.conf 1 
+== Ctrl+C dopo 1 s
+ffe1d894 99-nomi.conf 1 
+ritardo 1: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+ffe1d894 99-nomi.conf 1 
+== Ctrl+C dopo 2 s
+ffe1d894 99-nomi.conf 1 
+ritardo 2: rc=2; ultime: Il guasto non è pronto: net-rocky non è come alla fine della lezione 06. Rifai il riquadro della Rocky al passo 5, poi rilancia.
+ffe1d894 99-nomi.conf 1 
+== Ctrl+C dopo 3 s
+ffe1d894 99-nomi.conf 1 
+ritardo 3: rc=2; ultime: Interrotto: il guasto non è pronto, rilancia.
+ffe1d894 99-nomi.conf 1 
+== Ctrl+C dopo 4.5 s
+ffe1d894 99-nomi.conf 1 
+ritardo 4.5: rc=2; ultime: Interrotto: il guasto non è pronto, rilancia.
+ffe1d894 99-nomi.conf 1 
+== Ctrl+C dopo 6 s
+ffe1d894 99-nomi.conf 1 
+ritardo 6: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+ffe1d894 99-nomi.conf 1 
+== Ctrl+C dopo 8 s
+ffe1d894 99-nomi.conf 1 
+ritardo 8: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+ffe1d894 99-nomi.conf 1 
+poi rilanciato:
+Password di remoto per sudo: 
+Lezione 06: guasto pronto.
+[password chieste: 1] rc=0
+curl: (6) Could not resolve host: sito.filiale.internal 000 codice 6 
+== due volte di fila
+Password di remoto per sudo: 
+Lezione 06: guasto pronto.
+[password chieste: 1] rc=0
+Password di remoto per sudo: 
+Lezione 06: guasto pronto.
+[password chieste: 1] rc=0
+curl: (6) Could not resolve host: sito.filiale.internal 000 codice 6 
+== due insieme
+Password di remoto per sudo: 
+Lezione 06: guasto pronto.
+[password chieste: 1] rc=0
+Password di remoto per sudo: 
+Lezione 06: guasto pronto.
+[password chieste: 1] rc=0
+Password di remoto per sudo: 
+Lezione 06: guasto pronto.
+[password chieste: 1] rc=0
+curl: (6) Could not resolve host: sito.filiale.internal 000 codice 6 
+f87c7540 90-dns.conf 99-nomi.conf 1 
+== DNS del router fermo
+Password di remoto per sudo: 
+Il guasto non è pronto: net-debian non risponde con i nomi della filiale. Se si sta avviando aspetta un minuto e rilancia; altrimenti rifai i passi 3 e 4, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+== sito fermo
+Password di remoto per sudo: 
+Il guasto non è pronto: il sito non risponde neanche con l'indirizzo. Se le VM si stanno avviando aspetta un minuto e rilancia; altrimenti rifai «Il sito», in «Prima di cominciare», poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+Password di remoto per sudo: 
+Lezione 06: guasto pronto.
+[password chieste: 1] rc=0
+== con bash 3.2
+GNU bash, version 3.2.57(1)-release (x86_64-pc-linux-musl)
+Password di remoto per sudo: 
+Lezione 06: guasto pronto.
+[password chieste: 1] rc=0
+curl: (6) Could not resolve host: sito.filiale.internal 000 codice 6 
