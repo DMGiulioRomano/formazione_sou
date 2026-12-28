@@ -399,3 +399,19 @@ aliases:
 **Credenziali di un processo:** UID, GID e gruppi supplementari che il kernel tiene per ogni processo; si fissano al login e i processi figli le ereditano, non sono variabili d'ambiente → [[permessi|Permessi]].
 
 **Locale `C`:** insieme minimo di convenzioni su lingua, ordinamento e formati, definito dallo standard del linguaggio C; ordina per codice dei caratteri: cifre, maiuscole, minuscole → [[mappa-comandi|Comandi]].
+
+**Righe adiacenti:** righe consecutive, senza altre in mezzo; nel merge due modifiche adiacenti finiscono nello stesso blocco in conflitto → [[git-strategie-merge|Strategie di merge]].
+
+**Whitespace (spazio bianco):** spazi e tabulazioni, e il `\r` a fine riga; per Git sono contenuto come ogni altro carattere → [[git-strategie-merge|Strategie di merge]].
+
+**Mappa (*mapping*):** in YAML, insieme di coppie chiave-valore; «dizionario» è il nome in Python. L'indentazione dice quale chiave sta dentro quale → [[git-strategie-merge|Strategie di merge]].
+
+**Formatter (formattatore):** programma che riscrive un file secondo regole di stile, come `prettier` → [[git-strategie-merge|Strategie di merge]].
+
+**Linter:** programma che segnala ciò che non rispetta le regole, senza riscriverlo, come `yamllint`; da *lint*, lanugine → [[git-strategie-merge|Strategie di merge]].
+
+**LSP (*Language Server Protocol*):** protocollo con cui un editor parla con un *language server*; non è lo strumento che controlla il file → [[git-strategie-merge|Strategie di merge]].
+
+**Hook `pre-commit`:** script in `.git/hooks` che Git lancia prima di ogni commit; non viene copiato da `git clone` e si salta con `--no-verify` → [[git-strategie-merge|Strategie di merge]].
+
+**CI (*Continuous Integration*):** controlli eseguiti sul server a ogni push o pull request, che possono bloccare il merge → [[git-strategie-merge|Strategie di merge]].

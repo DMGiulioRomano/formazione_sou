@@ -20,7 +20,8 @@ Esercizi assegnati da Paolo Tassotti, divisi per argomento. La consegna è nel `
 
 | # | Esercizio | Cartella | Stato |
 |---|---|---|---|
-| 1 | Merge conflict tra due branch | [git](./git/README.md) | — |
-| 2 | Rimuovere un file dall'intera history | [git](./git/README.md) | — |
-| 3 | Forzare la sovrascrittura di un branch nella merge | [git](./git/README.md) | — |
-| 4 | Conflitto di indentazione in `foo.yaml` | [git](./git/README.md) | — |
+| 1 | Merge conflict tra due branch | [git](./git/README.md) | ✅ |
+| 2 | Rimuovere un file dall'intera history | [git](./git/README.md) | ✅ |
+| 3 | Forzare la sovrascrittura di un branch nella merge | [git](./git/README.md) | ✅ |
+| 4 | Conflitto di indentazione in `foo.yaml` | [git](./git/README.md) | ✅ |
+| 5 | Due remoti e mirroring | [git](./git/README.md) | — |
