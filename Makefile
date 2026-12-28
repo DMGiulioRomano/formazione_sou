@@ -142,22 +142,22 @@ lab-test:  ## Controlli statici + comandi read-only (nessun effetto collaterale)
 # ─────────────────────────────────────────────────────────────
 # Rete (banco di networking) — tutto passa da rete.sh
 # ─────────────────────────────────────────────────────────────
-rete-crea:  ## Banco di networking: rete di gestione e tre cloni collegati
+rete-crea:  ## Banco di networking: rete di gestione e cloni collegati; aggiunge solo ciò che manca
 	@$(RETE)/rete.sh crea
 
 rete-stato:  ## Stato, schede e istantanea delle VM del banco
 	@$(RETE)/rete.sh stato
 
-rete-avvia:  ## Accende il banco senza finestra (QUALI="<vm> ..." per alcune)
+rete-avvia:  ## Accende le tre VM di sempre, senza finestra (QUALI="<vm> ..." per altre)
 	@$(RETE)/rete.sh avvia
 
-rete-spegni:  ## Spegnimento ordinato del banco (QUALI come sopra)
+rete-spegni:  ## Spegnimento ordinato di tutto il banco (QUALI come sopra)
 	@$(RETE)/rete.sh spegni
 
 rete-nat:  ## Cavo NAT di una VM: NODO=<vm> CAVO=on|off
 	@$(RETE)/rete.sh nat
 
-rete-pronto:  ## Fine preparazione: NAT staccato a client e server, istantanea
+rete-pronto:  ## Fine preparazione: NAT staccato a client e server, istantanea (QUALI=net-arch2 per la quarta VM)
 	@$(RETE)/rete.sh pronto
 
 rete-istantanea:  ## Istantanea del banco: NOME=<nome> (QUALI come sopra)

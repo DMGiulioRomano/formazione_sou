@@ -7,20 +7,21 @@ aliases:
 ---
 # Networking
 
-Le reti, dal cavo al servizio: come si parlano le macchine, e come si trova il punto in cui smettono di farlo. Si impara sul banco di tre VM del [[networking/00-percorso|percorso]].
+Le reti, dal cavo al servizio: come si parlano le macchine, e come si trova il punto in cui smettono di farlo. Si impara sul banco di VM del [[networking/00-percorso|percorso]].
 
 ## Le note
 
 Arrivano con le lezioni del percorso: un concetto per nota, collegata dalla lezione in cui nasce.
 
+- [[dhcp|DHCP]] — i quattro messaggi, lease e rinnovo, chi è il client per il server, prenotazioni
+
 ## Le note di rete in altre aree
 
-- [[dhcp|DHCP]] — come una macchina riceve l'indirizzo, chi è il client per il server, prenotazioni
 - [[ip-addr|Leggere ip addr]] — interfacce, stato e indirizzi
 - [[ss-porte|Leggere ss]] — porte in ascolto e indirizzi
 - [[ssh|Come funziona SSH]] — client, server, nome utente e chiavi
 - [[nat-port-forwarding|NAT e inoltro di porta]] — perché il Mac non raggiunge la VM e come farlo entrare
-- [[clonazione-vm-cloud-init|Clonazione VM e cloud-init]] — cosa cambiare dopo un clone, come per le VM del banco
+- [[clonazione-vm-cloud-init|Clonazione VM e cloud-init]] — cosa cambiare dopo un clone (`machine-id`, chiavi SSH, nome), come per le VM del banco
 - [[namespaces-cgroups|Namespaces e cgroups]] — il namespace di rete, su cui poggiano i container
 - [[nss-utenti|Da dove vengono gli utenti]] — `nsswitch.conf`, che decide anche dove si cercano i nomi delle macchine
 
@@ -31,6 +32,7 @@ Arrivano con le lezioni del percorso: un concetto per nota, collegata dalla lezi
 - [[02-indirizzi-maschere|Networking 02 — Indirizzi e maschere]] — prefisso e maschera, sul cavo o no (`ip route get`), un server che non risponde a tutti
 - [[03-il-router|Networking 03 — Il router]] — gateway, inoltro e TTL, `traceroute`, pacchetti che partono e non tornano
 - [[04-il-nat|Networking 04 — Il NAT fatto da te]] — `masquerade` con nftables, la tabella delle connessioni, le porte effimere, le regole che restano dopo un riavvio
+- [[05-dhcp|Networking 05 — DHCP]] — `dnsmasq` sul router, lo scambio visto con `tcpdump`, rinnovo e scadenza, due cloni con lo stesso indirizzo, `machine-id`, prenotazioni
 - [[laboratorio-vm-headless-ssh|VM senza interfaccia e accesso via SSH]] — NAT, inoltro di porta, `sshd`
 - [[laboratorio-port-scanner|Port scanner con nc]] — due VM in rete e uno script che trova le porte aperte
 - [[27-rotte-ping|Scripting 27 — Rotte e ping]] — da che parte escono i pacchetti, e in quale punto si fermano

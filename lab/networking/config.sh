@@ -35,8 +35,19 @@ ROUTER_RAM="${ROUTER_RAM:-512}"
 ROUTER_PORTA="${ROUTER_PORTA:-2230}"
 ROUTER_ID="${ROUTER_ID:-30}"
 
-# Ordine di accensione: prima il router
-BANCO=("$ROUTER" "$CLIENT" "$SERVER")
+# Il secondo clone della VM di partenza del client, dalla stessa
+# istantanea: porta quindi lo stesso machine-id. Serve alla lezione 05;
+# nelle altre resta spento, e fino ad allora può anche non esserci.
+CLIENT2="${CLIENT2:-net-arch2}"
+CLIENT2_RAM="${CLIENT2_RAM:-512}"
+CLIENT2_PORTA="${CLIENT2_PORTA:-2240}"
+CLIENT2_ID="${CLIENT2_ID:-40}"
+
+# Le tre VM di sempre, in ordine di accensione: prima il router.
+# "make rete-avvia" senza QUALI accende queste.
+SOLITE=("$ROUTER" "$CLIENT" "$SERVER")
+# Tutto il banco: le VM su cui il kit può agire, e nessun'altra
+BANCO=("${SOLITE[@]}" "$CLIENT2")
 
 # L'utente con cui si entra nelle VM dalla rete di gestione: quello delle
 # VM di partenza (lab/vm/config.sh). Serve ai guasti che cambiano una
@@ -64,7 +75,7 @@ MAX_ACCESE="${MAX_ACCESE:-3}"
 # dell'intervallo; il servizio DHCP del framework vmnet di macOS (non
 # VirtualBox) dà gli altri, fino al più alto compreso. L'intervallo si
 # cambia solo con "VBoxManage hostonlynet modify", non con
-# "VBoxManage dhcpserver". Gli indirizzi fissi delle VM (.10, .20, .30)
+# "VBoxManage dhcpserver". Gli indirizzi fissi delle VM (da .10 a .40)
 # stanno fuori dall'intervallo del DHCP. Tutto resta dentro
 # 192.168.56.0/21: VirtualBox lo impone alle host-only adapter, senza
 # /etc/vbox/networks.conf, non alle host-only network; restarci dentro
@@ -89,8 +100,9 @@ MAC_PREFISSO="${MAC_PREFISSO:-080027}"
 # Parametri dei comandi di rete.sh, passati da make
 # ─────────────────────────────────────────────────────────────
 
-# VM su cui agire; vuoto = tutte quelle del banco (avvia, spegni,
-# istantanea, ripristina, distruggi). Solo VM del banco.
+# VM su cui agire (avvia, spegni, pronto, istantanea, ripristina,
+# distruggi). Solo VM del banco: ogni altro nome viene rifiutato.
+# Vuoto = tutto il banco; per avvia e pronto, le tre VM di sempre.
 QUALI="${QUALI:-}"
 # rete.sh nat: la VM e lo stato del cavo NAT, on oppure off
 NODO="${NODO:-}"
@@ -99,3 +111,31 @@ CAVO="${CAVO:-}"
 NOME="${NOME:-}"
 # rete.sh guasto: il numero della lezione, a due cifre
 LEZIONE="${LEZIONE:-}"
+
+# ─────────────────────────────────────────────────────────────
+# Controllo dei nomi. Gli script cancellano e ripristinano VM scelte per
+# nome: con un nome cambiato da ambiente il banco non deve arrivare a
+# comprendere una VM di partenza, né lo stesso nome due volte. Uno
+# spazio dentro un nome lo farebbe leggere come due.
+# ─────────────────────────────────────────────────────────────
+controlla_nomi() {
+  local v base visti=" "
+  for v in "${BANCO[@]}"; do
+    if [[ -z "$v" || "$v" =~ [[:space:]] ]]; then
+      echo "Nome di VM non valido nel banco: '$v' (vuoto o con spazi)" >&2
+      return 1
+    fi
+    for base in "$CLIENT_BASE" "$SERVER_BASE" "$ROUTER_BASE"; do
+      if [[ "$v" == "$base" ]]; then
+        echo "'$v' è una VM di partenza: non può far parte del banco" >&2
+        return 1
+      fi
+    done
+    if [[ "$visti" == *" $v "* ]]; then
+      echo "'$v' compare due volte nel banco" >&2
+      return 1
+    fi
+    visti="$visti$v "
+  done
+}
+controlla_nomi || exit 1

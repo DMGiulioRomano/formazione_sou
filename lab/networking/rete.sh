@@ -35,23 +35,50 @@ istantanea_esiste() {
   grep -Fqx -- "$2" <<< "$nomi"
 }
 
-# Le VM su cui agire: QUALI, oppure tutto il banco. Il risultato va
-# nell'array "scelte"; ogni VM deve esistere.
+# Vero se il nome è, alla lettera, quello di una VM del banco
+del_banco() {
+  local b
+  for b in "${BANCO[@]}"; do
+    [[ "$1" == "$b" ]] && return 0
+  done
+  return 1
+}
+
+# Le VM su cui agire, nell'array "scelte"; ognuna deve esistere.
+# Con QUALI sono quelle indicate, e solo VM del banco: da qui passano
+# tutti i comandi, anche quelli che ripristinano e cancellano.
+# Senza QUALI è tutto il banco; CLIENT2 arriva con la lezione 05, quindi
+# può non esserci ancora. Con l'argomento "solite", senza QUALI sono le
+# tre VM di sempre.
 scegli() {
+  local v nomi=()
+  scelte=()
   if [[ -z "$QUALI" ]]; then
-    scelte=("${BANCO[@]}")
+    nomi=("${SOLITE[@]}")
+    if [[ "${1:-}" != "solite" ]] && vm_esiste "$CLIENT2"; then
+      nomi+=("$CLIENT2")
+    fi
   elif [[ "$QUALI" =~ [^[:space:]] ]]; then
-    read -r -a scelte <<< "$QUALI"
+    # Un a capo vale come uno spazio: read si fermerebbe alla prima riga
+    read -r -a nomi <<< "${QUALI//$'\n'/ }"
   else
-    echo "QUALI ha solo spazi: indica almeno una VM, o lasciala vuota per tutto il banco" >&2
+    echo "QUALI ha solo spazi: indica almeno una VM, o lasciala vuota" >&2
     return 1
   fi
-  local v
-  for v in "${scelte[@]}"; do
+  for v in "${nomi[@]}"; do
+    if ! del_banco "$v"; then
+      echo "'$v' non è una VM del banco: ${BANCO[*]}" >&2
+      return 1
+    fi
     if ! vm_esiste "$v"; then
       echo "VM '$v' non registrata: prima make rete-crea" >&2
       return 1
     fi
+    # Un nome ripetuto vale una volta sola
+    if (( ${#scelte[@]} )) && [[ " ${scelte[*]} " == *" $v "* ]]; then
+      continue
+    fi
+    scelte+=("$v")
   done
 }
 
@@ -114,11 +141,12 @@ cmd_stato() {
 }
 
 # ─────────────────────────────────────────────────────────────
-# Accensione, senza superare MAX_ACCESE VM accese in tutto
+# Accensione, senza superare MAX_ACCESE VM accese in tutto. Senza QUALI
+# le tre VM di sempre: con CLIENT2 il limite sarebbe sempre superato.
 # ─────────────────────────────────────────────────────────────
 cmd_avvia() {
   local v accese da_accendere=() rc=0
-  scegli
+  scegli solite
   for v in "${scelte[@]}"; do
     case "$(stato_vm "$v")" in
       running) ;;
@@ -143,6 +171,7 @@ cmd_avvia() {
     echo "Con queste sarebbero $(( accese + ${#da_accendere[@]} )) VM accese, il limite è $MAX_ACCESE." >&2
     echo "Accese ora:" >&2
     VBoxManage list runningvms | cut -d'"' -f2 | sed 's/^/  /' >&2
+    echo "Per spegnerne una del banco: QUALI=<vm> make rete-spegni" >&2
     return 1
   fi
 
@@ -195,7 +224,7 @@ cmd_nat() {
     return 1
   fi
   # Solo le VM del banco: un nome sbagliato non deve toccare altre VM
-  if [[ " ${BANCO[*]} " != *" $NODO "* ]]; then
+  if ! del_banco "$NODO"; then
     echo "'$NODO' non è una VM del banco: ${BANCO[*]}" >&2
     return 1
   fi
@@ -251,8 +280,16 @@ cmd_istantanea() {
     echo "Uso: NOME=<nome> make rete-istantanea   (per esempio NOME=inizio-01)" >&2
     return 1
   fi
-  local v ok=0
+  local v ok=0 esclusa=""
   scegli
+  # Senza QUALI, CLIENT2 entra solo se la sua preparazione è chiusa:
+  # un'istantanea presa prima la riporterebbe com'è nata, e «pronto»
+  # rifiuta di prepararla due volte
+  if [[ -z "$QUALI" ]] && (( ${#scelte[@]} > ${#SOLITE[@]} )) \
+     && ! istantanea_esiste "$CLIENT2" "$ISTANTANEA_PRONTO"; then
+    scelte=("${SOLITE[@]}")
+    esclusa="$CLIENT2"
+  fi
   for v in "${scelte[@]}"; do
     if salvata "$(stato_vm "$v")"; then
       avviso_salvata "$v"
@@ -261,11 +298,21 @@ cmd_istantanea() {
   done
   (( ok == 0 )) || return 1
   fai_istantanea "$NOME"
+  if [[ -n "$esclusa" ]]; then
+    echo "'$esclusa' non è ancora preparata: resta fuori."
+  fi
 }
 
 cmd_ripristina() {
-  local nome="${NOME:-$ISTANTANEA_PRONTO}" v
+  local nome="${NOME:-$ISTANTANEA_PRONTO}" v esclusa=""
   scegli
+  # Le istantanee delle prime quattro lezioni possono essere più vecchie
+  # di CLIENT2: senza QUALI, se non ha questa, resta com'è
+  if [[ -z "$QUALI" ]] && (( ${#scelte[@]} > ${#SOLITE[@]} )) \
+     && ! istantanea_esiste "$CLIENT2" "$nome"; then
+    scelte=("${SOLITE[@]}")
+    esclusa="$CLIENT2"
+  fi
   tutte_spente salvate
   for v in "${scelte[@]}"; do
     if ! istantanea_esiste "$v" "$nome"; then
@@ -277,14 +324,17 @@ cmd_ripristina() {
     VBoxManage snapshot "$v" restore "$nome"
   done
   echo "Ripristinata '$nome' su: ${scelte[*]}"
+  if [[ -n "$esclusa" ]]; then
+    echo "'$esclusa' non ha un'istantanea '$nome': resta com'è."
+  fi
 }
 
-# Fine della preparazione: cavo NAT staccato a client e server,
-# poi l'istantanea da cui partono le lezioni
+# Fine della preparazione: cavo NAT staccato a tutti tranne il router,
+# poi l'istantanea da cui partono le lezioni. Senza QUALI le tre VM di
+# sempre; CLIENT2 si prepara dopo, da sola, con QUALI.
 cmd_pronto() {
-  local v con=() senza=()
-  QUALI=""
-  scegli
+  local v con=() senza=() staccate=()
+  scegli solite
   tutte_spente
   # Prima il controllo, poi i cavi: un rifiuto non deve lasciare mezze modifiche
   for v in "${scelte[@]}"; do
@@ -300,17 +350,26 @@ cmd_pronto() {
       echo "La preparazione si è fermata a metà: '$ISTANTANEA_PRONTO' c'è su ${con[*]}, manca su ${senza[*]}." >&2
       echo "Togli l'istantanea dove c'è, poi rilancia make rete-pronto:" >&2
     else
-      echo "La preparazione è già chiusa. Per rifarla, togli l'istantanea da ogni VM:" >&2
+      if [[ -z "$QUALI" ]] && vm_esiste "$CLIENT2" \
+         && ! istantanea_esiste "$CLIENT2" "$ISTANTANEA_PRONTO"; then
+        echo "Per chiudere la preparazione di $CLIENT2: QUALI=$CLIENT2 make rete-pronto" >&2
+      fi
+      echo "La preparazione di ${con[*]} è già chiusa. Per rifarla, togli l'istantanea da ogni VM:" >&2
     fi
     for v in "${con[@]}"; do
       echo "  VBoxManage snapshot $v delete $ISTANTANEA_PRONTO" >&2
     done
     return 1
   fi
-  VBoxManage modifyvm "$CLIENT" --cable-connected1 off
-  VBoxManage modifyvm "$SERVER" --cable-connected1 off
+  for v in "${scelte[@]}"; do
+    [[ "$v" == "$ROUTER" ]] && continue
+    VBoxManage modifyvm "$v" --cable-connected1 off
+    staccate+=("$v")
+  done
   fai_istantanea "$ISTANTANEA_PRONTO"
-  echo "Cavo NAT staccato a $CLIENT e $SERVER: si esce solo dal router."
+  if (( ${#staccate[@]} )); then
+    echo "Cavo NAT staccato a: ${staccate[*]}. Si esce solo dal router."
+  fi
 }
 
 # ─────────────────────────────────────────────────────────────
@@ -352,28 +411,27 @@ attendi_sblocco() {
 
 cmd_distruggi() {
   local v ans
-  # Senza QUALI tutto il banco, anche se un clone manca già; con QUALI
-  # solo le VM indicate, che devono esistere
+  # Con QUALI solo le VM indicate, che scegli controlla; senza, le VM del
+  # banco che ci sono, anche se un clone manca già
   if [[ -n "$QUALI" ]]; then
     scegli
-    for v in "${scelte[@]}"; do
-      if [[ " ${BANCO[*]} " != *" $v "* ]]; then
-        echo "'$v' non è una VM del banco: ${BANCO[*]}" >&2
-        return 1
-      fi
-    done
   else
-    scelte=("${BANCO[@]}")
+    scelte=()
+    for v in "${BANCO[@]}"; do
+      if vm_esiste "$v"; then scelte+=("$v"); fi
+    done
+    if (( ${#scelte[@]} == 0 )); then
+      echo "Nessuna VM del banco da cancellare."
+      return 0
+    fi
   fi
   read -r -p "Cancellare ${scelte[*]} e i loro dischi? [y/N] " ans
   [[ "$ans" == "y" || "$ans" == "Y" ]] || { echo "Annullato."; return 0; }
   for v in "${scelte[@]}"; do
-    if vm_esiste "$v"; then
-      VBoxManage controlvm "$v" poweroff 2>/dev/null || true
-      attendi_sblocco "$v"
-      VBoxManage unregistervm "$v" --delete
-      echo "$v eliminata."
-    fi
+    VBoxManage controlvm "$v" poweroff 2>/dev/null || true
+    attendi_sblocco "$v"
+    VBoxManage unregistervm "$v" --delete
+    echo "$v eliminata."
   done
 }
 
@@ -387,14 +445,17 @@ Uso: $(basename "$0") <comando>
 Comandi:
   crea        Rete di gestione e cloni del banco (crea-banco.sh)
   stato       Stato, schede e istantanea corrente delle VM del banco
-  avvia       Accende le VM (QUALI="<vm> ...", tutte se vuoto), senza finestra
-  spegni      Spegnimento ordinato (QUALI come sopra)
+  avvia       Accende le tre VM di sempre, senza finestra
+  spegni      Spegnimento ordinato del banco
   nat         Cavo NAT di una VM: NODO=<vm> CAVO=on|off
   pronto      Stacca il NAT a client e server e fa l'istantanea '$ISTANTANEA_PRONTO'
-  istantanea  Istantanea NOME=<nome> delle VM (QUALI come sopra)
-  ripristina  Torna all'istantanea NOME (predefinita '$ISTANTANEA_PRONTO'), a VM spente (QUALI come sopra)
+  istantanea  Istantanea NOME=<nome> del banco
+  ripristina  Torna all'istantanea NOME (predefinita '$ISTANTANEA_PRONTO'), a VM spente
   guasto      Prepara il guasto della lezione LEZIONE=<NN>
-  distruggi   Cancella i cloni del banco (QUALI come sopra)
+  distruggi   Cancella i cloni del banco
+
+QUALI="<vm> ..." sceglie altre VM del banco per avvia, spegni, pronto,
+istantanea, ripristina e distruggi. Il banco: ${BANCO[*]}
 EOF
 }
 

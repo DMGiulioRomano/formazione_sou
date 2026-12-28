@@ -74,6 +74,8 @@ aliases:
 
 **Maschera di rete (netmask):** il prefisso scritto come indirizzo, 1 sui bit della rete e 0 su quelli dell'host (`/24` = `255.255.255.0`); in AND con l'indirizzo dà la rete → [[02-indirizzi-maschere|Networking 02]].
 
+**Unicast:** pacchetto o trama per un destinatario solo (*uni-*, «uno»); è il contrario di *broadcast* → [[05-dhcp|Networking 05]].
+
 **Indirizzo di rete / di broadcast:** il primo e l'ultimo indirizzo di un blocco; il broadcast IP vale «tutte le macchine della rete» ed è il `brd` di `ip addr`. Non è il broadcast MAC della trama → [[02-indirizzi-maschere|Networking 02]].
 
 **Sottorete (subnet):** un blocco di indirizzi con gli stessi bit di rete (RFC 950, 1985) → [[02-indirizzi-maschere|Networking 02]], [[14-aritmetica|Scripting 14]].
@@ -222,11 +224,47 @@ aliases:
 
 **DHCP (Dynamic Host Configuration Protocol):** protocollo con cui una macchina riceve indirizzo, maschera, gateway e DNS da un server (Discover, Offer, Request, Ack) → [[dhcp|DHCP]].
 
+**DORA:** la sigla dei quattro messaggi del DHCP, *Discover*, *Offer*, *Request*, *Ack*. Discover e Request vanno a tutti; Offer e Ack di solito solo al client → [[05-dhcp|Networking 05]].
+
+**BOOTP (Bootstrap Protocol):** il protocollo del 1985 da cui discende il DHCP, fatto per macchine senza disco; il formato dei messaggi è ancora il suo, e `tcpdump` scrive `BOOTP/DHCP` → [[05-dhcp|Networking 05]].
+
+**dnsmasq:** un programma piccolo che fa da server DHCP e DNS per una rete; su Debian si configura con file in `/etc/dnsmasq.d/` → [[05-dhcp|Networking 05]].
+
+**Intervallo DHCP (range, pool; *scope* su Windows Server):** gli indirizzi che il server può dare a chi si presenta; le prenotazioni possono starne fuori → [[05-dhcp|Networking 05]].
+
+**Opzione DHCP:** una delle cose che il server consegna insieme all'indirizzo, ognuna con un numero: 1 la maschera, 3 il gateway, 6 il DNS, 51 la durata del lease → [[05-dhcp|Networking 05]].
+
 **Lease:** in DHCP, la concessione di un indirizzo per una durata limitata, che il client rinnova → [[dhcp|DHCP]].
+
+**T1 e T2:** i due orari dentro un lease, di norma a metà e ai sette ottavi. A T1 (*renewing*, rinnovo) il client scrive al suo server; a T2 (*rebinding*, riaggancio) a chiunque → [[05-dhcp|Networking 05]].
+
+**DHCPRELEASE:** il client restituisce l'indirizzo prima della scadenza, di solito quando si spegne; il server cancella il lease → [[05-dhcp|Networking 05]].
+
+**DHCPNAK (negative acknowledgment):** il server rifiuta l'indirizzo che il client chiede; il client ricomincia dal Discover → [[05-dhcp|Networking 05]].
+
+**Server DHCP abusivo (rogue DHCP server):** un server DHCP acceso sulla rete sbagliata, di solito un router di casa collegato a una presa d'ufficio: distribuisce indirizzi e gateway suoi → [[05-dhcp|Networking 05]].
+
+**DHCP relay:** il servizio con cui un router porta le richieste DHCP di una rete a un server che sta in un'altra; serve perché i broadcast non passano i router → [[05-dhcp|Networking 05]].
+
+**Indirizzo link-local (IPv4), APIPA:** un indirizzo di `169.254.0.0/16` che una macchina si dà da sola quando nessun server DHCP risponde (RFC 3927); APIPA (*Automatic Private IP Addressing*) è il nome di Windows → [[05-dhcp|Networking 05]].
 
 **Client identifier (DUID):** in DHCP, l'identificativo con cui il server riconosce un client; lo genera il programma client DHCP, spesso salvato su disco (DUID), e cambia se si reinstalla il sistema. Non è il MAC → [[dhcp|DHCP]].
 
+**DUID e IAID:** le due parti di un client identifier che comincia con `ff`: il DUID (*DHCP Unique Identifier*) dice quale macchina, l'IAID (*Identity Association Identifier*) quale delle sue schede → [[dhcp|DHCP]].
+
+**`machine-id`:** 32 cifre esadecimali in `/etc/machine-id` che identificano un sistema installato. Un clone se lo porta dietro, e va rigenerato: systemd-networkd ne ricava il DUID → [[clonazione-vm-cloud-init|Clonazione VM e cloud-init]].
+
+**Chiave dell'host (host key):** la coppia di chiavi con cui `sshd` dimostra al client di essere quella macchina; sta in `/etc/ssh/ssh_host_*` e ogni macchina deve avere la sua → [[clonazione-vm-cloud-init|Clonazione VM e cloud-init]].
+
+**D-Bus (Desktop Bus):** il canale con cui i programmi di una macchina si parlano; aveva un suo identificativo della macchina prima di `machine-id` → [[05-dhcp|Networking 05]].
+
+**Impronta (fingerprint):** l'hash di una chiave pubblica, abbastanza corto da confrontarlo a occhio; per le chiavi SSH lo stampa `ssh-keygen -lf` → [[05-dhcp|Networking 05]].
+
+**Immagine da copiare (golden image):** un disco preparato una volta e copiato su molte macchine; prima della copia si toglie ciò che deve essere unico, come `machine-id` e chiavi dell'host → [[05-dhcp|Networking 05]].
+
 **Prenotazione DHCP (reservation):** il server dà sempre lo stesso indirizzo a un client riconosciuto (in VirtualBox, dal MAC). Non è un indirizzo statico, che sta nella configurazione della macchina → [[dhcp|DHCP]].
+
+**Raggio d'azione (blast radius):** quante macchine o persone tocca un errore; quello di un router è tutta la rete che ci passa → [[05-dhcp|Networking 05]].
 
 **RTC (Real-Time Clock):** l'orologio della scheda madre, a batteria; se la batteria è scarica la data torna a quella del firmware → [[orologio-firme-certificati|Orologio, firme e certificati]].
 

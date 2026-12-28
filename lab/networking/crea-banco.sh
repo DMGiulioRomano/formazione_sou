@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Crea il banco di networking: la rete host-only di gestione e tre cloni
-# collegati, con le schede di rete come nel percorso. Si può rilanciare:
-# ciò che esiste già non viene ricreato. Le schede dei cloni spenti si
-# rimettono come previste solo finché il clone non ha l'istantanea
-# ISTANTANEA_PRONTO: da lì in poi il clone è nelle lezioni (cavo NAT
-# staccato, server su srv dalla 03) e un rilancio non lo tocca.
+# Crea il banco di networking: la rete host-only di gestione e quattro
+# cloni collegati, con le schede di rete come nel percorso. Si può
+# rilanciare: ciò che esiste già non viene ricreato. Le schede dei cloni
+# spenti si rimettono come previste solo finché il clone non ha
+# istantanee. La prima è ISTANTANEA_PRONTO: da lì in poi il clone è nelle
+# lezioni (cavo NAT staccato, server su srv dalla 03) e un rilancio non
+# lo tocca, neanche se quell'istantanea è stata tolta e restano le altre.
+# Così, su un banco nato con tre VM, un rilancio aggiunge solo CLIENT2.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=SCRIPTDIR/config.sh
@@ -28,12 +30,12 @@ stato_vm() {
     | sed -n 's/^VMState="\(.*\)"$/\1/p'
 }
 
-istantanea_esiste() {
+ha_istantanee() {
   local nomi
   # Senza istantanee "snapshot list" esce con un errore: vuol dire "no"
   nomi="$(VBoxManage snapshot "$1" list --machinereadable 2>/dev/null \
           | sed -n 's/^SnapshotName\(-[0-9]*\)*="\(.*\)"$/\2/p' || true)"
-  grep -Fqx -- "$2" <<< "$nomi"
+  [[ -n "$nomi" ]]
 }
 
 # MAC della scheda $2 della VM numero $1, senza i due punti
@@ -134,7 +136,7 @@ fi
 
 # Le funzioni qui sotto non si chiamano mai dentro la condizione di un
 # if: lì set -e non interviene, e un VBoxManage fallito passerebbe in
-# silenzio. Dentro una condizione vanno solo spento e istantanea_esiste,
+# silenzio. Dentro una condizione vanno solo spento e ha_istantanee,
 # che non cambiano niente.
 
 clona_se_manca() {
@@ -224,13 +226,13 @@ reti_interne() {
   fi
 }
 
-# Le schede di un clone: solo se è spento e se la preparazione non è
-# ancora chiusa dall'istantanea ISTANTANEA_PRONTO
+# Le schede di un clone: solo se è spento e se non ha ancora istantanee,
+# cioè se la sua preparazione non è chiusa
 saltate=0
 prepara() {
   local vm="$1" ram="$2" porta="$3" id="$4" rete3="$5" rete4="${6:-}"
-  if istantanea_esiste "$vm" "$ISTANTANEA_PRONTO"; then
-    echo "  ha l'istantanea '$ISTANTANEA_PRONTO': schede lasciate come sono"
+  if ha_istantanee "$vm"; then
+    echo "  ha già istantanee: schede lasciate come sono"
   elif spento "$vm"; then
     schede_comuni "$vm" "$ram" "$porta" "$id"
     reti_interne "$vm" "$id" "$rete3" "$rete4"
@@ -252,6 +254,11 @@ prepara "$CLIENT" "$CLIENT_RAM" "$CLIENT_PORTA" "$CLIENT_ID" "$LAN"
 clona_se_manca "$SERVER" "$SERVER_BASE"
 prepara "$SERVER" "$SERVER_RAM" "$SERVER_PORTA" "$SERVER_ID" "$LAN"
 
+# Il secondo client, per la lezione 05: stessa VM di partenza e stessa
+# istantanea del primo, quindi stesso machine-id
+clona_se_manca "$CLIENT2" "$CLIENT_BASE"
+prepara "$CLIENT2" "$CLIENT2_RAM" "$CLIENT2_PORTA" "$CLIENT2_ID" "$LAN"
+
 # ─────────────────────────────────────────────────────────────
 # 4. Cosa fare adesso
 # ─────────────────────────────────────────────────────────────
@@ -261,11 +268,13 @@ printf '  %-12s %-10s %-25s %s\n' "VM" "RAM (MB)" "SSH per la preparazione" "ges
 printf '  %-12s %-10s %-25s %s\n' \
   "$ROUTER" "$ROUTER_RAM" "127.0.0.1:$ROUTER_PORTA" "$GESTIONE_RETE.$ROUTER_ID" \
   "$CLIENT" "$CLIENT_RAM" "127.0.0.1:$CLIENT_PORTA" "$GESTIONE_RETE.$CLIENT_ID" \
-  "$SERVER" "$SERVER_RAM" "127.0.0.1:$SERVER_PORTA" "$GESTIONE_RETE.$SERVER_ID"
+  "$SERVER" "$SERVER_RAM" "127.0.0.1:$SERVER_PORTA" "$GESTIONE_RETE.$SERVER_ID" \
+  "$CLIENT2" "$CLIENT2_RAM" "127.0.0.1:$CLIENT2_PORTA" "$GESTIONE_RETE.$CLIENT2_ID"
 echo
 if (( saltate )); then
   echo "Alcuni cloni non sono stati toccati: fai quello che è scritto sopra per ciascuno e rilancia." >&2
   exit 1
 fi
-echo "Prossimo passo: make rete-avvia, poi la preparazione dentro ogni clone"
+echo "Prossimo passo: la preparazione dentro i cloni nuovi"
 echo "(studio/lezioni/networking/00-percorso.md, «Preparare le macchine»)."
+echo "$CLIENT2 serve dalla lezione 05: fino ad allora resta spenta."
