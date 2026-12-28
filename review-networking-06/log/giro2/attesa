@@ -1,1 +1,30 @@
-ssh: connect to host 192.168.56.10 port 22: No route to host
+Sito della filiale
+codice 0
+sito.filiale.internal.	85	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	85	IN	A	192.168.20.21
+sito.filiale.internal.	75	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	75	IN	A	192.168.20.21
+sito.filiale.internal.	64	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	64	IN	A	192.168.20.21
+sito.filiale.internal.	54	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	54	IN	A	192.168.20.21
+sito.filiale.internal.	43	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	43	IN	A	192.168.20.21
+sito.filiale.internal.	32	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	32	IN	A	192.168.20.21
+sito.filiale.internal.	22	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	22	IN	A	192.168.20.21
+sito.filiale.internal.	11	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	11	IN	A	192.168.20.21
+sito.filiale.internal.	4	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	4	IN	A	192.168.20.21
+sito.filiale.internal.	5	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 120	IN	A	192.168.20.20
+sito.filiale.internal.	5	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 120	IN	A	192.168.20.20
+sito.filiale.internal.	5	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 120	IN	A	192.168.20.20
+sito.filiale.internal.	300	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 300	IN	A	192.168.20.20
+sito.filiale.internal.	288	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 288	IN	A	192.168.20.20

@@ -48,9 +48,9 @@ Limiti che restano, ereditati dalla 05: `savestate` non conserva la memoria dell
 - [x] Script del guasto su una Rocky vera, da sola: casi non provati dall'autore
 - [x] Banco intero fino alla fine della lezione 05
 - [x] Lezione rifatta da studente, con il riavvio delle VM
-- [ ] Lezione rifatta senza spegnere, con `1.1.1.1` bloccato
+- [x] Lezione rifatta senza spegnere, con `1.1.1.1` bloccato
 - [x] Guasto sul banco intero, con lo script della PR e con quello corretto
 - [x] Fatti su RFC, manuali e sorgenti
 - [x] Confronto con «Da verificare al primo giro» e con i log dell'autore
-- [ ] Ritorno a `inizio-06` e stato finale da un'istantanea
-- [ ] Commento sulla PR
+- [x] Ritorno a `inizio-06` e stato finale da un'istantanea
+- [x] Commento sulla PR

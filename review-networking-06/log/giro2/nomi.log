@@ -1,5 +1,5 @@
 
-######## 5: nei due versi, Arch  [19:28:27]
+######## 5: nei due versi, Arch  [19:53:28]
 192.168.10.10   net-arch.filiale.internal
 192.168.10.1    net-debian.filiale.internal
 192.168.20.1    net-debian.filiale.internal
@@ -10,7 +10,7 @@
 192.168.20.1    net-debian.filiale.internal
 192.168.20.20   net-rocky.filiale.internal
 
-######## Debian  [19:28:30]
+######## Debian  [19:53:32]
 192.168.10.10   net-arch.filiale.internal
 192.168.20.1    net-debian.filiale.internal
 192.168.10.1    net-debian.filiale.internal
@@ -21,7 +21,7 @@
 192.168.20.1    net-debian.filiale.internal
 192.168.20.20   net-rocky.filiale.internal
 
-######## Rocky  [19:28:33]
+######## Rocky  [19:53:41]
 192.168.10.10   net-arch.filiale.internal
 192.168.10.1    net-debian.filiale.internal
 192.168.20.1    net-debian.filiale.internal
