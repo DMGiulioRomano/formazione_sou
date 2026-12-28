@@ -59,6 +59,8 @@ p7() {
   dico "7: Debian"; D "$(b 7. 'Sulla Debian')"
   dico "7: Arch"; A "$(b 7. 'Sulla Arch')"
 }
+# p7mini: i riquadri del passo 7 sulla Debian e sulla Arch, senza net-arch2 (lo usa SPOILER-guasto05-review.sh)
+p7mini() { D "$(b 7. 'Sulla Debian')"; A "$(b 7. 'Sulla Arch')"; }
 riavvio() {
   dico "7, il riavvio: Mac"; mac "$(b 7. 'Sul Mac')"; aspetta 10 30
   dico "7, il riavvio: Debian"; D "$(b 7. 'Sulla Debian' 2)"
