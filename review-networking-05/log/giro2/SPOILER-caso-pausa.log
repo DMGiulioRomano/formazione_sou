@@ -1,0 +1,8 @@
+== net-arch in pausa
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+== net-debian in pausa
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2

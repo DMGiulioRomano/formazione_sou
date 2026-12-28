@@ -1,0 +1,10 @@
+
+[11:16:25]
+== opzione data all'avvio, in /etc/default/dnsmasq
+DNSMASQ_OPTS="--dhcp-option=3,192.168.10.1"
+1602 /usr/sbin/dnsmasq -x /run/dnsmasq/dnsmasq.pid -u dnsmasq -7 /etc/dnsmasq.d,.dpkg-dist,.dpkg-old,.dpkg-new --dhcp-option=3,192.168.10.1 --local-service --trust-anchor=.,20326,8,2,E06D44B80B8F1D39A95C0B0D7C65D08458E880409BBC683457104237C7F8EC8D --trust-anchor=.,38696,8,2,683D2D0ACB8C9B712A1948B27F741219298D0A450D612C483AF444A4C0FB2B16
+riparato: 301 codice 0 | default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+guasto: Il guasto non è pronto: la scheda enp0s9 di net-arch non è come alla fine del passo 7 della lezione 05. Rifai il passo 7, poi rilancia.  make: *** [Makefile:170: rete-guasto] Error 1  [password chieste: 1] rc=2 
+sintomo: 301 codice 0 | default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+dhcp-range=192.168.10.100,192.168.10.199,12h dhcp-option=option:router,192.168.1.1 dhcp-host=08:00:27:00:0a:03,192.168.10.10 
+tornato: 301 codice 0 | default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 

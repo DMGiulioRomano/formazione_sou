@@ -1,0 +1,25 @@
+
+######## 1: Debian  [11:02:40]
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+dnsmasq is already the newest version (2.91-1+deb13u2).
+Summary:
+  Upgrading: 0, Installing: 0, Removing: 0, Not Upgrading: 9
+# DHCP della filiale, solo sulla lan
+port=0
+interface=enp0s9
+bind-interfaces
+dhcp-range=192.168.10.100,192.168.10.199,2m
+dhcp-option=option:router,192.168.10.1
+dhcp-option=option:dns-server,1.1.1.1
+dnsmasq: syntax check OK.
+codice 0
+active
+enabled
+State  Recv-Q Send-Q  Local Address:Port Peer Address:PortProcess                           
+UNCONN 0      0      0.0.0.0%enp0s9:67        0.0.0.0:*    users:(("dnsmasq",pid=1270,fd=4))
+UNCONN 0      0           10.0.2.15:68        0.0.0.0:*    users:(("dhcpcd",pid=754,fd=3))  

@@ -1,0 +1,45 @@
+dhcp-host=08:00:27:00:0a:03,192.168.10.10
+1798455669 08:00:27:00:0a:03 192.168.10.130 net-arch ff:ed:4e:f8:d7:00:02:00:00:ab:11:66:fa:28:b5:e1:76:e2:9d
+10:59:38
+12:00:09 Request   192.168.10.130.68 > 192.168.10.1.67
+12:00:09 NACK      192.168.10.1.67 > 255.255.255.255.68  MSG "static lease available"
+12:00:10 Discover  0.0.0.0.68 > 255.255.255.255.67
+12:00:10 Offer     192.168.10.1.67 > 192.168.10.10.68  Lease-Time 43200  RN 21600  RB 37800
+12:00:10 Request   0.0.0.0.68 > 255.255.255.255.67
+12:00:11 ACK       192.168.10.1.67 > 192.168.10.10.68  Lease-Time 43200  RN 21600  RB 37800
+Timestamp: Mon Dec 28 11:00:09 2026 155204 usec
+Deleted 4: enp0s9    inet 192.168.10.130/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 61sec preferred_lft 61sec
+Timestamp: Mon Dec 28 11:00:10 2026 385479 usec
+4: enp0s9    inet 192.168.10.10/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 43200sec preferred_lft 43200sec
+ping perse:
+da 23 a 26 (2)
+[1798455753.509903] 64 bytes from 1.1.1.1: icmp_seq=168 ttl=254 time=1.50 ms
+[1798455754.511934] 64 bytes from 1.1.1.1: icmp_seq=169 ttl=254 time=1.96 ms
+[1798455755.513722] 64 bytes from 1.1.1.1: icmp_seq=170 ttl=254 time=1.84 ms
+Dec 28 11:58:53 net-debian dnsmasq[1033]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+Dec 28 11:58:53 net-debian dnsmasq-dhcp[1033]: DHCP, IP range 192.168.10.100 -- 192.168.10.199, lease time 2m
+Dec 28 11:58:53 net-debian dnsmasq-dhcp[1033]: DHCP, sockets bound exclusively to interface enp0s9
+Dec 28 11:58:54 net-debian systemd[1]: Started dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server.
+Dec 28 11:59:09 net-debian dnsmasq-dhcp[1033]: DHCPDISCOVER(enp0s9) 08:00:27:00:0a:03
+Dec 28 11:59:09 net-debian dnsmasq-dhcp[1033]: DHCPOFFER(enp0s9) 192.168.10.130 08:00:27:00:0a:03
+Dec 28 11:59:09 net-debian dnsmasq-dhcp[1033]: DHCPREQUEST(enp0s9) 192.168.10.130 08:00:27:00:0a:03
+Dec 28 11:59:09 net-debian dnsmasq-dhcp[1033]: DHCPACK(enp0s9) 192.168.10.130 08:00:27:00:0a:03 net-arch
+Dec 28 11:59:44 net-debian systemd[1]: Stopping dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server...
+Dec 28 11:59:45 net-debian dnsmasq[1033]: exiting on receipt of SIGTERM
+Dec 28 11:59:45 net-debian systemd[1]: dnsmasq.service: Deactivated successfully.
+Dec 28 11:59:45 net-debian systemd[1]: Stopped dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server.
+Dec 28 11:59:45 net-debian systemd[1]: dnsmasq.service: Consumed 2.087s CPU time, 2.4M memory peak.
+Dec 28 11:59:45 net-debian systemd[1]: Starting dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server...
+Dec 28 11:59:46 net-debian dnsmasq[1195]: started, version 2.91 DNS disabled
+Dec 28 11:59:46 net-debian dnsmasq[1195]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+Dec 28 11:59:46 net-debian dnsmasq-dhcp[1195]: DHCP, IP range 192.168.10.100 -- 192.168.10.199, lease time 12h
+Dec 28 11:59:46 net-debian dnsmasq-dhcp[1195]: DHCP, sockets bound exclusively to interface enp0s9
+Dec 28 11:59:47 net-debian systemd[1]: Started dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server.
+Dec 28 12:00:09 net-debian dnsmasq-dhcp[1195]: DHCPREQUEST(enp0s9) 192.168.10.130 08:00:27:00:0a:03
+Dec 28 12:00:09 net-debian dnsmasq-dhcp[1195]: DHCPNAK(enp0s9) 192.168.10.130 08:00:27:00:0a:03 static lease available
+Dec 28 12:00:10 net-debian dnsmasq-dhcp[1195]: DHCPDISCOVER(enp0s9) 192.168.10.130 08:00:27:00:0a:03
+Dec 28 12:00:10 net-debian dnsmasq-dhcp[1195]: DHCPOFFER(enp0s9) 192.168.10.10 08:00:27:00:0a:03
+Dec 28 12:00:11 net-debian dnsmasq-dhcp[1195]: DHCPREQUEST(enp0s9) 192.168.10.10 08:00:27:00:0a:03
+Dec 28 12:00:11 net-debian dnsmasq-dhcp[1195]: DHCPACK(enp0s9) 192.168.10.10 08:00:27:00:0a:03 net-arch

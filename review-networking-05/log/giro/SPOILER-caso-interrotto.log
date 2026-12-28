@@ -1,0 +1,19 @@
+== riparato, poi Ctrl+C dopo 0.3 s
+dcd4e34c active 0 ritardo 0.3: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+dcd4e34c active 0 cableconnected3="on"
+== riparato, poi Ctrl+C dopo 1 s
+dcd4e34c active 0 ritardo 1: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+dcd4e34c active 0 cableconnected3="on"
+== riparato, poi Ctrl+C dopo 2 s
+dcd4e34c active 0 ritardo 2: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+dcd4e34c active 0 cableconnected3="on"
+== riparato, poi Ctrl+C dopo 4 s
+dcd4e34c active 0 ritardo 4: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+dcd4e34c active 0 cableconnected3="on"
+== riparato, poi Ctrl+C dopo 8 s
+dcd4e34c active 0 ritardo 8: rc=0; ultime: 
+6306622f active 0 cableconnected3="on"
+poi rilanciato:
+Password di remoto per sudo: 
+Lezione 05: guasto pronto.
+[password chieste: 1] rc=0

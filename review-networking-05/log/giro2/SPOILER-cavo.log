@@ -1,0 +1,11 @@
+
+[11:14:56]
+== Ctrl+C mentre il cavo e' staccato
+ritardo 5: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+cableconnected3="on"
+ritardo 6: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+cableconnected3="on"
+ritardo 7: rc=0; ultime: 
+cableconnected3="on"
+poi: Lezione 05: guasto pronto.  [password chieste: 1] rc=0 
+tornato: 301 codice 0 | default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 

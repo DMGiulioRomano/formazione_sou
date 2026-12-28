@@ -1,0 +1,6 @@
+Timestamp: Mon Dec 28 11:00:09 2026 155204 usec
+Deleted 4: enp0s9    inet 192.168.10.130/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 61sec preferred_lft 61sec
+Timestamp: Mon Dec 28 11:00:10 2026 385479 usec
+4: enp0s9    inet 192.168.10.10/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 43200sec preferred_lft 43200sec

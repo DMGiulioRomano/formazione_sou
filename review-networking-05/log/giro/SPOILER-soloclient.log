@@ -1,0 +1,16 @@
+
+[11:12:44]
+== guasto presente, e sulla Arch il file della lezione 04
+guasto: Lezione 05: guasto pronto.  [password chieste: 1] rc=0 
+sintomo: curl: (7) Failed to connect to 1.1.1.1:80 after 3092 ms: Could not connect to server
+000 codice 7 | default via 192.168.1.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+la verifica della lezione, sulla Arch: 301 codice 0 | default via 192.168.10.1 dev enp0s9 proto static 
+net-arch: spegnimento chiesto
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+dopo un riavvio della Arch: 301 codice 0 | default via 192.168.10.1 dev enp0s9 proto static  enp0s9           UP             192.168.10.10/24 
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+un altro portatile, net-arch2: curl: (7) Failed to connect to 1.1.1.1:80 after 3172 ms: Could not connect to server
+000 codice 7 | default via 192.168.1.1 dev enp0s9 proto dhcp src 192.168.10.100 metric 1024 
+cp: cannot stat '/tmp/n': No such file or directory
+tornato: 301 codice 0 | default via 192.168.10.1 dev enp0s9 proto static 
+net-arch2 dopo la riparazione sul server: 301 codice 0 | default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.100 metric 1024 

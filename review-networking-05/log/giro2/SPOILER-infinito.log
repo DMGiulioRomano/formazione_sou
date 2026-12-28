@@ -1,0 +1,12 @@
+
+[11:18:17]
+== lease infinito
+dnsmasq: syntax check OK.
+riavviato
+0 08:00:27:00:0a:03 192.168.10.10 net-arch ff:ed:4e:f8:d7:00:02:00:00:ab:11:66:fa:28:b5:e1:76:e2:9d
+riparato: 301 codice 0 | default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+guasto: Lezione 05: guasto pronto.  [password chieste: 1] rc=0 
+sintomo: curl: (7) Failed to connect to 1.1.1.1:80 after 3124 ms: Could not connect to server
+000 codice 7 | default via 192.168.1.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+dhcp-range=192.168.10.100,192.168.10.199,infinite dhcp-option=option:router,192.168.1.1 dhcp-host=08:00:27:00:0a:03,192.168.10.10 
+tornato: 301 codice 0 | default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 

@@ -1,0 +1,11 @@
+spawn ssh -t remoto@192.168.56.10
+[remoto@net-arch ~]$ su -
+Password: 
+[root@net-arch ~]# id -un; echo $PATH; networkctl reconfigure enp0s9; echo "codice $?"
+root
+/usr/local/sbin:/usr/local/bin:/usr/bin
+codice 0
+[root@net-arch ~]# exit
+logout
+[remoto@net-arch ~]$ exit
+logout

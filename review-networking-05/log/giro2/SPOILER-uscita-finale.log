@@ -1,0 +1,42 @@
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+# DHCP della filiale, solo sulla lan
+port=0
+interface=enp0s9
+bind-interfaces
+dhcp-range=192.168.10.100,192.168.10.199,12h
+dhcp-option=option:router,192.168.10.1
+dhcp-option=option:dns-server,1.1.1.1
+# net-arch, dal MAC di enp0s9
+dhcp-host=08:00:27:00:0a:03,192.168.10.10
+dnsmasq: syntax check OK.
+codice 0
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet 192.168.10.10/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 43193sec preferred_lft 43193sec
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=254 time=3.87 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=254 time=2.27 ms
+
+--- 1.1.1.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 2.266/3.069/3.872/0.803 ms
+codice 0
+### la copia .bak: che cosa dice il servizio
+dnsmasq: syntax check OK.
+test da solo: 0
+Job for dnsmasq.service failed because the control process exited with error code.
+See "systemctl status dnsmasq.service" and "journalctl -xeu dnsmasq.service" for details.
+Stopped dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server.
+dnsmasq.service: Consumed 1.960s CPU time, 2.4M memory peak.
+Starting dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server...
+illegal repeated keyword at line 2 of /etc/dnsmasq.d/lan.conf.bak
+FAILED to start up
+dnsmasq.service: Control process exited, code=exited, status=1/FAILURE
+dnsmasq.service: Failed with result 'exit-code'.
+Failed to start dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server.
+active

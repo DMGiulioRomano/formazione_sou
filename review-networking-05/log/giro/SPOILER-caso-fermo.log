@@ -1,0 +1,5 @@
+== dnsmasq fermo
+Password di remoto per sudo: 
+Il banco non è come alla fine del passo 7 della lezione 05: rifai il passo 7, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2

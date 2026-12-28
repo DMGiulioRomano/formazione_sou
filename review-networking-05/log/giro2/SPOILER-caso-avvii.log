@@ -1,0 +1,21 @@
+== net-debian spenta
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+== net-debian in avvio
+SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.30, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+== net-arch spenta
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+== net-arch in avvio
+Password di remoto per sudo: 
+Il guasto non è pronto: net-arch non risponde sulla lan. Se si sta avviando aspetta che finisca, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+== poi, accese:
+Password di remoto per sudo: 
+Lezione 05: guasto pronto.
+[password chieste: 1] rc=0

@@ -1,0 +1,14 @@
+
+[11:08:14]
+== gateway a mano sulla Arch, accanto a DHCP=ipv4
+col rimedio sul client: curl: (7) Failed to connect to 1.1.1.1:80 after 849 ms: Could not connect to server
+000 codice 7 | default via 192.168.10.1 dev enp0s9 proto static onlink 
+default via 192.168.1.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+guasto: Il guasto non è pronto: la scheda enp0s9 di net-arch non è come alla fine del passo 7 della lezione 05. Rifai il passo 7, poi rilancia.  make: *** [Makefile:170: rete-guasto] Error 1  [password chieste: 1] rc=2 
+-- faccio ciò che dice il messaggio: il passo 7, alla lettera
+--- 1.1.1.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 3.989/4.769/5.549/0.780 ms
+codice 0
+guasto: Il guasto non è pronto: la scheda enp0s9 di net-arch non è come alla fine del passo 7 della lezione 05. Rifai il passo 7, poi rilancia.  make: *** [Makefile:170: rete-guasto] Error 1  [password chieste: 1] rc=2 
+tornato: 301 codice 0 | default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
