@@ -379,3 +379,19 @@ aliases:
 **Hook `pre-commit`:** script in `.git/hooks` che Git lancia prima di ogni commit; non viene copiato da `git clone` e si salta con `--no-verify` → [[git-strategie-merge|Strategie di merge]].
 
 **CI (*Continuous Integration*):** controlli eseguiti sul server a ogni push o pull request, che possono bloccare il merge → [[git-strategie-merge|Strategie di merge]].
+
+**Remoto (*remote*) di Git:** un altro repository con cui il mio scambia commit, indicato nel `config` da un nome e un indirizzo; non è un riferimento → [[git-remoti|Remoti in Git]].
+
+**Repository bare:** repository senza working tree («spoglio»), fatto solo per ricevere e dare commit → [[git-remoti|Remoti in Git]].
+
+**Remote-tracking branch:** riferimento in `refs/remotes/`, come `ufficio/master`: la memoria di dov'era il branch del remoto all'ultimo contatto → [[git-remoti|Remoti in Git]].
+
+**Upstream («a monte»):** branch remoto collegato a un branch locale; dice a `git pull` e `git push` da dove e verso dove → [[git-remoti|Remoti in Git]].
+
+**Refspec:** in fetch e push, la parte che dice quale riferimento copiare e dove, nella forma `origine:destinazione` → [[git-remoti|Remoti in Git]].
+
+**Fetch / pull:** fetch scarica dal remoto e aggiorna i remote-tracking branch; pull è fetch seguito da merge (o da rebase con `--rebase`) → [[git-remoti|Remoti in Git]].
+
+**Tag:** nome fisso per un commit, in `refs/tags/`; a differenza di un branch non si sposta con i commit nuovi → [[git-remoti|Remoti in Git]].
+
+**Mirroring:** copia di tutti i riferimenti di un repository su un altro, che diventa identico: cancella anche ciò che nel primo non c'è → [[git-remoti|Remoti in Git]].
