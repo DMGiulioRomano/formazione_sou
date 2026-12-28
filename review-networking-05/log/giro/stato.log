@@ -1,0 +1,25 @@
+
+######## Stato: Arch  [10:49:01]
+[Match]
+Name=enp0s9
+
+[Network]
+DHCP=ipv4
+enp0s9           UP             192.168.10.10/24 metric 1024 
+default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+301
+codice 0
+
+######## Stato: Debian  [10:49:04]
+# DHCP della filiale, solo sulla lan
+port=0
+interface=enp0s9
+bind-interfaces
+dhcp-range=192.168.10.100,192.168.10.199,12h
+dhcp-option=option:router,192.168.10.1
+dhcp-option=option:dns-server,1.1.1.1
+# net-arch, dal MAC di enp0s9
+dhcp-host=08:00:27:00:0a:03,192.168.10.10
+active
+active
+net.ipv4.ip_forward = 1

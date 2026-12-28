@@ -9,7 +9,7 @@ for p in "$@"; do i=$(date +%s)
   case $p in banco) ./prepara-banco.sh > $O/$p.log 2>&1 ;;
     conferme5|conferme6) $p > $O/$p.log 2>&1 ;;
     nak|senza_reconf) ./tempi.sh $p > $O/tempi-$p.log 2>&1 ;;
-    rifai) ./guasto.exp 05 remoto > $O/$p.log 2>&1 ;;
+    rifai) (. ./amb.sh; ./guasto.exp 05 remoto) > $O/$p.log 2>&1 ;;
     SPOILER-soluzione) ./SPOILER-guasto05-soluzione.sh > $O/$p.log 2>&1 ;;
     SPOILER-riparazioni) ./SPOILER-guasto05-riparazioni.sh corretta tolta numero zero etichetta spostata forzata identita > $O/$p.log 2>&1 ;;
     SPOILER-caso-*) ./SPOILER-guasto05-casi.sh ${p#SPOILER-caso-} > $O/$p.log 2>&1 ;;

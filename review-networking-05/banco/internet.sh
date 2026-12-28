@@ -1,5 +1,7 @@
 # source internet.sh: accende «internet» se non c'è: 1.1.1.1 sul lo del Mac finto, HTTP e DNS
+# Con VBOXSIM_INTERNET=fuori c'è già, oltre una rotta (secondo-banco.sh)
 export VBOXSIM_DIR=${VBOXSIM_DIR:-/var/tmp/rete24}; mkdir -p "$VBOXSIM_DIR"
+echo 'nameserver 1.1.1.1' > "$VBOXSIM_DIR/resolv.conf"; [ "${VBOXSIM_INTERNET:-}" != fuori ] || return 0
 sysctl -qw net.ipv4.ping_group_range="0 2147483647"
 ip addr show lo | grep -q 1.1.1.1/32 || ip addr add 1.1.1.1/32 dev lo
 _q="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

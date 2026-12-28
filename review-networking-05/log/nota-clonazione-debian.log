@@ -1,0 +1,17 @@
+-r--r--r-- 1 root root 33 Dec 28 10:05 /etc/machine-id
+-rw-r--r-- 1 root root 33 Dec 28 10:25 /var/lib/dbus/machine-id
+a7623a8d9e9a495287e9d0624a51d962
+a7623a8d9e9a495287e9d0624a51d962
+dbus-bin: /usr/bin/dbus-uuidgen
+sshd-keygen.service enabled enabled
+-- tolto solo /etc/machine-id
+Initializing machine ID from D-Bus machine ID.
+a7623a8d9e9a495287e9d0624a51d962
+-- tolti tutti e due
+Initializing machine ID from random generator.
+83363e7cd3214867945072ab2983b665
+-- dbus-uuidgen --ensure
+-rw-r--r-- 1 root root 33 Dec 28 11:50 /var/lib/dbus/machine-id
+83363e7cd3214867945072ab2983b665
+-- la VM
+a7623a8d9e9a495287e9d0624a51d962

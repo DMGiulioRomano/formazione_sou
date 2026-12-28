@@ -1,0 +1,5 @@
+spawn env LEZIONE=05 make -s -C /home/user/pr21 rete-guasto
+/home/user/pr21/lab/networking/guasti/05.sh: line 29: VBoxManage: command not found
+make: *** [Makefile:170: rete-guasto] Error 127
+
+[password chieste: 0] rc=2
