@@ -22,6 +22,7 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 | Redirezione: chi la esegue e quando (la shell, prima del comando) | 5 | 02 P3; quotidiano 2026-12-07; `estrai.sh` 2026-12-07; settimanale 2026-12-14; `cleanup` 2026-12-17 |
 | Zero iniziale letto come ottale | 4 | 02 P0; 02 P2; quotidiano 2026-12-09; quotidiano 2026-12-15 |
 | Subshell: `exit`, variabili e cartella corrente che si perdono | 5 | 13 P2; 02 P2 (due volte); settimanale 2026-12-03; settimanale 2026-12-07 |
+| Dentro le quadre di una regex: `\|` letta come OR, o l'insieme letto come più di un carattere | 3 | esercizio 7 track extra 2026-12-22; quotidiano 2026-12-23; settimanale 2026-12-28 |
 | Lavoro fermato (Ctrl+Z) creduto terminato | 3 | 25 P0; quotidiano 2026-12-04; `verifica.sh` del port scanner 2026-12-10 |
 
 ## Scripting
@@ -46,9 +47,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Cosa stampa `bash -x` e dove
 - **Fonte:** [[01-primo-script]] D26
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-11-12 ❌ lezione · 2026-12-07 ◐ quotidiano
-- **Forme usate:** previsione, `bash -x s.sh > out.txt` con `n=3; echo "ciao $n"`: terminale e file (2026-12-07)
+- **Livello:** 1 · **Prossima:** 2027-01-11
+- **Esiti:** 2026-11-12 ❌ lezione · 2026-12-07 ◐ quotidiano · 2026-12-28 ✅ quotidiano
+- **Forme usate:** previsione, `bash -x s.sh > out.txt` con `n=3; echo "ciao $n"`: terminale e file (2026-12-07); leggere una traccia, `+ rm mio file.txt` e `2> traccia.txt` (2026-12-28)
 
 ### I permessi sono metadati dell'inode
 - **Fonte:** [[01-primo-script]] D27
@@ -124,9 +125,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### `-z`, `-f`, `-r`: il nome o il file
 - **Fonte:** [[02-decisioni]] P1 D11
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-11-26 ❌ lezione · 2026-12-04 ◐ quotidiano · 2026-12-07 ❌ lezione (`[ -f uscita ]` in `estrai.sh`: una cartella con quel nome passava)
-- **Forme usate:** previsione, i tre test su `""`, `/etc`, `/etc/shadow` e `nonesiste` (2026-12-04)
+- **Livello:** 1 · **Prossima:** 2027-01-11
+- **Esiti:** 2026-11-26 ❌ lezione · 2026-12-04 ◐ quotidiano · 2026-12-07 ❌ lezione (`[ -f uscita ]` in `estrai.sh`: una cartella con quel nome passava) · 2026-12-28 ✅ quotidiano
+- **Forme usate:** previsione, i tre test su `""`, `/etc`, `/etc/shadow` e `nonesiste` (2026-12-04); trovare l'errore, `[[ -z $file ]]` per riconoscere un log di 0 byte (2026-12-28)
 
 ### Le fonti degli utenti: `nsswitch.conf`, SSSD, `getent`
 - **Fonte:** [[02-decisioni]] P1 D13
@@ -142,9 +143,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Pipe e `$( )` girano in subshell: `exit` e variabili si perdono
 - **Fonte:** [[02-decisioni]] P2
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-11-27 ❌ lezione · 2026-11-27 ❌ lezione · 2026-12-03 ◐ settimanale · 2026-12-04 ◐ quotidiano · 2026-12-07 ◐ settimanale
-- **Forme usate:** previsione, `printf | while` con un contatore e `exit 3` nel corpo, poi `echo` di contatore e `$?` (2026-12-03); previsione, `(cd /etc && false) || ( echo "errore $?"; pwd; exit 5 )` (2026-12-04); previsione, `echo /etc | while read -r d; do cd "$d"; done; pwd` (2026-12-07)
+- **Livello:** 1 · **Prossima:** 2027-01-11
+- **Esiti:** 2026-11-27 ❌ lezione · 2026-11-27 ❌ lezione · 2026-12-03 ◐ settimanale · 2026-12-04 ◐ quotidiano · 2026-12-07 ◐ settimanale · 2026-12-28 ✅ quotidiano (dubbio su cosa cattura `$( )`: solo lo stdout)
+- **Forme usate:** previsione, `printf | while` con un contatore e `exit 3` nel corpo, poi `echo` di contatore e `$?` (2026-12-03); previsione, `(cd /etc && false) || ( echo "errore $?"; pwd; exit 5 )` (2026-12-04); previsione, `echo /etc | while read -r d; do cd "$d"; done; pwd` (2026-12-07); previsione, `exit 2` in una funzione chiamata con `stato=$(verifica …)` (2026-12-28)
 
 ### `<` vuole un file, `<<<` un testo
 - **Fonte:** [[02-decisioni]] P2
@@ -220,9 +221,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Il codice di uscita di uno script: l'ultimo comando, `if` falso senza `else`
 - **Fonte:** [[02-decisioni]] P3
-- **Livello:** 1 · **Prossima:** 2026-12-18
-- **Esiti:** 2026-12-04 ✅ quotidiano
-- **Forme usate:** crocette, script con il solo `if [[ $f == *.tar ]]` lanciato su `note.txt` (2026-12-04)
+- **Livello:** 2 · **Prossima:** 2027-01-27
+- **Esiti:** 2026-12-04 ✅ quotidiano · 2026-12-28 ✅ settimanale
+- **Forme usate:** crocette, script con il solo `if [[ $f == *.tar ]]` lanciato su `note.txt` (2026-12-04); previsione, comando inesistente a metà script e `echo` finale (2026-12-28)
 
 ### *Pattern substitution* ancorata alla fine (`${n/%.gz/}`)
 - **Fonte:** [[02-decisioni]] P3
@@ -498,15 +499,15 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Cosa va preso da un canale fidato: la chiave, non la firma
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D3
-- **Livello:** 0 · **Prossima:** 2026-12-24
-- **Esiti:** 2026-12-06 ❌ lezione · 2026-12-17 ❌ quotidiano (detto due volte che va presa la firma, una volta «una chiave basata sulla mia e sulla sua»; spiegazione chiesta)
-- **Forme usate:** aperta, quale dei tre file prendere da un altro canale (2026-12-17)
+- **Livello:** 1 · **Prossima:** 2027-01-11
+- **Esiti:** 2026-12-06 ❌ lezione · 2026-12-17 ❌ quotidiano (detto due volte che va presa la firma, una volta «una chiave basata sulla mia e sulla sua»; spiegazione chiesta) · 2026-12-28 ✅ settimanale
+- **Forme usate:** aperta, quale dei tre file prendere da un altro canale (2026-12-17); crocette, chiave per firmare e chiave per verificare, e da dove prenderla (2026-12-28)
 
 ### Verificare una firma con `gpg` (WKD, `--verify`)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D3
-- **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-06 ❌ lezione · 2026-12-22 ◐ quotidiano (prima «firmata con la chiave pubblica»; con «pubblica vuol dire che ce l'hanno tutti» arrivato a privata per firmare e pubblica per verificare, poi alla chiave da non prendere dal mirror)
-- **Forme usate:** aperta, mirror ostile che sostituisce ISO e `.sig` (2026-12-22)
+- **Livello:** 1 · **Prossima:** 2027-01-11
+- **Esiti:** 2026-12-06 ❌ lezione · 2026-12-22 ◐ quotidiano (prima «firmata con la chiave pubblica»; con «pubblica vuol dire che ce l'hanno tutti» arrivato a privata per firmare e pubblica per verificare, poi alla chiave da non prendere dal mirror) · 2026-12-28 ✅ settimanale
+- **Forme usate:** aperta, mirror ostile che sostituisce ISO e `.sig` (2026-12-22); crocette, chiave per firmare e chiave per verificare, e da dove prenderla (2026-12-28)
 
 ### A cosa serve la scadenza di una chiave (se perdo chiave e certificato di revoca)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D9
@@ -546,9 +547,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Perché l'orologio va sincronizzato prima di installare (firme, scadenze, certificati)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D26
-- **Livello:** 0 · **Prossima:** 2026-12-28
-- **Esiti:** 2026-12-06 ❌ lezione · 2026-12-21 ❌ quotidiano («serve l'orario quando si richiede il pacchetto, non ricordo perché»; con l'indizio di certificati e chiavi, spiegazione chiesta)
-- **Forme usate:** aperta, data ferma al 2019: cosa si rompe nell'installazione (2026-12-21)
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-06 ❌ lezione · 2026-12-21 ❌ quotidiano («serve l'orario quando si richiede il pacchetto, non ricordo perché»; con l'indizio di certificati e chiavi, spiegazione chiesta) · 2026-12-28 ❌ settimanale (causa giusta al primo colpo, l'orologio indietro; creduto un confronto con l'orario del server, spiegazione chiesta: è con *Not Before* nel certificato)
+- **Forme usate:** aperta, data ferma al 2019: cosa si rompe nell'installazione (2026-12-21); aperta, `certificate is not yet valid` da `curl` dopo uno snapshot di sei mesi fa (2026-12-28)
 
 ### Filesystem della partizione EFI (FAT, letto dal firmware)
 - **Fonte:** [[laboratorio-installazione-arch-fisico]] D30
@@ -654,9 +655,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Firewall che rifiuta: ICMP *host prohibited*, mostrato come «No route to host»
 - **Fonte:** [[laboratorio-port-scanner]] extra firewall
-- **Livello:** 0 · **Prossima:** 2026-12-28
-- **Esiti:** 2026-12-11 ❌ quotidiano («non so») · 2026-12-14 ❌ domande sul port scanner (Debian con firewall DROP: risposto codice 2, «uso sbagliato»; è 3, nessuna porta ha risposto) · 2026-12-14 ◐ settimanale (detto «risponde il kernel»; arrivato a `RST` per la 23, firewall e ICMP per la 8080; «non so» sulla 9000, con l’indizio delle due scelte del firewall arrivato a «lo scarta in silenzio») · 2026-12-15 ◐ esercizio track 1 step 5 («Connessione rifiutata» e «Nessun instradamento» creduti errori di `curl` e di HTTP; con l'indizio «nessuna riga `>`» arrivato a `RST` del kernel e ICMP del firewall) · 2026-12-21 ❌ settimanale (`curl` verso Apache dietro firewalld senza `http`: scelto `Connection refused`, che è il `RST` del kernel quando nessuno ascolta)
-- **Forme usate:** crocette, 8080 in ascolto sulla Rocky e «No route to host» dalla Debian (2026-12-11); aperta, chi risponde a 23 (`RST`), 8080 (*REJECT*, ICMP) e 9000 (*DROP*) (2026-12-14); crocette, codice del port scanner con la Debian dietro DROP (2026-12-14); crocette, `curl` verso Apache con firewalld senza `http` (2026-12-21)
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-11 ❌ quotidiano («non so») · 2026-12-14 ❌ domande sul port scanner (Debian con firewall DROP: risposto codice 2, «uso sbagliato»; è 3, nessuna porta ha risposto) · 2026-12-14 ◐ settimanale (detto «risponde il kernel»; arrivato a `RST` per la 23, firewall e ICMP per la 8080; «non so» sulla 9000, con l’indizio delle due scelte del firewall arrivato a «lo scarta in silenzio») · 2026-12-15 ◐ esercizio track 1 step 5 («Connessione rifiutata» e «Nessun instradamento» creduti errori di `curl` e di HTTP; con l'indizio «nessuna riga `>`» arrivato a `RST` del kernel e ICMP del firewall) · 2026-12-21 ❌ settimanale (`curl` verso Apache dietro firewalld senza `http`: scelto `Connection refused`, che è il `RST` del kernel quando nessuno ascolta) · 2026-12-28 ❌ settimanale (`Connection refused` attribuito al firewall senza il servizio `http`; è il `RST` del kernel quando nessuno ascolta)
+- **Forme usate:** crocette, 8080 in ascolto sulla Rocky e «No route to host» dalla Debian (2026-12-11); aperta, chi risponde a 23 (`RST`), 8080 (*REJECT*, ICMP) e 9000 (*DROP*) (2026-12-14); crocette, codice del port scanner con la Debian dietro DROP (2026-12-14); crocette, `curl` verso Apache con firewalld senza `http` (2026-12-21); crocette, dalla risposta `Connection refused` alla causa (2026-12-28)
 
 ### `ping` usa ICMP: dice che il kernel risponde, non quali porte sono aperte
 - **Fonte:** [[laboratorio-port-scanner]] P1 D6
@@ -702,9 +703,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Prenotazione DHCP legata al MAC (`dhcpserver modify --fixed-address`)
 - **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
-- **Livello:** 0 · **Prossima:** 2026-12-28
-- **Esiti:** 2026-12-15 ❌ quotidiano (scelto il nome host) · 2026-12-21 ❌ quotidiano (detto «settato su statico»; a cosa è legata: «non so», spiegazione chiesta)
-- **Forme usate:** crocette, a cosa è legata la prenotazione di `.4` (2026-12-15); aperta, perché `.7` dopo la reinstallazione e come tornare a `.4` (2026-12-21)
+- **Livello:** 1 · **Prossima:** 2027-01-11
+- **Esiti:** 2026-12-15 ❌ quotidiano (scelto il nome host) · 2026-12-21 ❌ quotidiano (detto «settato su statico»; a cosa è legata: «non so», spiegazione chiesta) · 2026-12-28 ✅ quotidiano
+- **Forme usate:** crocette, a cosa è legata la prenotazione di `.4` (2026-12-15); aperta, perché `.7` dopo la reinstallazione e come tornare a `.4` (2026-12-21); confronto, reinstallazione con la stessa scheda e scheda sostituita (2026-12-28)
 
 ### DHCP: il server riconosce il client dal client identifier (DUID), che sta sul disco
 - **Fonte:** quotidiano 2026-12-21, track 1 step 5
@@ -732,9 +733,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Vagrant: box, Vagrantfile, `.vagrant/` fuori da git, inoltro ssh con `id: "ssh"`
 - **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
-- **Livello:** 0 · **Prossima:** 2026-12-24
-- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 5 (`vagrant init --minimal` senza il nome della box: sarebbe uscito `config.vm.box = "base"`; giusti `.vagrant/` nel `.gitignore` per la `private_key`, `halt` contro `destroy`, `reload` per applicare la rete) · 2026-12-22 ❌ quotidiano («non ricordo»; dopo un indizio rimandato su mia richiesta, da rivedere in settimana)
-- **Forme usate:** aperta, `vagrant up` di un collega dal repo clonato, senza `.vagrant/` (2026-12-22)
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 5 (`vagrant init --minimal` senza il nome della box: sarebbe uscito `config.vm.box = "base"`; giusti `.vagrant/` nel `.gitignore` per la `private_key`, `halt` contro `destroy`, `reload` per applicare la rete) · 2026-12-22 ❌ quotidiano («non ricordo»; dopo un indizio rimandato su mia richiesta, da rivedere in settimana) · 2026-12-28 ❌ settimanale (rimandato di nuovo su mia richiesta, senza risposta)
+- **Forme usate:** aperta, `vagrant up` di un collega dal repo clonato, senza `.vagrant/` (2026-12-22); aperta, repo con `.vagrant/` e senza `Vagrantfile`, non risposta (2026-12-28)
 
 ### Docker sul Mac: i container usano il kernel Linux, Colima crea una VM con `dockerd`
 - **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
@@ -773,15 +774,15 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Forme usate:** —
 ### umask: `modo & ~umask` in bit, `touch` chiede 0666 e non dà mai la `x`; `touch` su un file esistente cambia solo le date
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`)
-- **Livello:** 0 · **Prossima:** 2026-12-28
-- **Esiti:** 2026-12-16 ◐ quotidiano (previsto 665 alla creazione, poi 765 dopo `chmod u+x`; spiegato il calcolo in bit, arrivato a 644 e 744; in lettere prima `-rwxrw-rw-`, poi `r--` per gruppo e altri; secondo `touch` giusto) · 2026-12-21 ❌ settimanale (umask `0027`: scelto `-rwxr-x---`, cioè 0777 meno la umask; `touch` chiede 0666, giusto `-rw-r-----`)
-- **Forme usate:** previsione, `umask 0022; touch f; chmod u+x f; touch f; ls -l f | cut -c1-10` (2026-12-16); crocette, umask `0027` e `touch` (2026-12-21)
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-16 ◐ quotidiano (previsto 665 alla creazione, poi 765 dopo `chmod u+x`; spiegato il calcolo in bit, arrivato a 644 e 744; in lettere prima `-rwxrw-rw-`, poi `r--` per gruppo e altri; secondo `touch` giusto) · 2026-12-21 ❌ settimanale (umask `0027`: scelto `-rwxr-x---`, cioè 0777 meno la umask; `touch` chiede 0666, giusto `-rw-r-----`) · 2026-12-28 ❌ settimanale (umask `0027`: scelto `rwxr-x---` anche per il file; rispiegazione chiesta)
+- **Forme usate:** previsione, `umask 0022; touch f; chmod u+x f; touch f; ls -l f | cut -c1-10` (2026-12-16); crocette, umask `0027` e `touch` (2026-12-21); crocette, umask `0027` con `mkdir` e `touch` insieme (2026-12-28)
 
 ### `chgrp` senza root: il proprietario può dare il file solo a un gruppo di cui fa parte
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`)
-- **Livello:** 0 · **Prossima:** 2026-12-28
-- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 7 (previsto `chgrp foobar foo.log` senza `sudo`, `Operation not permitted`; con `id` ha capito: `remoto` non è in `foobar`) · 2026-12-21 ❌ settimanale («non lo so», poi con l'indizio di `id` spiegazione chiesta; spiegati la regola, `usermod -aG` e il nuovo login)
-- **Forme usate:** aperta, perché `Operation not permitted` su un file proprio e come farlo funzionare (2026-12-21)
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 7 (previsto `chgrp foobar foo.log` senza `sudo`, `Operation not permitted`; con `id` ha capito: `remoto` non è in `foobar`) · 2026-12-21 ❌ settimanale («non lo so», poi con l'indizio di `id` spiegazione chiesta; spiegati la regola, `usermod -aG` e il nuovo login) · 2026-12-28 ◐ settimanale (prima «serve root», poi «il file è mio o del mio gruppo»; con `id` arrivato all'appartenenza al gruppo; gruppi della shell creduti variabili d'ambiente, poi «fissati all'avvio della shell»)
+- **Forme usate:** aperta, perché `Operation not permitted` su un file proprio e come farlo funzionare (2026-12-21); aperta, `chgrp` che fallisce prima e dopo `usermod -aG` nello stesso terminale (2026-12-28)
 ### `ls -l` su un collegamento simbolico mostra il collegamento (`l`), con la `/` finale lo segue; `/bin` è un collegamento a `usr/bin` (usrmerge)
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 1 di `shell_linux.pdf`
 - **Livello:** 0 · **Prossima:** 2026-12-28
@@ -790,9 +791,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### L'ordine alfabetico di `ls` e `sort` dipende dal locale (`LC_COLLATE`): in `C` le maiuscole vengono prima
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 2 di `shell_linux.pdf`
-- **Livello:** 0 · **Prossima:** 2026-12-28
-- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 7 (previsto che `LC_ALL=C ls /etc | head -7` desse la stessa lista; dall'output ha visto le maiuscole in testa) · 2026-12-21 ❌ settimanale (scelto `a b A B`, minuscole prima; in `C` l'ordine è quello dei codici ASCII, `A B a b`)
-- **Forme usate:** crocette, `printf 'b\nB\na\nA\n' | LC_ALL=C sort` (2026-12-21)
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 7 (previsto che `LC_ALL=C ls /etc | head -7` desse la stessa lista; dall'output ha visto le maiuscole in testa) · 2026-12-21 ❌ settimanale (scelto `a b A B`, minuscole prima; in `C` l'ordine è quello dei codici ASCII, `A B a b`) · 2026-12-28 ◐ settimanale (prima solo «usa il linguaggio C», senza l'ordine; con l'indizio sui codici dei caratteri ordine e motivo giusti)
+- **Forme usate:** crocette, `printf 'b\nB\na\nA\n' | LC_ALL=C sort` (2026-12-21); previsione, `LC_ALL=C ls` con `appunti`, `README`, `9`, `Zeta`, `10` (2026-12-28)
 ### `relatime`: l'`atime` si aggiorna solo se è più vecchio di `mtime`/`ctime` o di 24 ore
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 4 di `shell_linux.pdf`
 - **Livello:** 0 · **Prossima:** 2026-12-23
@@ -850,9 +851,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Forme usate:** aperta, cosa cancella `find /var/tmp -name '*.log' -o -name '*.tmp' -delete` (2026-12-17)
 ### `find -size N` vuol dire «uguale», arrotondando per eccesso all'unità: `+N` più di, `-1M` solo file vuoti
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 13 di `15-soluzioni.pdf`
-- **Livello:** 0 · **Prossima:** 2026-12-28
-- **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (scritto `-size 1M`, previsto che trovasse il file da 5 MB; visto l'output atteso, ricavato `+` e l'arrotondamento di 1,5 MiB a 2) · 2026-12-17 ❌ quotidiano (scelto «da 1 MiB in su»: è `+1M`; `1M` è uguale dopo l'arrotondamento, da 1 byte a 1 MiB) · 2026-12-21 ❌ settimanale (`-size -1M`: scelto «i file sotto 1 MiB»; arrotondati per eccesso valgono almeno 1, e meno di 1 è solo 0: il file vuoto)
-- **Forme usate:** crocette, cosa trova `-size 1M` (2026-12-17); crocette, cosa trova `-size -1M` (2026-12-21)
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-16 ◐ esercizio track 1 step 7 (scritto `-size 1M`, previsto che trovasse il file da 5 MB; visto l'output atteso, ricavato `+` e l'arrotondamento di 1,5 MiB a 2) · 2026-12-17 ❌ quotidiano (scelto «da 1 MiB in su»: è `+1M`; `1M` è uguale dopo l'arrotondamento, da 1 byte a 1 MiB) · 2026-12-21 ❌ settimanale (`-size -1M`: scelto «i file sotto 1 MiB»; arrotondati per eccesso valgono almeno 1, e meno di 1 è solo 0: il file vuoto) · 2026-12-28 ❌ settimanale (scelto `-1024k` per i file sotto 1 MiB: perde quelli fra 1023 KiB e 1 MiB; non sapeva che 1048576 byte sono 1 MiB)
+- **Forme usate:** crocette, cosa trova `-size 1M` (2026-12-17); crocette, cosa trova `-size -1M` (2026-12-21); crocette, quale comando trova tutti e soli i file sotto 1 MiB (2026-12-28)
 ### Nome di file che comincia con `-`: `rm -- -ltc` o `rm ./-ltc` (le virgolette non bastano, le toglie la shell)
 - **Fonte:** track 1 step 7 (`esercizi/track-1/7`), esercizio 7 di `15-soluzioni.pdf`
 - **Livello:** 1 · **Prossima:** 2026-12-31
@@ -925,9 +926,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Array senza `declare -A`: l'indice è aritmetico, una parola vale 0 e i valori si sovrascrivono
 - **Fonte:** track 1 step 8 (`esercizi/track-1/8`)
-- **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-18 ◐ esercizio track 1 step 8 (giusto chiave-valore come un dizionario; senza `declare -A` previsto «lo considera array normale»; con l'indizio di `$(( Charles ))` detto 0, poi «non stampa nessuno»; con `x=…` assegnata tre volte arrivato a «stampa l'ultimo») · 2026-12-22 ❌ quotidiano (scelto `3 2`, come un array associativo)
-- **Forme usate:** crocette, `a[mele]=3; a[pere]=5` e poi valore e numero di elementi (2026-12-22)
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-18 ◐ esercizio track 1 step 8 (giusto chiave-valore come un dizionario; senza `declare -A` previsto «lo considera array normale»; con l'indizio di `$(( Charles ))` detto 0, poi «non stampa nessuno»; con `x=…` assegnata tre volte arrivato a «stampa l'ultimo») · 2026-12-22 ❌ quotidiano (scelto `3 2`, come un array associativo) · 2026-12-28 ◐ settimanale (notata la mancanza di `declare -A`, previsto comunque `Roma`; con l'indizio sul tipo degli indici arrivato a `Parigi`)
+- **Forme usate:** crocette, `a[mele]=3; a[pere]=5` e poi valore e numero di elementi (2026-12-22); previsione, `capitale[italia]` e `capitale[francia]`, con un comando inesistente a metà script (2026-12-28)
 
 ### Glob e regex: in regex `*` ripete il pezzo prima, zero o più volte
 - **Fonte:** [[regex|Espressioni regolari]]; track extra 7
@@ -955,9 +956,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Regex: dentro le quadre `|` e `$` sono letterali, per due alternative serve il gruppo
 - **Fonte:** esercizio 7 track extra (`esercizi/track-extra/bash/7`)
-- **Livello:** 0 · **Prossima:** 2026-12-30
-- **Esiti:** 2026-12-22 ❌ esercizio (proposte insieme `[^!|$]` e `([^!]|$)`, preferita la seconda, giusta) · 2026-12-23 ❌ quotidiano (scelto anche `#|nota`: la `|` dentro `[^…]` letta come OR e non come carattere escluso)
-- **Forme usate:** crocette, `^#[^!|$]` su `#!/bin/bash`, `#`, `#|nota`, `# nota` (2026-12-23)
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-22 ❌ esercizio (proposte insieme `[^!|$]` e `([^!]|$)`, preferita la seconda, giusta) · 2026-12-23 ❌ quotidiano (scelto anche `#|nota`: la `|` dentro `[^…]` letta come OR e non come carattere escluso) · 2026-12-28 ❌ settimanale (accettate `|` e `cc`: la `|` è fra i caratteri esclusi, e `[^…]` è un carattere solo)
+- **Forme usate:** crocette, `^#[^!|$]` su `#!/bin/bash`, `#`, `#|nota`, `# nota` (2026-12-23); crocette, `^[^a|b]$` su `a`, `|`, `c`, `cc` (2026-12-28)
 
 ### Regex: una classe è un solo carattere, l'intervallo è fra caratteri e non fra numeri (`[0-255]`)
 - **Fonte:** esercizio 8 track extra (`esercizi/track-extra/bash/8`)
@@ -1005,9 +1006,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Cosa registra un commit: istantanea, non differenze
 - **Fonte:** esercizio 1 git track extra (`esercizi/track-extra/git`), test sui prerequisiti
-- **Livello:** 0 · **Prossima:** 2026-12-30
-- **Esiti:** 2026-12-22 ❌ esercizio (creduto che un commit contenga solo le righe cambiate rispetto al precedente) · 2026-12-23 ❌ lezione (detto che il secondo commit elenca solo il file cambiato; arrivato a «tutti» pensando a chi clona)
-- **Forme usate:** crocette, che cosa registra Git in un commit (2026-12-22); aperta, `a.txt` e `b.txt` con solo `a.txt` cambiato: quali file elenca il secondo commit (2026-12-23)
+- **Livello:** 1 · **Prossima:** 2027-01-11
+- **Esiti:** 2026-12-22 ❌ esercizio (creduto che un commit contenga solo le righe cambiate rispetto al precedente) · 2026-12-23 ❌ lezione (detto che il secondo commit elenca solo il file cambiato; arrivato a «tutti» pensando a chi clona) · 2026-12-28 ✅ quotidiano
+- **Forme usate:** crocette, che cosa registra Git in un commit (2026-12-22); aperta, `a.txt` e `b.txt` con solo `a.txt` cambiato: quali file elenca il secondo commit (2026-12-23); crocette, una riga cambiata in un repository di 1000 file (2026-12-28)
 
 ### Gli oggetti di Git: blob, tree e commit
 - **Fonte:** [[lezione-git-branch-merge|Lezione git]] passo 1
@@ -1029,45 +1030,45 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Il commit di merge e i suoi due genitori
 - **Fonte:** [[lezione-git-branch-merge|Lezione git]] passo 4
-- **Livello:** 0 · **Prossima:** 2026-12-30
-- **Esiti:** 2026-12-23 ❌ lezione (indicato come `parent` l'antenato comune; arrivato ai due ultimi commit pensando a come si risale la storia)
-- **Forme usate:** previsione, `parent` del commit di merge fra `main` e `testing` divergenti (2026-12-23)
+- **Livello:** 1 · **Prossima:** 2027-01-11
+- **Esiti:** 2026-12-23 ❌ lezione (indicato come `parent` l'antenato comune; arrivato ai due ultimi commit pensando a come si risale la storia) · 2026-12-28 ✅ quotidiano
+- **Forme usate:** previsione, `parent` del commit di merge fra `main` e `testing` divergenti (2026-12-23); crocette, righe `parent` con `main` su D e `testing` su F (2026-12-28)
 
 ### Quali commit appartengono a un branch: la raggiungibilità
 - **Fonte:** [[lezione-git-branch-merge|Lezione git]] passo 4
-- **Livello:** 0 · **Prossima:** 2026-12-30
-- **Esiti:** 2026-12-23 ❌ lezione (creduto che `terzo`, creato su `testing`, non fosse in `main` dopo il merge; arrivato risalendo i `parent` sul grafo) · 2026-12-23 ❌ esercizio 3 (non saputo cosa fa `git merge` di un commit già raggiungibile da `main`; spiegazione chiesta) · 2026-12-23 ❌ esercizio 2 (non saputo se `git gc` da solo elimina i vecchi commit dopo `filter-branch`; risposta chiesta)
-- **Forme usate:** aperta, dopo il merge di `testing` in `main`: quali commit si raggiungono dai due branch (2026-12-23); previsione, rifare il merge di un commit scartato con `-s ours` (2026-12-23); aperta, `git gc` senza togliere `refs/original` e reflog (2026-12-23)
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-23 ❌ lezione (creduto che `terzo`, creato su `testing`, non fosse in `main` dopo il merge; arrivato risalendo i `parent` sul grafo) · 2026-12-23 ❌ esercizio 3 (non saputo cosa fa `git merge` di un commit già raggiungibile da `main`; spiegazione chiesta) · 2026-12-23 ❌ esercizio 2 (non saputo se `git gc` da solo elimina i vecchi commit dopo `filter-branch`; risposta chiesta) · 2026-12-28 ◐ quotidiano (giusto che i commit restino fino alla pulizia; il reflog con un indizio)
+- **Forme usate:** aperta, dopo il merge di `testing` in `main`: quali commit si raggiungono dai due branch (2026-12-23); previsione, rifare il merge di un commit scartato con `-s ours` (2026-12-23); aperta, `git gc` senza togliere `refs/original` e reflog (2026-12-23); aperta, recuperare due commit dopo `git branch -D esperimento` (2026-12-28)
 
 ### Fast-forward: quando il merge sposta solo il puntatore
 - **Fonte:** [[lezione-git-branch-merge|Lezione git]] passo 4
-- **Livello:** 1 · **Prossima:** 2027-01-06
-- **Esiti:** 2026-12-23 ❌ lezione (non saputo se `git merge main` da `testing`, rimasto indietro, crea un commit; spiegazione chiesta) · 2026-12-23 ✅ esercizio 3 (proposto da solo per portare `main` sul commit di merge, e spiegato perché è possibile)
-- **Forme usate:** previsione, `git merge main` da `testing` già contenuto in `main` (2026-12-23); aperta, perché il secondo merge può essere un fast-forward e il primo no (2026-12-23)
+- **Livello:** 2 · **Prossima:** 2027-01-27
+- **Esiti:** 2026-12-23 ❌ lezione (non saputo se `git merge main` da `testing`, rimasto indietro, crea un commit; spiegazione chiesta) · 2026-12-23 ✅ esercizio 3 (proposto da solo per portare `main` sul commit di merge, e spiegato perché è possibile) · 2026-12-28 ✅ quotidiano (precisato: dipende da `main` senza commit propri, non dall'assenza di conflitti)
+- **Forme usate:** previsione, `git merge main` da `testing` già contenuto in `main` (2026-12-23); aperta, perché il secondo merge può essere un fast-forward e il primo no (2026-12-23); previsione, `git log --oneline | wc -l` e numero di `parent` dopo il merge di `prova` (2026-12-28)
 
 ### Uscire da un conflitto: contenuto finale del file e chiusura del merge
 - **Fonte:** esercizio 1 git track extra; [[lezione-git-branch-merge|Lezione git]] passo 0
-- **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-22 ❌ esercizio (riconosciute le due versioni; non saputo cosa resta nel file e come si conclude il merge) · 2026-12-23 ✅ lezione (passi e contenuto finale detti da solo, con `git status` davanti)
-- **Forme usate:** aperta, `config` con i marcatori: contenuto finale e passi di chiusura (2026-12-22)
+- **Livello:** 1 · **Prossima:** 2027-01-11
+- **Esiti:** 2026-12-22 ❌ esercizio (riconosciute le due versioni; non saputo cosa resta nel file e come si conclude il merge) · 2026-12-23 ✅ lezione (passi e contenuto finale detti da solo, con `git status` davanti) · 2026-12-28 ✅ quotidiano (contenuto giusto; aggiunto che `git add` dichiara risolto senza controllare i marcatori)
+- **Forme usate:** aperta, `config` con i marcatori: contenuto finale e passi di chiusura (2026-12-22); aperta, `git add .` e `git commit` senza aprire il file in conflitto (2026-12-28)
 
 ### *Ours* e *theirs*, strategia (`-s`) e opzione (`-X`) di merge
 - **Fonte:** esercizio 3 git track extra (`esercizi/track-extra/git`); [[git-strategie-merge|Strategie di merge]]
-- **Livello:** 0 · **Prossima:** 2026-12-30
-- **Esiti:** 2026-12-23 ❌ esercizio 3 (non ricordati i nomi dei due lati, spiegazione chiesta; provato `-s theirs`, che non esiste; con un indizio arrivato a cambiare branch e usare `-s ours`)
-- **Forme usate:** aperta, come chiama Git i due lati del merge (2026-12-23); previsione, `git merge -s ours testing` da `main` (2026-12-23)
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-23 ❌ esercizio 3 (non ricordati i nomi dei due lati, spiegazione chiesta; provato `-s theirs`, che non esiste; con un indizio arrivato a cambiare branch e usare `-s ours`) · 2026-12-28 ❌ quotidiano (`-X ours` letto come la strategia *ours*; rispiegazione chiesta)
+- **Forme usate:** aperta, come chiama Git i due lati del merge (2026-12-23); previsione, `git merge -s ours testing` da `main` (2026-12-23); crocette, `git merge -X ours testing` con un conflitto e un file nuovo solo su `testing` (2026-12-28)
 
 ### `git rm`: da quali commit sparisce il file
 - **Fonte:** esercizio 2 git track extra (`esercizi/track-extra/git`); [[git-riscrivere-storia|Riscrivere la storia]]
-- **Livello:** 0 · **Prossima:** 2026-12-30
-- **Esiti:** 2026-12-23 ❌ esercizio 2 (previsto che togliesse il file da tutti i tree e il blob; corretto dall'output di `git ls-tree HEAD~1`)
-- **Forme usate:** previsione, `git ls-tree` di `HEAD` e `HEAD~1` dopo `git rm` e commit (2026-12-23)
+- **Livello:** 1 · **Prossima:** 2027-01-11
+- **Esiti:** 2026-12-23 ❌ esercizio 2 (previsto che togliesse il file da tutti i tree e il blob; corretto dall'output di `git ls-tree HEAD~1`) · 2026-12-28 ✅ quotidiano
+- **Forme usate:** previsione, `git ls-tree` di `HEAD` e `HEAD~1` dopo `git rm` e commit (2026-12-23); crocette, cosa trova chi clona dopo `git rm`, commit e push (2026-12-28)
 
 ### Riscrivere la storia: perché cambiano gli hash dei discendenti
 - **Fonte:** esercizio 2 git track extra (`esercizi/track-extra/git`); [[git-riscrivere-storia|Riscrivere la storia]]
-- **Livello:** 0 · **Prossima:** 2026-12-30
-- **Esiti:** 2026-12-23 ◐ esercizio 2 (giusto che cambino tree e commit; creduto di poter tenere il commit successivo, poi visto il `parent` e detto da solo quali dei cinque cambiano)
-- **Forme usate:** aperta, quali commit restano identici togliendo un file dal secondo di cinque (2026-12-23)
+- **Livello:** 1 · **Prossima:** 2027-01-11
+- **Esiti:** 2026-12-23 ◐ esercizio 2 (giusto che cambino tree e commit; creduto di poter tenere il commit successivo, poi visto il `parent` e detto da solo quali dei cinque cambiano) · 2026-12-28 ✅ quotidiano
+- **Forme usate:** aperta, quali commit restano identici togliendo un file dal secondo di cinque (2026-12-23); crocette, storia A-E con il file entrato in C e tolto in D (2026-12-28)
 
 ### `git filter-branch --tree-filter` e i vecchi oggetti
 - **Fonte:** esercizio 2 git track extra (`esercizi/track-extra/git`); [[git-riscrivere-storia|Riscrivere la storia]]

@@ -76,6 +76,9 @@ Se un utente qualsiasi potesse regalare i file ad altri, potrebbe consumare la l
 Per i gruppi si usano:
 - `groupadd`, che aggiunge una riga a `/etc/group` e a `/etc/gshadow` (serve root);
 - `id`, che mostra UID, GID primario e gruppi supplementari del processo corrente.
+- `usermod -aG gruppo utente`, che aggiunge l'utente a un gruppo supplementare (`-a`, *append*: senza, `-G` sostituisce quelli che ha già; serve root).
+
+Dopo `usermod -aG`, nello stesso terminale `chgrp` fallisce ancora. I gruppi sono **credenziali del processo**, tenute dal kernel: si leggono da `/etc/group` al login, e i processi figli le ereditano. Per averle aggiornate serve un nuovo login; `newgrp gruppo` apre una shell con quel gruppo senza uscire. Una nuova `bash` non basta, perché eredita i gruppi vecchi.
 
 ---
 

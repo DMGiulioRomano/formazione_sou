@@ -321,3 +321,7 @@ aliases:
 **Garbage collection (`git gc`):** eliminazione degli oggetti che nessun riferimento e nessuna voce del reflog raggiunge più → [[git-riscrivere-storia|Riscrivere la storia]].
 
 **Cache:** copia temporanea di comodo, ricreabile dall'originale; gli oggetti in `.git/objects` non lo sono, sono gli originali → [[git-riscrivere-storia|Riscrivere la storia]].
+
+**Credenziali di un processo:** UID, GID e gruppi supplementari che il kernel tiene per ogni processo; si fissano al login e i processi figli le ereditano, non sono variabili d'ambiente → [[permessi|Permessi]].
+
+**Locale `C`:** insieme minimo di convenzioni su lingua, ordinamento e formati, definito dallo standard del linguaggio C; ordina per codice dei caratteri: cifre, maiuscole, minuscole → [[mappa-comandi|Comandi]].
