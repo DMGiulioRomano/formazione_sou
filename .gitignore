@@ -10,6 +10,9 @@ VirtualBox VMs/
 # Vagrant
 .vagrant/
 
+# Documentazione scaricata: materiale di terzi, resta solo in locale
+esercizi/track-1/9/documentazione/
+
 # macOS
 .DS_Store
 

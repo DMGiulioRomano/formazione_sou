@@ -1,7 +1,5 @@
 # Track 1, step 9: DevOps Contest
 
-Assegnato da: … il AAAA-MM-GG. Consegna: AAAA-MM-GG.
-
 Link utili della consegna:
 
 - https://www.vagrantup.com/
@@ -10,6 +8,8 @@ Link utili della consegna:
 - https://github.com/sourcesense/demo-liferay
 - https://github.com/patrickdlee/vagrant-examples
 - https://github.com/lucky-sideburn/chef_training
+
+Preparazione: [lezione su Vagrant](../../../studio/lezioni/lezione-vagrant.md).
 
 ## Stato
 
