@@ -306,3 +306,15 @@ E' pratica raccomandabile evitare tali conflitti ? In quali condizioni ? Motivar
 ### Implementazione
 
 ### Resoconto
+
+## Esercizio 5
+
+### Consegna
+
+Individuare i comandi necessari per creare un secondo repository remoto oltre a quello principale. Eseguire pull e push puntando ai diversi remote configurati ed effettuare il mirroring completo di un repository A verso un repository B.
+
+Precisazione: durante l'esercizio va generato un conflitto con `merge` o `pull`. Dopo il mirroring, una modifica lascia i due remoti con un file differente, e da lì nasce il conflitto.
+
+### Implementazione
+
+### Resoconto
