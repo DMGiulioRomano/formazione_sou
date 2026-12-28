@@ -1,0 +1,82 @@
+
+== 90-dns.conf riparato con dns=default e protetto con chattr +i, poi guasto  [16:28:54]
+
+We trust you have received the usual lecture from the local System
+Administrator. It usually boils down to these three things:
+
+    #1) Respect the privacy of others.
+    #2) Think before you type.
+    #3) With great power comes great responsibility.
+
+For security reasons, the password you type will not be visible.
+
+Password di remoto per sudo: 
+Lezione 06: guasto pronto.
+[password chieste: 1] rc=0
+    /etc/NetworkManager/conf.d/90-dns.conf:dns=none
+    modo NM: s "none"
+    -rw-r--r--. 1 root root 19 Dec 28 16:29 /etc/resolv.conf
+    nameserver 1.1.1.1
+    dopo connection up: nameserver 1.1.1.1
+    sito: curl: (6) Could not resolve host: sito.filiale.internal 000 codice 6 
+nameserver 192.168.20.1
+
+== due lanci, il secondo dopo 1 s  [16:30:18]
+  1 (1798475418.681754417): Lezione 06: guasto pronto.
+  2 (1798475410.863847387): Un altro lancio è ancora in corso: aspetta che finisca. Se non ha detto «guasto pronto», rilancia.
+    /etc/NetworkManager/conf.d/90-dns.conf:dns=none
+    modo NM: s "none"
+    -rw-r--r--. 1 root root 19 Dec 28 16:30 /etc/resolv.conf
+    nameserver 1.1.1.1
+    dopo connection up: nameserver 1.1.1.1
+    sito: curl: (6) Could not resolve host: sito.filiale.internal 000 codice 6 
+
+== due lanci, il secondo dopo 3 s  [16:31:04]
+  1 (1798475464.162325570): Lezione 06: guasto pronto.
+  2 (1798475457.705728667): Un altro lancio è ancora in corso: aspetta che finisca. Se non ha detto «guasto pronto», rilancia.
+    /etc/NetworkManager/conf.d/90-dns.conf:dns=none
+    modo NM: s "none"
+    -rw-r--r--. 1 root root 19 Dec 28 16:31 /etc/resolv.conf
+    nameserver 1.1.1.1
+    dopo connection up: nameserver 1.1.1.1
+    sito: curl: (6) Could not resolve host: sito.filiale.internal 000 codice 6 
+
+== due lanci, il secondo dopo 6 s  [16:31:55]
+  1 (1798475515.475714304): Lezione 06: guasto pronto.
+  2 (1798475512.164546320): Un altro lancio è ancora in corso: aspetta che finisca. Se non ha detto «guasto pronto», rilancia.
+    /etc/NetworkManager/conf.d/90-dns.conf:dns=none
+    modo NM: s "none"
+    -rw-r--r--. 1 root root 19 Dec 28 16:31 /etc/resolv.conf
+    nameserver 1.1.1.1
+    dopo connection up: nameserver 1.1.1.1
+    sito: curl: (6) Could not resolve host: sito.filiale.internal 000 codice 6 
+
+== NetworkManager fermato dallo studente  [16:32:13]
+Password di remoto per sudo: 
+Lezione 06: guasto pronto.
+[password chieste: 1] rc=0
+Password di remoto per sudo: 
+Il guasto non è pronto: un servizio di net-rocky è fermo. Riavvia le VM con make rete-spegni e make rete-avvia, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+Password di remoto per sudo: 
+Lezione 06: guasto pronto.
+[password chieste: 1] rc=0
+
+== la Rocky è rimasta al trasloco di fretta: solo 192.168.20.21  [16:33:11]
+nameserver 192.168.20.1
+Connection successfully reapplied to device 'enp0s9'.
+enp0s9           UP             192.168.20.21/24 
+Password di remoto per sudo: 
+Il guasto non è pronto: net-rocky non ha l'indirizzo della fine del passo 7. Rifai «Con metodo», al passo 7, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+-- rifatto ciò che dice il messaggio:
+Password di remoto per sudo: 
+Il guasto non è pronto: net-rocky non ha l'indirizzo della fine del passo 7. Rifai «Con metodo», al passo 7, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+-- rimesso .20:
+Password di remoto per sudo: 
+Lezione 06: guasto pronto.
+[password chieste: 1] rc=0
