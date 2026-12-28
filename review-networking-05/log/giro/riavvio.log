@@ -1,0 +1,55 @@
+
+######## 7, il riavvio: Mac  [10:45:26]
+mac$ make rete-spegni
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-05
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-05
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-05
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: inizio-05
+    scheda 1  nat             -          cavo off  080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            a31d805b-dfca-4b2a-a4f1-497c25b6a6c7
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    
+mac$ QUALI="net-debian net-arch" make rete-avvia
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+
+######## 7, il riavvio: Debian  [10:48:46]
+active
+State  Recv-Q Send-Q  Local Address:Port Peer Address:PortProcess                          
+UNCONN 0      0      0.0.0.0%enp0s9:67        0.0.0.0:*    users:(("dnsmasq",pid=745,fd=4))
+1798498110 08:00:27:00:0a:03 192.168.10.10 net-arch ff:ed:4e:f8:d7:00:02:00:00:ab:11:66:fa:28:b5:e1:76:e2:9d
+
+######## 7, il riavvio: Arch  [10:48:51]
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet 192.168.10.10/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 43173sec preferred_lft 43173sec
+default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+301
+codice 0

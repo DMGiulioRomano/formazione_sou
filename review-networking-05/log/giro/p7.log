@@ -1,0 +1,29 @@
+
+######## 7: net-arch2  [10:44:24]
+
+######## 7: Debian  [10:44:59]
+# DHCP della filiale, solo sulla lan
+port=0
+interface=enp0s9
+bind-interfaces
+dhcp-range=192.168.10.100,192.168.10.199,12h
+dhcp-option=option:router,192.168.10.1
+dhcp-option=option:dns-server,1.1.1.1
+# net-arch, dal MAC di enp0s9
+dhcp-host=08:00:27:00:0a:03,192.168.10.10
+dnsmasq: syntax check OK.
+codice 0
+
+######## 7: Arch  [10:45:07]
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet 192.168.10.10/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 43193sec preferred_lft 43193sec
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=254 time=4.52 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=254 time=1.74 ms
+
+--- 1.1.1.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1004ms
+rtt min/avg/max/mdev = 1.737/3.130/4.523/1.393 ms
+codice 0

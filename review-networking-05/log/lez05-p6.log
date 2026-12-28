@@ -1,0 +1,34 @@
+
+######## 6: net-arch2  [10:39:56]
+-r--r--r-- 1 root root 33 Dec 28 08:53 /etc/machine-id
+lrwxrwxrwx 1 root root 15 Dec 15 12:04 /var/lib/dbus/machine-id -> /etc/machine-id
+Initializing machine ID from random generator.
+bca9476866f540c9be69bf282a364ffd
+ssh-keygen: generating new host keys: RSA ECDSA ED25519 MLDSA44-ED25519 
+256 SHA256:9j2P9PBhuRm76RkhzOIp3Df+vZVTOLa7wJqt6JPmonQ root@net-arch2 (ED25519)
+
+######## 6: net-arch2, riavviata  [10:43:48]
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027002803
+    inet 192.168.10.100/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 99sec preferred_lft 99sec
+PING 192.168.10.1 (192.168.10.1) 56(84) bytes of data.
+64 bytes from 192.168.10.1: icmp_seq=1 ttl=64 time=6.39 ms
+64 bytes from 192.168.10.1: icmp_seq=2 ttl=64 time=1.05 ms
+64 bytes from 192.168.10.1: icmp_seq=3 ttl=64 time=2.13 ms
+64 bytes from 192.168.10.1: icmp_seq=4 ttl=64 time=1.23 ms
+64 bytes from 192.168.10.1: icmp_seq=5 ttl=64 time=1.85 ms
+
+--- 192.168.10.1 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4010ms
+rtt min/avg/max/mdev = 1.050/2.530/6.393/1.971 ms
+
+######## 6: Debian  [10:44:02]
+1798454736 08:00:27:00:28:03 192.168.10.100 net-arch2 ff:ed:4e:f8:d7:00:02:00:00:ab:11:bf:29:ab:2f:0a:70:b0:b3
+1798454756 08:00:27:00:0a:03 192.168.10.130 net-arch ff:ed:4e:f8:d7:00:02:00:00:ab:11:66:fa:28:b5:e1:76:e2:9d
+192.168.10.100 lladdr 08:00:27:00:28:03 STALE 
+192.168.10.10 lladdr 08:00:27:00:0a:03 STALE 
+192.168.10.130 lladdr 08:00:27:00:0a:03 REACHABLE 
+192.168.10.149 FAILED 
+Dec 28 11:40:17 net-debian dnsmasq-dhcp[1312]: DHCPRELEASE(enp0s9) 192.168.10.130 08:00:27:00:28:03
+Dec 28 11:41:03 net-debian dnsmasq-dhcp[1312]: DHCPNAK(enp0s9) 192.168.10.130 08:00:27:00:0a:03 lease not found

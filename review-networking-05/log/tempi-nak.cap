@@ -1,0 +1,221 @@
+2026-12-28 11:40:17.712658 IP (tos 0xc0, ttl 64, id 47381, offset 0, flags [DF], proto UDP (17), length 328)
+    192.168.10.130.68 > 192.168.10.1.67: BOOTP/DHCP, Request from 08:00:27:00:28:03, length 300, xid 0xb2e2ba4f, secs 102, Flags [none]
+	  Client-IP 192.168.10.130
+	  Client-Ethernet-Address 08:00:27:00:28:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Release
+	    Server-ID (54), length 4: 192.168.10.1
+	    Client-ID (61), length 19: hardware-type 255, ed:4e:f8:d7:00:02:00:00:ab:11:66:fa:28:b5:e1:76:e2:9d
+2026-12-28 11:41:03.661434 IP (tos 0xc0, ttl 64, id 22233, offset 0, flags [DF], proto UDP (17), length 328)
+    192.168.10.130.68 > 192.168.10.1.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300, xid 0x95bb5084, secs 61, Flags [none]
+	  Client-IP 192.168.10.130
+	  Client-Ethernet-Address 08:00:27:00:0a:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    Hostname (12), length 8: "net-arch"
+	    DHCP-Message (53), length 1: Request
+	    Parameter-Request (55), length 11: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), Static-Route (33), NTP (42), URL (114)
+	      Unknown (120), Classless-Static-Route (121), Unknown (162)
+	    MSZ (57), length 2: 1500
+	    Client-ID (61), length 19: hardware-type 255, ed:4e:f8:d7:00:02:00:00:ab:11:66:fa:28:b5:e1:76:e2:9d
+2026-12-28 11:41:03.683715 IP (tos 0xc0, ttl 64, id 58541, offset 0, flags [none], proto UDP (17), length 328)
+    192.168.10.1.67 > 255.255.255.255.68: BOOTP/DHCP, Reply, length 300, xid 0x95bb5084, secs 61, Flags [Broadcast]
+	  Client-Ethernet-Address 08:00:27:00:0a:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: NACK
+	    Server-ID (54), length 4: 192.168.10.1
+	    MSG (56), length 15: "lease not found"
+2026-12-28 11:41:04.787865 IP (tos 0xc0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 328)
+    0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300, xid 0x6612193e, secs 2, Flags [none]
+	  Client-Ethernet-Address 08:00:27:00:0a:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    Hostname (12), length 8: "net-arch"
+	    Requested-IP (50), length 4: 192.168.10.130
+	    DHCP-Message (53), length 1: Discover
+	    Parameter-Request (55), length 11: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), Static-Route (33), NTP (42), URL (114)
+	      Unknown (120), Classless-Static-Route (121), Unknown (162)
+	    MSZ (57), length 2: 1500
+	    Client-ID (61), length 19: hardware-type 255, ed:4e:f8:d7:00:02:00:00:ab:11:66:fa:28:b5:e1:76:e2:9d
+	    SLP-NA (80), length 0""
+2026-12-28 11:41:07.831577 IP (tos 0xc0, ttl 64, id 58846, offset 0, flags [none], proto UDP (17), length 328)
+    192.168.10.1.67 > 192.168.10.130.68: BOOTP/DHCP, Reply, length 300, xid 0x6612193e, secs 2, Flags [none]
+	  Your-IP 192.168.10.130
+	  Server-IP 192.168.10.1
+	  Client-Ethernet-Address 08:00:27:00:0a:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Server-ID (54), length 4: 192.168.10.1
+	    Lease-Time (51), length 4: 120
+	    RN (58), length 4: 60
+	    RB (59), length 4: 105
+	    Subnet-Mask (1), length 4: 255.255.255.0
+	    BR (28), length 4: 192.168.10.255
+	    Domain-Name-Server (6), length 4: 1.1.1.1
+	    Default-Gateway (3), length 4: 192.168.10.1
+2026-12-28 11:41:07.844828 IP (tos 0xc0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 332)
+    0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 304, xid 0x6612193e, secs 5, Flags [none]
+	  Client-Ethernet-Address 08:00:27:00:0a:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    Hostname (12), length 8: "net-arch"
+	    Requested-IP (50), length 4: 192.168.10.130
+	    DHCP-Message (53), length 1: Request
+	    Server-ID (54), length 4: 192.168.10.1
+	    Parameter-Request (55), length 11: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), Static-Route (33), NTP (42), URL (114)
+	      Unknown (120), Classless-Static-Route (121), Unknown (162)
+	    MSZ (57), length 2: 1500
+	    Client-ID (61), length 19: hardware-type 255, ed:4e:f8:d7:00:02:00:00:ab:11:66:fa:28:b5:e1:76:e2:9d
+2026-12-28 11:41:07.868303 IP (tos 0xc0, ttl 64, id 58855, offset 0, flags [none], proto UDP (17), length 330)
+    192.168.10.1.67 > 192.168.10.130.68: BOOTP/DHCP, Reply, length 302, xid 0x6612193e, secs 5, Flags [none]
+	  Your-IP 192.168.10.130
+	  Server-IP 192.168.10.1
+	  Client-Ethernet-Address 08:00:27:00:0a:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: ACK
+	    Server-ID (54), length 4: 192.168.10.1
+	    Lease-Time (51), length 4: 120
+	    RN (58), length 4: 60
+	    RB (59), length 4: 105
+	    Subnet-Mask (1), length 4: 255.255.255.0
+	    BR (28), length 4: 192.168.10.255
+	    Hostname (12), length 8: "net-arch"
+	    Domain-Name-Server (6), length 4: 1.1.1.1
+	    Default-Gateway (3), length 4: 192.168.10.1
+2026-12-28 11:42:08.447862 IP (tos 0xc0, ttl 64, id 33568, offset 0, flags [DF], proto UDP (17), length 328)
+    192.168.10.130.68 > 192.168.10.1.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300, xid 0x6612193e, secs 65, Flags [none]
+	  Client-IP 192.168.10.130
+	  Client-Ethernet-Address 08:00:27:00:0a:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    Hostname (12), length 8: "net-arch"
+	    DHCP-Message (53), length 1: Request
+	    Parameter-Request (55), length 11: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), Static-Route (33), NTP (42), URL (114)
+	      Unknown (120), Classless-Static-Route (121), Unknown (162)
+	    MSZ (57), length 2: 1500
+	    Client-ID (61), length 19: hardware-type 255, ed:4e:f8:d7:00:02:00:00:ab:11:66:fa:28:b5:e1:76:e2:9d
+2026-12-28 11:42:08.484002 IP (tos 0xc0, ttl 64, id 65039, offset 0, flags [none], proto UDP (17), length 330)
+    192.168.10.1.67 > 192.168.10.130.68: BOOTP/DHCP, Reply, length 302, xid 0x6612193e, secs 65, Flags [none]
+	  Client-IP 192.168.10.130
+	  Your-IP 192.168.10.130
+	  Server-IP 192.168.10.1
+	  Client-Ethernet-Address 08:00:27:00:0a:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: ACK
+	    Server-ID (54), length 4: 192.168.10.1
+	    Lease-Time (51), length 4: 120
+	    RN (58), length 4: 55
+	    RB (59), length 4: 100
+	    Subnet-Mask (1), length 4: 255.255.255.0
+	    BR (28), length 4: 192.168.10.255
+	    Hostname (12), length 8: "net-arch"
+	    Domain-Name-Server (6), length 4: 1.1.1.1
+	    Default-Gateway (3), length 4: 192.168.10.1
+2026-12-28 11:43:03.695484 IP (tos 0xc0, ttl 64, id 1856, offset 0, flags [DF], proto UDP (17), length 328)
+    192.168.10.130.68 > 192.168.10.1.67: BOOTP/DHCP, Request from 08:00:27:00:0a:03, length 300, xid 0x6612193e, secs 120, Flags [none]
+	  Client-IP 192.168.10.130
+	  Client-Ethernet-Address 08:00:27:00:0a:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    Hostname (12), length 8: "net-arch"
+	    DHCP-Message (53), length 1: Request
+	    Parameter-Request (55), length 11: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), Static-Route (33), NTP (42), URL (114)
+	      Unknown (120), Classless-Static-Route (121), Unknown (162)
+	    MSZ (57), length 2: 1500
+	    Client-ID (61), length 19: hardware-type 255, ed:4e:f8:d7:00:02:00:00:ab:11:66:fa:28:b5:e1:76:e2:9d
+2026-12-28 11:43:03.710391 IP (tos 0xc0, ttl 64, id 5873, offset 0, flags [none], proto UDP (17), length 330)
+    192.168.10.1.67 > 192.168.10.130.68: BOOTP/DHCP, Reply, length 302, xid 0x6612193e, secs 120, Flags [none]
+	  Client-IP 192.168.10.130
+	  Your-IP 192.168.10.130
+	  Server-IP 192.168.10.1
+	  Client-Ethernet-Address 08:00:27:00:0a:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: ACK
+	    Server-ID (54), length 4: 192.168.10.1
+	    Lease-Time (51), length 4: 120
+	    RN (58), length 4: 53
+	    RB (59), length 4: 98
+	    Subnet-Mask (1), length 4: 255.255.255.0
+	    BR (28), length 4: 192.168.10.255
+	    Hostname (12), length 8: "net-arch"
+	    Domain-Name-Server (6), length 4: 1.1.1.1
+	    Default-Gateway (3), length 4: 192.168.10.1
+2026-12-28 11:43:33.019467 IP (tos 0xc0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 328)
+    0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:28:03, length 300, xid 0xc227ad59, secs 1, Flags [none]
+	  Client-Ethernet-Address 08:00:27:00:28:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    Hostname (12), length 9: "net-arch2"
+	    DHCP-Message (53), length 1: Discover
+	    Parameter-Request (55), length 11: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), Static-Route (33), NTP (42), URL (114)
+	      Unknown (120), Classless-Static-Route (121), Unknown (162)
+	    MSZ (57), length 2: 1500
+	    Client-ID (61), length 19: hardware-type 255, ed:4e:f8:d7:00:02:00:00:ab:11:bf:29:ab:2f:0a:70:b0:b3
+	    SLP-NA (80), length 0""
+2026-12-28 11:43:36.039354 IP (tos 0xc0, ttl 64, id 2158, offset 0, flags [none], proto UDP (17), length 328)
+    192.168.10.1.67 > 192.168.10.100.68: BOOTP/DHCP, Reply, length 300, xid 0xc227ad59, secs 1, Flags [none]
+	  Your-IP 192.168.10.100
+	  Server-IP 192.168.10.1
+	  Client-Ethernet-Address 08:00:27:00:28:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Server-ID (54), length 4: 192.168.10.1
+	    Lease-Time (51), length 4: 120
+	    RN (58), length 4: 60
+	    RB (59), length 4: 105
+	    Subnet-Mask (1), length 4: 255.255.255.0
+	    BR (28), length 4: 192.168.10.255
+	    Domain-Name-Server (6), length 4: 1.1.1.1
+	    Default-Gateway (3), length 4: 192.168.10.1
+2026-12-28 11:43:36.076388 IP (tos 0xc0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 333)
+    0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:28:03, length 305, xid 0xc227ad59, secs 4, Flags [none]
+	  Client-Ethernet-Address 08:00:27:00:28:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    Hostname (12), length 9: "net-arch2"
+	    Requested-IP (50), length 4: 192.168.10.100
+	    DHCP-Message (53), length 1: Request
+	    Server-ID (54), length 4: 192.168.10.1
+	    Parameter-Request (55), length 11: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), Static-Route (33), NTP (42), URL (114)
+	      Unknown (120), Classless-Static-Route (121), Unknown (162)
+	    MSZ (57), length 2: 1500
+	    Client-ID (61), length 19: hardware-type 255, ed:4e:f8:d7:00:02:00:00:ab:11:bf:29:ab:2f:0a:70:b0:b3
+2026-12-28 11:43:36.087963 IP (tos 0xc0, ttl 64, id 2170, offset 0, flags [none], proto UDP (17), length 331)
+    192.168.10.1.67 > 192.168.10.100.68: BOOTP/DHCP, Reply, length 303, xid 0xc227ad59, secs 4, Flags [none]
+	  Your-IP 192.168.10.100
+	  Server-IP 192.168.10.1
+	  Client-Ethernet-Address 08:00:27:00:28:03
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: ACK
+	    Server-ID (54), length 4: 192.168.10.1
+	    Lease-Time (51), length 4: 120
+	    RN (58), length 4: 60
+	    RB (59), length 4: 105
+	    Subnet-Mask (1), length 4: 255.255.255.0
+	    BR (28), length 4: 192.168.10.255
+	    Hostname (12), length 9: "net-arch2"
+	    Domain-Name-Server (6), length 4: 1.1.1.1
+	    Default-Gateway (3), length 4: 192.168.10.1
+

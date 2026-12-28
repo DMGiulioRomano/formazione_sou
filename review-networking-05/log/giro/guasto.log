@@ -1,0 +1,4 @@
+
+######## Guasto: Mac  [10:49:09]
+spawn env LEZIONE=05 make -s -C /home/user/pr21 rete-guasto
+Password di remoto per sudo: 

@@ -1,0 +1,16 @@
+spawn ssh -F /dev/null -i /home/user/vm/key -o UserKnownHostsFile=/tmp/kh-review -o StrictHostKeyChecking=ask -o HashKnownHosts=no -p 22 remoto@192.168.56.10 hostname
+The authenticity of host '192.168.56.10 (192.168.56.10)' can't be established.
+ED25519 key fingerprint is SHA256:TsN0KO51Z1vIgY7P2uRpMu7papeDUYqNNIYspp7wyXo.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '192.168.56.10' (ED25519) to the list of known hosts.
+bash: line 1: hostname: command not found
+=========== la quarta, passo 5
+spawn ssh -F /dev/null -i /home/user/vm/key -o UserKnownHostsFile=/tmp/kh-review -o StrictHostKeyChecking=ask -o HashKnownHosts=no -p 22 remoto@192.168.56.40 hostname
+The authenticity of host '192.168.56.40 (192.168.56.40)' can't be established.
+ED25519 key fingerprint is SHA256:TsN0KO51Z1vIgY7P2uRpMu7papeDUYqNNIYspp7wyXo.
+This host key is known by the following other names/addresses:
+    /tmp/kh-review:1: 192.168.56.10
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '192.168.56.40' (ED25519) to the list of known hosts.
+bash: line 1: hostname: command not found

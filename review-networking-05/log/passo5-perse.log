@@ -1,0 +1,24 @@
+10:39:13
+PING 192.168.10.1 (192.168.10.1) 56(84) bytes of data.
+[1798454358.712140] 64 bytes from 192.168.10.1: icmp_seq=1 ttl=64 time=1.48 ms
+[1798454360.712436] 64 bytes from 192.168.10.1: icmp_seq=2 ttl=64 time=1.33 ms
+[1798454362.714571] 64 bytes from 192.168.10.1: icmp_seq=3 ttl=64 time=0.998 ms
+[1798454364.719255] 64 bytes from 192.168.10.1: icmp_seq=4 ttl=64 time=2.30 ms
+[1798454366.720979] 64 bytes from 192.168.10.1: icmp_seq=5 ttl=64 time=1.65 ms
+192.168.10.130 lladdr 08:00:27:00:0a:03 REACHABLE 
+[1798454368.723044] 64 bytes from 192.168.10.1: icmp_seq=6 ttl=64 time=0.952 ms
+[1798454370.725762] 64 bytes from 192.168.10.1: icmp_seq=7 ttl=64 time=1.22 ms
+[1798454372.729466] 64 bytes from 192.168.10.1: icmp_seq=8 ttl=64 time=1.14 ms
+[1798454374.731724] 64 bytes from 192.168.10.1: icmp_seq=9 ttl=64 time=1.15 ms
+[1798454376.735304] 64 bytes from 192.168.10.1: icmp_seq=10 ttl=64 time=1.08 ms
+[1798454378.738371] 64 bytes from 192.168.10.1: icmp_seq=11 ttl=64 time=1.04 ms
+
+--- 192.168.10.1 ping statistics ---
+11 packets transmitted, 11 received, 0% packet loss, time 20029ms
+rtt min/avg/max/mdev = 0.952/1.304/2.303/0.374 ms
+192.168.10.130 lladdr 08:00:27:00:28:03 STALE 
+[1]+  Done                    A 'timeout 50 ping -D -i 2 192.168.10.1'
+192.168.10.130 lladdr 08:00:27:00:28:03 REACHABLE 
+192.168.10.130 lladdr 08:00:27:00:28:03 REACHABLE 
+192.168.10.130 lladdr 08:00:27:00:28:03 REACHABLE 
+10:40:26

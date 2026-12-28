@@ -20,6 +20,14 @@ clientefisso() { echo "== gateway a mano sulla Arch, accanto a DHCP=ipv4"; A "cp
 clientestatico() { echo "== la Arch riportata a mano com'era nella lezione 04"; A "cp $N /tmp/n; printf '[Match]\nName=enp0s9\n\n[Network]\nAddress=192.168.10.10/24\nGateway=192.168.10.1\n' > $N; networkctl reload"; sleep 3
   echo "guasto: $(g)"; echo "-- il passo 7, alla lettera"; passo7 | tail -4; echo "guasto: $(g)"
   A "cp /tmp/n $N; networkctl reload"; torna; }
+# La verifica della lezione passa anche se la riparazione sta solo sul client? E un altro portatile naviga?
+soloclient() { echo "== guasto presente, riparato solo sulla Arch"; echo "guasto: $(g)"; echo "sintomo: $(curl_)"
+  A "cp $N /tmp/n; printf 'Gateway=192.168.10.1\n' >> $N; networkctl reload; networkctl reconfigure enp0s9"; sleep 7; echo "la verifica della lezione, sulla Arch: $(curl_)"
+  k rete-avvia QUALI=net-arch2 | tail -1; aspetta 40; sleep 5
+  echo "un altro portatile, net-arch2: $(B 'curl -sS -m 5 -o /dev/null -w "%{http_code} " http://1.1.1.1; echo "codice $? | $(ip route show default)"' 2>&1)"
+  A "cp /tmp/n $N; networkctl reload"; torna; B 'networkctl reconfigure enp0s9'; sleep 7
+  echo "net-arch2 dopo la riparazione sul server: $(B 'curl -sS -m 5 -o /dev/null -w "%{http_code} " http://1.1.1.1; echo "codice $? | $(ip route show default)"' 2>&1)"
+  B poweroff; spente net-arch2; }
 etichetta() { echo "== opzione legata a un'etichetta dell'intervallo"; base 'dhcp-range=set:lan,192.168.10.100,192.168.10.199,12h
 dhcp-option=tag:lan,3,192.168.10.1
 dhcp-host=08:00:27:00:0a:03,192.168.10.10' | conf; prova; torna; }

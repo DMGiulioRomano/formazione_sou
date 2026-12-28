@@ -1,0 +1,68 @@
+11:40:17 Release   192.168.10.130.68 > 192.168.10.1.67
+11:41:03 Request   192.168.10.130.68 > 192.168.10.1.67
+11:41:03 NACK      192.168.10.1.67 > 255.255.255.255.68  MSG "lease not found"
+11:41:04 Discover  0.0.0.0.68 > 255.255.255.255.67
+11:41:07 Offer     192.168.10.1.67 > 192.168.10.130.68  Lease-Time 120  RN 60  RB 105
+11:41:07 Request   0.0.0.0.68 > 255.255.255.255.67
+11:41:07 ACK       192.168.10.1.67 > 192.168.10.130.68  Lease-Time 120  RN 60  RB 105
+11:42:08 Request   192.168.10.130.68 > 192.168.10.1.67
+11:42:08 ACK       192.168.10.1.67 > 192.168.10.130.68  Lease-Time 120  RN 55  RB 100
+11:43:03 Request   192.168.10.130.68 > 192.168.10.1.67
+11:43:03 ACK       192.168.10.1.67 > 192.168.10.130.68  Lease-Time 120  RN 53  RB 98
+11:43:33 Discover  0.0.0.0.68 > 255.255.255.255.67
+11:43:36 Offer     192.168.10.1.67 > 192.168.10.100.68  Lease-Time 120  RN 60  RB 105
+11:43:36 Request   0.0.0.0.68 > 255.255.255.255.67
+11:43:36 ACK       192.168.10.1.67 > 192.168.10.100.68  Lease-Time 120  RN 60  RB 105
+Timestamp: Mon Dec 28 10:41:04 2026 341936 usec
+Deleted 4: enp0s9    inet 192.168.10.130/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 61sec preferred_lft 61sec
+Timestamp: Mon Dec 28 10:41:08 2026 521966 usec
+4: enp0s9    inet 192.168.10.130/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 120sec preferred_lft 120sec
+Timestamp: Mon Dec 28 10:42:09 2026 129745 usec
+4: enp0s9    inet 192.168.10.130/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 120sec preferred_lft 120sec
+Timestamp: Mon Dec 28 10:43:04 2026 358945 usec
+4: enp0s9    inet 192.168.10.130/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 120sec preferred_lft 120sec
+Timestamp: Mon Dec 28 10:43:57 2026 171747 usec
+4: enp0s9    inet 192.168.10.130/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 120sec preferred_lft 120sec
+ping perse:
+da 56 a 61 (4)
+[1798454635.307794] 64 bytes from 1.1.1.1: icmp_seq=227 ttl=254 time=1.85 ms
+[1798454637.155454] 64 bytes from 1.1.1.1: icmp_seq=228 ttl=254 time=848 ms
+[1798454637.316985] 64 bytes from 1.1.1.1: icmp_seq=229 ttl=254 time=1.70 ms
+Dec 28 11:39:37 net-debian dnsmasq-dhcp[1312]: DHCPREQUEST(enp0s9) 192.168.10.130 08:00:27:00:28:03
+Dec 28 11:39:37 net-debian dnsmasq-dhcp[1312]: DHCPACK(enp0s9) 192.168.10.130 08:00:27:00:28:03 net-arch2
+Dec 28 11:39:44 net-debian dnsmasq-dhcp[1312]: DHCPREQUEST(enp0s9) 192.168.10.130 08:00:27:00:0a:03
+Dec 28 11:39:44 net-debian dnsmasq-dhcp[1312]: DHCPACK(enp0s9) 192.168.10.130 08:00:27:00:0a:03 net-arch
+Dec 28 11:40:03 net-debian dnsmasq-dhcp[1312]: DHCPDISCOVER(enp0s9) 192.168.10.130 08:00:27:00:0a:03
+Dec 28 11:40:03 net-debian dnsmasq-dhcp[1312]: DHCPOFFER(enp0s9) 192.168.10.130 08:00:27:00:0a:03
+Dec 28 11:40:03 net-debian dnsmasq-dhcp[1312]: DHCPREQUEST(enp0s9) 192.168.10.130 08:00:27:00:0a:03
+Dec 28 11:40:03 net-debian dnsmasq-dhcp[1312]: DHCPACK(enp0s9) 192.168.10.130 08:00:27:00:0a:03 net-arch
+Dec 28 11:40:17 net-debian dnsmasq-dhcp[1312]: DHCPRELEASE(enp0s9) 192.168.10.130 08:00:27:00:28:03
+Dec 28 11:41:03 net-debian dnsmasq-dhcp[1312]: DHCPREQUEST(enp0s9) 192.168.10.130 08:00:27:00:0a:03
+Dec 28 11:41:03 net-debian dnsmasq-dhcp[1312]: DHCPNAK(enp0s9) 192.168.10.130 08:00:27:00:0a:03 lease not found
+Dec 28 11:41:07 net-debian dnsmasq-dhcp[1312]: DHCPDISCOVER(enp0s9) 192.168.10.130 08:00:27:00:0a:03
+Dec 28 11:41:07 net-debian dnsmasq-dhcp[1312]: DHCPOFFER(enp0s9) 192.168.10.130 08:00:27:00:0a:03
+Dec 28 11:41:07 net-debian dnsmasq-dhcp[1312]: DHCPREQUEST(enp0s9) 192.168.10.130 08:00:27:00:0a:03
+Dec 28 11:41:07 net-debian dnsmasq-dhcp[1312]: DHCPACK(enp0s9) 192.168.10.130 08:00:27:00:0a:03 net-arch
+Dec 28 11:42:08 net-debian dnsmasq-dhcp[1312]: DHCPREQUEST(enp0s9) 192.168.10.130 08:00:27:00:0a:03
+Dec 28 11:42:08 net-debian dnsmasq-dhcp[1312]: DHCPACK(enp0s9) 192.168.10.130 08:00:27:00:0a:03 net-arch
+Dec 28 11:43:03 net-debian dnsmasq-dhcp[1312]: DHCPREQUEST(enp0s9) 192.168.10.130 08:00:27:00:0a:03
+Dec 28 11:43:03 net-debian dnsmasq-dhcp[1312]: DHCPACK(enp0s9) 192.168.10.130 08:00:27:00:0a:03 net-arch
+Dec 28 11:43:36 net-debian dnsmasq-dhcp[1312]: DHCPDISCOVER(enp0s9) 08:00:27:00:28:03
+Dec 28 11:43:36 net-debian dnsmasq-dhcp[1312]: DHCPOFFER(enp0s9) 192.168.10.100 08:00:27:00:28:03
+Dec 28 11:43:36 net-debian dnsmasq-dhcp[1312]: DHCPREQUEST(enp0s9) 192.168.10.100 08:00:27:00:28:03
+Dec 28 11:43:36 net-debian dnsmasq-dhcp[1312]: DHCPACK(enp0s9) 192.168.10.100 08:00:27:00:28:03 net-arch2
+Dec 28 11:43:56 net-debian dnsmasq-dhcp[1312]: DHCPREQUEST(enp0s9) 192.168.10.130 08:00:27:00:0a:03
+Dec 28 11:43:56 net-debian dnsmasq-dhcp[1312]: DHCPACK(enp0s9) 192.168.10.130 08:00:27:00:0a:03 net-arch
+Dec 28 10:40:04 net-arch systemd-networkd[224]: enp0s9: DHCP lease lost
+Dec 28 10:40:04 net-arch systemd-networkd[224]: enp0s9: DHCPv4 address 192.168.10.130/24, gateway 192.168.10.1 acquired from 192.168.10.1
+Dec 28 10:40:08 net-arch systemd-networkd[224]: Could not set hostname: Access denied
+Dec 28 10:40:08 net-arch systemd-networkd[224]: Could not set hostname: Access denied
+Dec 28 10:41:04 net-arch systemd-networkd[224]: enp0s9: DHCP lease lost
+Dec 28 10:41:07 net-arch systemd-networkd[224]: Could not set hostname: Access denied
+Dec 28 10:41:08 net-arch systemd-networkd[224]: enp0s9: DHCPv4 address 192.168.10.130/24, gateway 192.168.10.1 acquired from 192.168.10.1
+Dec 28 10:41:08 net-arch systemd-networkd[224]: Could not set hostname: Access denied

@@ -42,7 +42,7 @@ p4() {
   fuori; cat ../log/lez05-passo3-4.cap
 }
 p5() {
-  dico "5: Arch, il ping che resta acceso"; A "$(b 5. 'Sulla Arch: ' | sed 's/^ping -D/timeout 150 ping -D/')" > ../log/lez05-passo5.ping 2>&1 &
+  dico "5: Arch, il ping che resta acceso"; A "$(b 5. 'Sulla Arch: ' | sed 's/^ping -D/timeout 500 ping -D/')" > ../log/lez05-passo5.ping 2>&1 &
   dico "5: Mac"; mac "$(b 5. 'Sul Mac')"; aspetta 40; date +%s.%N
   dico "5: net-arch2"; B "$(b 5. 'Sulla `net-arch2`')"; date +%s.%N
   dico "5: Debian"; D "$(b 5. 'Sulla Debian')"
