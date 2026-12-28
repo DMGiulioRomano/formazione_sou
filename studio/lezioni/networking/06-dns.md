@@ -36,7 +36,7 @@ In filiale c'è un sito interno nuovo, e l'avviso è arrivato a tutti: «aprite 
 
 **Stato di partenza.** La fine della [[05-dhcp|lezione 05]]: il router inoltra, maschera e distribuisce gli indirizzi della `lan`; la Arch riceve `192.168.10.10` e, come DNS, `1.1.1.1`. La Rocky sta su `srv` con l'indirizzo scritto a mano e il gateway `192.168.20.1`. `net-arch2` resta spenta.
 
-**Cosa serve da internet.** Solo il passo 1 e il passo 8 fanno domande a un server su internet. Tutto il resto, guasto compreso, resta fra le tre VM.
+**Cosa serve da internet.** Solo il passo 1 e il passo 8 parlano apposta con un server su internet. Ai passi 2 e 5 qualche domanda esce ancora, perché non tutte le macchine conoscono già il server della filiale: se la tua rete la blocca il passo riesce lo stesso, con un'attesa più lunga o un codice diverso, e le Verifiche dei passi 1 e 2 dicono quali. Per riparare il guasto internet non serve.
 
 ## Prima di cominciare
 
