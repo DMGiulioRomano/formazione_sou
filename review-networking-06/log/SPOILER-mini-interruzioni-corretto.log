@@ -1,0 +1,67 @@
+== password sbagliata tre volte
+e5fd340f 90-dns.conf 1 
+Password di remoto per sudo: 
+Sorry, try again.
+Password di remoto per sudo: 
+Sorry, try again.
+Password di remoto per sudo: 
+sudo: 3 incorrect password attempts
+Il guasto non è pronto (codice 1): se la password era sbagliata, rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 3] rc=2
+e5fd340f 90-dns.conf 1 
+== Ctrl+C alla password
+e5fd340f 90-dns.conf 1 
+Password di remoto per sudo: 
+sudo: a password is required
+Il guasto non è pronto (codice 1): se la password era sbagliata, rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+e5fd340f 90-dns.conf 1 
+== Ctrl+C dopo 0.2 s
+e5fd340f 90-dns.conf 1 
+ritardo 0.2: rc=2; ultime: Il guasto non è pronto (codice 1): se la password era sbagliata, rilancia.
+e5fd340f 90-dns.conf 1 
+== Ctrl+C dopo 0.6 s
+e5fd340f 90-dns.conf 1 
+ritardo 0.6: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+e5fd340f 90-dns.conf 1 
+== Ctrl+C dopo 1 s
+e5fd340f 90-dns.conf 1 
+ritardo 1: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+e5fd340f 90-dns.conf 1 
+== Ctrl+C dopo 1.5 s
+e5fd340f 90-dns.conf 1 
+ritardo 1.5: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+e5fd340f 90-dns.conf 1 
+== Ctrl+C dopo 2 s
+e5fd340f 90-dns.conf 1 
+ritardo 2: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+e5fd340f 90-dns.conf 1 
+== Ctrl+C dopo 3 s
+e5fd340f 90-dns.conf 1 
+ritardo 3: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+e5fd340f 90-dns.conf 2 
+== Ctrl+C dopo 4 s
+e5fd340f 90-dns.conf 2 
+ritardo 4: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+e5fd340f 90-dns.conf 3 
+== Ctrl+C dopo 5 s
+e5fd340f 90-dns.conf 3 
+ritardo 5: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+e5fd340f 90-dns.conf 3 
+== Ctrl+C dopo 7 s
+e5fd340f 90-dns.conf 3 
+ritardo 7: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+e5fd340f 90-dns.conf 3 
+poi rilanciato:
+Password di remoto per sudo: 
+Lezione 06: guasto pronto.
+[password chieste: 1] rc=0
+curl: (6) Could not resolve host: sito.filiale.internal 000 codice 6 
+== con bash 3.2
+GNU bash, version 3.2.48(1)-release (x86_64-pc-linux-gnu)
+Password di remoto per sudo: 
+Lezione 06: guasto pronto.
+[password chieste: 1] rc=0
+curl: (6) Could not resolve host: sito.filiale.internal 000 codice 6 
