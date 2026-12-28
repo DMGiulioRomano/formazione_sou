@@ -1,0 +1,76 @@
+
+######## 1: Debian  [10:27:43]
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Installing:
+  dnsmasq
+
+Installing dependencies:
+  dns-root-data  dnsmasq-base  libnetfilter-conntrack3  libnfnetlink0
+
+Suggested packages:
+  resolvconf
+
+Summary:
+  Upgrading: 0, Installing: 5, Removing: 0, Not Upgrading: 9
+  Download size: 639 kB
+  Space needed: 1522 kB / 6379 MB available
+
+Get:1 http://deb.debian.org/debian trixie/main amd64 libnfnetlink0 amd64 1.0.2-3 [14.4 kB]
+Get:2 http://deb.debian.org/debian trixie/main amd64 libnetfilter-conntrack3 amd64 1.1.0-1 [42.1 kB]
+Get:3 http://deb.debian.org/debian trixie/main amd64 dnsmasq-base amd64 2.91-1+deb13u2 [507 kB]
+Get:4 http://deb.debian.org/debian trixie/main amd64 dnsmasq all 2.91-1+deb13u2 [69.8 kB]
+Get:5 http://deb.debian.org/debian trixie/main amd64 dns-root-data all 2025080400~deb13u1 [5948 B]
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+Fetched 639 kB in 2s (271 kB/s)
+Selecting previously unselected package libnfnetlink0:amd64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 29583 files and directories currently installed.)
+Preparing to unpack .../libnfnetlink0_1.0.2-3_amd64.deb ...
+Unpacking libnfnetlink0:amd64 (1.0.2-3) ...
+Selecting previously unselected package libnetfilter-conntrack3:amd64.
+Preparing to unpack .../libnetfilter-conntrack3_1.1.0-1_amd64.deb ...
+Unpacking libnetfilter-conntrack3:amd64 (1.1.0-1) ...
+Selecting previously unselected package dnsmasq-base.
+Preparing to unpack .../dnsmasq-base_2.91-1+deb13u2_amd64.deb ...
+Unpacking dnsmasq-base (2.91-1+deb13u2) ...
+Selecting previously unselected package dnsmasq.
+Preparing to unpack .../dnsmasq_2.91-1+deb13u2_all.deb ...
+Unpacking dnsmasq (2.91-1+deb13u2) ...
+Selecting previously unselected package dns-root-data.
+Preparing to unpack .../dns-root-data_2025080400~deb13u1_all.deb ...
+Unpacking dns-root-data (2025080400~deb13u1) ...
+Setting up dns-root-data (2025080400~deb13u1) ...
+Setting up libnfnetlink0:amd64 (1.0.2-3) ...
+Setting up libnetfilter-conntrack3:amd64 (1.1.0-1) ...
+Setting up dnsmasq-base (2.91-1+deb13u2) ...
+Setting up dnsmasq (2.91-1+deb13u2) ...
+Created symlink '/etc/systemd/system/multi-user.target.wants/dnsmasq.service' → '/usr/lib/systemd/system/dnsmasq.service'.
+Processing triggers for libc-bin (2.41-12+deb13u5) ...
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for dbus (1.16.6-0+deb13u1) ...
+# DHCP della filiale, solo sulla lan
+port=0
+interface=enp0s9
+bind-interfaces
+dhcp-range=192.168.10.100,192.168.10.199,2m
+dhcp-option=option:router,192.168.10.1
+dhcp-option=option:dns-server,1.1.1.1
+dnsmasq: syntax check OK.
+codice 0
+active
+enabled
+State  Recv-Q Send-Q  Local Address:Port Peer Address:PortProcess                           
+UNCONN 0      0      0.0.0.0%enp0s9:67        0.0.0.0:*    users:(("dnsmasq",pid=1075,fd=4))
+UNCONN 0      0           10.0.2.15:68        0.0.0.0:*    users:(("dhcpcd",pid=733,fd=3))  

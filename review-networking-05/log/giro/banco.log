@@ -1,0 +1,130 @@
+== Rete di gestione ==
+  'gestione' creata: il Mac sarà 192.168.56.1
+
+== net-debian, clone di deb-base ==
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 51b4177d-da67-4c35-b38f-533986839be9
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "net-debian"
+
+== net-arch, clone di lab-arch ==
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 080b9c3d-4c47-43a0-84b8-4e0d4a208ea6
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "net-arch"
+
+== net-rocky, clone di lab-rocky ==
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 9d79bcfa-1e4d-493c-bb4d-528168bc354f
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "net-rocky"
+
+== Il banco ==
+  VM           RAM (MB)   SSH per la preparazione   gestione
+  net-debian   512        127.0.0.1:2230            192.168.56.30
+  net-arch     512        127.0.0.1:2210            192.168.56.10
+  net-rocky    1024       127.0.0.1:2220            192.168.56.20
+
+Prossimo passo: make rete-avvia, poi la preparazione dentro ogni clone
+(studio/lezioni/networking/00-percorso.md, «Preparare le macchine»).
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+==> ../log/prep-arch.log <==
+(13/13) Reloading system bus configuration...
+enp0s8           UP             fe80::a00:27ff:fe00:a02/64 
+7.3.8-arch1-1
+systemd 263 (263-1-arch)
+
+==> ../log/prep-rocky.log <==
+Connection 'gestione' (93039886-350a-4090-93af-247c8237da16) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/8)
+enp0s8           UP             192.168.56.20/24 fe80::931c:40e9:36f3:ffbf/64 
+Connection 'lan' (2d77b0b5-42a3-4760-9666-52bd20ec4bba) successfully added.
+
+==> ../log/prep-debian.log <==
+auto enp0s10
+iface enp0s10 inet static
+    address 192.168.20.1/24
+net.ipv4.ip_forward = 1
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+net-rocky: spegnimento chiesto
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: ca3d2acd-ec22-4ef2-91d9-c884bd0ce77c
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: e699375e-ac94-4b0e-a252-28202f29c2d6
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 980ff229-8eb8-4407-8cc5-80756fe99da2
+Istantanea 'pronto' su: net-debian net-arch net-rocky
+Cavo NAT staccato a net-arch e net-rocky: si esce solo dal router.
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 4ec2d08a-0fb6-40e1-914f-bc37bb0356f9
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: e8cc88de-92a9-4ff2-9d70-658929f522b8
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 3c76d2cb-015e-4b50-8072-9ea9760d87ae
+Istantanea 'inizio-04' su: net-debian net-arch net-rocky
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+table ip nat {
+	chain postrouting {
+		type nat hook postrouting priority srcnat; policy accept;
+		oifname "enp0s3" masquerade
+	}
+}
+codice 0
+Created symlink '/etc/systemd/system/sysinit.target.wants/nftables.service' → '/usr/lib/systemd/system/nftables.service'.
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=254 time=8.90 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=254 time=2.88 ms
+
+--- 1.1.1.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 2.881/5.891/8.902/3.010 ms
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           DOWN           
+enp0s8           UP             192.168.56.10/24 fe80::a00:27ff:fe00:a02/64 
+enp0s9           UP             192.168.10.10/24 fe80::a00:27ff:fe00:a03/64 
+default via 192.168.10.1 dev enp0s9 proto static 
+192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.10 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.10 
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=254 time=9.67 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=254 time=3.29 ms
+
+--- 1.1.1.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 3.291/6.478/9.666/3.187 ms
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           DOWN           
+enp0s8           UP             192.168.56.20/24 fe80::931c:40e9:36f3:ffbf/64 
+enp0s9           UP             192.168.20.20/24 fe80::5d70:fef7:40d3:70a5/64 
+default via 192.168.20.1 dev enp0s9 proto static metric 101 
+192.168.20.0/24 dev enp0s9 proto kernel scope link src 192.168.20.20 metric 101 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.20 metric 100 
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+net-rocky: spegnimento chiesto
+net-debian   poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403

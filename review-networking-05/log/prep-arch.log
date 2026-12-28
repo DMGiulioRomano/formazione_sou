@@ -1,0 +1,6 @@
+  -> Early uncompressed CPIO image generation successful
+==> Initcpio image generation successful
+(13/13) Reloading system bus configuration...
+enp0s8           UP             fe80::a00:27ff:fe00:a02/64 
+7.3.8-arch1-1
+systemd 263 (263-1-arch)
