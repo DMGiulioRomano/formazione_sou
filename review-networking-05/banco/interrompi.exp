@@ -1,0 +1,8 @@
+#!/usr/bin/expect -f
+# interrompi.exp <NN> <secondi> [kill]: dà la password, aspetta, poi ^C (o uccide ssh)
+set timeout 130; log_user 0
+spawn env LEZIONE=[lindex $argv 0] make -s -C $env(KIT) rete-guasto
+expect -re {per sudo: }; send "remoto\r"; after [expr {int([lindex $argv 1]*1000)}]
+if {[llength $argv]>2} { exec pkill -f "ssh -q -t" } else { send "\003" }
+expect { timeout {} eof }
+lassign [wait] a b c d; puts "ritardo [lindex $argv 1]: rc=$d; ultime: [string trim [lindex [split [string trim $expect_out(buffer)] \n] end-1]]"

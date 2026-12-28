@@ -1,0 +1,288 @@
+GNU bash, version 3.2.57(1)-release (x86_64-pc-linux-musl)
+== Il banco alla lezione 04
+deb-base ce6c4713 poweroff 2048MB disco 8ca13aeb | 1:nat//on/0800277728EB | base-rete:2d16 | corrente base-rete
+lab-arch 669ffcfc poweroff 2048MB disco 8929acb2 | 1:nat//on/0800271813F5['ssh,tcp,127.0.0.1,2222,,22'] 2:intnet/labnet/on/080027883F5B | base-rete:3a2a | corrente base-rete
+lab-rocky 3122dfec poweroff 2048MB disco b858fe66 | 1:nat//on/0800278486DC['ssh,tcp,127.0.0.1,2223,,22', 'http,tcp,127.0.0.1,8080,,80'] 2:intnet/labnet/on/080027FBED6C | base-rete:3822 | corrente base-rete
+net-arch 7a4747a6 poweroff 512MB disco 366d9adf | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:1645,inizio-01:05ef,inizio-02:5710,inizio-03:c2a0,inizio-04:9ba0 | corrente inizio-04
+net-debian ea120ac3 poweroff 512MB disco a432ab00 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:7429,inizio-03:7e02,inizio-04:3ddb | corrente inizio-04
+net-rocky 0f4d272d poweroff 1024MB disco 363dc7a3 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:84cb,inizio-01:4390,inizio-02:b96f,inizio-03:1919,inizio-04:8eb1 | corrente inizio-04
+reti gestione
+
+### kit nuovo, prima di rete-crea: stato
+$ k rete-stato
+  net-debian   poweroff   istantanea: inizio-04
+      scheda 1  nat             -          cavo on   080027001E01
+      scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+      scheda 3  intnet          lan        cavo on   080027001E03
+      scheda 4  intnet          srv        cavo on   080027001E04
+  net-arch     poweroff   istantanea: inizio-04
+      scheda 1  nat             -          cavo off  080027000A01
+      scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+      scheda 3  intnet          lan        cavo on   080027000A03
+  net-rocky    poweroff   istantanea: inizio-04
+      scheda 1  nat             -          cavo off  080027001401
+      scheda 2  hostonlynetwork gestione   cavo on   080027001402
+      scheda 3  intnet          srv        cavo on   080027001403
+  net-arch2    non creata
+  
+  Reti host-only:
+      Name:            gestione
+      GUID:            4e4ebca7-8643-4d81-a848-f93e43cbf8bb
+      
+      State:           Enabled
+      NetworkMask:     255.255.255.0
+      LowerIP:         192.168.56.1
+      UpperIP:         192.168.56.9
+      VBoxNetworkName: hostonly-gestione
+      
+  -> codice 0
+  -> nessun cambiamento
+
+### kit nuovo, prima di rete-crea: avvia
+$ k rete-avvia
+  Waiting for VM "net-debian" to power on...
+  VM "net-debian" has been successfully started.
+  Waiting for VM "net-arch" to power on...
+  VM "net-arch" has been successfully started.
+  Waiting for VM "net-rocky" to power on...
+  VM "net-rocky" has been successfully started.
+  startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+  -> codice 0
+  4,6c4,6
+  < net-arch 7a4747a6 poweroff 512MB disco 366d9adf | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:1645,inizio-01:05ef,inizio-02:5710,inizio-03:c2a0,inizio-04:9ba0 | corrente inizio-04
+  < net-debian ea120ac3 poweroff 512MB disco a432ab00 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:7429,inizio-03:7e02,inizio-04:3ddb | corrente inizio-04
+  < net-rocky 0f4d272d poweroff 1024MB disco 363dc7a3 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:84cb,inizio-01:4390,inizio-02:b96f,inizio-03:1919,inizio-04:8eb1 | corrente inizio-04
+  ---
+  > net-arch 7a4747a6 running 512MB disco 366d9adf | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:1645,inizio-01:05ef,inizio-02:5710,inizio-03:c2a0,inizio-04:9ba0 | corrente inizio-04
+  > net-debian ea120ac3 running 512MB disco a432ab00 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:7429,inizio-03:7e02,inizio-04:3ddb | corrente inizio-04
+  > net-rocky 0f4d272d running 1024MB disco 363dc7a3 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:84cb,inizio-01:4390,inizio-02:b96f,inizio-03:1919,inizio-04:8eb1 | corrente inizio-04
+
+### spegni
+$ k rete-spegni
+  net-debian: spegnimento chiesto
+  net-arch: spegnimento chiesto
+  net-rocky: spegnimento chiesto
+  -> codice 0
+  4,5c4,5
+  < net-arch 7a4747a6 running 512MB disco 366d9adf | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:1645,inizio-01:05ef,inizio-02:5710,inizio-03:c2a0,inizio-04:9ba0 | corrente inizio-04
+  < net-debian ea120ac3 running 512MB disco a432ab00 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:7429,inizio-03:7e02,inizio-04:3ddb | corrente inizio-04
+  ---
+  > net-arch 7a4747a6 poweroff 512MB disco 366d9adf | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:1645,inizio-01:05ef,inizio-02:5710,inizio-03:c2a0,inizio-04:9ba0 | corrente inizio-04
+  > net-debian ea120ac3 poweroff 512MB disco a432ab00 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:7429,inizio-03:7e02,inizio-04:3ddb | corrente inizio-04
+
+### kit nuovo, prima di rete-crea: ripristina inizio-04
+$ env NOME=inizio-04 make -s -C /home/user/pr21 rete-ripristina
+  Restoring snapshot 'inizio-04' (3ddb80e8-2175-4011-a117-ead19654636b)
+  Restoring snapshot 'inizio-04' (9ba0993f-a760-42b7-a2a3-f3483fbc1e76)
+  Restoring snapshot 'inizio-04' (8eb141da-37b0-43e5-b106-762189814ab6)
+  Ripristinata 'inizio-04' su: net-debian net-arch net-rocky
+  -> codice 0
+  4,6c4,6
+  < net-arch 7a4747a6 poweroff 512MB disco 366d9adf | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:1645,inizio-01:05ef,inizio-02:5710,inizio-03:c2a0,inizio-04:9ba0 | corrente inizio-04
+  < net-debian ea120ac3 poweroff 512MB disco a432ab00 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:7429,inizio-03:7e02,inizio-04:3ddb | corrente inizio-04
+  < net-rocky 0f4d272d running 1024MB disco 363dc7a3 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:84cb,inizio-01:4390,inizio-02:b96f,inizio-03:1919,inizio-04:8eb1 | corrente inizio-04
+  ---
+  > net-arch 7a4747a6 poweroff 512MB disco e503bf38 | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:1645,inizio-01:05ef,inizio-02:5710,inizio-03:c2a0,inizio-04:9ba0 | corrente inizio-04
+  > net-debian ea120ac3 poweroff 512MB disco ab48c8f0 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:7429,inizio-03:7e02,inizio-04:3ddb | corrente inizio-04
+  > net-rocky 0f4d272d poweroff 1024MB disco 823ae2de | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:84cb,inizio-01:4390,inizio-02:b96f,inizio-03:1919,inizio-04:8eb1 | corrente inizio-04
+
+### avvia, poi crea a VM accese
+$ k rete-avvia
+  Waiting for VM "net-debian" to power on...
+  VM "net-debian" has been successfully started.
+  Waiting for VM "net-arch" to power on...
+  VM "net-arch" has been successfully started.
+  Waiting for VM "net-rocky" to power on...
+  VM "net-rocky" has been successfully started.
+  startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+  -> codice 0
+  4,6c4,6
+  < net-arch 7a4747a6 poweroff 512MB disco e503bf38 | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:1645,inizio-01:05ef,inizio-02:5710,inizio-03:c2a0,inizio-04:9ba0 | corrente inizio-04
+  < net-debian ea120ac3 poweroff 512MB disco ab48c8f0 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:7429,inizio-03:7e02,inizio-04:3ddb | corrente inizio-04
+  < net-rocky 0f4d272d poweroff 1024MB disco 823ae2de | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:84cb,inizio-01:4390,inizio-02:b96f,inizio-03:1919,inizio-04:8eb1 | corrente inizio-04
+  ---
+  > net-arch 7a4747a6 running 512MB disco e503bf38 | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:1645,inizio-01:05ef,inizio-02:5710,inizio-03:c2a0,inizio-04:9ba0 | corrente inizio-04
+  > net-debian ea120ac3 running 512MB disco ab48c8f0 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:7429,inizio-03:7e02,inizio-04:3ddb | corrente inizio-04
+  > net-rocky 0f4d272d running 1024MB disco 823ae2de | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:84cb,inizio-01:4390,inizio-02:b96f,inizio-03:1919,inizio-04:8eb1 | corrente inizio-04
+
+### crea
+$ k rete-crea
+  == Rete di gestione ==
+    'gestione' esiste già
+  
+  == net-debian, clone di deb-base ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-arch, clone di lab-arch ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-rocky, clone di lab-rocky ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-arch2, clone di lab-arch ==
+  Machine has been successfully cloned as "net-arch2"
+  
+  == Il banco ==
+    VM           RAM (MB)   SSH per la preparazione   gestione
+    net-debian   512        127.0.0.1:2230            192.168.56.30
+    net-arch     512        127.0.0.1:2210            192.168.56.10
+    net-rocky    1024       127.0.0.1:2220            192.168.56.20
+    net-arch2    512        127.0.0.1:2240            192.168.56.40
+  
+  Prossimo passo: la preparazione dentro i cloni nuovi
+  (studio/lezioni/networking/00-percorso.md, «Preparare le macchine»).
+  net-arch2 serve dalla lezione 05: fino ad allora resta spenta.
+  -> codice 0
+  4a5
+  > net-arch2 571fa025 poweroff 512MB disco 98c0f1bc | 1:nat//on/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | nessuna istantanea | corrente -
+
+### crea di nuovo
+$ k rete-crea
+  == Rete di gestione ==
+    'gestione' esiste già
+  
+  == net-debian, clone di deb-base ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-arch, clone di lab-arch ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-rocky, clone di lab-rocky ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-arch2, clone di lab-arch ==
+    esiste già
+  
+  == Il banco ==
+    VM           RAM (MB)   SSH per la preparazione   gestione
+    net-debian   512        127.0.0.1:2230            192.168.56.30
+    net-arch     512        127.0.0.1:2210            192.168.56.10
+    net-rocky    1024       127.0.0.1:2220            192.168.56.20
+    net-arch2    512        127.0.0.1:2240            192.168.56.40
+  
+  Prossimo passo: la preparazione dentro i cloni nuovi
+  (studio/lezioni/networking/00-percorso.md, «Preparare le macchine»).
+  net-arch2 serve dalla lezione 05: fino ad allora resta spenta.
+  -> codice 0
+  -> nessun cambiamento
+
+### ripristina inizio-04 a VM accese
+$ env NOME=inizio-04 make -s -C /home/user/pr21 rete-ripristina
+  'net-debian' è 'running': prima make rete-spegni, poi controlla con make rete-stato
+  'net-arch' è 'running': prima make rete-spegni, poi controlla con make rete-stato
+  'net-rocky' è 'running': prima make rete-spegni, poi controlla con make rete-stato
+  make: *** [Makefile:167: rete-ripristina] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### spegni
+$ k rete-spegni
+  net-debian: spegnimento chiesto
+  net-arch: spegnimento chiesto
+  net-rocky: spegnimento chiesto
+  -> codice 0
+  4c4
+  < net-arch 7a4747a6 running 512MB disco e503bf38 | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:1645,inizio-01:05ef,inizio-02:5710,inizio-03:c2a0,inizio-04:9ba0 | corrente inizio-04
+  ---
+  > net-arch 7a4747a6 poweroff 512MB disco e503bf38 | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:1645,inizio-01:05ef,inizio-02:5710,inizio-03:c2a0,inizio-04:9ba0 | corrente inizio-04
+  6,7c6,7
+  < net-debian ea120ac3 running 512MB disco ab48c8f0 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:7429,inizio-03:7e02,inizio-04:3ddb | corrente inizio-04
+  < net-rocky 0f4d272d running 1024MB disco 823ae2de | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:84cb,inizio-01:4390,inizio-02:b96f,inizio-03:1919,inizio-04:8eb1 | corrente inizio-04
+  ---
+  > net-debian ea120ac3 poweroff 512MB disco ab48c8f0 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:7429,inizio-03:7e02,inizio-04:3ddb | corrente inizio-04
+  > net-rocky 0f4d272d poweroff 1024MB disco 823ae2de | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:84cb,inizio-01:4390,inizio-02:b96f,inizio-03:1919,inizio-04:8eb1 | corrente inizio-04
+
+### ripristina inizio-04, più vecchia della quarta
+$ env NOME=inizio-04 make -s -C /home/user/pr21 rete-ripristina
+  Restoring snapshot 'inizio-04' (3ddb80e8-2175-4011-a117-ead19654636b)
+  Restoring snapshot 'inizio-04' (9ba0993f-a760-42b7-a2a3-f3483fbc1e76)
+  Restoring snapshot 'inizio-04' (8eb141da-37b0-43e5-b106-762189814ab6)
+  Ripristinata 'inizio-04' su: net-debian net-arch net-rocky
+  'net-arch2' non ha un'istantanea 'inizio-04': resta com'è.
+  -> codice 0
+  4c4
+  < net-arch 7a4747a6 poweroff 512MB disco e503bf38 | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:1645,inizio-01:05ef,inizio-02:5710,inizio-03:c2a0,inizio-04:9ba0 | corrente inizio-04
+  ---
+  > net-arch 7a4747a6 poweroff 512MB disco d97d26c1 | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:1645,inizio-01:05ef,inizio-02:5710,inizio-03:c2a0,inizio-04:9ba0 | corrente inizio-04
+  6,7c6,7
+  < net-debian ea120ac3 poweroff 512MB disco ab48c8f0 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:7429,inizio-03:7e02,inizio-04:3ddb | corrente inizio-04
+  < net-rocky 0f4d272d poweroff 1024MB disco 823ae2de | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:84cb,inizio-01:4390,inizio-02:b96f,inizio-03:1919,inizio-04:8eb1 | corrente inizio-04
+  ---
+  > net-debian ea120ac3 poweroff 512MB disco d93e9f86 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:7429,inizio-03:7e02,inizio-04:3ddb | corrente inizio-04
+  > net-rocky 0f4d272d poweroff 1024MB disco 72b04b7e | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:84cb,inizio-01:4390,inizio-02:b96f,inizio-03:1919,inizio-04:8eb1 | corrente inizio-04
+
+### ripristina pronto
+$ k rete-ripristina
+  Restoring snapshot 'pronto' (7429b166-96ee-4334-af44-0b5b87fe63da)
+  Restoring snapshot 'pronto' (16450f78-9b75-4bed-b59d-25c2645b5f68)
+  Restoring snapshot 'pronto' (84cb8dc9-3ed5-4647-a595-b38b8d836247)
+  Ripristinata 'pronto' su: net-debian net-arch net-rocky
+  'net-arch2' non ha un'istantanea 'pronto': resta com'è.
+  -> codice 0
+  4c4
+  < net-arch 7a4747a6 poweroff 512MB disco d97d26c1 | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:1645,inizio-01:05ef,inizio-02:5710,inizio-03:c2a0,inizio-04:9ba0 | corrente inizio-04
+  ---
+  > net-arch 7a4747a6 poweroff 512MB disco f72a23ec | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:1645,inizio-01:05ef,inizio-02:5710,inizio-03:c2a0,inizio-04:9ba0 | corrente pronto
+  6,7c6,7
+  < net-debian ea120ac3 poweroff 512MB disco d93e9f86 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:7429,inizio-03:7e02,inizio-04:3ddb | corrente inizio-04
+  < net-rocky 0f4d272d poweroff 1024MB disco 72b04b7e | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:84cb,inizio-01:4390,inizio-02:b96f,inizio-03:1919,inizio-04:8eb1 | corrente inizio-04
+  ---
+  > net-debian ea120ac3 poweroff 512MB disco f32efe34 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:7429,inizio-03:7e02,inizio-04:3ddb | corrente pronto
+  > net-rocky 0f4d272d poweroff 1024MB disco e7bc5d18 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/lan/on/080027001403 | pronto:84cb,inizio-01:4390,inizio-02:b96f,inizio-03:1919,inizio-04:8eb1 | corrente pronto
+
+### istantanea che c'è già
+$ env NOME=inizio-04 make -s -C /home/user/pr21 rete-istantanea
+  Un'istantanea 'inizio-04' c'è già su: net-debian net-arch net-rocky.
+  Se è di un tentativo fallito, toglila e rilancia:
+    VBoxManage snapshot net-debian delete inizio-04
+    VBoxManage snapshot net-arch delete inizio-04
+    VBoxManage snapshot net-rocky delete inizio-04
+  make: *** [Makefile:164: rete-istantanea] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### distruggi senza QUALI, no
+$ sh -c echo | make -s -C /home/user/pr21 rete-distruggi
+  Annullato.
+  -> codice 0
+  -> nessun cambiamento
+
+### tolta pronto alla Rocky: crea non deve toccarla
+$ k rete-crea
+  == Rete di gestione ==
+    'gestione' esiste già
+  
+  == net-debian, clone di deb-base ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-arch, clone di lab-arch ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-rocky, clone di lab-rocky ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-arch2, clone di lab-arch ==
+    esiste già
+  
+  == Il banco ==
+    VM           RAM (MB)   SSH per la preparazione   gestione
+    net-debian   512        127.0.0.1:2230            192.168.56.30
+    net-arch     512        127.0.0.1:2210            192.168.56.10
+    net-rocky    1024       127.0.0.1:2220            192.168.56.20
+    net-arch2    512        127.0.0.1:2240            192.168.56.40
+  
+  Prossimo passo: la preparazione dentro i cloni nuovi
+  (studio/lezioni/networking/00-percorso.md, «Preparare le macchine»).
+  net-arch2 serve dalla lezione 05: fino ad allora resta spenta.
+  -> codice 0
+  -> nessun cambiamento
+rc 0

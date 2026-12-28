@@ -1,0 +1,180 @@
+GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+== lezione 04, banco nato con il kit nuovo
+net-arch2 b161b5fe poweroff 512MB disco 5a5702aa | 1:nat//on/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | inizio-03:9e6b,inizio-04:0de5 | corrente inizio-04
+
+### passo 5: crea
+$ k rete-crea
+  == Rete di gestione ==
+    'gestione' esiste già
+  
+  == net-debian, clone di deb-base ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-arch, clone di lab-arch ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-rocky, clone di lab-rocky ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-arch2, clone di lab-arch ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == Il banco ==
+    VM           RAM (MB)   SSH per la preparazione   gestione
+    net-debian   512        127.0.0.1:2230            192.168.56.30
+    net-arch     512        127.0.0.1:2210            192.168.56.10
+    net-rocky    1024       127.0.0.1:2220            192.168.56.20
+    net-arch2    512        127.0.0.1:2240            192.168.56.40
+  
+  Prossimo passo: la preparazione dentro i cloni nuovi
+  (studio/lezioni/networking/00-percorso.md, «Preparare le macchine»).
+  net-arch2 serve dalla lezione 05: fino ad allora resta spenta.
+  -> codice 0
+  -> nessun cambiamento
+
+### passo 5: pronto della quarta
+$ env QUALI=net-arch2 make -s -C /home/user/pr21 rete-pronto
+  Snapshot taken. UUID: 31bff838-2d2b-4d3e-8c6e-5e8a4bb269c4
+  Istantanea 'pronto' su: net-arch2
+  Cavo NAT staccato a: net-arch2. Si esce solo dal router.
+  -> codice 0
+  5c5
+  < net-arch2 b161b5fe poweroff 512MB disco 5a5702aa | 1:nat//on/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | inizio-03:9e6b,inizio-04:0de5 | corrente inizio-04
+  ---
+  > net-arch2 b161b5fe poweroff 512MB disco 34beed68 | 1:nat//off/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | inizio-03:9e6b,inizio-04:0de5,pronto:31bf | corrente pronto
+
+== dopo il passo 5
+net-arch2 b161b5fe poweroff 512MB disco 34beed68 | 1:nat//off/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | inizio-03:9e6b,inizio-04:0de5,pronto:31bf | corrente pronto
+dentro la VM: [{'enp0s8': ['192.168.56.40/24']}]
+
+### torna all'inizio della 04
+$ env NOME=inizio-04 make -s -C /home/user/pr21 rete-ripristina
+  Restoring snapshot 'inizio-04' (1eb2cc9b-49cd-444e-9860-68cade9a9e86)
+  Restoring snapshot 'inizio-04' (5685a230-2738-4c1f-8378-bb10e3ef77b6)
+  Restoring snapshot 'inizio-04' (31cd8764-2bf6-42c3-b339-d51a5f89ba09)
+  Restoring snapshot 'inizio-04' (0de597a5-163a-4ccf-abe4-0f03863e5711)
+  Ripristinata 'inizio-04' su: net-debian net-arch net-rocky net-arch2
+  -> codice 0
+  4,7c4,7
+  < net-arch b6c75cb1 poweroff 512MB disco 2dccd367 | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:fb0d,inizio-01:1565,inizio-02:7521,inizio-03:a719,inizio-04:5685 | corrente inizio-04
+  < net-arch2 b161b5fe poweroff 512MB disco 34beed68 | 1:nat//off/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | inizio-03:9e6b,inizio-04:0de5,pronto:31bf | corrente pronto
+  < net-debian c87e7a03 poweroff 512MB disco 78195821 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:c376,inizio-03:56cd,inizio-04:1eb2 | corrente inizio-04
+  < net-rocky e4720c9c poweroff 1024MB disco e0e9911e | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:c8f2,inizio-01:c736,inizio-02:99c3,inizio-03:034e,inizio-04:31cd | corrente inizio-04
+  ---
+  > net-arch b6c75cb1 poweroff 512MB disco 28f79164 | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:fb0d,inizio-01:1565,inizio-02:7521,inizio-03:a719,inizio-04:5685 | corrente inizio-04
+  > net-arch2 b161b5fe poweroff 512MB disco fa3db0a8 | 1:nat//on/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | inizio-03:9e6b,inizio-04:0de5,pronto:31bf | corrente inizio-04
+  > net-debian c87e7a03 poweroff 512MB disco f253423a | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:c376,inizio-03:56cd,inizio-04:1eb2 | corrente inizio-04
+  > net-rocky e4720c9c poweroff 1024MB disco 3c28616f | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:c8f2,inizio-01:c736,inizio-02:99c3,inizio-03:034e,inizio-04:31cd | corrente inizio-04
+
+== dopo il ripristino
+net-arch2 b161b5fe poweroff 512MB disco fa3db0a8 | 1:nat//on/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | inizio-03:9e6b,inizio-04:0de5,pronto:31bf | corrente inizio-04
+dentro la VM: [{}]
+
+### la lezione 05 dice: cavo on, rifai il passo 5: crea
+$ k rete-crea
+  == Rete di gestione ==
+    'gestione' esiste già
+  
+  == net-debian, clone di deb-base ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-arch, clone di lab-arch ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-rocky, clone di lab-rocky ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-arch2, clone di lab-arch ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == Il banco ==
+    VM           RAM (MB)   SSH per la preparazione   gestione
+    net-debian   512        127.0.0.1:2230            192.168.56.30
+    net-arch     512        127.0.0.1:2210            192.168.56.10
+    net-rocky    1024       127.0.0.1:2220            192.168.56.20
+    net-arch2    512        127.0.0.1:2240            192.168.56.40
+  
+  Prossimo passo: la preparazione dentro i cloni nuovi
+  (studio/lezioni/networking/00-percorso.md, «Preparare le macchine»).
+  net-arch2 serve dalla lezione 05: fino ad allora resta spenta.
+  -> codice 0
+  -> nessun cambiamento
+
+### passo 5: pronto della quarta
+$ env QUALI=net-arch2 make -s -C /home/user/pr21 rete-pronto
+  La preparazione di net-arch2 è già chiusa. Per rifarla, togli l'istantanea da ogni VM:
+    VBoxManage snapshot net-arch2 delete pronto
+  make: *** [Makefile:161: rete-pronto] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+== clonazione interrotta della quarta, poi rilancio
+
+### crea, modifyvm fallisce
+$ k rete-crea
+  == Rete di gestione ==
+    'gestione' esiste già
+  
+  == net-debian, clone di deb-base ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-arch, clone di lab-arch ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-rocky, clone di lab-rocky ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-arch2, clone di lab-arch ==
+  Machine has been successfully cloned as "net-arch2"
+  VBoxManage: error: simulated failure of 'modifyvm' on 'net-arch2'
+  make: *** [Makefile:146: rete-crea] Error 1
+  -> codice 2
+  4a5
+  > net-arch2 24864fb1 poweroff 2048MB disco 17681efc | 1:nat//on/08002711CB51['ssh,tcp,127.0.0.1,2222,,22'] 2:intnet/labnet/on/080027AA25EC | nessuna istantanea | corrente -
+
+### crea di nuovo
+$ k rete-crea
+  == Rete di gestione ==
+    'gestione' esiste già
+  
+  == net-debian, clone di deb-base ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-arch, clone di lab-arch ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-rocky, clone di lab-rocky ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-arch2, clone di lab-arch ==
+    esiste già
+  
+  == Il banco ==
+    VM           RAM (MB)   SSH per la preparazione   gestione
+    net-debian   512        127.0.0.1:2230            192.168.56.30
+    net-arch     512        127.0.0.1:2210            192.168.56.10
+    net-rocky    1024       127.0.0.1:2220            192.168.56.20
+    net-arch2    512        127.0.0.1:2240            192.168.56.40
+  
+  Prossimo passo: la preparazione dentro i cloni nuovi
+  (studio/lezioni/networking/00-percorso.md, «Preparare le macchine»).
+  net-arch2 serve dalla lezione 05: fino ad allora resta spenta.
+  -> codice 0
+  5c5
+  < net-arch2 24864fb1 poweroff 2048MB disco 17681efc | 1:nat//on/08002711CB51['ssh,tcp,127.0.0.1,2222,,22'] 2:intnet/labnet/on/080027AA25EC | nessuna istantanea | corrente -
+  ---
+  > net-arch2 24864fb1 poweroff 512MB disco 17681efc | 1:nat//on/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | nessuna istantanea | corrente -

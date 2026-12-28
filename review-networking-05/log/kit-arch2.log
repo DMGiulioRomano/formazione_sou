@@ -1,0 +1,954 @@
+GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+== Il banco alla lezione 04
+deb-base 2ed4f11c poweroff 2048MB disco 12ad8ffc | 1:nat//on/08002745ECAF | base-rete:f654 | corrente base-rete
+lab-arch f22ea66b poweroff 2048MB disco 1f383e76 | 1:nat//on/0800278AE131['ssh,tcp,127.0.0.1,2222,,22'] 2:intnet/labnet/on/080027F4C70F | base-rete:348e | corrente base-rete
+lab-rocky 15797f32 poweroff 2048MB disco b2605816 | 1:nat//on/080027C90D02['ssh,tcp,127.0.0.1,2223,,22', 'http,tcp,127.0.0.1,8080,,80'] 2:intnet/labnet/on/080027F4CFF9 | base-rete:ea94 | corrente base-rete
+net-arch 53dafd4a poweroff 512MB disco 3af141ed | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:c782,inizio-01:15ce,inizio-02:ed5c,inizio-03:ea4c,inizio-04:3edc | corrente inizio-04
+net-debian f468b08f poweroff 512MB disco 82426a8e | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:d2cd,inizio-03:a035,inizio-04:8ec0 | corrente inizio-04
+net-rocky 1e1c37a2 poweroff 1024MB disco 88d96591 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:8dca,inizio-01:3f71,inizio-02:f8b8,inizio-03:6ad2,inizio-04:230d | corrente inizio-04
+reti gestione
+
+### kit nuovo, prima di rete-crea: stato
+$ k rete-stato
+  net-debian   poweroff   istantanea: inizio-04
+      scheda 1  nat             -          cavo on   080027001E01
+      scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+      scheda 3  intnet          lan        cavo on   080027001E03
+      scheda 4  intnet          srv        cavo on   080027001E04
+  net-arch     poweroff   istantanea: inizio-04
+      scheda 1  nat             -          cavo off  080027000A01
+      scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+      scheda 3  intnet          lan        cavo on   080027000A03
+  net-rocky    poweroff   istantanea: inizio-04
+      scheda 1  nat             -          cavo off  080027001401
+      scheda 2  hostonlynetwork gestione   cavo on   080027001402
+      scheda 3  intnet          srv        cavo on   080027001403
+  net-arch2    non creata
+  
+  Reti host-only:
+      Name:            gestione
+      GUID:            bcdbd753-eaa7-4c3e-9561-dcd57c9b43c5
+      
+      State:           Enabled
+      NetworkMask:     255.255.255.0
+      LowerIP:         192.168.56.1
+      UpperIP:         192.168.56.9
+      VBoxNetworkName: hostonly-gestione
+      
+  -> codice 0
+  -> nessun cambiamento
+
+### kit nuovo, prima di rete-crea: avvia
+$ k rete-avvia
+  Waiting for VM "net-debian" to power on...
+  VM "net-debian" has been successfully started.
+  Waiting for VM "net-arch" to power on...
+  VM "net-arch" has been successfully started.
+  Waiting for VM "net-rocky" to power on...
+  VM "net-rocky" has been successfully started.
+  startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+  -> codice 0
+  4,6c4,6
+  < net-arch 53dafd4a poweroff 512MB disco 3af141ed | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:c782,inizio-01:15ce,inizio-02:ed5c,inizio-03:ea4c,inizio-04:3edc | corrente inizio-04
+  < net-debian f468b08f poweroff 512MB disco 82426a8e | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:d2cd,inizio-03:a035,inizio-04:8ec0 | corrente inizio-04
+  < net-rocky 1e1c37a2 poweroff 1024MB disco 88d96591 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:8dca,inizio-01:3f71,inizio-02:f8b8,inizio-03:6ad2,inizio-04:230d | corrente inizio-04
+  ---
+  > net-arch 53dafd4a running 512MB disco 3af141ed | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:c782,inizio-01:15ce,inizio-02:ed5c,inizio-03:ea4c,inizio-04:3edc | corrente inizio-04
+  > net-debian f468b08f running 512MB disco 82426a8e | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:d2cd,inizio-03:a035,inizio-04:8ec0 | corrente inizio-04
+  > net-rocky 1e1c37a2 running 1024MB disco 88d96591 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:8dca,inizio-01:3f71,inizio-02:f8b8,inizio-03:6ad2,inizio-04:230d | corrente inizio-04
+
+### spegni
+$ k rete-spegni
+  net-debian: spegnimento chiesto
+  net-arch: spegnimento chiesto
+  net-rocky: spegnimento chiesto
+  -> codice 0
+  4,5c4,5
+  < net-arch 53dafd4a running 512MB disco 3af141ed | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:c782,inizio-01:15ce,inizio-02:ed5c,inizio-03:ea4c,inizio-04:3edc | corrente inizio-04
+  < net-debian f468b08f running 512MB disco 82426a8e | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:d2cd,inizio-03:a035,inizio-04:8ec0 | corrente inizio-04
+  ---
+  > net-arch 53dafd4a poweroff 512MB disco 3af141ed | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:c782,inizio-01:15ce,inizio-02:ed5c,inizio-03:ea4c,inizio-04:3edc | corrente inizio-04
+  > net-debian f468b08f poweroff 512MB disco 82426a8e | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:d2cd,inizio-03:a035,inizio-04:8ec0 | corrente inizio-04
+
+### kit nuovo, prima di rete-crea: ripristina inizio-04
+$ env NOME=inizio-04 make -s -C /home/user/pr21 rete-ripristina
+  Restoring snapshot 'inizio-04' (8ec06803-81dd-473f-8ed4-0e7f318be8e1)
+  Restoring snapshot 'inizio-04' (3edc70c1-e2bd-42f6-9db7-166e9304a535)
+  Restoring snapshot 'inizio-04' (230d2571-1ead-4145-80bd-05c2b986c78e)
+  Ripristinata 'inizio-04' su: net-debian net-arch net-rocky
+  -> codice 0
+  4,6c4,6
+  < net-arch 53dafd4a poweroff 512MB disco 3af141ed | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:c782,inizio-01:15ce,inizio-02:ed5c,inizio-03:ea4c,inizio-04:3edc | corrente inizio-04
+  < net-debian f468b08f poweroff 512MB disco 82426a8e | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:d2cd,inizio-03:a035,inizio-04:8ec0 | corrente inizio-04
+  < net-rocky 1e1c37a2 running 1024MB disco 88d96591 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:8dca,inizio-01:3f71,inizio-02:f8b8,inizio-03:6ad2,inizio-04:230d | corrente inizio-04
+  ---
+  > net-arch 53dafd4a poweroff 512MB disco 2f410bb4 | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:c782,inizio-01:15ce,inizio-02:ed5c,inizio-03:ea4c,inizio-04:3edc | corrente inizio-04
+  > net-debian f468b08f poweroff 512MB disco 266447b9 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:d2cd,inizio-03:a035,inizio-04:8ec0 | corrente inizio-04
+  > net-rocky 1e1c37a2 poweroff 1024MB disco 82fb5dc1 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:8dca,inizio-01:3f71,inizio-02:f8b8,inizio-03:6ad2,inizio-04:230d | corrente inizio-04
+
+== Il banco con net-arch2
+deb-base 2ed4f11c poweroff 2048MB disco 12ad8ffc | 1:nat//on/08002745ECAF | base-rete:f654 | corrente base-rete
+lab-arch f22ea66b poweroff 2048MB disco 1f383e76 | 1:nat//on/0800278AE131['ssh,tcp,127.0.0.1,2222,,22'] 2:intnet/labnet/on/080027F4C70F | base-rete:348e | corrente base-rete
+lab-rocky 15797f32 poweroff 2048MB disco b2605816 | 1:nat//on/080027C90D02['ssh,tcp,127.0.0.1,2223,,22', 'http,tcp,127.0.0.1,8080,,80'] 2:intnet/labnet/on/080027F4CFF9 | base-rete:ea94 | corrente base-rete
+net-arch 53dafd4a poweroff 512MB disco 2f410bb4 | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:c782,inizio-01:15ce,inizio-02:ed5c,inizio-03:ea4c,inizio-04:3edc | corrente inizio-04
+net-arch2 35e0eea8 poweroff 512MB disco f0f49bd1 | 1:nat//on/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | nessuna istantanea | corrente -
+net-debian f468b08f poweroff 512MB disco 266447b9 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:d2cd,inizio-03:a035,inizio-04:8ec0 | corrente inizio-04
+net-rocky 1e1c37a2 poweroff 1024MB disco 82fb5dc1 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:8dca,inizio-01:3f71,inizio-02:f8b8,inizio-03:6ad2,inizio-04:230d | corrente inizio-04
+reti gestione
+
+### crea
+$ k rete-crea
+  == Rete di gestione ==
+    'gestione' esiste già
+  
+  == net-debian, clone di deb-base ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-arch, clone di lab-arch ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-rocky, clone di lab-rocky ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-arch2, clone di lab-arch ==
+    esiste già
+  
+  == Il banco ==
+    VM           RAM (MB)   SSH per la preparazione   gestione
+    net-debian   512        127.0.0.1:2230            192.168.56.30
+    net-arch     512        127.0.0.1:2210            192.168.56.10
+    net-rocky    1024       127.0.0.1:2220            192.168.56.20
+    net-arch2    512        127.0.0.1:2240            192.168.56.40
+  
+  Prossimo passo: la preparazione dentro i cloni nuovi
+  (studio/lezioni/networking/00-percorso.md, «Preparare le macchine»).
+  net-arch2 serve dalla lezione 05: fino ad allora resta spenta.
+  -> codice 0
+  -> nessun cambiamento
+
+### avvia
+$ k rete-avvia
+  Waiting for VM "net-debian" to power on...
+  VM "net-debian" has been successfully started.
+  Waiting for VM "net-arch" to power on...
+  VM "net-arch" has been successfully started.
+  Waiting for VM "net-rocky" to power on...
+  VM "net-rocky" has been successfully started.
+  startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+  -> codice 0
+  4c4
+  < net-arch 53dafd4a poweroff 512MB disco 2f410bb4 | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:c782,inizio-01:15ce,inizio-02:ed5c,inizio-03:ea4c,inizio-04:3edc | corrente inizio-04
+  ---
+  > net-arch 53dafd4a running 512MB disco 2f410bb4 | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:c782,inizio-01:15ce,inizio-02:ed5c,inizio-03:ea4c,inizio-04:3edc | corrente inizio-04
+  6,7c6,7
+  < net-debian f468b08f poweroff 512MB disco 266447b9 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:d2cd,inizio-03:a035,inizio-04:8ec0 | corrente inizio-04
+  < net-rocky 1e1c37a2 poweroff 1024MB disco 82fb5dc1 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:8dca,inizio-01:3f71,inizio-02:f8b8,inizio-03:6ad2,inizio-04:230d | corrente inizio-04
+  ---
+  > net-debian f468b08f running 512MB disco 266447b9 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:d2cd,inizio-03:a035,inizio-04:8ec0 | corrente inizio-04
+  > net-rocky 1e1c37a2 running 1024MB disco 82fb5dc1 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:8dca,inizio-01:3f71,inizio-02:f8b8,inizio-03:6ad2,inizio-04:230d | corrente inizio-04
+
+### avvia la quarta: oltre il limite
+$ env QUALI=net-arch2 make -s -C /home/user/pr21 rete-avvia
+  Con queste sarebbero 4 VM accese, il limite è 3.
+  Accese ora:
+    net-debian
+    net-arch
+    net-rocky
+  Per spegnerne una del banco: QUALI=<vm> make rete-spegni
+  make: *** [Makefile:152: rete-avvia] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### spegni la Rocky
+$ env QUALI=net-rocky make -s -C /home/user/pr21 rete-spegni
+  net-rocky: spegnimento chiesto
+  -> codice 0
+  -> nessun cambiamento
+
+### avvia la quarta
+$ env QUALI=net-arch2 make -s -C /home/user/pr21 rete-avvia
+  Waiting for VM "net-arch2" to power on...
+  VM "net-arch2" has been successfully started.
+  startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+  -> codice 0
+  5c5
+  < net-arch2 35e0eea8 poweroff 512MB disco f0f49bd1 | 1:nat//on/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | nessuna istantanea | corrente -
+  ---
+  > net-arch2 35e0eea8 running 512MB disco f0f49bd1 | 1:nat//on/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | nessuna istantanea | corrente -
+  7c7
+  < net-rocky 1e1c37a2 running 1024MB disco 82fb5dc1 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:8dca,inizio-01:3f71,inizio-02:f8b8,inizio-03:6ad2,inizio-04:230d | corrente inizio-04
+  ---
+  > net-rocky 1e1c37a2 poweroff 1024MB disco 82fb5dc1 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:8dca,inizio-01:3f71,inizio-02:f8b8,inizio-03:6ad2,inizio-04:230d | corrente inizio-04
+
+### avvia senza QUALI, con la quarta accesa
+$ k rete-avvia
+  Con queste sarebbero 4 VM accese, il limite è 3.
+  Accese ora:
+    net-debian
+    net-arch
+    net-arch2
+  Per spegnerne una del banco: QUALI=<vm> make rete-spegni
+  make: *** [Makefile:152: rete-avvia] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### pronto della quarta, accesa
+$ env QUALI=net-arch2 make -s -C /home/user/pr21 rete-pronto
+  'net-arch2' è 'running': prima make rete-spegni, poi controlla con make rete-stato
+  make: *** [Makefile:161: rete-pronto] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### spegni senza QUALI: anche la quarta
+$ k rete-spegni
+  net-debian: spegnimento chiesto
+  net-arch: spegnimento chiesto
+  net-arch2: spegnimento chiesto
+  -> codice 0
+  4c4
+  < net-arch 53dafd4a running 512MB disco 2f410bb4 | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:c782,inizio-01:15ce,inizio-02:ed5c,inizio-03:ea4c,inizio-04:3edc | corrente inizio-04
+  ---
+  > net-arch 53dafd4a poweroff 512MB disco 2f410bb4 | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:c782,inizio-01:15ce,inizio-02:ed5c,inizio-03:ea4c,inizio-04:3edc | corrente inizio-04
+  6c6
+  < net-debian f468b08f running 512MB disco 266447b9 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:d2cd,inizio-03:a035,inizio-04:8ec0 | corrente inizio-04
+  ---
+  > net-debian f468b08f poweroff 512MB disco 266447b9 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:d2cd,inizio-03:a035,inizio-04:8ec0 | corrente inizio-04
+
+### pronto senza QUALI
+$ k rete-pronto
+  Per chiudere la preparazione di net-arch2: QUALI=net-arch2 make rete-pronto
+  La preparazione di net-debian net-arch net-rocky è già chiusa. Per rifarla, togli l'istantanea da ogni VM:
+    VBoxManage snapshot net-debian delete pronto
+    VBoxManage snapshot net-arch delete pronto
+    VBoxManage snapshot net-rocky delete pronto
+  make: *** [Makefile:161: rete-pronto] Error 1
+  -> codice 2
+  5c5
+  < net-arch2 35e0eea8 running 512MB disco f0f49bd1 | 1:nat//on/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | nessuna istantanea | corrente -
+  ---
+  > net-arch2 35e0eea8 poweroff 512MB disco f0f49bd1 | 1:nat//on/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | nessuna istantanea | corrente -
+
+### pronto della quarta
+$ env QUALI=net-arch2 make -s -C /home/user/pr21 rete-pronto
+  Snapshot taken. UUID: 486e3511-6a9c-413f-9049-7bcc1360e266
+  Istantanea 'pronto' su: net-arch2
+  Cavo NAT staccato a: net-arch2. Si esce solo dal router.
+  -> codice 0
+  5c5
+  < net-arch2 35e0eea8 poweroff 512MB disco f0f49bd1 | 1:nat//on/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | nessuna istantanea | corrente -
+  ---
+  > net-arch2 35e0eea8 poweroff 512MB disco be574e7e | 1:nat//off/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | pronto:486e | corrente pronto
+
+### pronto della quarta, di nuovo
+$ env QUALI=net-arch2 make -s -C /home/user/pr21 rete-pronto
+  La preparazione di net-arch2 è già chiusa. Per rifarla, togli l'istantanea da ogni VM:
+    VBoxManage snapshot net-arch2 delete pronto
+  make: *** [Makefile:161: rete-pronto] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### cavo NAT della quarta
+$ env NODO=net-arch2 CAVO=on make -s -C /home/user/pr21 rete-nat
+  net-arch2: cavo NAT on
+  -> codice 0
+  5c5
+  < net-arch2 35e0eea8 poweroff 512MB disco be574e7e | 1:nat//off/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | pronto:486e | corrente pronto
+  ---
+  > net-arch2 35e0eea8 poweroff 512MB disco be574e7e | 1:nat//on/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | pronto:486e | corrente pronto
+
+### cavo NAT della quarta
+$ env NODO=net-arch2 CAVO=off make -s -C /home/user/pr21 rete-nat
+  net-arch2: cavo NAT off
+  -> codice 0
+  5c5
+  < net-arch2 35e0eea8 poweroff 512MB disco be574e7e | 1:nat//on/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | pronto:486e | corrente pronto
+  ---
+  > net-arch2 35e0eea8 poweroff 512MB disco be574e7e | 1:nat//off/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | pronto:486e | corrente pronto
+
+### istantanea inizio-05
+$ env NOME=inizio-05 make -s -C /home/user/pr21 rete-istantanea
+  Snapshot taken. UUID: 50a6770f-d948-4b7f-9252-0f7e189a97b5
+  Snapshot taken. UUID: c76b44de-c7f5-491d-b51f-0a72c79fc883
+  Snapshot taken. UUID: 2e9e4971-dbe6-4fbd-a181-b4978824236f
+  Snapshot taken. UUID: 64122136-299e-4732-b703-c465b0836513
+  Istantanea 'inizio-05' su: net-debian net-arch net-rocky net-arch2
+  -> codice 0
+  4,7c4,7
+  < net-arch 53dafd4a poweroff 512MB disco 2f410bb4 | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:c782,inizio-01:15ce,inizio-02:ed5c,inizio-03:ea4c,inizio-04:3edc | corrente inizio-04
+  < net-arch2 35e0eea8 poweroff 512MB disco be574e7e | 1:nat//off/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | pronto:486e | corrente pronto
+  < net-debian f468b08f poweroff 512MB disco 266447b9 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:d2cd,inizio-03:a035,inizio-04:8ec0 | corrente inizio-04
+  < net-rocky 1e1c37a2 poweroff 1024MB disco 82fb5dc1 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:8dca,inizio-01:3f71,inizio-02:f8b8,inizio-03:6ad2,inizio-04:230d | corrente inizio-04
+  ---
+  > net-arch 53dafd4a poweroff 512MB disco 368449bd | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:c782,inizio-01:15ce,inizio-02:ed5c,inizio-03:ea4c,inizio-04:3edc,inizio-05:c76b | corrente inizio-05
+  > net-arch2 35e0eea8 poweroff 512MB disco d58e643b | 1:nat//off/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | pronto:486e,inizio-05:6412 | corrente inizio-05
+  > net-debian f468b08f poweroff 512MB disco a7dc4d7c | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:d2cd,inizio-03:a035,inizio-04:8ec0,inizio-05:50a6 | corrente inizio-05
+  > net-rocky 1e1c37a2 poweroff 1024MB disco 98f0e032 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:8dca,inizio-01:3f71,inizio-02:f8b8,inizio-03:6ad2,inizio-04:230d,inizio-05:2e9e | corrente inizio-05
+
+### ripristina inizio-05: tutte e quattro
+$ env NOME=inizio-05 make -s -C /home/user/pr21 rete-ripristina
+  Restoring snapshot 'inizio-05' (50a6770f-d948-4b7f-9252-0f7e189a97b5)
+  Restoring snapshot 'inizio-05' (c76b44de-c7f5-491d-b51f-0a72c79fc883)
+  Restoring snapshot 'inizio-05' (2e9e4971-dbe6-4fbd-a181-b4978824236f)
+  Restoring snapshot 'inizio-05' (64122136-299e-4732-b703-c465b0836513)
+  Ripristinata 'inizio-05' su: net-debian net-arch net-rocky net-arch2
+  -> codice 0
+  4,7c4,7
+  < net-arch 53dafd4a poweroff 512MB disco 368449bd | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:c782,inizio-01:15ce,inizio-02:ed5c,inizio-03:ea4c,inizio-04:3edc,inizio-05:c76b | corrente inizio-05
+  < net-arch2 35e0eea8 poweroff 700MB disco d58e643b | 1:nat//off/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | pronto:486e,inizio-05:6412 | corrente inizio-05
+  < net-debian f468b08f poweroff 512MB disco a7dc4d7c | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:d2cd,inizio-03:a035,inizio-04:8ec0,inizio-05:50a6 | corrente inizio-05
+  < net-rocky 1e1c37a2 poweroff 1024MB disco 98f0e032 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/lan/on/080027001403 | pronto:8dca,inizio-01:3f71,inizio-02:f8b8,inizio-03:6ad2,inizio-04:230d,inizio-05:2e9e | corrente inizio-05
+  ---
+  > net-arch 53dafd4a poweroff 512MB disco 82996a54 | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:c782,inizio-01:15ce,inizio-02:ed5c,inizio-03:ea4c,inizio-04:3edc,inizio-05:c76b | corrente inizio-05
+  > net-arch2 35e0eea8 poweroff 512MB disco 4921e6fe | 1:nat//off/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | pronto:486e,inizio-05:6412 | corrente inizio-05
+  > net-debian f468b08f poweroff 512MB disco 205ee701 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:d2cd,inizio-03:a035,inizio-04:8ec0,inizio-05:50a6 | corrente inizio-05
+  > net-rocky 1e1c37a2 poweroff 1024MB disco 14e56e00 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:8dca,inizio-01:3f71,inizio-02:f8b8,inizio-03:6ad2,inizio-04:230d,inizio-05:2e9e | corrente inizio-05
+
+### ripristina inizio-04: le tre
+$ env NOME=inizio-04 make -s -C /home/user/pr21 rete-ripristina
+  Restoring snapshot 'inizio-04' (8ec06803-81dd-473f-8ed4-0e7f318be8e1)
+  Restoring snapshot 'inizio-04' (3edc70c1-e2bd-42f6-9db7-166e9304a535)
+  Restoring snapshot 'inizio-04' (230d2571-1ead-4145-80bd-05c2b986c78e)
+  Ripristinata 'inizio-04' su: net-debian net-arch net-rocky
+  'net-arch2' non ha un'istantanea 'inizio-04': resta com'è.
+  -> codice 0
+  4c4
+  < net-arch 53dafd4a poweroff 512MB disco 82996a54 | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:c782,inizio-01:15ce,inizio-02:ed5c,inizio-03:ea4c,inizio-04:3edc,inizio-05:c76b | corrente inizio-05
+  ---
+  > net-arch 53dafd4a poweroff 512MB disco 14fac2eb | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:c782,inizio-01:15ce,inizio-02:ed5c,inizio-03:ea4c,inizio-04:3edc,inizio-05:c76b | corrente inizio-04
+  6,7c6,7
+  < net-debian f468b08f poweroff 512MB disco 205ee701 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:d2cd,inizio-03:a035,inizio-04:8ec0,inizio-05:50a6 | corrente inizio-05
+  < net-rocky 1e1c37a2 poweroff 1024MB disco 14e56e00 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:8dca,inizio-01:3f71,inizio-02:f8b8,inizio-03:6ad2,inizio-04:230d,inizio-05:2e9e | corrente inizio-05
+  ---
+  > net-debian f468b08f poweroff 512MB disco 8a1f62b5 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:d2cd,inizio-03:a035,inizio-04:8ec0,inizio-05:50a6 | corrente inizio-04
+  > net-rocky 1e1c37a2 poweroff 1024MB disco 71650058 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:8dca,inizio-01:3f71,inizio-02:f8b8,inizio-03:6ad2,inizio-04:230d,inizio-05:2e9e | corrente inizio-04
+
+### ripristina inizio-04 della quarta
+$ env NOME=inizio-04 QUALI=net-arch2 make -s -C /home/user/pr21 rete-ripristina
+  'net-arch2' non ha un'istantanea 'inizio-04'.
+  make: *** [Makefile:167: rete-ripristina] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### ripristina pronto: tutte
+$ k rete-ripristina
+  Restoring snapshot 'pronto' (d2cdbbc5-734c-42ab-8a06-bc75dfb630c5)
+  Restoring snapshot 'pronto' (c78246a2-9064-4ca4-92bf-a5f013e369e0)
+  Restoring snapshot 'pronto' (8dca4645-28dc-4012-98be-8e65eda338d1)
+  Restoring snapshot 'pronto' (486e3511-6a9c-413f-9049-7bcc1360e266)
+  Ripristinata 'pronto' su: net-debian net-arch net-rocky net-arch2
+  -> codice 0
+  4,7c4,7
+  < net-arch 53dafd4a poweroff 512MB disco 14fac2eb | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:c782,inizio-01:15ce,inizio-02:ed5c,inizio-03:ea4c,inizio-04:3edc,inizio-05:c76b | corrente inizio-04
+  < net-arch2 35e0eea8 poweroff 512MB disco 4921e6fe | 1:nat//off/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | pronto:486e,inizio-05:6412 | corrente inizio-05
+  < net-debian f468b08f poweroff 512MB disco 8a1f62b5 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:d2cd,inizio-03:a035,inizio-04:8ec0,inizio-05:50a6 | corrente inizio-04
+  < net-rocky 1e1c37a2 poweroff 1024MB disco 71650058 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:8dca,inizio-01:3f71,inizio-02:f8b8,inizio-03:6ad2,inizio-04:230d,inizio-05:2e9e | corrente inizio-04
+  ---
+  > net-arch 53dafd4a poweroff 512MB disco d490bf6b | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:c782,inizio-01:15ce,inizio-02:ed5c,inizio-03:ea4c,inizio-04:3edc,inizio-05:c76b | corrente pronto
+  > net-arch2 35e0eea8 poweroff 512MB disco e1935cb7 | 1:nat//off/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | pronto:486e,inizio-05:6412 | corrente pronto
+  > net-debian f468b08f poweroff 512MB disco a06a18b0 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:d2cd,inizio-03:a035,inizio-04:8ec0,inizio-05:50a6 | corrente pronto
+  > net-rocky 1e1c37a2 poweroff 1024MB disco 75ab48b4 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/lan/on/080027001403 | pronto:8dca,inizio-01:3f71,inizio-02:f8b8,inizio-03:6ad2,inizio-04:230d,inizio-05:2e9e | corrente pronto
+
+### quarta salvata: avvia
+$ env QUALI=net-arch2 make -s -C /home/user/pr21 rete-avvia
+  'net-arch2' ha lo stato salvato: ripartirebbe da lì, non da un avvio pulito.
+    Per spegnerla davvero: VBoxManage discardstate net-arch2
+  make: *** [Makefile:152: rete-avvia] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### quarta salvata: ripristina
+$ env NOME=inizio-05 make -s -C /home/user/pr21 rete-ripristina
+  Restoring snapshot 'inizio-05' (50a6770f-d948-4b7f-9252-0f7e189a97b5)
+  Restoring snapshot 'inizio-05' (c76b44de-c7f5-491d-b51f-0a72c79fc883)
+  Restoring snapshot 'inizio-05' (2e9e4971-dbe6-4fbd-a181-b4978824236f)
+  Restoring snapshot 'inizio-05' (64122136-299e-4732-b703-c465b0836513)
+  Ripristinata 'inizio-05' su: net-debian net-arch net-rocky net-arch2
+  -> codice 0
+  4,7c4,7
+  < net-arch 53dafd4a poweroff 512MB disco d490bf6b | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:c782,inizio-01:15ce,inizio-02:ed5c,inizio-03:ea4c,inizio-04:3edc,inizio-05:c76b | corrente pronto
+  < net-arch2 35e0eea8 saved 512MB disco e1935cb7 | 1:nat//off/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | pronto:486e,inizio-05:6412 | corrente pronto
+  < net-debian f468b08f poweroff 512MB disco a06a18b0 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:d2cd,inizio-03:a035,inizio-04:8ec0,inizio-05:50a6 | corrente pronto
+  < net-rocky 1e1c37a2 poweroff 1024MB disco 75ab48b4 | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/lan/on/080027001403 | pronto:8dca,inizio-01:3f71,inizio-02:f8b8,inizio-03:6ad2,inizio-04:230d,inizio-05:2e9e | corrente pronto
+  ---
+  > net-arch 53dafd4a poweroff 512MB disco 545484a4 | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:c782,inizio-01:15ce,inizio-02:ed5c,inizio-03:ea4c,inizio-04:3edc,inizio-05:c76b | corrente inizio-05
+  > net-arch2 35e0eea8 poweroff 512MB disco ad0bd359 | 1:nat//off/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | pronto:486e,inizio-05:6412 | corrente inizio-05
+  > net-debian f468b08f poweroff 512MB disco 22e67f05 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:d2cd,inizio-03:a035,inizio-04:8ec0,inizio-05:50a6 | corrente inizio-05
+  > net-rocky 1e1c37a2 poweroff 1024MB disco c51abc8c | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:8dca,inizio-01:3f71,inizio-02:f8b8,inizio-03:6ad2,inizio-04:230d,inizio-05:2e9e | corrente inizio-05
+
+== QUALI fuori dal banco: niente deve cambiare
+
+### QUALI=[lab-arch] distruggi
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-distruggi
+  'lab-arch' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:173: rete-distruggi] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[lab-arch] ripristina
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-ripristina
+  'lab-arch' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:167: rete-ripristina] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[lab-arch] istantanea
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-istantanea
+  'lab-arch' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:164: rete-istantanea] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[lab-arch] avvia
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-avvia
+  'lab-arch' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:152: rete-avvia] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[lab-arch] spegni
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-spegni
+  'lab-arch' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:155: rete-spegni] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[lab-arch] pronto
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-pronto
+  'lab-arch' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:161: rete-pronto] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[lab-rocky] distruggi
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-distruggi
+  'lab-rocky' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:173: rete-distruggi] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[lab-rocky] ripristina
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-ripristina
+  'lab-rocky' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:167: rete-ripristina] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[lab-rocky] istantanea
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-istantanea
+  'lab-rocky' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:164: rete-istantanea] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[lab-rocky] avvia
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-avvia
+  'lab-rocky' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:152: rete-avvia] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[lab-rocky] spegni
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-spegni
+  'lab-rocky' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:155: rete-spegni] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[lab-rocky] pronto
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-pronto
+  'lab-rocky' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:161: rete-pronto] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[deb-base] distruggi
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-distruggi
+  'deb-base' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:173: rete-distruggi] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[deb-base] ripristina
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-ripristina
+  'deb-base' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:167: rete-ripristina] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[deb-base] istantanea
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-istantanea
+  'deb-base' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:164: rete-istantanea] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[deb-base] avvia
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-avvia
+  'deb-base' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:152: rete-avvia] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[deb-base] spegni
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-spegni
+  'deb-base' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:155: rete-spegni] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[deb-base] pronto
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-pronto
+  'deb-base' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:161: rete-pronto] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch lab-arch] distruggi
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-distruggi
+  'lab-arch' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:173: rete-distruggi] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch lab-arch] ripristina
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-ripristina
+  'lab-arch' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:167: rete-ripristina] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch lab-arch] istantanea
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-istantanea
+  'lab-arch' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:164: rete-istantanea] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch lab-arch] avvia
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-avvia
+  'lab-arch' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:152: rete-avvia] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch lab-arch] spegni
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-spegni
+  'lab-arch' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:155: rete-spegni] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch lab-arch] pronto
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-pronto
+  'lab-arch' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:161: rete-pronto] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch*] distruggi
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-distruggi
+  'net-arch*' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:173: rete-distruggi] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch*] ripristina
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-ripristina
+  'net-arch*' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:167: rete-ripristina] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch*] istantanea
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-istantanea
+  'net-arch*' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:164: rete-istantanea] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch*] avvia
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-avvia
+  'net-arch*' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:152: rete-avvia] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch*] spegni
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-spegni
+  'net-arch*' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:155: rete-spegni] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch*] pronto
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-pronto
+  'net-arch*' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:161: rete-pronto] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[*] distruggi
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-distruggi
+  '*' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:173: rete-distruggi] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[*] ripristina
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-ripristina
+  '*' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:167: rete-ripristina] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[*] istantanea
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-istantanea
+  '*' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:164: rete-istantanea] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[*] avvia
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-avvia
+  '*' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:152: rete-avvia] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[*] spegni
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-spegni
+  '*' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:155: rete-spegni] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[*] pronto
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-pronto
+  '*' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:161: rete-pronto] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[ ] distruggi
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-distruggi
+  QUALI ha solo spazi: indica almeno una VM, o lasciala vuota
+  make: *** [Makefile:173: rete-distruggi] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[ ] ripristina
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-ripristina
+  QUALI ha solo spazi: indica almeno una VM, o lasciala vuota
+  make: *** [Makefile:167: rete-ripristina] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[ ] istantanea
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-istantanea
+  QUALI ha solo spazi: indica almeno una VM, o lasciala vuota
+  make: *** [Makefile:164: rete-istantanea] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[ ] avvia
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-avvia
+  QUALI ha solo spazi: indica almeno una VM, o lasciala vuota
+  make: *** [Makefile:152: rete-avvia] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[ ] spegni
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-spegni
+  QUALI ha solo spazi: indica almeno una VM, o lasciala vuota
+  make: *** [Makefile:155: rete-spegni] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[ ] pronto
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-pronto
+  QUALI ha solo spazi: indica almeno una VM, o lasciala vuota
+  make: *** [Makefile:161: rete-pronto] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch
+lab-arch] distruggi
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-distruggi
+  'lab-arch' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:173: rete-distruggi] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch
+lab-arch] ripristina
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-ripristina
+  'lab-arch' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:167: rete-ripristina] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch
+lab-arch] istantanea
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-istantanea
+  'lab-arch' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:164: rete-istantanea] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch
+lab-arch] avvia
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-avvia
+  'lab-arch' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:152: rete-avvia] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch
+lab-arch] spegni
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-spegni
+  'lab-arch' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:155: rete-spegni] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch
+lab-arch] pronto
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-pronto
+  'lab-arch' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:161: rete-pronto] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[f22ea66b-da3f-4a98-8252-869d29666e1c] distruggi
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-distruggi
+  'f22ea66b-da3f-4a98-8252-869d29666e1c' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:173: rete-distruggi] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[f22ea66b-da3f-4a98-8252-869d29666e1c] ripristina
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-ripristina
+  'f22ea66b-da3f-4a98-8252-869d29666e1c' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:167: rete-ripristina] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[f22ea66b-da3f-4a98-8252-869d29666e1c] istantanea
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-istantanea
+  'f22ea66b-da3f-4a98-8252-869d29666e1c' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:164: rete-istantanea] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[f22ea66b-da3f-4a98-8252-869d29666e1c] avvia
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-avvia
+  'f22ea66b-da3f-4a98-8252-869d29666e1c' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:152: rete-avvia] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[f22ea66b-da3f-4a98-8252-869d29666e1c] spegni
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-spegni
+  'f22ea66b-da3f-4a98-8252-869d29666e1c' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:155: rete-spegni] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[f22ea66b-da3f-4a98-8252-869d29666e1c] pronto
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-pronto
+  'f22ea66b-da3f-4a98-8252-869d29666e1c' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:161: rete-pronto] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[NET-ARCH] distruggi
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-distruggi
+  'NET-ARCH' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:173: rete-distruggi] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[NET-ARCH] ripristina
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-ripristina
+  'NET-ARCH' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:167: rete-ripristina] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[NET-ARCH] istantanea
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-istantanea
+  'NET-ARCH' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:164: rete-istantanea] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[NET-ARCH] avvia
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-avvia
+  'NET-ARCH' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:152: rete-avvia] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[NET-ARCH] spegni
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-spegni
+  'NET-ARCH' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:155: rete-spegni] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[NET-ARCH] pronto
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-pronto
+  'NET-ARCH' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:161: rete-pronto] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch3] distruggi
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-distruggi
+  'net-arch3' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:173: rete-distruggi] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch3] ripristina
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-ripristina
+  'net-arch3' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:167: rete-ripristina] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch3] istantanea
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-istantanea
+  'net-arch3' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:164: rete-istantanea] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch3] avvia
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-avvia
+  'net-arch3' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:152: rete-avvia] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch3] spegni
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-spegni
+  'net-arch3' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:155: rete-spegni] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### QUALI=[net-arch3] pronto
+$ sh -c echo y | NOME=base-rete make -s -C /home/user/pr21 rete-pronto
+  'net-arch3' non è una VM del banco: net-debian net-arch net-rocky net-arch2
+  make: *** [Makefile:161: rete-pronto] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### CLIENT2=lab-arch distruggi
+$ env CLIENT2=lab-arch sh -c echo y | make -s -C /home/user/pr21 rete-distruggi
+  'lab-arch' è una VM di partenza: non può far parte del banco
+  make: *** [Makefile:173: rete-distruggi] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### CLIENT=lab-rocky distruggi
+$ env CLIENT=lab-rocky sh -c echo y | make -s -C /home/user/pr21 rete-distruggi
+  'lab-rocky' è una VM di partenza: non può far parte del banco
+  make: *** [Makefile:173: rete-distruggi] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### SERVER=net-arch distruggi
+$ env SERVER=net-arch sh -c echo y | make -s -C /home/user/pr21 rete-distruggi
+  'net-arch' compare due volte nel banco
+  make: *** [Makefile:173: rete-distruggi] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### CLIENT2=a b distruggi
+$ env CLIENT2=a b sh -c echo y | make -s -C /home/user/pr21 rete-distruggi
+  Nome di VM non valido nel banco: 'a b' (vuoto o con spazi)
+  make: *** [Makefile:173: rete-distruggi] Error 1
+  -> codice 2
+  -> nessun cambiamento
+
+### nome ripetuto
+$ env QUALI=net-arch2 net-arch2 NOME=doppia make -s -C /home/user/pr21 rete-istantanea
+  Snapshot taken. UUID: 28fcd8ef-d1f0-432b-864e-0980205ec928
+  Istantanea 'doppia' su: net-arch2
+  -> codice 0
+  5c5
+  < net-arch2 35e0eea8 poweroff 512MB disco ad0bd359 | 1:nat//off/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | pronto:486e,inizio-05:6412 | corrente inizio-05
+  ---
+  > net-arch2 35e0eea8 poweroff 512MB disco bf7bd89d | 1:nat//off/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | pronto:486e,inizio-05:6412,doppia:28fc | corrente doppia
+
+### ripetuta: una sola istantanea
+$ sh -c VBoxManage snapshot net-arch2 list --machinereadable | grep -c ^SnapshotName.*doppia
+  1
+  -> codice 0
+  -> nessun cambiamento
+
+### distruggi solo la quarta
+$ sh -c echo y | QUALI=net-arch2 make -s -C /home/user/pr21 rete-distruggi
+  net-arch2 eliminata.
+  -> codice 0
+  5d4
+  < net-arch2 35e0eea8 poweroff 512MB disco bf7bd89d | 1:nat//off/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | pronto:486e,inizio-05:6412,doppia:28fc | corrente doppia
+
+### crea la rimette
+$ k rete-crea
+  == Rete di gestione ==
+    'gestione' esiste già
+  
+  == net-debian, clone di deb-base ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-arch, clone di lab-arch ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-rocky, clone di lab-rocky ==
+    esiste già
+    ha già istantanee: schede lasciate come sono
+  
+  == net-arch2, clone di lab-arch ==
+  Machine has been successfully cloned as "net-arch2"
+  
+  == Il banco ==
+    VM           RAM (MB)   SSH per la preparazione   gestione
+    net-debian   512        127.0.0.1:2230            192.168.56.30
+    net-arch     512        127.0.0.1:2210            192.168.56.10
+    net-rocky    1024       127.0.0.1:2220            192.168.56.20
+    net-arch2    512        127.0.0.1:2240            192.168.56.40
+  
+  Prossimo passo: la preparazione dentro i cloni nuovi
+  (studio/lezioni/networking/00-percorso.md, «Preparare le macchine»).
+  net-arch2 serve dalla lezione 05: fino ad allora resta spenta.
+  -> codice 0
+  4a5
+  > net-arch2 228332fe poweroff 512MB disco c0b52bde | 1:nat//on/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | nessuna istantanea | corrente -
+
+### distruggi tutto
+$ sh -c echo y | make -s -C /home/user/pr21 rete-distruggi
+  net-debian eliminata.
+  net-arch eliminata.
+  net-rocky eliminata.
+  net-arch2 eliminata.
+  -> codice 0
+  4,7d3
+  < net-arch 53dafd4a poweroff 512MB disco 545484a4 | 1:nat//off/080027000A01['ssh,tcp,127.0.0.1,2210,,22'] 2:hostonlynet/gestione/on/080027000A02 3:intnet/lan/on/080027000A03 | pronto:c782,inizio-01:15ce,inizio-02:ed5c,inizio-03:ea4c,inizio-04:3edc,inizio-05:c76b | corrente inizio-05
+  < net-arch2 228332fe poweroff 512MB disco c0b52bde | 1:nat//on/080027002801['ssh,tcp,127.0.0.1,2240,,22'] 2:hostonlynet/gestione/on/080027002802 3:intnet/lan/on/080027002803 | nessuna istantanea | corrente -
+  < net-debian f468b08f poweroff 512MB disco 22e67f05 | 1:nat//on/080027001E01['ssh,tcp,127.0.0.1,2230,,22'] 2:hostonlynet/gestione/on/080027001E02 3:intnet/lan/on/080027001E03 4:intnet/srv/on/080027001E04 | pronto:d2cd,inizio-03:a035,inizio-04:8ec0,inizio-05:50a6 | corrente inizio-05
+  < net-rocky 1e1c37a2 poweroff 1024MB disco c51abc8c | 1:nat//off/080027001401['ssh,tcp,127.0.0.1,2220,,22'] 2:hostonlynet/gestione/on/080027001402 3:intnet/srv/on/080027001403 | pronto:8dca,inizio-01:3f71,inizio-02:f8b8,inizio-03:6ad2,inizio-04:230d,inizio-05:2e9e | corrente inizio-05
+
+== Alla fine
+deb-base 2ed4f11c poweroff 2048MB disco 12ad8ffc | 1:nat//on/08002745ECAF | base-rete:f654 | corrente base-rete
+lab-arch f22ea66b poweroff 2048MB disco 1f383e76 | 1:nat//on/0800278AE131['ssh,tcp,127.0.0.1,2222,,22'] 2:intnet/labnet/on/080027F4C70F | base-rete:348e | corrente base-rete
+lab-rocky 15797f32 poweroff 2048MB disco b2605816 | 1:nat//on/080027C90D02['ssh,tcp,127.0.0.1,2223,,22', 'http,tcp,127.0.0.1,8080,,80'] 2:intnet/labnet/on/080027F4CFF9 | base-rete:ea94 | corrente base-rete
+reti gestione
+rc 0
