@@ -1,0 +1,145 @@
+
+######## Rifare senza spegnere: Debian  [15:49:12]
+sending signal ALRM to pid 632
+waiting for pid 632 to exit
+dhcpcd-10.1.0 starting
+DUID 00:01:00:01:32:c5:1c:9e:08:00:27:00:1e:01
+enp0s3: waiting for carrier
+enp0s3: carrier acquired
+enp0s3: IAID 27:00:1e:01
+enp0s3: adding address fe80::2f57:b418:4c40:254b
+enp0s3: soliciting a DHCP lease
+enp0s3: offered 10.0.2.15 from 10.0.2.2
+enp0s3: probing address 10.0.2.15/24
+enp0s3: soliciting an IPv6 router
+enp0s3: Router Advertisement from fe80::2
+enp0s3: adding address fec0::ccd3:c731:8042:7311/64
+enp0s3: adding route to fec0::/64
+enp0s3: adding default route via fe80::2
+enp0s3: leased 10.0.2.15 for 86400 seconds
+enp0s3: adding route to 10.0.2.0/24
+enp0s3: adding default route via 10.0.2.2
+
+######## Rocky  [15:49:33]
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/4)
+nameserver 10.0.2.3
+
+######## Arch  [15:50:01]
+
+######## Rifare senza spegnere: Debian  [15:50:08]
+sending signal ALRM to pid 924
+waiting for pid 924 to exit
+dhcpcd-10.1.0 starting
+DUID 00:01:00:01:32:c5:1c:9e:08:00:27:00:1e:01
+enp0s3: waiting for carrier
+enp0s3: carrier acquired
+enp0s3: IAID 27:00:1e:01
+enp0s3: adding address fe80::2f57:b418:4c40:254b
+enp0s3: soliciting a DHCP lease
+enp0s3: offered 10.0.2.15 from 10.0.2.2
+enp0s3: probing address 10.0.2.15/24
+enp0s3: soliciting an IPv6 router
+enp0s3: Router Advertisement from fe80::2
+enp0s3: adding address fec0::ccd3:c731:8042:7311/64
+enp0s3: adding route to fec0::/64
+enp0s3: adding default route via fe80::2
+enp0s3: leased 10.0.2.15 for 86400 seconds
+enp0s3: adding route to 10.0.2.0/24
+enp0s3: adding default route via 10.0.2.2
+
+######## Rocky  [15:50:27]
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/5)
+nameserver 10.0.2.3
+
+######## Arch  [15:50:42]
+
+######## 1: Debian, tcpdump  [15:50:48]
+
+######## 1: Arch  [15:50:51]
+Sito della filiale
+codice 0
+codice 2
+curl: (6) Could not resolve host: sito.filiale.internal
+codice 6
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 40081
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s9, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+16:50:53.399403 IP 192.168.10.10.46608 > 192.168.20.20.80: Flags [S], seq 4081344735, win 64240, options [mss 1460,sackOK,TS val 1505334748 ecr 0,nop,wscale 7], length 0
+16:50:53.403239 IP 192.168.20.20.80 > 192.168.10.10.46608: Flags [S.], seq 4273680030, ack 4081344736, win 65160, options [mss 1460,sackOK,TS val 1483390029 ecr 1505334748,nop,wscale 7], length 0
+16:50:53.406038 IP 192.168.10.10.46608 > 192.168.20.20.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 1505335239 ecr 1483390029], length 0
+16:50:53.415186 IP 192.168.10.10.46608 > 192.168.20.20.80: Flags [P.], seq 1:78, ack 1, win 502, options [nop,nop,TS val 1505335248 ecr 1483390029], length 77: HTTP: GET / HTTP/1.1
+16:50:53.416635 IP 192.168.20.20.80 > 192.168.10.10.46608: Flags [.], ack 78, win 509, options [nop,nop,TS val 1483390043 ecr 1505335248], length 0
+16:50:53.625895 IP 192.168.20.20.80 > 192.168.10.10.46608: Flags [P.], seq 1:186, ack 78, win 509, options [nop,nop,TS val 1483390251 ecr 1505335248], length 185: HTTP: HTTP/1.0 200 OK
+16:50:53.628575 IP 192.168.10.10.46608 > 192.168.20.20.80: Flags [.], ack 186, win 501, options [nop,nop,TS val 1505335461 ecr 1483390251], length 0
+16:50:53.631088 IP 192.168.20.20.80 > 192.168.10.10.46608: Flags [P.], seq 186:205, ack 78, win 509, options [nop,nop,TS val 1483390257 ecr 1505335461], length 19: HTTP
+16:50:53.632538 IP 192.168.10.10.46608 > 192.168.20.20.80: Flags [.], ack 205, win 501, options [nop,nop,TS val 1505335466 ecr 1483390257], length 0
+16:50:53.634344 IP 192.168.20.20.80 > 192.168.10.10.46608: Flags [F.], seq 205, ack 78, win 509, options [nop,nop,TS val 1483390260 ecr 1505335466], length 0
+16:50:53.648056 IP 192.168.10.10.46608 > 192.168.20.20.80: Flags [F.], seq 78, ack 206, win 501, options [nop,nop,TS val 1505335481 ecr 1483390260], length 0
+16:50:53.650241 IP 192.168.20.20.80 > 192.168.10.10.46608: Flags [.], ack 79, win 509, options [nop,nop,TS val 1483390276 ecr 1505335481], length 0
+16:50:53.870209 IP 192.168.10.10.34435 > 1.1.1.1.53: 3447+ [1au] AAAA? sito.filiale.internal. (50)
+16:50:53.872542 IP 1.1.1.1.53 > 192.168.10.10.34435: 3447 NXDomain 0/1/1 (125)
+
+14 packets captured
+14 packets received by filter
+0 packets dropped by kernel
+
+######## 2: Rocky  [15:51:03]
+hosts:      files dns myhostname
+nameserver 10.0.2.3
+192.168.20.20 sito.filiale.internal
+192.168.20.20   sito.filiale.internal
+codice 0
+Sito della filiale
+codice 0
+
+; <<>> DiG 9.16.23-RH <<>> +tries +time sito.filiale.internal
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 24843
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; QUESTION SECTION:
+;sito.filiale.internal.		IN	A
+
+;; AUTHORITY SECTION:
+.			3397	IN	SOA	a.root-servers.net. nstld.verisign-grs.com. 2026122800 1800 900 604800 86400
+
+;; Query time: 9 msec
+;; SERVER: 10.0.2.3#53(10.0.2.3)
+;; WHEN: Mon Dec 28 15:51:11 UTC 2026
+;; MSG SIZE  rcvd: 125
+
+codice 0
+
+######## 2: Arch  [15:51:12]
+codice 2
+
+######## 2: Rocky, tolta la riga  [15:51:18]
+codice 2
+---- porta 53, dal router
+16:51:10.308908 enp0s10 In  IP 192.168.20.20.57294 > 10.0.2.3.53: 39047+ AAAA? sito.filiale.internal. (39)
+16:51:10.309771 enp0s3 Out IP 10.0.2.15.57294 > 10.0.2.3.53: 39047+ AAAA? sito.filiale.internal. (39)
+16:51:11.902199 enp0s10 In  IP 192.168.20.20.41987 > 10.0.2.3.53: 24843+ [1au] A? sito.filiale.internal. (62)
+16:51:11.902767 enp0s3 Out IP 10.0.2.15.41987 > 10.0.2.3.53: 24843+ [1au] A? sito.filiale.internal. (62)
+16:51:18.934318 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.38149: 25861 NXDomain 0/1/1 (123)
+16:51:18.934320 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.45700: 58875 NXDomain 0/1/1 (123)
+16:51:18.934467 enp0s9 Out IP 1.1.1.1.53 > 192.168.10.10.38149: 25861 NXDomain 0/1/1 (123)
+16:51:18.934635 enp0s9 Out IP 1.1.1.1.53 > 192.168.10.10.45700: 58875 NXDomain 0/1/1 (123)
+16:51:18.962188 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.59411: 41188 NXDomain 0/1/1 (123)
+16:51:18.962190 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.54872: 29527 NXDomain 0/1/1 (123)
+16:51:18.962322 enp0s9 Out IP 1.1.1.1.53 > 192.168.10.10.59411: 41188 NXDomain 0/1/1 (123)
+16:51:18.962425 enp0s9 Out IP 1.1.1.1.53 > 192.168.10.10.54872: 29527 NXDomain 0/1/1 (123)
+16:51:18.999101 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.57988: 60050 NXDomain 0/1/1 (123)
+16:51:18.999223 enp0s9 Out IP 1.1.1.1.53 > 192.168.10.10.57988: 60050 NXDomain 0/1/1 (123)
+16:51:19.001044 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.42314: 59948 NXDomain 0/1/1 (123)
+16:51:19.001135 enp0s9 Out IP 1.1.1.1.53 > 192.168.10.10.42314: 59948 NXDomain 0/1/1 (123)
+16:51:19.035099 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.42234: 65273 NXDomain 0/1/1 (123)
+16:51:19.035176 enp0s9 Out IP 1.1.1.1.53 > 192.168.10.10.42234: 65273 NXDomain 0/1/1 (123)
+16:51:19.035860 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.44797: 64002 NXDomain 0/1/1 (123)
+16:51:19.035994 enp0s9 Out IP 1.1.1.1.53 > 192.168.10.10.44797: 64002 NXDomain 0/1/1 (123)
+16:51:22.616097 enp0s10 In  IP 192.168.20.20.43373 > 10.0.2.3.53: 60051+ AAAA? sito.filiale.internal. (39)
+16:51:22.616544 enp0s3 Out IP 10.0.2.15.43373 > 10.0.2.3.53: 60051+ AAAA? sito.filiale.internal. (39)
+16:51:22.639331 enp0s10 In  IP 192.168.20.20.55241 > 10.0.2.3.53: 56750+ A? sito.filiale.internal. (39)
+16:51:22.639797 enp0s3 Out IP 10.0.2.15.55241 > 10.0.2.3.53: 56750+ A? sito.filiale.internal. (39)

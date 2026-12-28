@@ -23,6 +23,7 @@ Script di prova e log. Non vanno in `main`. I file con `SPOILER` nel nome dicono
 | `log/giro2.log` | «Per rifare la lezione da capo senza spegnere niente», poi i passi 1-8, senza riavviare |
 | `log/giro3-bloccato.log` | di nuovo da capo subito dopo, senza riavviare, con `1.1.1.1` bloccato in silenzio e `server=` cambiato come dice il testo |
 | `log/SPOILER-guasto-*.log` | riparazioni giuste e sbagliate, casi storti dello script |
+| `log/rifare-finale.log` | «Per rifare la lezione» nella forma finale del testo, lanciato due volte, poi i passi 1 e 2 |
 | `log/fine.log` | `rete-ripristina` a `inizio-06`, e lo stato finale ripreso da un'istantanea |
 
 Lo script lancia un riquadro alla volta con `bash -c` via `ssh`: le conferme interattive e il Ctrl+C dello studente le imita chi lo guida. Nel terzo giro il `getent` della Arch ai passi 1 e 2 è stato interrotto a mano, come dice il testo.

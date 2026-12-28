@@ -1,0 +1,20 @@
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s9, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+16:50:53.399403 IP 192.168.10.10.46608 > 192.168.20.20.80: Flags [S], seq 4081344735, win 64240, options [mss 1460,sackOK,TS val 1505334748 ecr 0,nop,wscale 7], length 0
+16:50:53.403239 IP 192.168.20.20.80 > 192.168.10.10.46608: Flags [S.], seq 4273680030, ack 4081344736, win 65160, options [mss 1460,sackOK,TS val 1483390029 ecr 1505334748,nop,wscale 7], length 0
+16:50:53.406038 IP 192.168.10.10.46608 > 192.168.20.20.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 1505335239 ecr 1483390029], length 0
+16:50:53.415186 IP 192.168.10.10.46608 > 192.168.20.20.80: Flags [P.], seq 1:78, ack 1, win 502, options [nop,nop,TS val 1505335248 ecr 1483390029], length 77: HTTP: GET / HTTP/1.1
+16:50:53.416635 IP 192.168.20.20.80 > 192.168.10.10.46608: Flags [.], ack 78, win 509, options [nop,nop,TS val 1483390043 ecr 1505335248], length 0
+16:50:53.625895 IP 192.168.20.20.80 > 192.168.10.10.46608: Flags [P.], seq 1:186, ack 78, win 509, options [nop,nop,TS val 1483390251 ecr 1505335248], length 185: HTTP: HTTP/1.0 200 OK
+16:50:53.628575 IP 192.168.10.10.46608 > 192.168.20.20.80: Flags [.], ack 186, win 501, options [nop,nop,TS val 1505335461 ecr 1483390251], length 0
+16:50:53.631088 IP 192.168.20.20.80 > 192.168.10.10.46608: Flags [P.], seq 186:205, ack 78, win 509, options [nop,nop,TS val 1483390257 ecr 1505335461], length 19: HTTP
+16:50:53.632538 IP 192.168.10.10.46608 > 192.168.20.20.80: Flags [.], ack 205, win 501, options [nop,nop,TS val 1505335466 ecr 1483390257], length 0
+16:50:53.634344 IP 192.168.20.20.80 > 192.168.10.10.46608: Flags [F.], seq 205, ack 78, win 509, options [nop,nop,TS val 1483390260 ecr 1505335466], length 0
+16:50:53.648056 IP 192.168.10.10.46608 > 192.168.20.20.80: Flags [F.], seq 78, ack 206, win 501, options [nop,nop,TS val 1505335481 ecr 1483390260], length 0
+16:50:53.650241 IP 192.168.20.20.80 > 192.168.10.10.46608: Flags [.], ack 79, win 509, options [nop,nop,TS val 1483390276 ecr 1505335481], length 0
+16:50:53.870209 IP 192.168.10.10.34435 > 1.1.1.1.53: 3447+ [1au] AAAA? sito.filiale.internal. (50)
+16:50:53.872542 IP 1.1.1.1.53 > 192.168.10.10.34435: 3447 NXDomain 0/1/1 (125)
+
+14 packets captured
+14 packets received by filter
+0 packets dropped by kernel
