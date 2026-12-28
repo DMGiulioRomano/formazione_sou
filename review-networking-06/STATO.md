@@ -21,7 +21,7 @@
 | Script | Cosa prova |
 |---|---|
 | `lez06.sh`, `giro-review.sh` | la lezione, con i comandi letti dal testo da `blocchi.py` |
-| `giro-bloccato.sh` | i riquadri per rifare la lezione, due volte, poi la lezione senza spegnere e con `1.1.1.1` bloccato |
+| `giro-bloccato.sh`, `giro-bloccato2.sh` | i riquadri per rifare la lezione, due volte, poi la lezione senza spegnere e con `1.1.1.1` bloccato |
 | `affermazioni.sh` | le frasi del testo che nessun riquadro prova |
 | `istantanee.sh` | il ritorno a `inizio-06` e lo stato finale |
 | `SPOILER-guasto06.sh` | le prove dell'autore sul guasto, rifatte |
@@ -36,7 +36,7 @@ Gli output dell'autore sono riproducibili: i miei log coincidono con i suoi. I d
 1. **Il caso `doppio` guardava la cosa sbagliata.** Dopo i due lanci insieme ne faceva un terzo, e controllava solo quello. Così il reperto 4 non si vedeva.
 2. **Fra le riparazioni sbagliate mancava la più vicina a quella buona**, e fra gli stati di partenza la lezione interrotta a metà del passo 7: sono i reperti 1 e 3.
 3. **Gira solo sulla macchina dell'autore.** Percorsi fissi della sua sessione in `amb.sh`, `prep-disco.sh`, `internet.sh`, `internet.py`, `VBoxManage`, `kit.sh` e `ssh-conferma.exp`. Qui passano tutti da `LAV`.
-4. **`secondo-banco.sh` non partiva più**: percorsi vecchi e una variabile che `VBoxManage` non legge. Riscritto.
+4. **`secondo-banco.sh` non partiva più**: percorsi vecchi e una variabile che `VBoxManage` non legge. Riscritto. Attenzione: `VBoxManage` sul secondo banco va lanciato solo da dentro, con `in2.sh`. Da fuori non ne vede i processi, segna spente le VM accese e toglie le schede virtuali con lo stesso nome, che sono quelle del primo banco. A me è successo a metà del passo 7 del secondo giro: i log interrotti sono in `log/giro2/interrotto/`, e i passi dal 6 in poi li ho rifatti.
 5. **`mostra` nasconde righe della cattura** (le risposte `NXDomain` del DNS del NAT e le domande dell'orologio) senza dirlo nei log. Chi confronta la cattura con il testo deve saperlo.
 6. **Il NAT non annuncia un DNS IPv6**, cosa che VirtualBox può fare: è il reperto 5. `affermazioni.sh dns6` lo accende.
 

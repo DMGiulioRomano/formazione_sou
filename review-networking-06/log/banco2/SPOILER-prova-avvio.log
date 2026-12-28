@@ -38,3 +38,5 @@ Lezione 06: guasto pronto.
 [password chieste: 1] rc=0
 curl: (6) Could not resolve host: sito.filiale.internal 000 codice 6 
 #### sleep 100000 [18:04:59]
+Terminated
+#### FINITO [19:50:12]

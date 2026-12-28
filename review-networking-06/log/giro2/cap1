@@ -140,4 +140,116 @@ listening on enp0s9, link-type EN10MB (Ethernet), snapshot length 262144 bytes
 20:21:11.828598 IP 192.168.10.10.36746 > 1.1.1.1.53: Flags [S], seq 3640111285, win 64240, options [mss 1460,sackOK,TS val 3375384475 ecr 0,nop,wscale 7], length 0
 20:21:12.852783 IP 192.168.10.10.36746 > 1.1.1.1.53: Flags [S], seq 3640111285, win 64240, options [mss 1460,sackOK,TS val 3375385499 ecr 0,nop,wscale 7], length 0
 20:21:13.876442 IP 192.168.10.10.36746 > 1.1.1.1.53: Flags [S], seq 3640111285, win 64240, options [mss 1460,sackOK,TS val 3375386523 ecr 0,nop,wscale 7], length 0
-20:21:14.901152 IP 192.168.10.10.36746 > 1.1.1.1.
+20:21:14.901152 IP 192.168.10.10.36746 > 1.1.1.1.53: Flags [S], seq 3640111285, win 64240, options [mss 1460,sackOK,TS val 3375387547 ecr 0,nop,wscale 7], length 0
+20:21:15.924577 IP 192.168.10.10.36746 > 1.1.1.1.53: Flags [S], seq 3640111285, win 64240, options [mss 1460,sackOK,TS val 3375388571 ecr 0,nop,wscale 7], length 0
+20:21:17.972409 IP 192.168.10.10.36746 > 1.1.1.1.53: Flags [S], seq 3640111285, win 64240, options [mss 1460,sackOK,TS val 3375390619 ecr 0,nop,wscale 7], length 0
+20:21:20.200000 IP 1.1.1.1.53 > 192.168.10.10.46166: Flags [R.], seq 0, ack 3734044660, win 65535, length 0
+20:21:21.051804 IP 192.168.10.10.39440 > 1.1.1.1.53: Flags [S], seq 2220402649, win 64240, options [mss 1460,sackOK,TS val 3949178574 ecr 0,nop,wscale 7,tfo  cookiereq,nop,nop], length 0
+20:21:22.068490 IP 192.168.10.10.39440 > 1.1.1.1.53: Flags [S], seq 2220402649, win 64240, options [mss 1460,sackOK,TS val 3949179591 ecr 0,nop,wscale 7], length 0
+20:21:23.093080 IP 192.168.10.10.39440 > 1.1.1.1.53: Flags [S], seq 2220402649, win 64240, options [mss 1460,sackOK,TS val 3949180615 ecr 0,nop,wscale 7], length 0
+20:21:24.116657 IP 192.168.10.10.39440 > 1.1.1.1.53: Flags [S], seq 2220402649, win 64240, options [mss 1460,sackOK,TS val 3949181639 ecr 0,nop,wscale 7], length 0
+20:21:25.140858 IP 192.168.10.10.39440 > 1.1.1.1.53: Flags [S], seq 2220402649, win 64240, options [mss 1460,sackOK,TS val 3949182663 ecr 0,nop,wscale 7], length 0
+20:21:26.165494 IP 192.168.10.10.39440 > 1.1.1.1.53: Flags [S], seq 2220402649, win 64240, options [mss 1460,sackOK,TS val 3949183687 ecr 0,nop,wscale 7], length 0
+20:21:28.212536 IP 192.168.10.10.39440 > 1.1.1.1.53: Flags [S], seq 2220402649, win 64240, options [mss 1460,sackOK,TS val 3949185735 ecr 0,nop,wscale 7], length 0
+20:21:30.439486 IP 1.1.1.1.53 > 192.168.10.10.53498: Flags [R.], seq 0, ack 2142328884, win 65535, length 0
+20:21:31.304361 IP 192.168.10.10.48132 > 1.1.1.1.53: 49279+ A? sito.filiale.internal. (39)
+20:21:31.310404 IP 192.168.10.10.33109 > 1.1.1.1.53: 18284+ AAAA? sito.filiale.internal. (39)
+20:21:31.313547 IP 192.168.10.10.54355 > 1.1.1.1.53: 14961+ A? 1.arch.pool.ntp.org. (37)
+20:21:31.316900 IP 192.168.10.10.54138 > 1.1.1.1.53: 54866+ AAAA? sito.filiale.internal. (39)
+20:21:31.321021 IP 192.168.10.10.56378 > 1.1.1.1.53: 63115+ AAAA? 1.arch.pool.ntp.org. (37)
+20:21:36.552346 IP 192.168.10.10.54355 > 1.1.1.1.53: 14961+ A? 1.arch.pool.ntp.org. (37)
+20:21:36.554551 IP 192.168.10.10.54138 > 1.1.1.1.53: 54866+ AAAA? sito.filiale.internal. (39)
+20:21:36.563445 IP 192.168.10.10.40304 > 1.1.1.1.53: Flags [S], seq 2761309825, win 64240, options [mss 1460,sackOK,TS val 3601782084 ecr 0,nop,wscale 7,tfo  cookiereq,nop,nop], length 0
+20:21:37.620455 IP 192.168.10.10.40304 > 1.1.1.1.53: Flags [S], seq 2761309825, win 64240, options [mss 1460,sackOK,TS val 3601783141 ecr 0,nop,wscale 7], length 0
+20:21:38.644522 IP 192.168.10.10.40304 > 1.1.1.1.53: Flags [S], seq 2761309825, win 64240, options [mss 1460,sackOK,TS val 3601784165 ecr 0,nop,wscale 7], length 0
+20:21:39.668360 IP 192.168.10.10.40304 > 1.1.1.1.53: Flags [S], seq 2761309825, win 64240, options [mss 1460,sackOK,TS val 3601785189 ecr 0,nop,wscale 7], length 0
+20:21:40.692301 IP 192.168.10.10.40304 > 1.1.1.1.53: Flags [S], seq 2761309825, win 64240, options [mss 1460,sackOK,TS val 3601786213 ecr 0,nop,wscale 7], length 0
+20:21:41.716863 IP 192.168.10.10.40304 > 1.1.1.1.53: Flags [S], seq 2761309825, win 64240, options [mss 1460,sackOK,TS val 3601787237 ecr 0,nop,wscale 7], length 0
+20:21:43.764899 IP 192.168.10.10.40304 > 1.1.1.1.53: Flags [S], seq 2761309825, win 64240, options [mss 1460,sackOK,TS val 3601789285 ecr 0,nop,wscale 7], length 0
+20:21:46.312014 IP 1.1.1.1.53 > 192.168.10.10.43156: Flags [R.], seq 0, ack 3018870979, win 65535, length 0
+20:21:46.805714 IP 192.168.10.10.58566 > 1.1.1.1.53: Flags [S], seq 2765146614, win 64240, options [mss 1460,sackOK,TS val 1236170433 ecr 0,nop,wscale 7,tfo  cookiereq,nop,nop], length 0
+20:21:47.860544 IP 192.168.10.10.58566 > 1.1.1.1.53: Flags [S], seq 2765146614, win 64240, options [mss 1460,sackOK,TS val 1236171488 ecr 0,nop,wscale 7], length 0
+20:21:48.884575 IP 192.168.10.10.58566 > 1.1.1.1.53: Flags [S], seq 2765146614, win 64240, options [mss 1460,sackOK,TS val 1236172512 ecr 0,nop,wscale 7], length 0
+20:21:49.908590 IP 192.168.10.10.58566 > 1.1.1.1.53: Flags [S], seq 2765146614, win 64240, options [mss 1460,sackOK,TS val 1236173536 ecr 0,nop,wscale 7], length 0
+20:21:50.932947 IP 192.168.10.10.58566 > 1.1.1.1.53: Flags [S], seq 2765146614, win 64240, options [mss 1460,sackOK,TS val 1236174560 ecr 0,nop,wscale 7], length 0
+20:21:51.956782 IP 192.168.10.10.58566 > 1.1.1.1.53: Flags [S], seq 2765146614, win 64240, options [mss 1460,sackOK,TS val 1236175584 ecr 0,nop,wscale 7], length 0
+20:21:54.004513 IP 192.168.10.10.58566 > 1.1.1.1.53: Flags [S], seq 2765146614, win 64240, options [mss 1460,sackOK,TS val 1236177632 ecr 0,nop,wscale 7], length 0
+20:21:57.052680 IP 192.168.10.10.52148 > 1.1.1.1.53: Flags [S], seq 598737275, win 64240, options [mss 1460,sackOK,TS val 616132690 ecr 0,nop,wscale 7,tfo  cookiereq,nop,nop], length 0
+20:21:58.100752 IP 192.168.10.10.52148 > 1.1.1.1.53: Flags [S], seq 598737275, win 64240, options [mss 1460,sackOK,TS val 616133738 ecr 0,nop,wscale 7], length 0
+20:21:59.124766 IP 192.168.10.10.52148 > 1.1.1.1.53: Flags [S], seq 598737275, win 64240, options [mss 1460,sackOK,TS val 616134762 ecr 0,nop,wscale 7], length 0
+20:22:00.148852 IP 192.168.10.10.52148 > 1.1.1.1.53: Flags [S], seq 598737275, win 64240, options [mss 1460,sackOK,TS val 616135786 ecr 0,nop,wscale 7], length 0
+20:22:01.172529 IP 192.168.10.10.52148 > 1.1.1.1.53: Flags [S], seq 598737275, win 64240, options [mss 1460,sackOK,TS val 616136810 ecr 0,nop,wscale 7], length 0
+20:22:01.671954 IP 1.1.1.1.53 > 192.168.10.10.38388: Flags [R.], seq 0, ack 1038023204, win 65535, length 0
+20:22:02.196616 IP 192.168.10.10.52148 > 1.1.1.1.53: Flags [S], seq 598737275, win 64240, options [mss 1460,sackOK,TS val 616137834 ecr 0,nop,wscale 7], length 0
+20:22:04.244473 IP 192.168.10.10.52148 > 1.1.1.1.53: Flags [S], seq 598737275, win 64240, options [mss 1460,sackOK,TS val 616139882 ecr 0,nop,wscale 7], length 0
+20:22:07.304480 IP 192.168.10.10.58847 > 1.1.1.1.53: 37306+ A? 1.arch.pool.ntp.org. (37)
+20:22:07.306840 IP 192.168.10.10.37067 > 1.1.1.1.53: 4576+ AAAA? 1.arch.pool.ntp.org. (37)
+20:22:07.310626 IP 192.168.10.10.51405 > 1.1.1.1.53: 63416+ A? sito.filiale.internal. (39)
+20:22:07.313171 IP 192.168.10.10.38027 > 1.1.1.1.53: 11638+ AAAA? sito.filiale.internal. (39)
+20:22:11.911656 IP 1.1.1.1.53 > 192.168.10.10.50290: Flags [R.], seq 0, ack 930024989, win 65535, length 0
+20:22:12.548140 IP 192.168.10.10.58847 > 1.1.1.1.53: 37306+ A? 1.arch.pool.ntp.org. (37)
+20:22:12.549790 IP 192.168.10.10.38027 > 1.1.1.1.53: 11638+ AAAA? sito.filiale.internal. (39)
+20:22:12.555975 IP 192.168.10.10.55384 > 1.1.1.1.53: Flags [S], seq 4192873229, win 64240, options [mss 1460,sackOK,TS val 2970831179 ecr 0,nop,wscale 7,tfo  cookiereq,nop,nop], length 0
+20:22:13.588488 IP 192.168.10.10.55384 > 1.1.1.1.53: Flags [S], seq 4192873229, win 64240, options [mss 1460,sackOK,TS val 2970832212 ecr 0,nop,wscale 7], length 0
+20:22:14.612549 IP 192.168.10.10.55384 > 1.1.1.1.53: Flags [S], seq 4192873229, win 64240, options [mss 1460,sackOK,TS val 2970833236 ecr 0,nop,wscale 7], length 0
+20:22:15.636484 IP 192.168.10.10.55384 > 1.1.1.1.53: Flags [S], seq 4192873229, win 64240, options [mss 1460,sackOK,TS val 2970834260 ecr 0,nop,wscale 7], length 0
+20:22:16.660525 IP 192.168.10.10.55384 > 1.1.1.1.53: Flags [S], seq 4192873229, win 64240, options [mss 1460,sackOK,TS val 2970835284 ecr 0,nop,wscale 7], length 0
+20:22:17.684805 IP 192.168.10.10.55384 > 1.1.1.1.53: Flags [S], seq 4192873229, win 64240, options [mss 1460,sackOK,TS val 2970836308 ecr 0,nop,wscale 7], length 0
+20:22:19.732530 IP 192.168.10.10.55384 > 1.1.1.1.53: Flags [S], seq 4192873229, win 64240, options [mss 1460,sackOK,TS val 2970838356 ecr 0,nop,wscale 7], length 0
+20:22:22.805798 IP 192.168.10.10.54698 > 1.1.1.1.53: Flags [S], seq 836793120, win 64240, options [mss 1460,sackOK,TS val 2643364979 ecr 0,nop,wscale 7,tfo  cookiereq,nop,nop], length 0
+20:22:23.828597 IP 192.168.10.10.54698 > 1.1.1.1.53: Flags [S], seq 836793120, win 64240, options [mss 1460,sackOK,TS val 2643366002 ecr 0,nop,wscale 7], length 0
+20:22:24.852667 IP 192.168.10.10.54698 > 1.1.1.1.53: Flags [S], seq 836793120, win 64240, options [mss 1460,sackOK,TS val 2643367026 ecr 0,nop,wscale 7], length 0
+20:22:25.876654 IP 192.168.10.10.54698 > 1.1.1.1.53: Flags [S], seq 836793120, win 64240, options [mss 1460,sackOK,TS val 2643368050 ecr 0,nop,wscale 7], length 0
+20:22:26.900797 IP 192.168.10.10.54698 > 1.1.1.1.53: Flags [S], seq 836793120, win 64240, options [mss 1460,sackOK,TS val 2643369074 ecr 0,nop,wscale 7], length 0
+20:22:27.271709 IP 1.1.1.1.53 > 192.168.10.10.36746: Flags [R.], seq 0, ack 3640111286, win 65535, length 0
+20:22:27.924507 IP 192.168.10.10.54698 > 1.1.1.1.53: Flags [S], seq 836793120, win 64240, options [mss 1460,sackOK,TS val 2643370098 ecr 0,nop,wscale 7], length 0
+20:22:29.972844 IP 192.168.10.10.54698 > 1.1.1.1.53: Flags [S], seq 836793120, win 64240, options [mss 1460,sackOK,TS val 2643372146 ecr 0,nop,wscale 7], length 0
+20:22:33.053557 IP 192.168.10.10.51235 > 1.1.1.1.53: 48100+ AAAA? 2.arch.pool.ntp.org. (37)
+20:22:33.058872 IP 192.168.10.10.41355 > 1.1.1.1.53: 10121+ A? 2.arch.pool.ntp.org. (37)
+20:22:33.062531 IP 192.168.10.10.36143 > 1.1.1.1.53: 21498+ A? sito.filiale.internal. (39)
+20:22:33.064853 IP 192.168.10.10.35991 > 1.1.1.1.53: 32202+ AAAA? 1.arch.pool.ntp.org. (37)
+20:22:33.066150 IP 192.168.10.10.58958 > 1.1.1.1.53: 24678+ A? 1.arch.pool.ntp.org. (37)
+20:22:33.067006 IP 192.168.10.10.57270 > 1.1.1.1.53: 20468+ AAAA? sito.filiale.internal. (39)
+20:22:37.511805 IP 1.1.1.1.53 > 192.168.10.10.39440: Flags [R.], seq 0, ack 2220402650, win 65535, length 0
+20:22:38.298490 IP 192.168.10.10.51235 > 1.1.1.1.53: 48100+ AAAA? 2.arch.pool.ntp.org. (37)
+20:22:38.299339 IP 192.168.10.10.57270 > 1.1.1.1.53: 20468+ AAAA? sito.filiale.internal. (39)
+20:22:38.313153 IP 192.168.10.10.34534 > 1.1.1.1.53: Flags [S], seq 694622573, win 64240, options [mss 1460,sackOK,TS val 651824516 ecr 0,nop,wscale 7,tfo  cookiereq,nop,nop], length 0
+20:22:39.316837 IP 192.168.10.10.34534 > 1.1.1.1.53: Flags [S], seq 694622573, win 64240, options [mss 1460,sackOK,TS val 651825520 ecr 0,nop,wscale 7], length 0
+20:22:40.340816 IP 192.168.10.10.34534 > 1.1.1.1.53: Flags [S], seq 694622573, win 64240, options [mss 1460,sackOK,TS val 651826544 ecr 0,nop,wscale 7], length 0
+20:22:41.364603 IP 192.168.10.10.34534 > 1.1.1.1.53: Flags [S], seq 694622573, win 64240, options [mss 1460,sackOK,TS val 651827568 ecr 0,nop,wscale 7], length 0
+20:22:42.388477 IP 192.168.10.10.34534 > 1.1.1.1.53: Flags [S], seq 694622573, win 64240, options [mss 1460,sackOK,TS val 651828592 ecr 0,nop,wscale 7], length 0
+20:22:43.412546 IP 192.168.10.10.34534 > 1.1.1.1.53: Flags [S], seq 694622573, win 64240, options [mss 1460,sackOK,TS val 651829616 ecr 0,nop,wscale 7], length 0
+20:22:45.460517 IP 192.168.10.10.34534 > 1.1.1.1.53: Flags [S], seq 694622573, win 64240, options [mss 1460,sackOK,TS val 651831664 ecr 0,nop,wscale 7], length 0
+20:22:48.550167 IP 192.168.10.10.55662 > 1.1.1.1.53: Flags [S], seq 4098589317, win 64240, options [mss 1460,sackOK,TS val 3636196308 ecr 0,nop,wscale 7,tfo  cookiereq,nop,nop], length 0
+20:22:49.556351 IP 192.168.10.10.55662 > 1.1.1.1.53: Flags [S], seq 4098589317, win 64240, options [mss 1460,sackOK,TS val 3636197315 ecr 0,nop,wscale 7], length 0
+20:22:50.580691 IP 192.168.10.10.55662 > 1.1.1.1.53: Flags [S], seq 4098589317, win 64240, options [mss 1460,sackOK,TS val 3636198339 ecr 0,nop,wscale 7], length 0
+20:22:51.604591 IP 192.168.10.10.55662 > 1.1.1.1.53: Flags [S], seq 4098589317, win 64240, options [mss 1460,sackOK,TS val 3636199363 ecr 0,nop,wscale 7], length 0
+20:22:52.628556 IP 192.168.10.10.55662 > 1.1.1.1.53: Flags [S], seq 4098589317, win 64240, options [mss 1460,sackOK,TS val 3636200387 ecr 0,nop,wscale 7], length 0
+20:22:52.871636 IP 1.1.1.1.53 > 192.168.10.10.40304: Flags [R.], seq 0, ack 2761309826, win 65535, length 0
+20:22:53.652405 IP 192.168.10.10.55662 > 1.1.1.1.53: Flags [S], seq 4098589317, win 64240, options [mss 1460,sackOK,TS val 3636201411 ecr 0,nop,wscale 7], length 0
+20:22:55.700630 IP 192.168.10.10.55662 > 1.1.1.1.53: Flags [S], seq 4098589317, win 64240, options [mss 1460,sackOK,TS val 3636203459 ecr 0,nop,wscale 7], length 0
+20:22:58.803558 IP 192.168.10.10.51597 > 1.1.1.1.53: 52339+ AAAA? 1.arch.pool.ntp.org. (37)
+20:22:58.807113 IP 192.168.10.10.53369 > 1.1.1.1.53: 31523+ A? sito.filiale.internal. (39)
+20:22:58.810647 IP 192.168.10.10.55914 > 1.1.1.1.53: 49948+ AAAA? sito.filiale.internal. (39)
+20:22:58.812568 IP 192.168.10.10.57066 > 1.1.1.1.53: 18588+ A? sito.filiale.internal. (39)
+20:22:58.814944 IP 192.168.10.10.45359 > 1.1.1.1.53: 27626+ A? 2.arch.pool.ntp.org. (37)
+20:22:58.816729 IP 192.168.10.10.39662 > 1.1.1.1.53: 60952+ A? 1.arch.pool.ntp.org. (37)
+20:22:58.818836 IP 192.168.10.10.38783 > 1.1.1.1.53: 31391+ AAAA? 2.arch.pool.ntp.org. (37)
+20:23:03.111461 IP 1.1.1.1.53 > 192.168.10.10.58566: Flags [R.], seq 0, ack 2765146615, win 65535, length 0
+20:23:04.048203 IP 192.168.10.10.51597 > 1.1.1.1.53: 52339+ AAAA? 1.arch.pool.ntp.org. (37)
+20:23:04.048937 IP 192.168.10.10.39662 > 1.1.1.1.53: 60952+ A? 1.arch.pool.ntp.org. (37)
+20:23:04.065845 IP 192.168.10.10.59844 > 1.1.1.1.53: Flags [S], seq 1268804012, win 64240, options [mss 1460,sackOK,TS val 628575156 ecr 0,nop,wscale 7,tfo  cookiereq,nop,nop], length 0
+20:23:05.108573 IP 192.168.10.10.59844 > 1.1.1.1.53: Flags [S], seq 1268804012, win 64240, options [mss 1460,sackOK,TS val 628576199 ecr 0,nop,wscale 7], length 0
+20:23:06.132450 IP 192.168.10.10.59844 > 1.1.1.1.53: Flags [S], seq 1268804012, win 64240, options [mss 1460,sackOK,TS val 628577223 ecr 0,nop,wscale 7], length 0
+20:23:07.156524 IP 192.168.10.10.59844 > 1.1.1.1.53: Flags [S], seq 1268804012, win 64240, options [mss 1460,sackOK,TS val 628578247 ecr 0,nop,wscale 7], length 0
+20:23:08.180800 IP 192.168.10.10.59844 > 1.1.1.1.53: Flags [S], seq 1268804012, win 64240, options [mss 1460,sackOK,TS val 628579271 ecr 0,nop,wscale 7], length 0
+20:23:09.204391 IP 192.168.10.10.59844 > 1.1.1.1.53: Flags [S], seq 1268804012, win 64240, options [mss 1460,sackOK,TS val 628580295 ecr 0,nop,wscale 7], length 0
+20:23:11.252715 IP 192.168.10.10.59844 > 1.1.1.1.53: Flags [S], seq 1268804012, win 64240, options [mss 1460,sackOK,TS val 628582343 ecr 0,nop,wscale 7], length 0
+20:23:13.851184 IP 1.1.1.1.53 > 192.168.10.10.52148: Flags [R.], seq 0, ack 598737276, win 65535, length 0
+20:23:14.302909 IP 192.168.10.10.39770 > 1.1.1.1.53: Flags [S], seq 1243248041, win 64240, options [mss 1460,sackOK,TS val 3480949438 ecr 0,nop,wscale 7,tfo  cookiereq,nop,nop], length 0
+20:23:15.348590 IP 192.168.10.10.39770 > 1.1.1.1.53: Flags [S], seq 1243248041, win 64240, options [mss 1460,sackOK,TS val 3480950484 ecr 0,nop,wscale 7], length 0
+20:23:16.372430 IP 192.168.10.10.39770 > 1.1.1.1.53: Flags [S], seq 1243248041, win 64240, options [mss 1460,sackOK,TS val 3480951508 ecr 0,nop,wscale 7], length 0
+
+249 packets captured
+249 packets received by filter
+0 packets dropped by kernel

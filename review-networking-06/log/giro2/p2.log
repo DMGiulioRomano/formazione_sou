@@ -1,0 +1,97 @@
+
+######## 2: Rocky  [19:23:20]
+hosts:      files dns myhostname
+nameserver 10.0.2.3
+192.168.20.20 sito.filiale.internal
+192.168.20.20   sito.filiale.internal
+codice 0
+Sito della filiale
+codice 0
+
+; <<>> DiG 9.16.23-RH <<>> +tries +time sito.filiale.internal
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 55158
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; QUESTION SECTION:
+;sito.filiale.internal.		IN	A
+
+;; AUTHORITY SECTION:
+.			2547	IN	SOA	a.root-servers.net. nstld.verisign-grs.com. 2026122800 1800 900 604800 86400
+
+;; Query time: 4 msec
+;; SERVER: 10.0.2.3#53(10.0.2.3)
+;; WHEN: Mon Dec 28 19:23:25 UTC 2026
+;; MSG SIZE  rcvd: 125
+
+codice 0
+
+######## 2: Arch  [19:23:26]
+codice 2
+
+######## 2: Rocky, tolta la riga  [19:25:59]
+codice 2
+---- porta 53, dal router
+20:23:24.559648 enp0s9 In  IP 192.168.10.10.34846 > 1.1.1.1.53: 9252+ A? sito.filiale.internal. (39)
+20:23:24.559857 enp0s3 Out IP 10.0.2.15.34846 > 1.1.1.1.53: 9252+ A? sito.filiale.internal. (39)
+20:23:24.563739 enp0s9 In  IP 192.168.10.10.54650 > 1.1.1.1.53: 46077+ AAAA? sito.filiale.internal. (39)
+20:23:24.563903 enp0s3 Out IP 10.0.2.15.54650 > 1.1.1.1.53: 46077+ AAAA? sito.filiale.internal. (39)
+20:23:24.565735 enp0s9 In  IP 192.168.10.10.48517 > 1.1.1.1.53: 6111+ A? sito.filiale.internal. (39)
+20:23:24.565892 enp0s3 Out IP 10.0.2.15.48517 > 1.1.1.1.53: 6111+ A? sito.filiale.internal. (39)
+20:23:25.893735 enp0s10 In  IP 192.168.20.20.53425 > 10.0.2.3.53: 34289+ AAAA? sito.filiale.internal. (39)
+20:23:25.894260 enp0s3 Out IP 10.0.2.15.53425 > 10.0.2.3.53: 34289+ AAAA? sito.filiale.internal. (39)
+20:23:26.404456 enp0s10 In  IP 192.168.20.20.44264 > 10.0.2.3.53: 55158+ [1au] A? sito.filiale.internal. (62)
+20:23:26.404881 enp0s3 Out IP 10.0.2.15.44264 > 10.0.2.3.53: 55158+ [1au] A? sito.filiale.internal. (62)
+20:23:29.223270 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.55384: Flags [R.], seq 0, ack 4192873230, win 65535, length 0
+20:23:29.223619 enp0s9 Out IP 1.1.1.1.53 > 192.168.10.10.55384: Flags [R.], seq 0, ack 4192873230, win 65535, length 0
+20:23:29.813000 enp0s9 In  IP 192.168.10.10.43174 > 1.1.1.1.53: Flags [S], seq 583401026, win 64240, options [mss 1460,sackOK,TS val 254048721 ecr 0,nop,wscale 7,tfo  cookiereq,nop,nop], length 0
+20:23:29.813365 enp0s3 Out IP 10.0.2.15.43174 > 1.1.1.1.53: Flags [S], seq 583401026, win 64240, options [mss 1460,sackOK,TS val 254048721 ecr 0,nop,wscale 7,tfo  cookiereq,nop,nop], length 0
+20:23:30.836890 enp0s9 In  IP 192.168.10.10.43174 > 1.1.1.1.53: Flags [S], seq 583401026, win 64240, options [mss 1460,sackOK,TS val 254049745 ecr 0,nop,wscale 7], length 0
+20:23:30.837253 enp0s3 Out IP 10.0.2.15.43174 > 1.1.1.1.53: Flags [S], seq 583401026, win 64240, options [mss 1460,sackOK,TS val 254049745 ecr 0,nop,wscale 7], length 0
+20:23:31.860679 enp0s9 In  IP 192.168.10.10.43174 > 1.1.1.1.53: Flags [S], seq 583401026, win 64240, options [mss 1460,sackOK,TS val 254050769 ecr 0,nop,wscale 7], length 0
+20:23:31.860967 enp0s3 Out IP 10.0.2.15.43174 > 1.1.1.1.53: Flags [S], seq 583401026, win 64240, options [mss 1460,sackOK,TS val 254050769 ecr 0,nop,wscale 7], length 0
+20:23:32.884507 enp0s9 In  IP 192.168.10.10.43174 > 1.1.1.1.53: Flags [S], seq 583401026, win 64240, options [mss 1460,sackOK,TS val 254051793 ecr 0,nop,wscale 7], length 0
+20:23:32.884899 enp0s3 Out IP 10.0.2.15.43174 > 1.1.1.1.53: Flags [S], seq 583401026, win 64240, options [mss 1460,sackOK,TS val 254051793 ecr 0,nop,wscale 7], length 0
+20:23:33.908603 enp0s9 In  IP 192.168.10.10.43174 > 1.1.1.1.53: Flags [S], seq 583401026, win 64240, options [mss 1460,sackOK,TS val 254052817 ecr 0,nop,wscale 7], length 0
+20:23:33.908971 enp0s3 Out IP 10.0.2.15.43174 > 1.1.1.1.53: Flags [S], seq 583401026, win 64240, options [mss 1460,sackOK,TS val 254052817 ecr 0,nop,wscale 7], length 0
+20:23:34.932659 enp0s9 In  IP 192.168.10.10.43174 > 1.1.1.1.53: Flags [S], seq 583401026, win 64240, options [mss 1460,sackOK,TS val 254053841 ecr 0,nop,wscale 7], length 0
+20:23:34.932948 enp0s3 Out IP 10.0.2.15.43174 > 1.1.1.1.53: Flags [S], seq 583401026, win 64240, options [mss 1460,sackOK,TS val 254053841 ecr 0,nop,wscale 7], length 0
+20:23:36.980718 enp0s9 In  IP 192.168.10.10.43174 > 1.1.1.1.53: Flags [S], seq 583401026, win 64240, options [mss 1460,sackOK,TS val 254055889 ecr 0,nop,wscale 7], length 0
+20:23:36.981261 enp0s3 Out IP 10.0.2.15.43174 > 1.1.1.1.53: Flags [S], seq 583401026, win 64240, options [mss 1460,sackOK,TS val 254055889 ecr 0,nop,wscale 7], length 0
+20:23:39.463571 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.54698: Flags [R.], seq 0, ack 836793121, win 65535, length 0
+20:23:39.464270 enp0s9 Out IP 1.1.1.1.53 > 192.168.10.10.54698: Flags [R.], seq 0, ack 836793121, win 65535, length 0
+20:23:40.050957 enp0s9 In  IP 192.168.10.10.34756 > 1.1.1.1.53: Flags [S], seq 224633955, win 64240, options [mss 1460,sackOK,TS val 3529533180 ecr 0,nop,wscale 7,tfo  cookiereq,nop,nop], length 0
+20:23:40.051392 enp0s3 Out IP 10.0.2.15.34756 > 1.1.1.1.53: Flags [S], seq 224633955, win 64240, options [mss 1460,sackOK,TS val 3529533180 ecr 0,nop,wscale 7,tfo  cookiereq,nop,nop], length 0
+20:23:41.076793 enp0s9 In  IP 192.168.10.10.34756 > 1.1.1.1.53: Flags [S], seq 224633955, win 64240, options [mss 1460,sackOK,TS val 3529534206 ecr 0,nop,wscale 7], length 0
+20:23:41.077106 enp0s3 Out IP 10.0.2.15.34756 > 1.1.1.1.53: Flags [S], seq 224633955, win 64240, options [mss 1460,sackOK,TS val 3529534206 ecr 0,nop,wscale 7], length 0
+20:23:42.100623 enp0s9 In  IP 192.168.10.10.34756 > 1.1.1.1.53: Flags [S], seq 224633955, win 64240, options [mss 1460,sackOK,TS val 3529535230 ecr 0,nop,wscale 7], length 0
+20:23:42.101068 enp0s3 Out IP 10.0.2.15.34756 > 1.1.1.1.53: Flags [S], seq 224633955, win 64240, options [mss 1460,sackOK,TS val 3529535230 ecr 0,nop,wscale 7], length 0
+20:23:43.124955 enp0s9 In  IP 192.168.10.10.34756 > 1.1.1.1.53: Flags [S], seq 224633955, win 64240, options [mss 1460,sackOK,TS val 3529536254 ecr 0,nop,wscale 7], length 0
+20:23:43.125357 enp0s3 Out IP 10.0.2.15.34756 > 1.1.1.1.53: Flags [S], seq 224633955, win 64240, options [mss 1460,sackOK,TS val 3529536254 ecr 0,nop,wscale 7], length 0
+20:23:44.148482 enp0s9 In  IP 192.168.10.10.34756 > 1.1.1.1.53: Flags [S], seq 224633955, win 64240, options [mss 1460,sackOK,TS val 3529537278 ecr 0,nop,wscale 7], length 0
+20:23:44.148954 enp0s3 Out IP 10.0.2.15.34756 > 1.1.1.1.53: Flags [S], seq 224633955, win 64240, options [mss 1460,sackOK,TS val 3529537278 ecr 0,nop,wscale 7], length 0
+20:23:45.172549 enp0s9 In  IP 192.168.10.10.34756 > 1.1.1.1.53: Flags [S], seq 224633955, win 64240, options [mss 1460,sackOK,TS val 3529538302 ecr 0,nop,wscale 7], length 0
+20:23:45.172981 enp0s3 Out IP 10.0.2.15.34756 > 1.1.1.1.53: Flags [S], seq 224633955, win 64240, options [mss 1460,sackOK,TS val 3529538302 ecr 0,nop,wscale 7], length 0
+20:23:47.220518 enp0s9 In  IP 192.168.10.10.34756 > 1.1.1.1.53: Flags [S], seq 224633955, win 64240, options [mss 1460,sackOK,TS val 3529540350 ecr 0,nop,wscale 7], length 0
+20:23:47.220948 enp0s3 Out IP 10.0.2.15.34756 > 1.1.1.1.53: Flags [S], seq 224633955, win 64240, options [mss 1460,sackOK,TS val 3529540350 ecr 0,nop,wscale 7], length 0
+20:23:50.300350 enp0s9 In  IP 192.168.10.10.52898 > 1.1.1.1.53: Flags [S], seq 3982636510, win 64240, options [mss 1460,sackOK,TS val 3698821538 ecr 0,nop,wscale 7,tfo  cookiereq,nop,nop], length 0
+20:23:50.300764 enp0s3 Out IP 10.0.2.15.52898 > 1.1.1.1.53: Flags [S], seq 3982636510, win 64240, options [mss 1460,sackOK,TS val 3698821538 ecr 0,nop,wscale 7,tfo  cookiereq,nop,nop], length 0
+20:23:51.316587 enp0s9 In  IP 192.168.10.10.52898 > 1.1.1.1.53: Flags [S], seq 3982636510, win 64240, options [mss 1460,sackOK,TS val 3698822555 ecr 0,nop,wscale 7], length 0
+20:23:51.317072 enp0s3 Out IP 10.0.2.15.52898 > 1.1.1.1.53: Flags [S], seq 3982636510, win 64240, options [mss 1460,sackOK,TS val 3698822555 ecr 0,nop,wscale 7], length 0
+20:23:52.340810 enp0s9 In  IP 192.168.10.10.52898 > 1.1.1.1.53: Flags [S], seq 3982636510, win 64240, options [mss 1460,sackOK,TS val 3698823579 ecr 0,nop,wscale 7], length 0
+20:23:52.341234 enp0s3 Out IP 10.0.2.15.52898 > 1.1.1.1.53: Flags [S], seq 3982636510, win 64240, options [mss 1460,sackOK,TS val 3698823579 ecr 0,nop,wscale 7], length 0
+20:23:53.364834 enp0s9 In  IP 192.168.10.10.52898 > 1.1.1.1.53: Flags [S], seq 3982636510, win 64240, options [mss 1460,sackOK,TS val 3698824603 ecr 0,nop,wscale 7], length 0
+20:23:53.365144 enp0s3 Out IP 10.0.2.15.52898 > 1.1.1.1.53: Flags [S], seq 3982636510, win 64240, options [mss 1460,sackOK,TS val 3698824603 ecr 0,nop,wscale 7], length 0
+20:23:54.388837 enp0s9 In  IP 192.168.10.10.52898 > 1.1.1.1.53: Flags [S], seq 3982636510, win 64240, options [mss 1460,sackOK,TS val 3698825627 ecr 0,nop,wscale 7], length 0
+20:23:54.389178 enp0s3 Out IP 10.0.2.15.52898 > 1.1.1.1.53: Flags [S], seq 3982636510, win 64240, options [mss 1460,sackOK,TS val 3698825627 ecr 0,nop,wscale 7], length 0
+20:23:54.823355 enp0s3 In  IP 1.1.1.1.53 > 10.0.2.15.34534: Flags [R.], seq 0, ack 694622574, win 65535, length 0
+20:23:54.823684 enp0s9 Out IP 1.1.1.1.53 > 192.168.10.10.34534: Flags [R.], seq 0, ack 694622574, win 65535, length 0
+20:23:55.413561 enp0s9 In  IP 192.168.10.10.52898 > 1.1.1.1.53: Flags [S], seq 3982636510, win 64240, options [mss 1460,sackOK,TS val 3698826651 ecr 0,nop,wscale 7], length 0
+20:23:55.414037 enp0s3 Out IP 10.0.2.15.52898 > 1.1.1.1.53: Flags [S], seq 3982636510, win 64240, options [mss 1460,sackOK,TS val 3698826651 ecr 0,nop,wscale 7], length 0
+20:23:57.460858 enp0s9 In  IP 192.168.10.10.52898 > 1.1.1.1.53: Flags [S], seq 3982636510, win 64240, options [mss 1460,sackOK,TS val 3698828699 ecr 0,nop,wscale 7], length 0
+20:23:57.461369 enp0s3 Out IP 10.0.2.15.52898 > 1.1.1.1.53: Flags [S], seq 3982636510, win 64240, options [mss 1460,sackOK,TS val 3698828699 ecr 0,nop,wscale 7], length 0
+20:24:00.568225 enp0s9 In  IP 192.168.10.10.40374 > 1.1.1.1.53: 18530+ AAAA? sito.filiale.internal. (39)
+20:24:00.568401 enp0s3 Out IP 10.0.2.15.40374 > 1.1.1.1.53: 18530+ AAAA? sito.filiale.internal. (39)

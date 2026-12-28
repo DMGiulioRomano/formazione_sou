@@ -1,0 +1,147 @@
+
+######## 3: Debian (server=10.0.2.3, come dice il testo se la rete blocca 1.1.1.1)  [19:26:11]
+# DHCP della filiale, solo sulla lan; DNS sulla lan e su srv
+interface=enp0s9
+interface=enp0s10
+no-dhcp-interface=enp0s10
+bind-interfaces
+dhcp-range=192.168.10.100,192.168.10.199,12h
+dhcp-option=option:router,192.168.10.1
+dhcp-option=option:dns-server,1.1.1.1
+# net-arch, dal MAC di enp0s9
+dhcp-host=08:00:27:00:0a:03,192.168.10.10
+# I nomi della filiale
+domain=filiale.internal
+local=/filiale.internal/
+host-record=net-debian.filiale.internal,192.168.10.1
+host-record=net-debian.filiale.internal,192.168.20.1
+host-record=net-rocky.filiale.internal,192.168.20.20
+cname=sito.filiale.internal,net-rocky.filiale.internal
+local-ttl=0
+# Tutto il resto lo sa qualcun altro
+no-hosts
+no-resolv
+server=10.0.2.3
+bogus-priv
+dnsmasq: syntax check OK.
+codice 0
+active
+Netid State  Recv-Q Send-Q                      Local Address:Port Peer Address:PortProcess                            
+udp   UNCONN 0      0                               127.0.0.1:53        0.0.0.0:*    users:(("dnsmasq",pid=1438,fd=10))
+udp   UNCONN 0      0                            192.168.10.1:53        0.0.0.0:*    users:(("dnsmasq",pid=1438,fd=8)) 
+udp   UNCONN 0      0                            192.168.20.1:53        0.0.0.0:*    users:(("dnsmasq",pid=1438,fd=6)) 
+udp   UNCONN 0      0                                   [::1]:53           [::]:*    users:(("dnsmasq",pid=1438,fd=16))
+udp   UNCONN 0      0       [fe80::a00:27ff:fe00:1e03]%enp0s9:53           [::]:*    users:(("dnsmasq",pid=1438,fd=14))
+udp   UNCONN 0      0      [fe80::a00:27ff:fe00:1e04]%enp0s10:53           [::]:*    users:(("dnsmasq",pid=1438,fd=12))
+tcp   LISTEN 0      32                              127.0.0.1:53        0.0.0.0:*    users:(("dnsmasq",pid=1438,fd=11))
+tcp   LISTEN 0      32                           192.168.20.1:53        0.0.0.0:*    users:(("dnsmasq",pid=1438,fd=7)) 
+tcp   LISTEN 0      32                           192.168.10.1:53        0.0.0.0:*    users:(("dnsmasq",pid=1438,fd=9)) 
+tcp   LISTEN 0      32     [fe80::a00:27ff:fe00:1e04]%enp0s10:53           [::]:*    users:(("dnsmasq",pid=1438,fd=13))
+tcp   LISTEN 0      32                                  [::1]:53           [::]:*    users:(("dnsmasq",pid=1438,fd=17))
+tcp   LISTEN 0      32      [fe80::a00:27ff:fe00:1e03]%enp0s9:53           [::]:*    users:(("dnsmasq",pid=1438,fd=15))
+
+######## 3: Arch  [19:26:22]
+
+; <<>> DiG 9.20.32 <<>> @192.168.10.1 sito.filiale.internal
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 2055
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; QUESTION SECTION:
+;sito.filiale.internal.		IN	A
+
+;; ANSWER SECTION:
+sito.filiale.internal.	0	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 0	IN	A	192.168.20.20
+
+;; Query time: 16 msec
+;; SERVER: 192.168.10.1#53(192.168.10.1) (UDP)
+;; WHEN: Mon Dec 28 19:26:26 UTC 2026
+;; MSG SIZE  rcvd: 106
+
+
+; <<>> DiG 9.20.32 <<>> @192.168.10.1 stio.filiale.internal
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 21461
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; QUESTION SECTION:
+;stio.filiale.internal.		IN	A
+
+;; Query time: 22 msec
+;; SERVER: 192.168.10.1#53(192.168.10.1) (UDP)
+;; WHEN: Mon Dec 28 19:26:27 UTC 2026
+;; MSG SIZE  rcvd: 50
+
+
+; <<>> DiG 9.20.32 <<>> @192.168.10.1 net-rocky.filiale.internal AAAA
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 18269
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; QUESTION SECTION:
+;net-rocky.filiale.internal.	IN	AAAA
+
+;; Query time: 6 msec
+;; SERVER: 192.168.10.1#53(192.168.10.1) (UDP)
+;; WHEN: Mon Dec 28 19:26:27 UTC 2026
+;; MSG SIZE  rcvd: 55
+
+
+; <<>> DiG 9.20.32 <<>> @192.168.10.1 -x 192.168.20.20
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 22999
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; QUESTION SECTION:
+;20.20.168.192.in-addr.arpa.	IN	PTR
+
+;; ANSWER SECTION:
+20.20.168.192.in-addr.arpa. 0	IN	PTR	net-rocky.filiale.internal.
+
+;; Query time: 6 msec
+;; SERVER: 192.168.10.1#53(192.168.10.1) (UDP)
+;; WHEN: Mon Dec 28 19:26:28 UTC 2026
+;; MSG SIZE  rcvd: 95
+
+---- porta 53, dal router
+20:26:24.804375 enp0s9 In  IP 192.168.10.10.42552 > 1.1.1.1.53: 16064+ AAAA? sito.filiale.internal. (39)
+20:26:24.804560 enp0s3 Out IP 10.0.2.15.42552 > 1.1.1.1.53: 16064+ AAAA? sito.filiale.internal. (39)
+20:26:24.821054 enp0s9 In  IP 192.168.10.10.37414 > 1.1.1.1.53: Flags [S], seq 2656524768, win 64240, options [mss 1460,sackOK,TS val 2783774011 ecr 0,nop,wscale 7,tfo  cookiereq,nop,nop], length 0
+20:26:24.821823 enp0s3 Out IP 10.0.2.15.37414 > 1.1.1.1.53: Flags [S], seq 2656524768, win 64240, options [mss 1460,sackOK,TS val 2783774011 ecr 0,nop,wscale 7,tfo  cookiereq,nop,nop], length 0
+20:26:25.876772 enp0s9 In  IP 192.168.10.10.37414 > 1.1.1.1.53: Flags [S], seq 2656524768, win 64240, options [mss 1460,sackOK,TS val 2783775067 ecr 0,nop,wscale 7], length 0
+20:26:25.877007 enp0s3 Out IP 10.0.2.15.37414 > 1.1.1.1.53: Flags [S], seq 2656524768, win 64240, options [mss 1460,sackOK,TS val 2783775067 ecr 0,nop,wscale 7], length 0
+20:26:26.901102 enp0s9 In  IP 192.168.10.10.37414 > 1.1.1.1.53: Flags [S], seq 2656524768, win 64240, options [mss 1460,sackOK,TS val 2783776091 ecr 0,nop,wscale 7], length 0
+20:26:26.901529 enp0s3 Out IP 10.0.2.15.37414 > 1.1.1.1.53: Flags [S], seq 2656524768, win 64240, options [mss 1460,sackOK,TS val 2783776091 ecr 0,nop,wscale 7], length 0
+20:26:27.591820 enp0s9 In  IP 192.168.10.10.37392 > 192.168.10.1.53: 2055+ [1au] A? sito.filiale.internal. (62)
+20:26:27.603994 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.37392: 2055* 2/0/1 CNAME net-rocky.filiale.internal., A 192.168.20.20 (106)
+20:26:27.924796 enp0s9 In  IP 192.168.10.10.37414 > 1.1.1.1.53: Flags [S], seq 2656524768, win 64240, options [mss 1460,sackOK,TS val 2783777115 ecr 0,nop,wscale 7], length 0
+20:26:27.925271 enp0s3 Out IP 10.0.2.15.37414 > 1.1.1.1.53: Flags [S], seq 2656524768, win 64240, options [mss 1460,sackOK,TS val 2783777115 ecr 0,nop,wscale 7], length 0
+20:26:28.354687 enp0s9 In  IP 192.168.10.10.53148 > 192.168.10.1.53: 21461+ [1au] A? stio.filiale.internal. (62)
+20:26:28.358811 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.53148: 21461 NXDomain 0/0/1 (50)
+20:26:28.911345 enp0s9 In  IP 192.168.10.10.59521 > 192.168.10.1.53: 18269+ [1au] AAAA? net-rocky.filiale.internal. (67)
+20:26:28.913277 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.59521: 18269 0/0/1 (55)
+20:26:28.950356 enp0s9 In  IP 192.168.10.10.37414 > 1.1.1.1.53: Flags [S], seq 2656524768, win 64240, options [mss 1460,sackOK,TS val 2783778139 ecr 0,nop,wscale 7], length 0
+20:26:28.950838 enp0s3 Out IP 10.0.2.15.37414 > 1.1.1.1.53: Flags [S], seq 2656524768, win 64240, options [mss 1460,sackOK,TS val 2783778139 ecr 0,nop,wscale 7], length 0
+20:26:29.290676 enp0s9 In  IP 192.168.10.10.52053 > 192.168.10.1.53: 22999+ [1au] PTR? 20.20.168.192.in-addr.arpa. (67)
+20:26:29.293009 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.52053: 22999* 1/0/1 PTR net-rocky.filiale.internal. (95)
+20:26:29.974306 enp0s9 In  IP 192.168.10.10.37414 > 1.1.1.1.53: Flags [S], seq 2656524768, win 64240, options [mss 1460,sackOK,TS val 2783779164 ecr 0,nop,wscale 7], length 0
+20:26:29.974741 enp0s3 Out IP 10.0.2.15.37414 > 1.1.1.1.53: Flags [S], seq 2656524768, win 64240, options [mss 1460,sackOK,TS val 2783779164 ecr 0,nop,wscale 7], length 0
+20:26:32.021020 enp0s9 In  IP 192.168.10.10.37414 > 1.1.1.1.53: Flags [S], seq 2656524768, win 64240, options [mss 1460,sackOK,TS val 2783781211 ecr 0,nop,wscale 7], length 0
+20:26:32.021872 enp0s3 Out IP 10.0.2.15.37414 > 1.1.1.1.53: Flags [S], seq 2656524768, win 64240, options [mss 1460,sackOK,TS val 2783781211 ecr 0,nop,wscale 7], length 0

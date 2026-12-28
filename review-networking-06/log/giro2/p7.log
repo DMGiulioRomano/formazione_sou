@@ -1,0 +1,19 @@
+
+######## 7, di fretta: Debian  [19:49:09]
+host-record=net-debian.filiale.internal,192.168.10.1
+host-record=net-debian.filiale.internal,192.168.20.1
+host-record=net-rocky.filiale.internal,192.168.20.20
+host-record=nuovo.filiale.internal,192.168.20.21
+cname=sito.filiale.internal,nuovo.filiale.internal
+sito.filiale.internal.	120	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	120	IN	A	192.168.20.21
+
+######## 7, di fretta: Rocky  [19:49:19]
+Connection successfully reapplied to device 'enp0s9'.
+enp0s9           UP             192.168.20.21/24 
+
+######## 7, di fretta: Arch  [19:49:28]
+sito.filiale.internal.	56	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 56	IN	A	192.168.20.20
+sito.filiale.internal.	120	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	120	IN	A	192.168.20.21

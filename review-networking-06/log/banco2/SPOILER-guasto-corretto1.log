@@ -400,3 +400,33 @@ ritardo 0.5: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
 f87c7540 90-dns.conf 99-nomi.conf 1 
 == Ctrl+C dopo 1 s
 f87c7540 90-dns.conf 99-nomi.conf 1 
+ritardo 1: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+f87c7540 90-dns.conf 99-nomi.conf 1 
+== Ctrl+C dopo 2 s
+f87c7540 90-dns.conf 99-nomi.conf 1 
+ritardo 2: rc=2; ultime: Interrotto: il guasto non è pronto, rilancia.
+f87c7540 90-dns.conf 99-nomi.conf 1 
+== Ctrl+C dopo 3 s
+f87c7540 90-dns.conf 99-nomi.conf 1 
+ritardo 3: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+f87c7540 90-dns.conf 99-nomi.conf 1 
+== Ctrl+C dopo 5 s
+f87c7540 90-dns.conf 99-nomi.conf 1 
+ritardo 5: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+f87c7540 90-dns.conf 99-nomi.conf 1 
+== Ctrl+C dopo 8 s
+f87c7540 90-dns.conf 99-nomi.conf 1 
+ritardo 8: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+f87c7540 90-dns.conf 99-nomi.conf 1 
+poi rilanciato:
+Password di remoto per sudo: 
+Lezione 06: guasto pronto.
+[password chieste: 1] rc=0
+curl: (6) Could not resolve host: sito.filiale.internal 000 codice 6 
+== con bash 3.2
+GNU bash, version 3.2.48(1)-release (x86_64-pc-linux-gnu)
+Password di remoto per sudo: 
+Lezione 06: guasto pronto.
+[password chieste: 1] rc=0
+curl: (6) Could not resolve host: sito.filiale.internal 000 codice 6 
+#### FINITO [19:30:45]
