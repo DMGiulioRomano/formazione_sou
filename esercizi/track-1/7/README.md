@@ -1,7 +1,5 @@
 # Track 1, step 7: permessi, gruppi, esercizi sulla shell
 
-Assegnato da: … il AAAA-MM-GG. Consegna: AAAA-MM-GG.
-
 ## Consegna
 
 Scegliere una delle VM installate nello step 5 ed eseguire i seguenti step

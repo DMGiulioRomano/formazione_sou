@@ -1,7 +1,5 @@
 # Track 1, step 6: scadenza delle password, utenti, chiavi ssh
 
-Assegnato da: … il AAAA-MM-GG. Consegna: AAAA-MM-GG.
-
 ## Consegna
 
 Scegliere una delle VM installate nello step 5 ed eseguire i seguenti step

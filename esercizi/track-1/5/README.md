@@ -1,7 +1,5 @@
 # Track 1, step 5: virtualizzazione, due VM, partizioni custom, Apache
 
-Assegnato da: … il AAAA-MM-GG. Consegna: AAAA-MM-GG.
-
 ## Consegna
 
 Installazione e configurazione tool di virtualizzazione e containerizzazione
