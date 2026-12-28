@@ -32,7 +32,7 @@ L'indirizzo è concesso in **lease** (affitto): vale per una durata, e il client
 - **T2**, ai sette ottavi: *rebinding*. Il server non ha risposto: il client manda il Request in **broadcast**, a chiunque possa rinnovarlo.
 - **Scadenza:** il client toglie l'indirizzo dalla scheda e ricomincia dal Discover.
 
-I client anticipano o ritardano un po' T1 e T2, perché non tornino tutti insieme. Due conseguenze pratiche: un server DHCP spento non si nota subito, e una modifica alla sua configurazione arriva ai client solo al rinnovo.
+T1 e T2 si spostano un po' a caso, perché i client non tornino tutti insieme: lo fa il client (`systemd-networkd`, al massimo un secondo) e lo può fare il server (`dnsmasq`, a ogni rinnovo, fino a un ottavo di T1). Due conseguenze pratiche: un server DHCP spento non si nota subito, e una modifica alla sua configurazione arriva ai client solo al rinnovo.
 
 Senza server e senza lease, ogni sistema fa a modo suo. macOS e Windows si danno da soli un indirizzo `169.254.x.x` (*link-local*, RFC 3927): vederlo su una scheda vuol dire «ho chiesto e nessuno ha risposto». systemd-networkd, se non gli si chiede altro, lascia la scheda senza indirizzo IPv4.
 

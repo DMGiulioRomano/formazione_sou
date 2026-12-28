@@ -74,6 +74,8 @@ aliases:
 
 **Maschera di rete (netmask):** il prefisso scritto come indirizzo, 1 sui bit della rete e 0 su quelli dell'host (`/24` = `255.255.255.0`); in AND con l'indirizzo dà la rete → [[02-indirizzi-maschere|Networking 02]].
 
+**Unicast:** pacchetto o trama per un destinatario solo (*uni-*, «uno»); è il contrario di *broadcast* → [[05-dhcp|Networking 05]].
+
 **Indirizzo di rete / di broadcast:** il primo e l'ultimo indirizzo di un blocco; il broadcast IP vale «tutte le macchine della rete» ed è il `brd` di `ip addr`. Non è il broadcast MAC della trama → [[02-indirizzi-maschere|Networking 02]].
 
 **Sottorete (subnet):** un blocco di indirizzi con gli stessi bit di rete (RFC 950, 1985) → [[02-indirizzi-maschere|Networking 02]], [[14-aritmetica|Scripting 14]].
@@ -253,6 +255,8 @@ aliases:
 **`machine-id`:** 32 cifre esadecimali in `/etc/machine-id` che identificano un sistema installato. Un clone se lo porta dietro, e va rigenerato: systemd-networkd ne ricava il DUID → [[clonazione-vm-cloud-init|Clonazione VM e cloud-init]].
 
 **Chiave dell'host (host key):** la coppia di chiavi con cui `sshd` dimostra al client di essere quella macchina; sta in `/etc/ssh/ssh_host_*` e ogni macchina deve avere la sua → [[clonazione-vm-cloud-init|Clonazione VM e cloud-init]].
+
+**D-Bus (Desktop Bus):** il canale con cui i programmi di una macchina si parlano; aveva un suo identificativo della macchina prima di `machine-id` → [[05-dhcp|Networking 05]].
 
 **Impronta (fingerprint):** l'hash di una chiave pubblica, abbastanza corto da confrontarlo a occhio; per le chiavi SSH lo stampa `ssh-keygen -lf` → [[05-dhcp|Networking 05]].
 

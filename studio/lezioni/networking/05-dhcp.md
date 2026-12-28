@@ -104,7 +104,7 @@ Intervallo, opzioni, lease e prenotazioni ci sono in tutti e tre.
 
 > [!example]- Sulla Debian
 > ```sh
-> sudo apt install -y dnsmasq
+> sudo apt update && sudo apt install -y dnsmasq
 > sudo tee /etc/dnsmasq.d/lan.conf << 'FINE'
 > # DHCP della filiale, solo sulla lan
 > port=0
@@ -155,7 +155,7 @@ Intervallo, opzioni, lease e prenotazioni ci sono in tutti e tre.
 > - **Discover, Offer, Request, Ack** («scopri, offri, chiedi, conferma»): i quattro messaggi dello scambio, in sigla **DORA**.
 > - **Porte 67 e 68**, UDP: la prima è del server, la seconda del client.
 > - **Broadcast**: a tutti quelli sul cavo. L'indirizzo IP è `255.255.255.255`, il MAC `ff:ff:ff:ff:ff:ff`.
-> - **`0.0.0.0`** come origine: «non ho ancora un indirizzo». È l'unico momento in cui è un'origine valida.
+> - **`0.0.0.0`** come origine: «non ho ancora un indirizzo». Vale come origine solo per chi sta chiedendo un indirizzo.
 >
 > **Perché conta.** Un broadcast non passa i router. Il server deve stare sulla stessa rete dei client, oppure il router deve portargli le richieste: quel servizio si chiama *DHCP relay*, e nelle aziende con molte reti e un solo server è la norma.
 
@@ -251,7 +251,7 @@ Intervallo, opzioni, lease e prenotazioni ci sono in tutti e tre.
 >
 > **Perché conta.** Una modifica al server DHCP non arriva subito ai client: arriva al loro rinnovo. Con un lease da un giorno, fino a mezza giornata dopo.
 
-**Previsione.** Fra quanto vedrai passare qualcosa? Quanti messaggi: di nuovo quattro? E stavolta la Arch un indirizzo ce l'ha, e il server lo conosce: broadcast o unicast?
+**Previsione.** Fra quanto vedrai passare qualcosa? Quanti messaggi: di nuovo quattro? E stavolta la Arch un indirizzo ce l'ha, e il server lo conosce: broadcast o **unicast** (*uni-*, «uno»: a un destinatario solo)?
 
 > [!example]- Sulla Debian
 > ```sh
@@ -268,14 +268,14 @@ Intervallo, opzioni, lease e prenotazioni ci sono in tutti e tre.
 > `valid_lft` (*valid lifetime*, «durata di validità») sono i secondi che restano all'indirizzo.
 
 > [!check]- Verifica
-> Ogni 55-60 secondi passano due righe, non quattro:
+> Ogni 50-60 secondi passano due righe, non quattro:
 >
 > ```text
 > 08:00:27:00:0a:03 > 08:00:27:00:1e:03, … 192.168.10.130.68 > 192.168.10.1.67: BOOTP/DHCP, Request …
 > 08:00:27:00:1e:03 > 08:00:27:00:0a:03, … 192.168.10.1.67 > 192.168.10.130.68: BOOTP/DHCP, Reply …
 > ```
 >
-> Un Request e un Ack, tutti e due unicast: la Arch ha un indirizzo con cui parlare e sa a chi. Non c'è niente da scoprire né da offrire. È T1, metà dei 120 secondi (`RN (58)`, 60); il client lo anticipa un po', a caso, perché cento macchine accese insieme non rinnovino tutte nello stesso istante.
+> Un Request e un Ack, tutti e due unicast: la Arch ha un indirizzo con cui parlare e sa a chi. Non c'è niente da scoprire né da offrire. È T1, metà dei 120 secondi (`RN (58)`, 60). A ogni rinnovo `dnsmasq` ne toglie qualche secondo a caso, e il client ne aggiunge o toglie al massimo un altro: così cento macchine accese insieme non rinnovano tutte nello stesso istante. Con `-v` si vede: nell'Ack di un rinnovo `RN (58)` è per esempio 55, non 60.
 >
 > `valid_lft` sulla Arch scende verso 60 e torna a 120: finché il server risponde, non arriva mai vicino a zero. L'indirizzo resta lo stesso, e i programmi aperti non si accorgono di niente. Questo smentisce un'idea comune: DHCP non vuol dire un indirizzo diverso ogni volta.
 
@@ -332,7 +332,7 @@ Intervallo, opzioni, lease e prenotazioni ci sono in tutti e tre.
 > | Quando | Cosa si vede |
 > |---|---|
 > | T1, verso 60 s | Request unicast al router; risponde il kernel, con `ICMP 192.168.10.1 udp port 67 unreachable`: la macchina c'è, su quella porta non ascolta nessuno |
-> | T2, verso 100 s | Request a tutti, da `0.0.0.0`: qualcuno mi rinnova? |
+> | T2, verso 100 s | Request a tutti: qualcuno mi rinnova? `systemd-networkd` lo manda da `0.0.0.0`, anche se l'indirizzo è ancora suo e in uso |
 > | 120 s | la riga `Deleted` sulla Arch: l'indirizzo sparisce |
 > | dopo | un Discover, poi altri, aspettando ogni volta circa il doppio: 5 secondi, 8, 16, 32, 64 |
 >
@@ -532,7 +532,7 @@ Intervallo, opzioni, lease e prenotazioni ci sono in tutti e tre.
 > ping -c 2 1.1.1.1; echo "codice $?"
 > ```
 >
-> `reconfigure` fa ripartire la scheda da capo, con una richiesta nuova. Senza, la Arch arriverebbe a `.10` da sola, ma solo quando il lease che ha è quasi finito.
+> `reconfigure` fa ripartire la scheda da capo, con una richiesta nuova. Senza, la Arch arriverebbe a `.10` da sola al rinnovo successivo, entro un minuto: il server le rifiuterebbe l'indirizzo che ha, con un `DHCPNAK` e il motivo `static lease available`, e lei ricomincerebbe dal Discover. Con un lease di 12 ore il rinnovo può essere sei ore dopo.
 
 > [!check]- Verifica
 > La Arch ha `192.168.10.10/24`, `dynamic`, con `valid_lft` poco sotto 43200: dodici ore in secondi. Il ping esce, codice 0. Se sulla Debian riguardi `/var/lib/misc/dnsmasq.leases`, la riga è una sola, quella di `192.168.10.10`: `net-arch2`, spegnendosi, ha restituito il suo indirizzo.
@@ -610,7 +610,7 @@ La Arch ha `192.168.10.10/24`, e il ping verso il router risponde, codice 0. Il 
 
 **Compito.** Trova perché il portatile non naviga e riparalo. La riparazione deve restare dopo un riavvio delle due VM, e valere anche per i portatili che arrivano fra un'ora: su quelli non metterai le mani. Valgono «Indizi» e «Comandi e soluzioni» della Modalità problema: niente soluzione, un indizio alla volta.
 
-**Verifica.** Sulla Arch il `curl` del sintomo stampa `301`, codice 0. Poi `make rete-spegni`, `QUALI="net-debian net-arch" make rete-avvia`, e il `curl` stampa ancora `301`. La Arch ha sempre `192.168.10.10`.
+**Verifica.** Sulla Arch il `curl` del sintomo stampa `301`, codice 0. Poi `make rete-spegni`, `QUALI="net-debian net-arch" make rete-avvia`, e il `curl` stampa ancora `301`. La Arch ha sempre `192.168.10.10`. Resta la prova per i portatili che arrivano fra un'ora: `QUALI=net-arch2 make rete-avvia`, e anche sulla `net-arch2`, senza cambiarci niente, il `curl` stampa `301`. Poi spegnila.
 
 > [!question]- Indizio 1
 > Il ping al router risponde, `1.1.1.1` no. Il pacchetto per `1.1.1.1` arriva almeno al router? Ascolta sulla Debian, su `enp0s9`, senza filtri, mentre la Arch rifà il `curl`. Cosa sta cercando la Arch?

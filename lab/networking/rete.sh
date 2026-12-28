@@ -280,8 +280,16 @@ cmd_istantanea() {
     echo "Uso: NOME=<nome> make rete-istantanea   (per esempio NOME=inizio-01)" >&2
     return 1
   fi
-  local v ok=0
+  local v ok=0 esclusa=""
   scegli
+  # Senza QUALI, CLIENT2 entra solo se la sua preparazione è chiusa:
+  # un'istantanea presa prima la riporterebbe com'è nata, e «pronto»
+  # rifiuta di prepararla due volte
+  if [[ -z "$QUALI" ]] && (( ${#scelte[@]} > ${#SOLITE[@]} )) \
+     && ! istantanea_esiste "$CLIENT2" "$ISTANTANEA_PRONTO"; then
+    scelte=("${SOLITE[@]}")
+    esclusa="$CLIENT2"
+  fi
   for v in "${scelte[@]}"; do
     if salvata "$(stato_vm "$v")"; then
       avviso_salvata "$v"
@@ -290,6 +298,9 @@ cmd_istantanea() {
   done
   (( ok == 0 )) || return 1
   fai_istantanea "$NOME"
+  if [[ -n "$esclusa" ]]; then
+    echo "'$esclusa' non è ancora preparata: resta fuori."
+  fi
 }
 
 cmd_ripristina() {

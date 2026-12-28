@@ -60,9 +60,11 @@ trap 'exit 130' INT TERM HUP
 
 # Il programma che gira da root nel router; $1 è il MAC del client sulla
 # lan. Il router si riconosce dalla scheda, non dal nome.
-# 3: il server DHCP non è come alla fine della lezione: spento, senza
-# intervallo sulla lan, o senza la prenotazione usata dal client (nel
-# file dei lease il suo MAC deve avere 192.168.10.10).
+# 3: il server DHCP non è come alla fine della lezione: spento, o senza
+# intervallo sulla lan. 7: il client non usa la prenotazione (nel file dei
+# lease il suo MAC deve avere 192.168.10.10): si sta avviando, oppure
+# qualcuno gli ha scritto l'indirizzo a mano, e allora il passo 7 da solo
+# non basta.
 # Chi ha riparato può aver scritto l'opzione in un altro modo giusto, in
 # un altro file, più volte, o averla tolta: si toglie ovunque, e quella
 # del guasto va subito dopo il primo dhcp-range. Si lavora su una copia
@@ -71,7 +73,7 @@ trap 'exit 130' INT TERM HUP
 IFS= read -r -d '' programma << 'FINE' || true
 ip -4 -br addr show enp0s9 2> /dev/null | grep -qw "192.168.10.1/24" || exit 3
 systemctl is-active --quiet dnsmasq || exit 3
-grep -qiE "^[0-9]+ $1 192\.168\.10\.10 " /var/lib/misc/dnsmasq.leases || exit 3
+grep -qiE "^[0-9]+ $1 192\.168\.10\.10 " /var/lib/misc/dnsmasq.leases || exit 7
 t="$(mktemp -d)" || exit 4
 trap 'rm -rf "$t" /etc/.guasto05.*' EXIT
 trap 'exit 130' INT TERM HUP
@@ -155,7 +157,10 @@ case "$rc" in
     echo "Il guasto non è pronto: $CLIENT non risponde sulla lan. Se si sta avviando aspetta che finisca, poi rilancia." >&2
     exit 1 ;;
   6)
-    echo "Il guasto non è pronto: la scheda enp0s9 di $CLIENT non è come alla fine del passo 7 della lezione 05. Rifai il passo 7, poi rilancia." >&2
+    echo "Il guasto non è pronto: la configurazione di enp0s9 su $CLIENT non è quella della lezione 05. Riscrivi il suo file come al passo 2, rifai il passo 7, poi rilancia." >&2
+    exit 1 ;;
+  7)
+    echo "Il guasto non è pronto: $CLIENT non ha 192.168.10.10 dal DHCP. Se si sta avviando aspetta un minuto e rilancia. Altrimenti riscrivi il file di enp0s9 come al passo 2, rifai il passo 7, poi rilancia." >&2
     exit 1 ;;
   255)
     echo "SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh $UTENTE@$GESTIONE_RETE.$ROUTER_ID, poi rilancia." >&2
