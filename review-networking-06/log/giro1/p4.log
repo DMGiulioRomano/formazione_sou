@@ -1,0 +1,80 @@
+
+######## 4: Debian  [17:40:56]
+dhcp-option=option:dns-server,192.168.10.1
+
+######## 4: Arch  [17:41:03]
+Link 4 (enp0s9)
+    Current Scopes: DNS LLMNR/IPv4 LLMNR/IPv6
+         Protocols: +DefaultRoute +LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 192.168.10.1
+       DNS Servers: 192.168.10.1
+     Default Route: yes
+hosts: mymachines resolve [!UNAVAIL=return] files myhostname dns
+# This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).
+# Do not edit.
+#
+# This file might be symlinked as /etc/resolv.conf. If you're looking at
+# /etc/resolv.conf and seeing this text, you have followed the symlink.
+#
+# This is a dynamic resolv.conf file for connecting local clients to the
+# internal DNS stub resolver of systemd-resolved. This file lists all
+# configured search domains.
+#
+# Run "resolvectl status" to see details about the uplink DNS servers
+# currently in use.
+#
+# Third party programs should typically not access this file directly, but only
+# through the symlink at /etc/resolv.conf. To manage man:resolv.conf(5) in a
+# different way, replace this symlink by a static file or a different symlink.
+#
+# See man:systemd-resolved.service(8) for details about the supported modes of
+# operation for /etc/resolv.conf.
+
+nameserver 127.0.0.53
+options edns0 trust-ad
+search .
+192.168.20.20   net-rocky.filiale.internal
+codice 0
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 13259
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+Sito della filiale
+codice 0
+---- porta 53, dal router
+18:41:16.972114 enp0s9 In  IP 192.168.10.10.60135 > 192.168.10.1.53: 55713+ [1au] AAAA? sito.filiale.internal. (50)
+18:41:16.976648 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.60135: 55713* 1/0/1 CNAME net-rocky.filiale.internal. (90)
+18:41:16.983295 enp0s9 In  IP 192.168.10.10.55819 > 192.168.10.1.53: 50544+ [1au] AAAA? net-rocky.filiale.internal. (55)
+18:41:16.985944 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.55819: 50544 0/0/1 (55)
+18:41:17.002473 enp0s9 In  IP 192.168.10.10.40782 > 192.168.10.1.53: 51577+ [1au] A? sito.filiale.internal. (50)
+18:41:17.004314 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.40782: 51577* 2/0/1 CNAME net-rocky.filiale.internal., A 192.168.20.20 (106)
+18:41:17.871789 enp0s9 In  IP 192.168.10.10.35878 > 192.168.10.1.53: 37056+ [1au] A? sito.filiale.internal. (50)
+18:41:17.873519 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.35878: 37056* 2/0/1 CNAME net-rocky.filiale.internal., A 192.168.20.20 (106)
+18:41:18.194077 enp0s9 In  IP 192.168.10.10.50288 > 192.168.10.1.53: 16958+ [1au] AAAA? sito.filiale.internal. (50)
+18:41:18.195676 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.50288: 16958* 1/0/1 CNAME net-rocky.filiale.internal. (90)
+18:41:18.200224 enp0s9 In  IP 192.168.10.10.35372 > 192.168.10.1.53: 61983+ [1au] A? sito.filiale.internal. (50)
+18:41:18.201215 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.35372: 61983* 2/0/1 CNAME net-rocky.filiale.internal., A 192.168.20.20 (106)
+18:41:18.204578 enp0s9 In  IP 192.168.10.10.41227 > 192.168.10.1.53: 21918+ [1au] AAAA? net-rocky.filiale.internal. (55)
+18:41:18.205299 enp0s9 Out IP 192.168.10.1.53 > 192.168.10.10.41227: 21918 0/0/1 (55)
+
+######## 4: Debian, stop  [17:41:25]
+
+######## 4: Arch, server spento  [17:41:33]
+Sito della filiale
+codice 0
+curl: (6) Could not resolve host: sito.filiale.internal
+codice 6
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 16940
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; communications error to 192.168.10.1#53: connection refused
+
+; <<>> DiG 9.20.32 <<>> @192.168.10.1 +tries=1 sito.filiale.internal
+; (1 server found)
+;; global options: +cmd
+;; no servers could be reached
+codice 9
+---- porta 53, dal router
+18:41:37.874675 enp0s9 In  IP 192.168.10.10.50394 > 192.168.10.1.53: 45713+ [1au] A? sito.filiale.internal. (50)
+18:41:37.880094 enp0s9 In  IP 192.168.10.10.47910 > 192.168.10.1.53: 50388+ [1au] AAAA? sito.filiale.internal. (50)
+18:41:38.433545 enp0s9 In  IP 192.168.10.10.50732 > 192.168.10.1.53: 9018+ [1au] A? sito.filiale.internal. (50)
+18:41:38.903458 enp0s9 In  IP 192.168.10.10.51054 > 192.168.10.1.53: 51337+ [1au] A? sito.filiale.internal. (62)
+
+######## 4: Debian, start  [17:41:44]

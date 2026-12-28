@@ -1,0 +1,29 @@
+Sito della filiale
+codice 0
+sito.filiale.internal.	82	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	82	IN	A	192.168.20.21
+sito.filiale.internal.	71	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	71	IN	A	192.168.20.21
+sito.filiale.internal.	61	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	61	IN	A	192.168.20.21
+sito.filiale.internal.	50	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	50	IN	A	192.168.20.21
+sito.filiale.internal.	38	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	38	IN	A	192.168.20.21
+sito.filiale.internal.	27	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	27	IN	A	192.168.20.21
+sito.filiale.internal.	16	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	16	IN	A	192.168.20.21
+sito.filiale.internal.	6	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	6	IN	A	192.168.20.21
+sito.filiale.internal.	2	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	117	IN	A	192.168.20.21
+sito.filiale.internal.	3	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 118	IN	A	192.168.20.20
+sito.filiale.internal.	4	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 119	IN	A	192.168.20.20
+sito.filiale.internal.	5	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 120	IN	A	192.168.20.20
+sito.filiale.internal.	293	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 293	IN	A	192.168.20.20
+Connection to 192.168.56.10 closed by remote host.

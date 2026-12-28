@@ -1,0 +1,52 @@
+
+== la riga hosts sulle tre  [17:53:01]
+hosts: mymachines resolve [!UNAVAIL=return] files myhostname dns
+hosts:          files dns
+hosts:      files dns myhostname
+
+== resolvectl status subito dopo reconfigure, com'è  [17:53:09]
+Link 4 (enp0s9)
+    Current Scopes: DNS LLMNR/IPv4 LLMNR/IPv6
+         Protocols: +DefaultRoute +LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 192.168.10.1
+       DNS Servers: 192.168.10.1
+     Default Route: yes
+active
+
+== lo stesso, senza timesyncd  [17:53:19]
+Link 4 (enp0s9)
+    Current Scopes: DNS LLMNR/IPv4 LLMNR/IPv6
+         Protocols: +DefaultRoute +LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 192.168.10.1
+       DNS Servers: 192.168.10.1
+     Default Route: yes
+192.168.20.20   net-rocky.filiale.internal
+Current DNS Server: 192.168.10.1
+       DNS Servers: 192.168.10.1
+
+== Arch: una riga in /etc/hosts la vede anche dig, non con @  [17:53:31]
+192.0.2.7       prova.filiale.internal
+192.0.2.7
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 46870
+codice 2
+
+== getent ahosts con un indirizzo che non c'è, e il PTR  [17:53:37]
+192.168.20.77   STREAM 192.168.20.77
+192.168.20.77   DGRAM  
+192.168.20.77   RAW    
+codice 0
+codice 2
+
+== i due PTR del router e l'ordine degli A  [17:53:43]
+bash: line 2: dnsmasq: command not found
+192.168.20.1 192.168.10.1 192.168.10.1 192.168.20.1 192.168.20.1 192.168.10.1 192.168.10.1 192.168.20.1 
+net-debian.filiale.internal.
+net-debian.filiale.internal.
+
+== la risposta «non c'è» di dnsmasq: aa, SOA  [17:53:57]
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 49241
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 6925
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232

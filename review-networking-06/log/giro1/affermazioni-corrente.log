@@ -1,0 +1,24 @@
+
+== Arch senza timesyncd, il DHCP dà 1.1.1.1  [17:54:12]
+Link 4 (enp0s9)
+    Current Scopes: DNS LLMNR/IPv4 LLMNR/IPv6
+         Protocols: +DefaultRoute +LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 1.1.1.1
+       DNS Servers: 1.1.1.1
+     Default Route: yes
+2600:1406:bc00:53::b81e:94ce example.com
+2600:1406:bc00:53::b81e:94c8 example.com
+Current DNS Server: 1.1.1.1
+       DNS Servers: 1.1.1.1
+
+== Arch senza timesyncd, il DHCP dà 192.168.10.1  [17:54:38]
+Link 4 (enp0s9)
+    Current Scopes: DNS LLMNR/IPv4 LLMNR/IPv6
+         Protocols: +DefaultRoute +LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 192.168.10.1
+       DNS Servers: 192.168.10.1
+     Default Route: yes
+2600:1406:bc00:53::b81e:94ce example.com
+2600:1406:bc00:53::b81e:94c8 example.com
+Current DNS Server: 192.168.10.1
+       DNS Servers: 192.168.10.1

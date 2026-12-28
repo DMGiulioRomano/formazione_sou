@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # secondo-banco.sh <comando...>: un banco in parallelo al primo, da una copia dei suoi dischi, in una rete e in uno
-# spazio dei processi suoi. Riparte da inizio-05. «Internet» (1.1.1.1) è quella del primo, oltre una rotta.
-set -e; cd "$(dirname "$0")"; A=/var/tmp/rete24 B=/var/tmp/rete24b
+# spazio dei processi suoi. A VM spente, riparte da dov'è il primo. «Internet» (1.1.1.1) è quella del primo, oltre una rotta.
+set -e; cd "$(dirname "$0")"; A=${LAV:?}/rete B=$LAV/rete-b
 if [ ! -f $B/state.json ] || [ -n "$NUOVO" ]; then   # la copia solo la prima volta, o con NUOVO=1
 mkdir -p $B/disks; cp --sparse=always -u $A/disks/* $B/disks/
 python3 - $A $B <<'P'
