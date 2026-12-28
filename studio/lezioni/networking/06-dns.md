@@ -379,7 +379,7 @@ Poi apri quattro terminali: il Mac; la Arch, con `ssh remoto@192.168.56.10` e `s
 > | `connection refused` | la macchina, senza il servizio | il servizio DNS |
 > | `timed out` | nessuno | la rete, un firewall, la macchina spenta |
 >
-> L'ultima riga qui non l'hai vista. Si riconosce dall'attesa: `dig` aspetta una quindicina di secondi, e un'applicazione anche di più.
+> L'ultima riga qui non l'hai vista. Si riconosce dall'attesa: `dig` si arrende dopo una quindicina di secondi, un'applicazione dopo dieci secondi sulla Rocky e dopo minuti sulla Arch.
 
 ---
 
@@ -851,7 +851,7 @@ Il `curl` stampa la pagina, codice 0. I due cicli danno le stesse righe della Ve
 
 **Dopo.** Una domanda alla volta, a guasto risolto.
 
-1. Sei in reperibilità. Alle 03:10 arriva l'allarme «sito interno giù», e il controllo gira sulla Rocky. Hai il telefono e un portatile. Quali sono i primi tre comandi, su quali macchine, e cosa escludi con ognuno? Se invece del DNS della Rocky fosse fermo `dnsmasq` sul router, chi se ne accorgerebbe subito e chi dopo qualche minuto?
+1. Sei in reperibilità. Alle 03:10 arriva l'allarme «sito interno giù», e il controllo gira sulla Rocky. Hai il telefono e un portatile. Quali sono i primi tre comandi, su quali macchine, e cosa escludi con ognuno? Se invece fosse fermo `dnsmasq` sul router, chi se ne accorgerebbe subito e chi dopo qualche minuto?
 2. Il trasloco del sito è venerdì alle 18:00 e il TTL del record è un giorno. Quando lo abbassi, al più tardi? Cosa succede se lo abbassi alle 17:55?
 3. Un collega ha «risolto» un nome che non andava con una riga in `/etc/hosts` su trenta portatili. Funziona. Cosa succede il giorno del trasloco, e perché chi controlla con `dig` non trova niente di strano?
 4. Aggiungi un record nuovo a un dominio pubblico, e per un'ora il tuo portatile continua a rispondere `NXDOMAIN`. Avevi provato il nome un minuto prima di crearlo. Dov'è finita quella risposta, e chi ha deciso quanto dura? Cerca *negative caching* nella RFC 2308.
