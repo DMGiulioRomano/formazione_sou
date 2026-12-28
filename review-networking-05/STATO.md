@@ -34,10 +34,10 @@ I risultati dell'autore sono riproducibili: i miei log coincidono con i suoi. I 
 
 1. **`prep-disco.sh` poteva cancellare `/dev` della macchina che lo lancia.** Montava `/dev`, `/proc` e `/sys` dentro il disco da preparare; se lo smontaggio falliva, il `rm -rf` seguente passava attraverso il montaggio. A me è successo, nel container. Riscritto: la versione di questa cartella va usata al posto di quella su `collaudo/networking-05`.
 2. **Un log contraddice il testo.** Nei log dell'autore i rinnovi arrivano dopo 54,8 e 54,2 secondi, la lezione dice «Ogni 55-60 secondi».
-3. **Le riparazioni provate stanno tutte sul server.** Il banco non provava uno studente che tocca il client: è lì che ho trovato i due reperti sul guasto.
+3. **Provava solo riparazioni giuste.** Mancava lo studente che prima sbaglia strada: è lì che ho trovato i due reperti sul guasto.
 4. **Il `ping` del passo 5 finiva dopo 150 secondi**, prima che il clone finisse di avviarsi. Portato a 500.
 5. **SSH non controllava le chiavi degli host**, tranne in `ssh-conferma.exp`: i messaggi dei passi 5 e 6 si vedono solo lì.
-6. **La Arch si apre come root da SSH**, non con `su -` come fa lo studente. Con `su-trattino.exp` ho provato anche la strada dello studente: l’ambiente e il risultato sono gli stessi.
+6. **La Arch si apre come root da SSH**, non con `su -` come fa lo studente. Con `su-trattino.exp` ho provato anche la strada dello studente: l'ambiente e il risultato sono gli stessi.
 
 Limiti che restano: `savestate` non conserva la memoria della VM, il DHCP di `gestione` è un `dnsmasq` al posto di `vmnet`, il blocco di sessione di VirtualBox dopo uno spegnimento non è simulato se non a richiesta (`VBOXSIM_UNLOCK_DELAY`).
 
@@ -50,6 +50,6 @@ Limiti che restano: `savestate` non conserva la memoria della VM, il DHCP di `ge
 - [x] Guasto
 - [x] Fatti su RFC, manuali e sorgenti
 - [x] Confronto con «Da verificare al primo giro» e con i log dell'autore
-- [ ] Stato finale e ritorno a `inizio-05`
+- [x] Stato finale e ritorno a `inizio-05`
 - [x] Correzioni collaudate
-- [ ] Commento sulla PR
+- [x] Commento sulla PR

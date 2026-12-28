@@ -1,0 +1,38 @@
+11:42:59
+Rocky Linux release 9.8 (Blue Onyx)
+# /usr/lib/systemd/system/sshd-keygen@.service
+[Unit]
+Description=OpenSSH %i Server Key Generation
+ConditionFileNotEmpty=|!/etc/ssh/ssh_host_%i_key
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/sysconfig/sshd
+ExecStart=/usr/libexec/openssh/sshd-keygen %i
+
+[Install]
+WantedBy=sshd-keygen.target
+
+# /usr/lib/systemd/system/sshd-keygen@.service.d/disable-sshd-keygen-if-cloud-init-active.conf
+# In some cloud-init enabled images the sshd-keygen template service may race
+# with cloud-init during boot causing issues with host key generation.  This
+# drop-in config adds a condition to sshd-keygen@.service if it exists and
+# prevents the sshd-keygen units from running *if* cloud-init is going to run.
+#
+[Unit]
+ConditionPathExists=!/run/systemd/generator.early/multi-user.target.wants/cloud-init.target
+
+# /usr/lib/systemd/system/sshd-keygen.target
+[Unit]
+Wants=sshd-keygen@rsa.service
+Wants=sshd-keygen@ecdsa.service
+Wants=sshd-keygen@ed25519.service
+PartOf=sshd.service
+Description=OpenSSH ed25519 Server Key Generation
+ConditionResult=no
+-rw-------. 1 root ssh_keys  505 Dec 28 08:57 /etc/ssh/ssh_host_ecdsa_key
+-rw-r--r--. 1 root root      176 Dec 28 08:57 /etc/ssh/ssh_host_ecdsa_key.pub
+-rw-------. 1 root ssh_keys  411 Dec 28 08:57 /etc/ssh/ssh_host_ed25519_key
+-rw-r--r--. 1 root root       96 Dec 28 08:57 /etc/ssh/ssh_host_ed25519_key.pub
+-rw-------. 1 root ssh_keys 2602 Dec 28 08:57 /etc/ssh/ssh_host_rsa_key
+-rw-r--r--. 1 root root      568 Dec 28 08:57 /etc/ssh/ssh_host_rsa_key.pub
