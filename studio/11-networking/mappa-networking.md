@@ -14,6 +14,7 @@ Le reti, dal cavo al servizio: come si parlano le macchine, e come si trova il p
 Arrivano con le lezioni del percorso: un concetto per nota, collegata dalla lezione in cui nasce.
 
 - [[dhcp|DHCP]] — i quattro messaggi, lease e rinnovo, chi è il client per il server, prenotazioni
+- [[dns|DNS]] — la catena dal nome all'indirizzo, leggere `dig`, il TTL di un record, chi scrive `/etc/resolv.conf`
 
 ## Le note di rete in altre aree
 
@@ -33,6 +34,7 @@ Arrivano con le lezioni del percorso: un concetto per nota, collegata dalla lezi
 - [[03-il-router|Networking 03 — Il router]] — gateway, inoltro e TTL, `traceroute`, pacchetti che partono e non tornano
 - [[04-il-nat|Networking 04 — Il NAT fatto da te]] — `masquerade` con nftables, la tabella delle connessioni, le porte effimere, le regole che restano dopo un riavvio
 - [[05-dhcp|Networking 05 — DHCP]] — `dnsmasq` sul router, lo scambio visto con `tcpdump`, rinnovo e scadenza, due cloni con lo stesso indirizzo, `machine-id`, prenotazioni
+- [[06-dns|Networking 06 — DNS]] — «chi ha risposto a questo nome?»: `/etc/hosts`, `dig` e `getent`, un server per la filiale, la cache, spostare un sito senza disservizio
 - [[laboratorio-vm-headless-ssh|VM senza interfaccia e accesso via SSH]] — NAT, inoltro di porta, `sshd`
 - [[laboratorio-port-scanner|Port scanner con nc]] — due VM in rete e uno script che trova le porte aperte
 - [[27-rotte-ping|Scripting 27 — Rotte e ping]] — da che parte escono i pacchetti, e in quale punto si fermano

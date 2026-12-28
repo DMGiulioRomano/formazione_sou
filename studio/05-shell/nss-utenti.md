@@ -33,6 +33,7 @@ Ogni riga attiva è `database: fonte1 fonte2 …`. Il database è il tipo di inf
 | `sss` | SSSD, che parla con LDAP o Active Directory |
 | `systemd` | gli utenti dinamici dei servizi (`DynamicUser=`) |
 | `dns` | il DNS, per `hosts` |
+| `resolve` | `systemd-resolved`, per `hosts` |
 | `myhostname` | il nome della macchina stessa |
 
 Nella VM Rocky: `passwd: sss files systemd`. SSSD è installato ma `inactive`, quindi `sss` non risponde e si passa a `files`. Rocky mette `sss` per primo di serie: basta configurare SSSD perché compaiano gli utenti aziendali. `shadow` è solo `files`: con LDAP l'autenticazione passa per PAM, non per questa riga.
@@ -53,6 +54,20 @@ Nella VM Rocky: `passwd: sss files systemd`. SSSD è installato ma `inactive`, q
 | 1 | argomenti sbagliati o database sconosciuto |
 | 2 | chiave non trovata (non 1, come per `grep`) |
 | 3 | elenco completo non supportato dalla fonte |
+
+## La riga `hosts`
+
+Lo stesso meccanismo decide da dove vengono i nomi delle macchine. Sulle VM del banco di networking, a sistema appena installato:
+
+| Sistema | Riga |
+|---|---|
+| Arch | `hosts: mymachines resolve [!UNAVAIL=return] files myhostname dns` |
+| Debian 13 | `hosts: files dns` |
+| Rocky 9 | `hosts: files dns myhostname` |
+
+- Su Rocky `files` viene prima di `dns`: una riga in `/etc/hosts` vince sul DNS.
+- Su Arch viene per primo `resolve`, cioè `systemd-resolved`, che legge anche lui `/etc/hosts`. `[!UNAVAIL=return]` vuol dire «fermati alla sua risposta, qualunque sia, tranne se il servizio non c'è»: le fonti dopo servono solo in quel caso.
+- `getent hosts <nome>` fa la strada dell'applicazione. `dig` no: parla con un server DNS e salta questa riga, quindi i due possono dare risposte diverse → [[dns|DNS]].
 
 ## Perché conta in uno script
 
