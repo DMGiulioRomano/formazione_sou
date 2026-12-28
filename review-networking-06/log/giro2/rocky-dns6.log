@@ -1,0 +1,18 @@
+nameserver 10.0.2.3
+-- con un DNS IPv6 per primo, come può lasciarlo il NAT di VirtualBox
+; <<>> DiG 9.16.23-RH <<>> sito.filiale.internal
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 591
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; QUESTION SECTION:
+;sito.filiale.internal.		IN	A
+;; AUTHORITY SECTION:
+.			2846	IN	SOA	a.root-servers.net. nstld.verisign-grs.com. 2026122800 1800 900 604800 86400
+;; Query time: 5 msec
+;; SERVER: 10.0.2.3#53(10.0.2.3)
+;; WHEN: Mon Dec 28 19:18:26 UTC 2026
+;; MSG SIZE  rcvd: 125
+codice 0

@@ -1,0 +1,27 @@
+
+######## Rifare senza spegnere: Debian  [19:17:11]
+sending signal ALRM to pid 632
+waiting for pid 632 to exit
+dhcpcd-10.1.0 starting
+DUID 00:01:00:01:32:c5:53:03:08:00:27:00:1e:01
+enp0s3: waiting for carrier
+enp0s3: carrier acquired
+enp0s3: IAID 27:00:1e:01
+enp0s3: adding address fe80::101:abd1:2201:45cc
+enp0s3: soliciting an IPv6 router
+enp0s3: soliciting a DHCP lease
+enp0s3: Router Advertisement from fe80::2
+enp0s3: adding address fec0::bcc3:8335:64a6:21e1/64
+enp0s3: adding route to fec0::/64
+enp0s3: adding default route via fe80::2
+enp0s3: offered 10.0.2.15 from 10.0.2.2
+enp0s3: probing address 10.0.2.15/24
+enp0s3: leased 10.0.2.15 for 86400 seconds
+enp0s3: adding route to 10.0.2.0/24
+enp0s3: adding default route via 10.0.2.2
+
+######## Rocky  [19:17:31]
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/6)
+nameserver 10.0.2.3
+
+######## Arch  [19:17:42]
