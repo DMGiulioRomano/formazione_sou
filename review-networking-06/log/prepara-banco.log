@@ -1,0 +1,625 @@
+== Rete di gestione ==
+  'gestione' creata: il Mac sarà 192.168.56.1
+
+== net-debian, clone di deb-base ==
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: a927b808-be5c-441c-a952-fa8b0a427377
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "net-debian"
+
+== net-arch, clone di lab-arch ==
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 91b533db-0e22-4ff8-8dad-7952023f1203
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "net-arch"
+
+== net-rocky, clone di lab-rocky ==
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 8980e717-d0bd-4630-b577-2ab620541fc8
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "net-rocky"
+
+== net-arch2, clone di lab-arch ==
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "net-arch2"
+
+== Il banco ==
+  VM           RAM (MB)   SSH per la preparazione   gestione
+  net-debian   512        127.0.0.1:2230            192.168.56.30
+  net-arch     512        127.0.0.1:2210            192.168.56.10
+  net-rocky    1024       127.0.0.1:2220            192.168.56.20
+  net-arch2    512        127.0.0.1:2240            192.168.56.40
+
+Prossimo passo: la preparazione dentro i cloni nuovi
+(studio/lezioni/networking/00-percorso.md, «Preparare le macchine»).
+net-arch2 serve dalla lezione 05: fino ad allora resta spenta.
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+==> ../log/prep-arch.log <==
+(13/13) Reloading system bus configuration...
+enp0s8           UP             192.168.56.10/24 fe80::a00:27ff:fe00:a02/64 
+7.3.8-arch1-1
+systemd 263 (263-1-arch)
+
+==> ../log/prep-rocky.log <==
+Connection 'gestione' (1ce6a375-cec7-4926-8881-4f79d635e43d) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/7)
+enp0s8           UP             192.168.56.20/24 fe80::e425:4c9e:4d1e:2f7e/64 
+Connection 'lan' (e93fe431-106d-4bbf-ab31-2a4a1a820493) successfully added.
+
+==> ../log/prep-debian.log <==
+auto enp0s10
+iface enp0s10 inet static
+    address 192.168.20.1/24
+net.ipv4.ip_forward = 1
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+net-rocky: spegnimento chiesto
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 4d874bf0-a0fb-4073-a773-83d2812c4876
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 2cc533b7-a973-445c-acd7-84e8083595a7
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: bec6ca5a-ac03-42d0-a2e3-5304ce3d34d9
+Istantanea 'pronto' su: net-debian net-arch net-rocky
+Cavo NAT staccato a: net-arch net-rocky. Si esce solo dal router.
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 884232c2-7c9c-4237-96ad-8a8488b3f2b3
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 6c1dbd78-162f-45ee-96b2-4761aaf6cfe9
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 6b7ff6bd-ac66-4784-b9e3-f0d072ab3980
+Istantanea 'inizio-04' su: net-debian net-arch net-rocky
+'net-arch2' non è ancora preparata: resta fuori.
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+table ip nat {
+	chain postrouting {
+		type nat hook postrouting priority srcnat; policy accept;
+		oifname "enp0s3" masquerade
+	}
+}
+codice 0
+Created symlink '/etc/systemd/system/sysinit.target.wants/nftables.service' → '/usr/lib/systemd/system/nftables.service'.
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=254 time=5.03 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=254 time=2.42 ms
+
+--- 1.1.1.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 2.419/3.723/5.028/1.304 ms
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           DOWN           
+enp0s8           UP             192.168.56.10/24 fe80::a00:27ff:fe00:a02/64 
+enp0s9           UP             192.168.10.10/24 fe80::a00:27ff:fe00:a03/64 
+default via 192.168.10.1 dev enp0s9 proto static 
+192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.10 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.10 
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=254 time=5.63 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=254 time=1.95 ms
+
+--- 1.1.1.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 1.948/3.786/5.625/1.838 ms
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           DOWN           
+enp0s8           UP             192.168.56.20/24 fe80::e425:4c9e:4d1e:2f7e/64 
+enp0s9           UP             192.168.20.20/24 fe80::1f03:22ff:2043:9955/64 
+default via 192.168.20.1 dev enp0s9 proto static metric 101 
+192.168.20.0/24 dev enp0s9 proto kernel scope link src 192.168.20.20 metric 101 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.20 metric 100 
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+net-rocky: spegnimento chiesto
+net-debian   poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: —
+    scheda 1  nat             -          cavo on   080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+######## 00-percorso, passo 5  [17:17:12]
+mac$ make rete-spegni
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: —
+    scheda 1  nat             -          cavo on   080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            5d7804f7-cf01-4730-afbd-acdf8702991b
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    
+mac$ make rete-crea
+== Rete di gestione ==
+  'gestione' esiste già
+
+== net-debian, clone di deb-base ==
+  esiste già
+  ha già istantanee: schede lasciate come sono
+
+== net-arch, clone di lab-arch ==
+  esiste già
+  ha già istantanee: schede lasciate come sono
+
+== net-rocky, clone di lab-rocky ==
+  esiste già
+  ha già istantanee: schede lasciate come sono
+
+== net-arch2, clone di lab-arch ==
+  esiste già
+
+== Il banco ==
+  VM           RAM (MB)   SSH per la preparazione   gestione
+  net-debian   512        127.0.0.1:2230            192.168.56.30
+  net-arch     512        127.0.0.1:2210            192.168.56.10
+  net-rocky    1024       127.0.0.1:2220            192.168.56.20
+  net-arch2    512        127.0.0.1:2240            192.168.56.40
+
+Prossimo passo: la preparazione dentro i cloni nuovi
+(studio/lezioni/networking/00-percorso.md, «Preparare le macchine»).
+net-arch2 serve dalla lezione 05: fino ad allora resta spenta.
+mac$ QUALI=net-arch2 make rete-avvia
+Waiting for VM "net-arch2" to power on...
+VM "net-arch2" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+enp0s8           UP             192.168.56.40/24 fe80::a00:27ff:fe00:2802/64 
+mac$ QUALI=net-arch2 make rete-pronto
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: bae3ee46-4d04-45d3-ad9f-ef86c2ccba19
+Istantanea 'pronto' su: net-arch2
+Cavo NAT staccato a: net-arch2. Si esce solo dal router.
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: pronto
+    scheda 1  nat             -          cavo off  080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            5d7804f7-cf01-4730-afbd-acdf8702991b
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    
+
+######## Prima di cominciare: Mac  [17:19:57]
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-04
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: pronto
+    scheda 1  nat             -          cavo off  080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            5d7804f7-cf01-4730-afbd-acdf8702991b
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    
+mac$ NOME=inizio-05 make rete-istantanea
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: cdb783f8-cb95-477e-a788-4abac9d0a639
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: fdb04131-6fd0-4877-9763-d1d8ad5e29cc
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: c6ea0951-dcc5-44ad-959c-1f572bded51f
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 8f5a5d63-8514-4c47-a7b1-7d82d141da13
+Istantanea 'inizio-05' su: net-debian net-arch net-rocky net-arch2
+mac$ QUALI="net-debian net-arch" make rete-avvia
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+
+######## Arch  [17:22:15]
+[Match]
+Name=enp0s9
+
+[Network]
+Address=192.168.10.10/24
+Gateway=192.168.10.1
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=254 time=18.6 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=254 time=2.85 ms
+
+--- 1.1.1.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1007ms
+rtt min/avg/max/mdev = 2.846/10.716/18.586/7.870 ms
+codice 0
+
+######## 1: Debian  [17:22:24]
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Hit:1 http://deb.debian.org/debian trixie InRelease
+Hit:2 http://security.debian.org/debian-security trixie-security InRelease
+Hit:3 http://deb.debian.org/debian trixie-updates InRelease
+Reading package lists...
+Building dependency tree...
+Reading state information...
+All packages are up to date.
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Installing:
+  dnsmasq
+
+Installing dependencies:
+  dns-root-data  dnsmasq-base  libnetfilter-conntrack3  libnfnetlink0
+
+Suggested packages:
+  resolvconf
+
+Summary:
+  Upgrading: 0, Installing: 5, Removing: 0, Not Upgrading: 0
+  Download size: 639 kB
+  Space needed: 1522 kB / 17.6 GB available
+
+Get:1 http://deb.debian.org/debian trixie/main amd64 libnfnetlink0 amd64 1.0.2-3 [14.4 kB]
+Get:2 http://deb.debian.org/debian trixie/main amd64 libnetfilter-conntrack3 amd64 1.1.0-1 [42.1 kB]
+Get:3 http://deb.debian.org/debian trixie/main amd64 dnsmasq-base amd64 2.91-1+deb13u2 [507 kB]
+Get:4 http://deb.debian.org/debian trixie/main amd64 dnsmasq all 2.91-1+deb13u2 [69.8 kB]
+Get:5 http://deb.debian.org/debian trixie/main amd64 dns-root-data all 2025080400~deb13u1 [5948 B]
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+Fetched 639 kB in 2s (314 kB/s)
+Selecting previously unselected package libnfnetlink0:amd64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 34786 files and directories currently installed.)
+Preparing to unpack .../libnfnetlink0_1.0.2-3_amd64.deb ...
+Unpacking libnfnetlink0:amd64 (1.0.2-3) ...
+Selecting previously unselected package libnetfilter-conntrack3:amd64.
+Preparing to unpack .../libnetfilter-conntrack3_1.1.0-1_amd64.deb ...
+Unpacking libnetfilter-conntrack3:amd64 (1.1.0-1) ...
+Selecting previously unselected package dnsmasq-base.
+Preparing to unpack .../dnsmasq-base_2.91-1+deb13u2_amd64.deb ...
+Unpacking dnsmasq-base (2.91-1+deb13u2) ...
+Selecting previously unselected package dnsmasq.
+Preparing to unpack .../dnsmasq_2.91-1+deb13u2_all.deb ...
+Unpacking dnsmasq (2.91-1+deb13u2) ...
+Selecting previously unselected package dns-root-data.
+Preparing to unpack .../dns-root-data_2025080400~deb13u1_all.deb ...
+Unpacking dns-root-data (2025080400~deb13u1) ...
+Setting up dns-root-data (2025080400~deb13u1) ...
+Setting up libnfnetlink0:amd64 (1.0.2-3) ...
+Setting up libnetfilter-conntrack3:amd64 (1.1.0-1) ...
+Setting up dnsmasq-base (2.91-1+deb13u2) ...
+Setting up dnsmasq (2.91-1+deb13u2) ...
+Created symlink '/etc/systemd/system/multi-user.target.wants/dnsmasq.service' → '/usr/lib/systemd/system/dnsmasq.service'.
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for dbus (1.16.6-0+deb13u1) ...
+# DHCP della filiale, solo sulla lan
+port=0
+interface=enp0s9
+bind-interfaces
+dhcp-range=192.168.10.100,192.168.10.199,2m
+dhcp-option=option:router,192.168.10.1
+dhcp-option=option:dns-server,1.1.1.1
+dnsmasq: syntax check OK.
+codice 0
+active
+enabled
+State  Recv-Q Send-Q  Local Address:Port Peer Address:PortProcess                           
+UNCONN 0      0      0.0.0.0%enp0s9:67        0.0.0.0:*    users:(("dnsmasq",pid=1066,fd=4))
+UNCONN 0      0           10.0.2.15:68        0.0.0.0:*    users:(("dhcpcd",pid=752,fd=3))  
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet 192.168.10.130/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 116sec preferred_lft 116sec
+default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.130 metric 1024 
+1.1.1.1 via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.130 metric 1024 
+192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.130 metric 1024 
+192.168.10.1 dev enp0s9 proto dhcp scope link src 192.168.10.130 metric 1024 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.10 
+● 4: enp0s9
+                   Link File: /usr/lib/systemd/network/99-default.link
+                Network File: /etc/systemd/network/10-lan.network
+                       State: routable (configured)
+                Online state: online
+                        Type: ether
+                        Path: pci-0000:00:09.0
+                      Driver: e1000
+                      Vendor: Intel Corporation
+                       Model: 82540EM Gigabit Ethernet Controller (QEMU Virtual Machine)
+           Alternative Names: enx080027000a03
+            Hardware Address: 08:00:27:00:0a:03 (PCS Systemtechnik GmbH)
+                         MTU: 1500 (min: 46, max: 16110)
+                       QDisc: fq_codel
+IPv6 Address Generation Mode: eui64
+    Number of Queues (Tx/Rx): 1/1
+            Auto negotiation: yes
+                       Speed: 1Gbps
+                      Duplex: full
+                        Port: tp
+                     Address: 192.168.10.130 (DHCPv4 via 192.168.10.1)
+                              fe80::a00:27ff:fe00:a03
+                     Gateway: 192.168.10.1
+                         DNS: 1.1.1.1
+           Activation Policy: up
+         Required For Online: yes
+         DHCPv4 Client State: bound
+            DHCPv4 Client ID: IAID:0xed4ef8d7/DUID
+      DHCPv4 Lease Timestamp: Mon 2026-12-28 17:23:45 UTC
+         DHCPv6 Client State: stopped
+          DHCPv6 Client DUID: DUID-EN/Vendor:0000ab11e7de0ca47246a717
+
+Dec 28 17:21:57 net-arch systemd-networkd[225]: enp0s9: Configuring with /etc/systemd/network/10-lan.network.
+Dec 28 17:21:58 net-arch systemd-networkd[225]: enp0s9: Link UP
+Dec 28 17:21:58 net-arch systemd-networkd[225]: enp0s9: Gained carrier
+Dec 28 17:21:59 net-arch systemd-networkd[225]: enp0s9: Gained IPv6LL
+Dec 28 17:23:42 net-arch systemd-networkd[225]: enp0s9: Reconfiguring with /etc/systemd/network/10-lan.network.
+Dec 28 17:23:45 net-arch systemd-networkd[225]: enp0s9: DHCPv4 address 192.168.10.130/24, gateway 192.168.10.1 acquired from 192.168.10.1
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=254 time=3.26 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=254 time=3.64 ms
+
+--- 1.1.1.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 3.264/3.453/3.642/0.189 ms
+codice 0
+mac$ QUALI=net-arch2 make rete-avvia
+Waiting for VM "net-arch2" to power on...
+VM "net-arch2" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+
+######## 6: net-arch2  [17:25:56]
+-r--r--r-- 1 root root 33 Dec 28 16:05 /etc/machine-id
+lrwxrwxrwx 1 root root 15 Dec 15 12:04 /var/lib/dbus/machine-id -> /etc/machine-id
+Initializing machine ID from random generator.
+4838ae18fddf4a31b50d9a3b6cc179f3
+ssh-keygen: generating new host keys: RSA ECDSA ED25519 MLDSA44-ED25519 
+256 SHA256:XifDmJ/GXmV8xjVSBnTpvPEsW4s+VaoofHlEYnPRsOs root@net-arch2 (ED25519)
+
+######## 6: net-arch2, riavviata  [17:29:09]
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027002803
+    inet 192.168.10.100/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 107sec preferred_lft 107sec
+PING 192.168.10.1 (192.168.10.1) 56(84) bytes of data.
+64 bytes from 192.168.10.1: icmp_seq=1 ttl=64 time=4.22 ms
+64 bytes from 192.168.10.1: icmp_seq=2 ttl=64 time=1.81 ms
+64 bytes from 192.168.10.1: icmp_seq=3 ttl=64 time=1.86 ms
+64 bytes from 192.168.10.1: icmp_seq=4 ttl=64 time=1.60 ms
+64 bytes from 192.168.10.1: icmp_seq=5 ttl=64 time=1.95 ms
+
+--- 192.168.10.1 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4010ms
+rtt min/avg/max/mdev = 1.603/2.288/4.219/0.972 ms
+
+######## 6: Debian  [17:29:20]
+1798479062 08:00:27:00:28:03 192.168.10.100 net-arch2 ff:ed:4e:f8:d7:00:02:00:00:ab:11:ed:34:50:73:02:2c:32:eb
+1798479035 08:00:27:00:0a:03 192.168.10.130 net-arch ff:ed:4e:f8:d7:00:02:00:00:ab:11:e7:de:0c:a4:72:46:a7:17
+192.168.10.130 lladdr 08:00:27:00:0a:03 STALE 
+192.168.10.10 lladdr 08:00:27:00:0a:03 STALE 
+192.168.10.100 lladdr 08:00:27:00:28:03 REACHABLE 
+Dec 28 18:26:16 net-debian dnsmasq-dhcp[1066]: DHCPRELEASE(enp0s9) 192.168.10.130 08:00:27:00:28:03
+Dec 28 18:26:35 net-debian dnsmasq-dhcp[1066]: DHCPNAK(enp0s9) 192.168.10.130 08:00:27:00:0a:03 lease not found
+
+######## 7: net-arch2  [17:29:26]
+
+######## 7: Debian  [17:29:45]
+# DHCP della filiale, solo sulla lan
+port=0
+interface=enp0s9
+bind-interfaces
+dhcp-range=192.168.10.100,192.168.10.199,12h
+dhcp-option=option:router,192.168.10.1
+dhcp-option=option:dns-server,1.1.1.1
+# net-arch, dal MAC di enp0s9
+dhcp-host=08:00:27:00:0a:03,192.168.10.10
+dnsmasq: syntax check OK.
+codice 0
+
+######## 7: Arch  [17:29:54]
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet 192.168.10.10/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 43193sec preferred_lft 43193sec
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=254 time=2.50 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=254 time=3.05 ms
+
+--- 1.1.1.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 2.504/2.776/3.048/0.272 ms
+codice 0
+
+######## 7, il riavvio: Mac  [17:30:10]
+mac$ make rete-spegni
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-05
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-05
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-05
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: inizio-05
+    scheda 1  nat             -          cavo off  080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            5d7804f7-cf01-4730-afbd-acdf8702991b
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    
+mac$ QUALI="net-debian net-arch" make rete-avvia
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+
+######## 7, il riavvio: Debian  [17:32:47]
+active
+State  Recv-Q Send-Q  Local Address:Port Peer Address:PortProcess                          
+UNCONN 0      0      0.0.0.0%enp0s9:67        0.0.0.0:*    users:(("dnsmasq",pid=745,fd=4))
+1798522352 08:00:27:00:0a:03 192.168.10.10 net-arch ff:ed:4e:f8:d7:00:02:00:00:ab:11:e7:de:0c:a4:72:46:a7:17
+
+######## 7, il riavvio: Arch  [17:32:51]
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet 192.168.10.10/24 metric 1024 brd 192.168.10.255 scope global dynamic enp0s9
+       valid_lft 43176sec preferred_lft 43176sec
+default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+301
+codice 0
+
+######## Stato: Arch  [17:32:58]
+[Match]
+Name=enp0s9
+
+[Network]
+DHCP=ipv4
+enp0s9           UP             192.168.10.10/24 metric 1024 
+default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+301
+codice 0
+
+######## Stato: Debian  [17:33:00]
+# DHCP della filiale, solo sulla lan
+port=0
+interface=enp0s9
+bind-interfaces
+dhcp-range=192.168.10.100,192.168.10.199,12h
+dhcp-option=option:router,192.168.10.1
+dhcp-option=option:dns-server,1.1.1.1
+# net-arch, dal MAC di enp0s9
+dhcp-host=08:00:27:00:0a:03,192.168.10.10
+active
+active
+net.ipv4.ip_forward = 1
+
+######## Fine: Mac  [17:33:01]
+mac$ make rete-spegni
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-05
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-05
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-05
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: inizio-05
+    scheda 1  nat             -          cavo off  080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            5d7804f7-cf01-4730-afbd-acdf8702991b
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    
