@@ -1024,9 +1024,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Il merge a tre vie: i due ultimi commit e l'antenato comune
 - **Fonte:** esercizio 1 git track extra (`esercizi/track-extra/git`), test sui prerequisiti
-- **Livello:** 1 · **Prossima:** 2027-01-06
-- **Esiti:** 2026-12-22 ❌ esercizio (indicati i due ultimi commit, non l'antenato comune; «in comune» letto come file uguali fra i due, non come commit; con il caso `porta=80` / `porta=8080` arrivato da solo al commit da cui parte la divergenza) · 2026-12-23 ❌ quotidiano (scelti di nuovo solo i due ultimi commit) · 2026-12-23 ✅ lezione (antenato comune trovato da solo) · 2026-12-23 ❌ lezione (previsto un conflitto su `b.txt`, cambiato da un lato solo, per aver letto male la tabella; corretto con un indizio) · 2026-12-23 ✅ esercizio 3 (conflitto su `server.conf`, `max=50` da `main`)
-- **Forme usate:** aperta, grafo con `master` su D e `testing` su F: quali commit confronta il merge e come trova quello comune (2026-12-22); crocette, grafo con `main` su C e `testing` su E (2026-12-23); previsione, tabella con antenato, `main` e `testing` e due file cambiati da lati diversi (2026-12-23); previsione, due file, uno cambiato da entrambi i lati e uno solo da `main` (2026-12-23)
+- **Livello:** 2 · **Prossima:** 2027-01-27
+- **Esiti:** 2026-12-22 ❌ esercizio (indicati i due ultimi commit, non l'antenato comune; «in comune» letto come file uguali fra i due, non come commit; con il caso `porta=80` / `porta=8080` arrivato da solo al commit da cui parte la divergenza) · 2026-12-23 ❌ quotidiano (scelti di nuovo solo i due ultimi commit) · 2026-12-23 ✅ lezione (antenato comune trovato da solo) · 2026-12-23 ❌ lezione (previsto un conflitto su `b.txt`, cambiato da un lato solo, per aver letto male la tabella; corretto con un indizio) · 2026-12-23 ✅ esercizio 3 (conflitto su `server.conf`, `max=50` da `main`) · 2026-12-28 ✅ esercizio 4 (antenato, un commit per lato e divergenza detti da solo; corretto il lessico, «parent a entrambi» per antenato comune)
+- **Forme usate:** aperta, grafo con `master` su D e `testing` su F: quali commit confronta il merge e come trova quello comune (2026-12-22); crocette, grafo con `main` su C e `testing` su E (2026-12-23); previsione, tabella con antenato, `main` e `testing` e due file cambiati da lati diversi (2026-12-23); previsione, due file, uno cambiato da entrambi i lati e uno solo da `main` (2026-12-23); aperta, quali commit servono per provocare un conflitto su `foo.yaml` (2026-12-28)
 
 ### Il commit di merge e i suoi due genitori
 - **Fonte:** [[lezione-git-branch-merge|Lezione git]] passo 4
@@ -1055,8 +1055,8 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 ### *Ours* e *theirs*, strategia (`-s`) e opzione (`-X`) di merge
 - **Fonte:** esercizio 3 git track extra (`esercizi/track-extra/git`); [[git-strategie-merge|Strategie di merge]]
 - **Livello:** 0 · **Prossima:** 2027-01-04
-- **Esiti:** 2026-12-23 ❌ esercizio 3 (non ricordati i nomi dei due lati, spiegazione chiesta; provato `-s theirs`, che non esiste; con un indizio arrivato a cambiare branch e usare `-s ours`) · 2026-12-28 ❌ quotidiano (`-X ours` letto come la strategia *ours*; rispiegazione chiesta)
-- **Forme usate:** aperta, come chiama Git i due lati del merge (2026-12-23); previsione, `git merge -s ours testing` da `main` (2026-12-23); crocette, `git merge -X ours testing` con un conflitto e un file nuovo solo su `testing` (2026-12-28)
+- **Esiti:** 2026-12-23 ❌ esercizio 3 (non ricordati i nomi dei due lati, spiegazione chiesta; provato `-s theirs`, che non esiste; con un indizio arrivato a cambiare branch e usare `-s ours`) · 2026-12-28 ❌ quotidiano (`-X ours` letto come la strategia *ours*; rispiegazione chiesta) · 2026-12-28 ◐ esercizio 4 (previsto che restassero entrambe le indentazioni; con un indizio detto che *ours* è `master`)
+- **Forme usate:** aperta, come chiama Git i due lati del merge (2026-12-23); previsione, `git merge -s ours testing` da `main` (2026-12-23); crocette, `git merge -X ours testing` con un conflitto e un file nuovo solo su `testing` (2026-12-28); previsione, chi è *ours* in `git merge -X … devel` da `master` (2026-12-28)
 
 ### `git rm`: da quali commit sparisce il file
 - **Fonte:** esercizio 2 git track extra (`esercizi/track-extra/git`); [[git-riscrivere-storia|Riscrivere la storia]]
@@ -1075,3 +1075,21 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2026-12-30
 - **Esiti:** 2026-12-23 ◐ esercizio 2 (proposto prima `cherry-pick`; il filtro creduto un testo da modificare, poi `rm -f` e la riga completa da solo) · 2026-12-23 ❌ esercizio 2 (password ancora leggibile dopo la riscrittura creduta una cache; `refs/original` preso per un branch; spiegazione dei passi del manuale chiesta)
 - **Forme usate:** aperta, scrivere la riga di `filter-branch` (2026-12-23); aperta, perché `git show` legge ancora il vecchio commit (2026-12-23)
+
+### Righe adiacenti e hunk: quando il merge va in conflitto
+- **Fonte:** esercizio 4 git track extra (`esercizi/track-extra/git`); [[git-strategie-merge|Strategie di merge]]
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-28 ◐ esercizio 4 (detto che servono le stesse righe; non saputo cosa aspettarsi con le righe 2 e 3; con un indizio arrivato a «lo stesso hunk»)
+- **Forme usate:** previsione, `master` cambia la riga 3 e `devel` la 2 (2026-12-28)
+
+### Ignorare gli spazi nel merge: `-X ignore-space-change` e `-X ignore-all-space`
+- **Fonte:** esercizio 4 git track extra (`esercizi/track-extra/git`); [[git-strategie-merge|Strategie di merge]]
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-28 ◐ esercizio 4 (testo del manuale da spiegare; poi scelta giusta fra `-b` e `-w`; che con soli spazi da entrambi i lati resti *theirs* è emerso dalla prova, la previsione *ours* era stata confermata per errore da Claude)
+- **Forme usate:** confronto, tre coppie di righe con `-b` e `-w` (2026-12-28)
+
+### Prevenire i conflitti di indentazione: linter, formatter, hook e CI
+- **Fonte:** esercizio 4 git track extra (`esercizi/track-extra/git`); [[git-strategie-merge|Strategie di merge]]
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-28 ◐ esercizio 4 (giusto quando è innocuo ignorare gli spazi; «LSP» per linter o formatter; controllo «prima del commit», che si può saltare: serve anche la CI)
+- **Forme usate:** aperta, in quale momento far partire il controllo perché nessuno lo salti (2026-12-28)

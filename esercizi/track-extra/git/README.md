@@ -305,7 +305,85 @@ E' pratica raccomandabile evitare tali conflitti ? In quali condizioni ? Motivar
 
 ### Implementazione
 
+Repository di prova `~/git_ex4`, nella VM `lab-rocky` (Git 2.52.0).
+
+La consegna non dà il contenuto di partenza. Nell'antenato comune ho messo le tre voci tutte a 2 spazi, così ogni branch cambia una riga sola:
+
+| Riga | Antenato comune | `master` | `devel` |
+|---|---|---|---|
+| 1 | `fruit:` | `fruit:` | `fruit:` |
+| 2 | 2 spazi, `apple:` | 2 spazi, `apple:` | 4 spazi, `apple:` |
+| 3 | 2 spazi, `macintosh:` | 4 spazi, `macintosh:` | 2 spazi, `macintosh:` |
+| 4 | 2 spazi, `pear:` | 2 spazi, `pear:` | 2 spazi, `pear:` |
+
+#### Il conflitto
+
+```text
+$ git merge devel
+Merge automatico di foo.yaml in corso
+CONFLITTO (contenuto): conflitto di merge in foo.yaml
+Merge automatico fallito; risolvi i conflitti ed esegui il commit
+del risultato.
+
+$ git diff
+diff --cc foo.yaml
+index 3626fce,b51de43..0000000
+--- a/foo.yaml
++++ b/foo.yaml
+@@@ -1,4 -1,4 +1,9 @@@
+  fruit:
+++<<<<<<< HEAD
+ +  apple:
+ +    macintosh:
+++=======
++     apple:
++   macintosh:
+++>>>>>>> devel
+    pear:
+```
+
+#### La risoluzione automatica
+
+Annullato il merge con `git merge --abort`, l'ho rifatto con l'opzione `ignore-space-change`:
+
+```text
+$ git merge -X ignore-space-change devel
+Merge automatico di foo.yaml in corso
+Merge made by the 'ort' strategy.
+ foo.yaml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+$ git log --oneline --graph --all
+*   0ec6e8a (HEAD -> master) Merge branch 'devel'
+|\
+| * 08fa5d0 (devel) mac
+* | bfad4cc master
+|/
+* 7a281ed antenato comune
+```
+
+`foo.yaml` dopo il merge ha l'indentazione di `devel`:
+
+```yaml
+fruit:
+    apple:
+  macintosh:
+  pear:
+```
+
 ### Resoconto
+
+Pensavo che per avere un conflitto i due branch dovessero cambiare le stesse righe. Qui `master` cambia la 3 e `devel` la 2, e non sapevo cosa aspettarmi. Il merge si ferma lo stesso, perché le due righe sono adiacenti: senza una riga invariata in mezzo, Git le tratta come un blocco solo.
+
+Per trovare l'opzione dovevo capire che cosa ignorare. Prima ho pensato alla riga adiacente, poi ho confrontato le due versioni: le parole sono uguali, cambia solo il numero di spazi. In `man git-merge` le opzioni che ignorano gli spazi sono quattro. Due guardano solo la fine della riga, e i miei spazi sono all'inizio. Fra le altre ho scelto `ignore-space-change`, che ignora una variazione nella quantità di spazi. `ignore-all-space` li ignora del tutto e considererebbe uguali anche `nomefile` e `nome file`.
+
+Sul risultato ho sbagliato previsione. Il manuale dice che se l'altro branch cambia solo spazi si tiene la versione del branch corrente, quindi mi aspettavo `master`. È rimasta quella di `devel`: anche `master` aveva cambiato solo spazi, e in quel caso la regola non vale.
+
+Il file che ne esce non è YAML valido. `apple` apre sotto `fruit` un livello a 4 spazi, e `macintosh`, a 2, non appartiene a nessun livello. Git ha chiuso il merge senza avvisi, perché per lui è testo.
+
+Quindi sì, in YAML questi conflitti conviene evitarli: lì gli spazi decidono quale chiave sta dentro quale, e la scelta automatica può cambiare il significato del file o romperlo. Dove gli spazi non cambiano il significato, come in JSON, l'opzione si può usare.
+
+Per evitarli serve una regola comune scritta nel repository, per esempio 2 spazi e niente tabulazioni, con uno strumento che la controlli. Io l'avrei fatto partire prima del commit. Un hook `pre-commit` però non arriva con `git clone` e si salta con `--no-verify`, quindi il controllo va ripetuto nella CI, prima del merge.
 
 ## Esercizio 5
 
