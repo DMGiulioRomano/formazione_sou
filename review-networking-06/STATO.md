@@ -9,7 +9,7 @@
 
 ## Cosa c'è qui
 
-- `proposte.diff`: le correzioni a lezione, note e glossario. `SPOILER-proposte-guasti.diff`: quelle a `guasti/06.sh`. Si applicano a `b209a08` con `git apply`.
+- `proposte.diff`: le correzioni a lezione, note e glossario. `SPOILER-proposte-guasti.diff`: quelle a `guasti/06.sh`. Si applicano a `b209a08` con `git apply`, e anche all'unione con `main` `7cbbac4`.
 - `SPOILER-reperti.md`: il dettaglio dei reperti sul guasto.
 - `CHECKLIST-MAC.md`: che cosa guardare con VirtualBox vero.
 - `banco/`: gli script di prova. `log/`: il risultato di ogni prova.
