@@ -1,0 +1,267 @@
+remoto@lab-rocky git_ex5 $ ls
+sessione.txt
+remoto@lab-rocky git_ex5 $ mkdir casa
+remoto@lab-rocky git_ex5 $ mkdir lavoro
+remoto@lab-rocky git_ex5 $ mkdir REMOTO_A
+remoto@lab-rocky git_ex5 $ mkdir REMOTO_B
+remoto@lab-rocky git_ex5 $ ls
+casa  lavoro  REMOTO_A	REMOTO_B  sessione.txt
+remoto@lab-rocky git_ex5 $ (cd casa && git init)
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Inizializzato repository Git vuoto in /home/remoto/git_ex5/casa/.git/
+remoto@lab-rocky git_ex5 $ cd casa
+remoto@lab-rocky casa $ ls
+remoto@lab-rocky casa $ git remote add REMOTO_A /home/remoto/git_ex5/REMOTO_A
+remoto@lab-rocky casa $ git remote -v
+REMOTO_A	/home/remoto/git_ex5/REMOTO_A (fetch)
+REMOTO_A	/home/remoto/git_ex5/REMOTO_A (push)
+remoto@lab-rocky casa $ git remote add REMOTO_B /home/remoto/git_ex5/REMOTO_B
+remoto@lab-rocky casa $ cd ..
+remoto@lab-rocky git_ex5 $ git -C RE
+REMOTO_A/ REMOTO_B/
+remoto@lab-rocky git_ex5 $ git -C REMOTO_A/ init --bare
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Inizializzato repository Git vuoto in /home/remoto/git_ex5/REMOTO_A/
+remoto@lab-rocky git_ex5 $ git -C REMOTO_B/ init --bare
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Inizializzato repository Git vuoto in /home/remoto/git_ex5/REMOTO_B/
+remoto@lab-rocky git_ex5 $ cd casa/
+remoto@lab-rocky casa $ ls
+remoto@lab-rocky casa $ git status
+Sul branch master
+
+Non ci sono ancora commit
+
+non c'è nulla di cui eseguire il commit (crea/copia dei file e usa "git add" per tracciarli)
+remoto@lab-rocky casa $ echo "pino di mare">a.txt
+remoto@lab-rocky casa $ git add a.txt
+remoto@lab-rocky casa $ git commit -m "a -- poesia naturalistica"
+[master (commit radice) 7e5c75a] a -- poesia naturalistica
+ 1 file changed, 1 insertion(+)
+ create mode 100644 a.txt
+remoto@lab-rocky casa $ git push REMOTO_A master
+Enumerazione degli oggetti in corso: 3, fatto.
+Conteggio degli oggetti in corso: 100% (3/3), fatto.
+Scrittura degli oggetti in corso: 100% (3/3), 253 byte | 253.00 KiB/s, fatto.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To /home/remoto/git_ex5/REMOTO_A
+ * [new branch]      master -> master
+remoto@lab-rocky casa $ git push REMOTO_B master
+Enumerazione degli oggetti in corso: 3, fatto.
+Conteggio degli oggetti in corso: 100% (3/3), fatto.
+Scrittura degli oggetti in corso: 100% (3/3), 253 byte | 84.00 KiB/s, fatto.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To /home/remoto/git_ex5/REMOTO_B
+ * [new branch]      master -> master
+remoto@lab-rocky casa $ git pull REMOTO_A master
+  git pull REMOTO_B master
+Da /home/remoto/git_ex5/REMOTO_A
+ * branch            master     -> FETCH_HEAD
+Già aggiornato.
+Da /home/remoto/git_ex5/REMOTO_B
+ * branch            master     -> FETCH_HEAD
+Già aggiornato.
+remoto@lab-rocky casa $   git log --oneline --graph --all
+* 7e5c75a (HEAD -> master, REMOTO_B/master, REMOTO_A/master) a -- poesia naturalistica
+remoto@lab-rocky casa $  cd ~/git_ex5/casa
+  git branch prova
+  git tag v1
+  git push REMOTO_A prova v1
+  git ls-remote REMOTO_A
+  git ls-remote REMOTO_B
+
+Total 0 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To /home/remoto/git_ex5/REMOTO_A
+ * [new branch]      prova -> prova
+ * [new tag]         v1 -> v1
+7e5c75a59c794a758dea8a3de1cd8fc099cadc93	HEAD
+7e5c75a59c794a758dea8a3de1cd8fc099cadc93	refs/heads/master
+7e5c75a59c794a758dea8a3de1cd8fc099cadc93	refs/heads/prova
+7e5c75a59c794a758dea8a3de1cd8fc099cadc93	refs/tags/v1
+7e5c75a59c794a758dea8a3de1cd8fc099cadc93	HEAD
+7e5c75a59c794a758dea8a3de1cd8fc099cadc93	refs/heads/master
+remoto@lab-rocky casa $  cd ~/git_ex5
+  git clone --mirror REMOTO_A specchio.git
+  git -C specchio.git push --mirror ~/git_ex5/REMOTO_B
+
+Clone nel repository spoglio 'specchio.git' in corso...
+fatto.
+Total 0 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To /home/remoto/git_ex5/REMOTO_B
+ * [new branch]      prova -> prova
+ * [new tag]         v1 -> v1
+remoto@lab-rocky git_ex5 $  git ls-remote REMOTO_A
+  git ls-remote REMOTO_B
+
+7e5c75a59c794a758dea8a3de1cd8fc099cadc93	HEAD
+7e5c75a59c794a758dea8a3de1cd8fc099cadc93	refs/heads/master
+7e5c75a59c794a758dea8a3de1cd8fc099cadc93	refs/heads/prova
+7e5c75a59c794a758dea8a3de1cd8fc099cadc93	refs/tags/v1
+7e5c75a59c794a758dea8a3de1cd8fc099cadc93	HEAD
+7e5c75a59c794a758dea8a3de1cd8fc099cadc93	refs/heads/master
+7e5c75a59c794a758dea8a3de1cd8fc099cadc93	refs/heads/prova
+7e5c75a59c794a758dea8a3de1cd8fc099cadc93	refs/tags/v1
+remoto@lab-rocky git_ex5 $  cd ~/git_ex5
+  git clone REMOTO_B lavoro
+
+
+Clone in 'lavoro' in corso...
+fatto.
+remoto@lab-rocky git_ex5 $  cd ~/git_ex5/casa
+  echo "pino di montagna" > a.txt
+  git add a.txt
+  git commit -m "a.txt: pino di montagna"
+  git push REMOTO_A master
+
+[master 00e4ab3] a.txt: pino di montagna
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Enumerazione degli oggetti in corso: 5, fatto.
+Conteggio degli oggetti in corso: 100% (5/5), fatto.
+Scrittura degli oggetti in corso: 100% (3/3), 288 byte | 288.00 KiB/s, fatto.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To /home/remoto/git_ex5/REMOTO_A
+   7e5c75a..00e4ab3  master -> master
+remoto@lab-rocky casa $  cd ~/git_ex5/lavoro
+  echo "pino di collina" > a.txt
+  git add a.txt
+  git commit -m "a.txt: pino di collina"
+  git push origin master
+
+[master 2f83a2f] a.txt: pino di collina
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Enumerazione degli oggetti in corso: 5, fatto.
+Conteggio degli oggetti in corso: 100% (5/5), fatto.
+Scrittura degli oggetti in corso: 100% (3/3), 286 byte | 95.00 KiB/s, fatto.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To /home/remoto/git_ex5/REMOTO_B
+   7e5c75a..2f83a2f  master -> master
+remoto@lab-rocky lavoro $ cd ~/git_ex5/casa
+  git pull --no-rebase REMOTO_B master
+  git status
+  cat a.txt
+  git log --oneline --graph --all
+
+remote: Enumerazione degli oggetti in corso: 5, fatto.
+remote: Conteggio degli oggetti in corso: 100% (5/5), fatto.
+remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+Decompressione degli oggetti in corso: 100% (3/3), 266 byte | 133.00 KiB/s, fatto.
+Da /home/remoto/git_ex5/REMOTO_B
+ * branch            master     -> FETCH_HEAD
+   7e5c75a..2f83a2f  master     -> REMOTO_B/master
+Merge automatico di a.txt in corso
+CONFLITTO (contenuto): conflitto di merge in a.txt
+Merge automatico fallito; risolvi i conflitti ed esegui il commit
+del risultato.
+Sul branch master
+Hai dei percorsi non sottoposti a merge.
+  (risolvi i conflitti ed esegui "git commit")
+  (usa "git merge --abort" per interrompere il merge)
+
+Percorsi non sottoposti a merge:
+  (usa "git add <file>..." per contrassegnare il conflitto come risolto)
+	entrambi modificati: a.txt
+
+nessuna modifica aggiunta al commit (usa "git add" e/o "git commit -a")
+─────┬───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+     │ File: a.txt
+─────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   1 │ <<<<<<< HEAD
+   2 │ pino di montagna
+   3 │ =======
+   4 │ pino di collina
+   5 │ >>>>>>> 2f83a2fa3f42f76af28a4950433eddc9fb796e6e
+─────┴───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+* 2f83a2f (REMOTO_B/master) a.txt: pino di collina
+| * 00e4ab3 (HEAD -> master, REMOTO_A/master) a.txt: pino di montagna
+|/
+* 7e5c75a (tag: v1, REMOTO_A/prova, prova) a -- poesia naturalistica
+remoto@lab-rocky casa $  cd ~/git_ex5/casa
+  e
+bash: e: comando non trovato
+remoto@lab-rocky casa $ cd ~/git_ex5/casa
+remoto@lab-rocky casa $ echo "pino rupestre, di monti e di valli e vidente nel monte everest" > a.txt
+remoto@lab-rocky casa $  git add a.txt
+  git commit -m "merge di REMOTO_B: risolto a.txt"
+  git push REMOTO_A master
+  git push REMOTO_B master
+
+[master 77d5999] merge di REMOTO_B: risolto a.txt
+Enumerazione degli oggetti in corso: 10, fatto.
+Conteggio degli oggetti in corso: 100% (10/10), fatto.
+Compressione oggetti in corso: 100% (3/3), fatto.
+Scrittura degli oggetti in corso: 100% (6/6), 618 byte | 154.00 KiB/s, fatto.
+Total 6 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To /home/remoto/git_ex5/REMOTO_A
+   00e4ab3..77d5999  master -> master
+Enumerazione degli oggetti in corso: 10, fatto.
+Conteggio degli oggetti in corso: 100% (10/10), fatto.
+Compressione oggetti in corso: 100% (3/3), fatto.
+Scrittura degli oggetti in corso: 100% (6/6), 620 byte | 310.00 KiB/s, fatto.
+Total 6 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To /home/remoto/git_ex5/REMOTO_B
+   2f83a2f..77d5999  master -> master
+remoto@lab-rocky casa $  cat a.txt
+  git log --oneline --graph --all
+  git ls-remote REMOTO_A
+  git ls-remote REMOTO_B
+  exit
+
+─────┬───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+     │ File: a.txt
+─────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   1 │ pino rupestre, di monti e di valli e vidente nel monte everest
+─────┴───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+*   77d5999 (HEAD -> master, REMOTO_B/master, REMOTO_A/master) merge di REMOTO_B: risolto a.txt
+|\
+| * 2f83a2f a.txt: pino di collina
+* | 00e4ab3 a.txt: pino di montagna
+|/
+* 7e5c75a (tag: v1, REMOTO_A/prova, prova) a -- poesia naturalistica
+77d5999dcaf8a467911d5a7d825d1ce994a7b503	HEAD
+77d5999dcaf8a467911d5a7d825d1ce994a7b503	refs/heads/master
+7e5c75a59c794a758dea8a3de1cd8fc099cadc93	refs/heads/prova
+7e5c75a59c794a758dea8a3de1cd8fc099cadc93	refs/tags/v1
+77d5999dcaf8a467911d5a7d825d1ce994a7b503	HEAD
+77d5999dcaf8a467911d5a7d825d1ce994a7b503	refs/heads/master
+7e5c75a59c794a758dea8a3de1cd8fc099cadc93	refs/heads/prova
+7e5c75a59c794a758dea8a3de1cd8fc099cadc93	refs/tags/v1
+exit
+
+Script done on 2026-12-28 17:21:08+01:00 [COMMAND_EXIT_CODE="0"]
+

@@ -395,4 +395,117 @@ Precisazione: durante l'esercizio va generato un conflitto con `merge` o `pull`.
 
 ### Implementazione
 
+Nella VM `lab-rocky`, cartella `~/git_ex5`. La sessione intera, registrata con `script`, è in [sessione-remoti.txt](./sessione-remoti.txt).
+
+| Cartella | Ruolo |
+|---|---|
+| `casa` | repository principale, con i due remoti `REMOTO_A` e `REMOTO_B` |
+| `REMOTO_A`, `REMOTO_B` | repository bare, ricevono soltanto |
+| `specchio.git` | copia di `REMOTO_A` usata per il mirroring |
+| `lavoro` | secondo clone, da `REMOTO_B`, per provocare il conflitto |
+
+#### Il secondo remoto
+
+```text
+$ git remote add REMOTO_A /home/remoto/git_ex5/REMOTO_A
+$ git remote add REMOTO_B /home/remoto/git_ex5/REMOTO_B
+
+$ git -C REMOTO_A/ init --bare
+$ git -C REMOTO_B/ init --bare
+```
+
+#### Push e pull
+
+```text
+$ git push REMOTO_A master
+To /home/remoto/git_ex5/REMOTO_A
+ * [new branch]      master -> master
+
+$ git push REMOTO_B master
+To /home/remoto/git_ex5/REMOTO_B
+ * [new branch]      master -> master
+
+$ git pull REMOTO_A master
+ * branch            master     -> FETCH_HEAD
+Già aggiornato.
+
+$ git pull REMOTO_B master
+ * branch            master     -> FETCH_HEAD
+Già aggiornato.
+```
+
+#### Il mirroring
+
+Prima ho pubblicato solo su `REMOTO_A` un branch, `prova`, e un tag, `v1`, così i due remoti sono diversi.
+
+```text
+$ git push REMOTO_A prova v1
+
+$ git clone --mirror REMOTO_A specchio.git
+$ git -C specchio.git push --mirror ~/git_ex5/REMOTO_B
+To /home/remoto/git_ex5/REMOTO_B
+ * [new branch]      prova -> prova
+ * [new tag]         v1 -> v1
+
+$ git ls-remote REMOTO_B
+7e5c75a59c794a758dea8a3de1cd8fc099cadc93	HEAD
+7e5c75a59c794a758dea8a3de1cd8fc099cadc93	refs/heads/master
+7e5c75a59c794a758dea8a3de1cd8fc099cadc93	refs/heads/prova
+7e5c75a59c794a758dea8a3de1cd8fc099cadc93	refs/tags/v1
+```
+
+`git ls-remote REMOTO_A` dà le stesse quattro righe.
+
+#### Il conflitto
+
+`casa` scrive `pino di montagna` in `a.txt` e pubblica su `REMOTO_A`. `lavoro` scrive `pino di collina` e pubblica su `REMOTO_B`. Poi, da `casa`:
+
+```text
+$ git pull --no-rebase REMOTO_B master
+   7e5c75a..2f83a2f  master     -> REMOTO_B/master
+Merge automatico di a.txt in corso
+CONFLITTO (contenuto): conflitto di merge in a.txt
+Merge automatico fallito; risolvi i conflitti ed esegui il commit
+del risultato.
+
+$ git log --oneline --graph --all
+* 2f83a2f (REMOTO_B/master) a.txt: pino di collina
+| * 00e4ab3 (HEAD -> master, REMOTO_A/master) a.txt: pino di montagna
+|/
+* 7e5c75a (tag: v1, REMOTO_A/prova, prova) a -- poesia naturalistica
+```
+
+#### La risoluzione
+
+```text
+$ echo "pino rupestre, di monti e di valli e vidente nel monte everest" > a.txt
+$ git add a.txt
+$ git commit -m "merge di REMOTO_B: risolto a.txt"
+[master 77d5999] merge di REMOTO_B: risolto a.txt
+
+$ git push REMOTO_A master
+   00e4ab3..77d5999  master -> master
+
+$ git push REMOTO_B master
+   2f83a2f..77d5999  master -> master
+
+$ git log --oneline --graph --all
+*   77d5999 (HEAD -> master, REMOTO_B/master, REMOTO_A/master) merge di REMOTO_B: risolto a.txt
+|\
+| * 2f83a2f a.txt: pino di collina
+* | 00e4ab3 a.txt: pino di montagna
+|/
+* 7e5c75a (tag: v1, REMOTO_A/prova, prova) a -- poesia naturalistica
+```
+
 ### Resoconto
+
+Prima dell'esercizio ho seguito una lezione sui remoti, con repository locali al posto di GitHub. Partivo da un'idea sbagliata: credevo che un remoto fosse un riferimento, dentro `refs`. Ma un riferimento contiene solo un hash, cioè dice quale commit, e con quello Git non può trovare un altro repository. Un remoto è un nome con un indirizzo, scritto in `.git/config`.
+
+`git remote add` scrive in quel file e basta. Infatti ha accettato `REMOTO_A` e `REMOTO_B` quando erano ancora cartelle vuote. Pensavo di aver finito, invece mancava `git init --bare` in tutte e due. Sono bare, cioè senza working tree, perché ricevono soltanto.
+
+Del mirroring non avevo idea. L'ho capito con un disegno: i due remoti non si conoscono, quindi serve una copia in mezzo, che prende tutto da A e lo porta in B. `casa` non va bene come copia, perché `--mirror` invia tutto quello che sta in `refs`, compresi i `refs/remotes`, che servono solo a lei. Nella lezione ho visto anche che lo specchio cancella: un branch che esisteva solo nella destinazione è sparito senza conferma.
+
+Per il conflitto non bastava avere `a.txt` diverso sui due remoti. Se faccio due commit di fila da `casa` e ne pubblico uno su A e uno su B, A resta solo indietro e il pull non ha niente da unire. Serviva un secondo repository, `lavoro`, che partisse dallo stesso commit e cambiasse la stessa riga. Il pull ha scaricato il suo commit e si è fermato sul merge, che è locale come negli altri esercizi. `--no-rebase` serve perché, con i branch divergenti, Git vuole sapere se fare merge o rebase.
+
+Dopo la risoluzione i due push sono passati, perché il commit di merge ha per genitori proprio i commit su cui stavano A e B. Ne servono due: niente tiene allineati i remoti dopo il mirroring.

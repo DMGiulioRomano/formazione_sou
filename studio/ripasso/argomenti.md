@@ -1025,7 +1025,7 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 ### Il merge a tre vie: i due ultimi commit e l'antenato comune
 - **Fonte:** esercizio 1 git track extra (`esercizi/track-extra/git`), test sui prerequisiti
 - **Livello:** 2 · **Prossima:** 2027-01-27
-- **Esiti:** 2026-12-22 ❌ esercizio (indicati i due ultimi commit, non l'antenato comune; «in comune» letto come file uguali fra i due, non come commit; con il caso `porta=80` / `porta=8080` arrivato da solo al commit da cui parte la divergenza) · 2026-12-23 ❌ quotidiano (scelti di nuovo solo i due ultimi commit) · 2026-12-23 ✅ lezione (antenato comune trovato da solo) · 2026-12-23 ❌ lezione (previsto un conflitto su `b.txt`, cambiato da un lato solo, per aver letto male la tabella; corretto con un indizio) · 2026-12-23 ✅ esercizio 3 (conflitto su `server.conf`, `max=50` da `main`) · 2026-12-28 ✅ esercizio 4 (antenato, un commit per lato e divergenza detti da solo; corretto il lessico, «parent a entrambi» per antenato comune)
+- **Esiti:** 2026-12-22 ❌ esercizio (indicati i due ultimi commit, non l'antenato comune; «in comune» letto come file uguali fra i due, non come commit; con il caso `porta=80` / `porta=8080` arrivato da solo al commit da cui parte la divergenza) · 2026-12-23 ❌ quotidiano (scelti di nuovo solo i due ultimi commit) · 2026-12-23 ✅ lezione (antenato comune trovato da solo) · 2026-12-23 ❌ lezione (previsto un conflitto su `b.txt`, cambiato da un lato solo, per aver letto male la tabella; corretto con un indizio) · 2026-12-23 ✅ esercizio 3 (conflitto su `server.conf`, `max=50` da `main`) · 2026-12-28 ✅ esercizio 4 (antenato, un commit per lato e divergenza detti da solo; corretto il lessico, «parent a entrambi» per antenato comune) · 2026-12-28 ✅ esercizio 5 (due commit di fila pubblicati su remoti diversi non danno conflitto: uno è solo indietro)
 - **Forme usate:** aperta, grafo con `master` su D e `testing` su F: quali commit confronta il merge e come trova quello comune (2026-12-22); crocette, grafo con `main` su C e `testing` su E (2026-12-23); previsione, tabella con antenato, `main` e `testing` e due file cambiati da lati diversi (2026-12-23); previsione, due file, uno cambiato da entrambi i lati e uno solo da `main` (2026-12-23); aperta, quali commit servono per provocare un conflitto su `foo.yaml` (2026-12-28)
 
 ### Il commit di merge e i suoi due genitori
@@ -1093,3 +1093,39 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 0 · **Prossima:** 2027-01-04
 - **Esiti:** 2026-12-28 ◐ esercizio 4 (giusto quando è innocuo ignorare gli spazi; «LSP» per linter o formatter; controllo «prima del commit», che si può saltare: serve anche la CI)
 - **Forme usate:** aperta, in quale momento far partire il controllo perché nessuno lo salti (2026-12-28)
+
+### Che cos'è un remoto e dove sta il suo indirizzo
+- **Fonte:** [[lezione-git-remoti|Lezione git, i remoti]]
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-28 ◐ lezione (detto un riferimento, in `refs`; con un indizio su cosa contiene un riferimento arrivato a `config`; giusto che `remote add` non controlli l'indirizzo)
+- **Forme usate:** previsione, `git remote add` verso una cartella che non esiste (2026-12-28)
+
+### Repository bare
+- **Fonte:** [[lezione-git-remoti|Lezione git, i remoti]]
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-28 ◐ lezione (giusto che serva solo `.git`; previsto di trovarci dentro la cartella `.git`, corretto con un indizio) · 2026-12-28 ◐ esercizio 5 (dimenticato `git init --bare`, trovato con un indizio)
+- **Forme usate:** previsione, `ls -F` dentro un repository bare (2026-12-28)
+
+### Remote-tracking branch e `fetch`
+- **Fonte:** [[lezione-git-remoti|Lezione git, i remoti]]
+- **Livello:** 1 · **Prossima:** 2027-01-11
+- **Esiti:** 2026-12-28 ✅ lezione (dove stanno i tre `master` dopo un commit senza push; merge possibile senza rete, fetch no)
+- **Forme usate:** previsione, `master`, `ufficio/master` e il `master` del remoto dopo un commit; aperta, merge e fetch senza rete (2026-12-28)
+
+### Push rifiutato e regola del fast-forward
+- **Fonte:** [[lezione-git-remoti|Lezione git, i remoti]]
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-28 ◐ lezione (giusto che il remoto non possa accettare; la domanda sui due push dopo il merge capita solo riformulata)
+- **Forme usate:** previsione, push con `quarto` sul remoto e `quinto` in locale (2026-12-28)
+
+### `pull` = fetch + merge
+- **Fonte:** [[lezione-git-remoti|Lezione git, i remoti]]
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-28 ◐ lezione (detto fetch e rebase)
+- **Forme usate:** aperta, i due comandi dentro `pull` (2026-12-28)
+
+### Mirroring: `clone --mirror` e `push --mirror`
+- **Fonte:** [[lezione-git-remoti|Lezione git, i remoti]]
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-28 ◐ lezione («non ho idea di come funziona»; con il disegno arrivato a cosa contiene lo specchio, al branch cancellato e a `master` uguale ad A) · 2026-12-28 ◐ esercizio 5 (eseguito con i comandi suggeriti)
+- **Forme usate:** previsione, che fine fanno in B un branch e un commit che in A non ci sono (2026-12-28)

@@ -24,4 +24,4 @@ Esercizi assegnati da Paolo Tassotti, divisi per argomento. La consegna è nel `
 | 2 | Rimuovere un file dall'intera history | [git](./git/README.md) | ✅ |
 | 3 | Forzare la sovrascrittura di un branch nella merge | [git](./git/README.md) | ✅ |
 | 4 | Conflitto di indentazione in `foo.yaml` | [git](./git/README.md) | ✅ |
-| 5 | Due remoti e mirroring | [git](./git/README.md) | — |
+| 5 | Due remoti e mirroring | [git](./git/README.md) | ✅ |
