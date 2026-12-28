@@ -156,7 +156,7 @@ Poi apri quattro terminali: il Mac; la Arch, con `ssh remoto@192.168.56.10` e `s
 >
 > Quindi: rete sana, nome sconosciuto a chi riceve la domanda. **Chi ha risposto?** Un server pubblico, a una domanda che non è per lui.
 >
-> Se la tua rete blocca `1.1.1.1`, la domanda parte e non torna niente. I comandi con il nome restano fermi, anche per più di un minuto: fermali con Ctrl+C. La conclusione è la stessa, rete sana e nome che non si risolve, e dal passo 4 la Arch non chiederà più là fuori.
+> Se la tua rete blocca `1.1.1.1`, la domanda parte e non torna niente. `getent` resta fermo anche per minuti, qui e al passo 2: fermalo con Ctrl+C. `curl` si arrende dopo cinque secondi con `Resolving timed out`, codice 28. La conclusione è la stessa, rete sana e nome che non si risolve, e dal passo 4 la Arch non chiederà più là fuori.
 
 **Perché `.internal`.** Un nome inventato, come `sito.filiale`, oggi non esiste e domani può essere venduto a qualcuno: da quel giorno le tue domande hanno una risposta sbagliata. Per questo si usa un suffisso riservato, o un sottodominio di un dominio che l'azienda possiede già.
 
@@ -209,7 +209,7 @@ Poi apri quattro terminali: il Mac; la Arch, con `ssh remoto@192.168.56.10` e `s
 >
 > Nessuno dei due sbaglia. La riga di `nsswitch.conf` comincia con `files dns`, prima il file e poi il DNS: chi passa da NSS trova il nome nel file e si ferma lì. `dig` non legge `nsswitch.conf` né `/etc/hosts`: manda la domanda al server di `/etc/resolv.conf`, e in fondo, alla riga `SERVER`, scrive quale.
 >
-> **Chi ha risposto?** A `getent` e a `curl` un file. A `dig` il server che la Rocky aveva ricevuto da VirtualBox quando la sua scheda NAT era ancora collegata: la riga `nameserver` è rimasta da allora, e i pacchetti ci arrivano passando dal router. Anche per lui il nome non esiste.
+> **Chi ha risposto?** A `getent` e a `curl` un file. A `dig` il server che la Rocky aveva ricevuto da VirtualBox quando la sua scheda NAT era ancora collegata: la riga `nameserver` è rimasta da allora, e i pacchetti ci arrivano passando dal router. Anche per lui il nome non esiste. Se invece `dig` dice `no servers could be reached`, codice 9, quel server non si raggiunge o la riga `nameserver` non c'è: il file basta a `getent` anche così, a `dig` no.
 >
 > Sulla Arch `getent` non stampa niente, codice 2: il file vale solo per la macchina in cui è scritto. Tolta la riga, anche la Rocky torna subito al codice 2.
 
@@ -628,14 +628,14 @@ Poi apri quattro terminali: il Mac; la Arch, con `ssh remoto@192.168.56.10` e `s
 > `dig` senza `@` dà ancora `net-rocky` e `192.168.20.20`, con un TTL più basso di 120: sono i secondi che mancano. E l'utente lo paga:
 >
 > ```text
-> 14:04:59  192.168.20.20 200
-> 14:05:03   000
+> 14:38:49  192.168.20.20 200
+> 14:38:51   000
 > …
-> 14:05:42   000
-> 14:05:49  192.168.20.21 200
+> 14:39:51   000
+> 14:39:54  192.168.20.21 200
 > ```
 >
-> Il buco dura quanto restava da vivere alla copia quando hai spento il vecchio indirizzo: qui al massimo due minuti, con un TTL di un giorno un giorno. Ricaricare la pagina non serve. `resolvectl flush-caches` riparerebbe la Arch, ma quella macchina sola: le cache degli altri non le puoi svuotare tu.
+> Qui il sito è mancato per un minuto. Il buco dura quanto restava da vivere alla copia quando hai spento il vecchio indirizzo: al massimo due minuti con questo TTL, un giorno con un TTL di un giorno. Ricaricare la pagina non serve. `resolvectl flush-caches` riparerebbe la Arch, ma quella macchina sola: le cache degli altri non le puoi svuotare tu.
 >
 > **Chi ha risposto?** All'utente, per tutto quel tempo, la cache della sua macchina.
 
@@ -835,7 +835,7 @@ Sulla Rocky `curl: (6) Could not resolve host: sito.filiale.internal`, codice 6;
 > cat /etc/resolv.conf
 > ```
 
-Il `curl` stampa la pagina, codice 0. I due cicli danno le stesse righe della Verifica del riavvio, al passo 7. `grep` non stampa niente. `/etc/resolv.conf` è uguale, riga per riga, a quello che hai visto sulla Rocky alla fine del passo 5.
+Il `curl` stampa la pagina, codice 0. I due cicli danno le stesse righe della Verifica del riavvio, al passo 7. `grep` non stampa niente. `/etc/resolv.conf` è uguale, riga per riga e a partire dalla prima, a quello che hai visto sulla Rocky alla fine del passo 5: se una riga manca, il nome si apre ma la riparazione non è finita.
 
 > [!question]- Indizio 1
 > Prima l'indirizzo, poi il nome: il sintomo ti ha già detto quale dei due è malato. Ora la domanda della lezione, sulla Rocky: **chi ha risposto?** Uno dei due strumenti lo scrive in fondo, e in cima scrive cosa.
@@ -877,8 +877,8 @@ Il `curl` stampa la pagina, codice 0. I due cicli danno le stesse righe della Ve
 
 > [!example]- Sulla Debian
 > ```sh
-> sudo rm /etc/dnsmasq.d/nomi.conf
-> sudo sed -i -e '/enp0s10/d' -e 's/^interface=enp0s9$/port=0\n&/' -e 's/dns-server,.*/dns-server,1.1.1.1/' /etc/dnsmasq.d/lan.conf
+> sudo rm -f /etc/dnsmasq.d/nomi.conf
+> sudo sed -i -e '/enp0s10/d' -e '/^port=0$/d' -e 's/^interface=enp0s9$/port=0\n&/' -e 's/dns-server,.*/dns-server,1.1.1.1/' /etc/dnsmasq.d/lan.conf
 > sudo systemctl restart dnsmasq
 > sudo sed -i '/^interface enp0s3$/,/^static domain_name_servers/d' /etc/dhcpcd.conf
 > sudo ifdown enp0s3; sudo ifup enp0s3
@@ -888,7 +888,10 @@ Il `curl` stampa la pagina, codice 0. I due cicli danno le stesse righe della Ve
 > ```sh
 > sudo nmcli connection modify srv ipv4.dns ''
 > sudo nmcli connection up srv
+> echo 'nameserver 10.0.2.3' | sudo tee /etc/resolv.conf
 > ```
+>
+> L'ultima riga rimette ciò che `/etc/resolv.conf` diceva al passo 2: al posto di `10.0.2.3` scrivi l'indirizzo che adesso leggi nella riga `nameserver` della Debian. Qui a mano va bene, perché il profilo è di nuovo senza DNS e NetworkManager il file non lo tocca.
 
 > [!example]- Sulla Arch
 > ```sh
@@ -905,11 +908,11 @@ Se qualcosa resta storto, torna all'inizio con l'istantanea: riporta le VM com'e
 
 ## Da verificare al primo giro
 
-Ho collaudato la lezione da capo a fondo, con i comandi copiati dal testo, su tre VM con i sistemi veri: Debian 13.8 (`dnsmasq` 2.91, `dhcpcd` 10.1.0), Arch (systemd 263, `dig` 9.20.32), Rocky 9.8 (NetworkManager 1.54.3, `dig` 9.16.23). Le accendeva QEMU al posto di VirtualBox, con le stesse schede e gli stessi MAC. Il Mac era un Linux con un `VBoxManage` simulato, e al posto di `1.1.1.1` rispondeva un piccolo server DNS del banco. A ogni passo il router catturava la porta 53, per controllare chi avesse risposto. RIPETIZIONI
+Ho collaudato la lezione da capo a fondo, con i comandi copiati dal testo, su tre VM con i sistemi veri: Debian 13.8 (`dnsmasq` 2.91, `dhcpcd` 10.1.0), Arch (systemd 263, `dig` 9.20.32), Rocky 9.8 (NetworkManager 1.54.3, `dig` 9.16.23). Le accendeva QEMU al posto di VirtualBox, con le stesse schede e gli stessi MAC. Il Mac era un Linux con un `VBoxManage` simulato, e al posto di `1.1.1.1` rispondeva un piccolo server DNS del banco. A ogni passo il router catturava la porta 53, per controllare chi avesse risposto. L'ho ripetuta tre volte, di cui due di seguito senza riavviare le VM, l'ultima con le domande verso `1.1.1.1` bloccate; ho provato il riavvio, lo script del guasto (rilanciato, interrotto, a VM spente, in pausa e in avvio), più riparazioni diverse, e il ritorno a `inizio-06`. Il kit gira anche con bash 3.2, la versione di macOS.
 
 Con VirtualBox e macOS veri restano da vedere:
 
-- **Il DNS che VirtualBox consegna** («Prima di cominciare», passi 2 e 5): sul banco era `10.0.2.3`. Con VirtualBox può essere quello del Mac, per esempio `192.168.1.1`. Lo mostra `cat /etc/resolv.conf` sulla Debian. Cambia l'indirizzo, non il ragionamento; al passo 2 lo stato di `dig` dev'essere comunque `NXDOMAIN`.
+- **Il DNS che VirtualBox consegna** («Prima di cominciare», passi 2 e 5): sul banco era `10.0.2.3`. Con VirtualBox può essere quello del Mac, per esempio `192.168.1.1`. Lo mostra `cat /etc/resolv.conf` sulla Debian. Cambia l'indirizzo, non il ragionamento; al passo 2 lo stato di `dig` dev'essere comunque `NXDOMAIN`. Sulla Rocky la riga potrebbe non esserci più: allora `dig` dà codice 9, come dice la Verifica.
 - **`1.1.1.1` dalla tua rete:** `dig +short +tries=1 +time=3 @1.1.1.1 example.com` sulla Debian deve stampare almeno un indirizzo. Se non lo fa, vale la sostituzione scritta in «Prima di cominciare».
 - **`example.com`** (passo 8): gli indirizzi e il TTL sono quelli del giorno. Devono tornare lo stato, `aa` assente e il TTL che scende.
 - **Chi scrive `/etc/resolv.conf`** (passo 5): dipende da come sono state installate la Debian e la Rocky. La prima riga del file deve dire `dhcpcd` sulla Debian e `NetworkManager` sulla Rocky. Con un altro nome, o con un collegamento al posto del file, il passo va fatto con il programma che trovi.

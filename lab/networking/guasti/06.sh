@@ -55,6 +55,9 @@ done
 # tornano i file di prima.
 IFS= read -r -d '' programma << 'FINE' || true
 export LC_ALL=C
+# Dalla prima riga: nmcli, interrotto, esce con un errore suo, che
+# altrimenti sembrerebbe una configurazione sbagliata
+trap 'exit 130' INT TERM HUP
 nm=/etc/NetworkManager
 sito=sito.filiale.internal
 p="$(nmcli -g GENERAL.CONNECTION device show enp0s9 2> /dev/null)"
@@ -100,7 +103,6 @@ esci() {
 cp -a "$nm/NetworkManager.conf" "$nm/conf.d" /etc/hosts "$t/" || exit 4
 cp -a /etc/resolv.conf "$t/" 2> /dev/null || : > "$t/resolv.conf"
 trap esci EXIT
-trap 'exit 130' INT TERM HUP
 
 chattr -i /etc/resolv.conf 2> /dev/null
 for f in "$nm/NetworkManager.conf" "$nm"/conf.d/*.conf; do
