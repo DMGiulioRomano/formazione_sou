@@ -81,6 +81,11 @@ fotografa_base() {
     cp -- /etc/sysctl.conf "$BASE/sysctl.conf" 2>/dev/null || true
     sysctl -n vm.swappiness >"$BASE/swappiness"
     if [[ -f $FILE_DISPOSITIVI ]]; then cp -p "$FILE_DISPOSITIVI" "$BASE/system.devices"; fi
+    # Le cartelle con il nome di un punto del kit che c'erano già sono dell'utente.
+    local p
+    for p in "${PUNTI_KIT[@]}"; do
+        if [[ -d $p ]] && ! mountpoint -q "$p"; then stat -c '%a %u:%g %n' "$p"; fi
+    done >"$BASE/punti"
 }
 
 inventario() {
@@ -1324,9 +1329,19 @@ azzera() {
     done
     udevadm settle 2>/dev/null || true
 
-    # Cartelle dei punti del kit, solo se vuote.
+    # Cartelle dei punti del kit: via quelle vuote. Quelle che c'erano già all'inventario
+    # restano, con il proprietario e i permessi di allora.
+    local modo di_chi
     for p in "${PUNTI_KIT[@]}"; do
-        if [[ -d $p ]]; then fai rmdir "$p" 2>/dev/null || true; fi
+        [[ -d $p ]] || continue
+        read -r modo di_chi < <(awk -v p="$p" '$3 == p { print $1, $2 }' "$BASE/punti" 2>/dev/null; echo) || true
+        if [[ -z $modo ]]; then
+            fai rmdir "$p" 2>/dev/null || true
+        elif ! mountpoint -q "$p" && [[ $(stat -c '%a %u:%g' "$p") != "$modo $di_chi" ]]; then
+            echo "  riporto proprietario e permessi di $p: $di_chi $modo"
+            fai chown "$di_chi" "$p"
+            fai chmod "00$modo" "$p"  # con 00 cade anche il setgid
+        fi
     done
     togli_utenti_del_kit
     riporta_sysctl
