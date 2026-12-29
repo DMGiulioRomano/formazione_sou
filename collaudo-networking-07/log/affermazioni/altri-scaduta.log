@@ -1,0 +1,17 @@
+0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+lrwxrwxrwx 1 root root 15 Dec 29 13:54 /etc/alternatives/nc -> /bin/nc.openbsd
+ii  ncat                             7.95+dfsg-3            
+ii  netcat-openbsd                   1.229-1                
+ii  netcat-traditional               1.10-50                
+8081/tcp
+== scaduta: il sito congelato con la fila piena, così ARP continua a rispondere
+fila riempita
+$ ncat -v -w 5 192.168.20.20 80
+   3x Ncat: Version 7.95 ( https://nmap.org/ncat )|Ncat: TIMEOUT.|codice 1   (secondi: 5.9 5.8 5.9)
+$ nc.openbsd -v -w 5 192.168.20.20 80
+   3x nc.openbsd: connect to 192.168.20.20 port 80 (tcp) timed out: Operation now in progress|codice 1   (secondi: 5.3 5.3 5.3)
+$ nc.traditional -v -w 5 192.168.20.20 80
+   3x net-rocky.filiale.internal [192.168.20.20] 80 (http) : Connection timed out|codice 1   (secondi: 5.3 5.3 5.3)
+192.168.20.20 dev enp0s10 lladdr 08:00:27:00:14:03 REACHABLE 
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 6      5            0.0.0.0:80        0.0.0.0:*   

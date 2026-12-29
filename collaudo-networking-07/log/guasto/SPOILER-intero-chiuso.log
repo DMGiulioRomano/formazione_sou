@@ -1,0 +1,22 @@
+riparato: Sito della filiale codice 0
+
+== ssh ucciso dopo 3 s  [12:36:43]
+unità 72c6459a systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+ritardo 3: rc=2; ultime: Interrotto: il guasto non è pronto, rilancia.
+unità 72c6459a systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+Sito della filiale codice 0
+riparato: Sito della filiale codice 0
+
+== ssh ucciso dopo 12 s  [12:38:36]
+unità 72c6459a systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+ritardo 12: rc=2; ultime: Interrotto: il guasto non è pronto, rilancia.
+unità 72c6459a systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+Sito della filiale codice 0
+riparato: Sito della filiale codice 0
+
+== ssh ucciso dopo 25 s  [12:40:31]
+unità 72c6459a systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+ritardo 25: rc=2; ultime: Interrotto: il guasto non è pronto, rilancia.
+unità 72c6459a systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+Sito della filiale codice 0
+riparato: Sito della filiale codice 0

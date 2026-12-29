@@ -1,2 +1,40 @@
 
 == net-rocky spenta
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+   (0 s)
+
+== in avvio, ogni 5 s
+SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+   (3 s)
+SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+   (3 s)
+SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+   (4 s)
+SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+   (3 s)
+SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+   (3 s)
+SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+   (4 s)
+
+== rilancio  [12:33:57]
+Password di remoto per sudo: 
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+   (127 s)
+unità 2723d270 systemd_unit_file_t | attive failed,active | avvio enabled,enabled | ss 127.0.0.1:80 | resti 0
+curl: (7) Failed to connect to 192.168.20.20:80 after 24 ms: Could not connect to server codice 7

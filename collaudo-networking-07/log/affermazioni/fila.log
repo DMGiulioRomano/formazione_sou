@@ -1,0 +1,21 @@
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                          
+LISTEN 0      5            0.0.0.0:80        0.0.0.0:*    users:(("python3",pid=874,fd=3))
+1: curl: (28) Operation timed out after 3002 milliseconds with 0 bytes received
+2: curl: (28) Operation timed out after 3002 milliseconds with 0 bytes received
+3: curl: (28) Operation timed out after 3002 milliseconds with 0 bytes received
+4: curl: (28) Operation timed out after 3002 milliseconds with 0 bytes received
+5: curl: (28) Operation timed out after 3002 milliseconds with 0 bytes received
+6: curl: (28) Operation timed out after 3002 milliseconds with 0 bytes received
+7: curl: (28) Connection timed out after 3003 milliseconds
+8: curl: (28) Connection timed out after 3003 milliseconds
+9: curl: (28) Connection timed out after 3002 milliseconds
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                          
+LISTEN 6      5            0.0.0.0:80        0.0.0.0:*    users:(("python3",pid=874,fd=3))
+SYN entrati nel router, usciti verso la Rocky, risposte tornate:
+15
+15
+6
+Sito della filiale
+codice 0
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                          
+LISTEN 0      5            0.0.0.0:80        0.0.0.0:*    users:(("python3",pid=874,fd=3))

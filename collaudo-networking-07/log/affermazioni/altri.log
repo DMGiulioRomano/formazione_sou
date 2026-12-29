@@ -1,0 +1,44 @@
+Processing triggers for man-db (2.13.1-1) ...
+lrwxrwxrwx 1 root root 15 Dec 29 13:54 /etc/alternatives/nc -> /bin/nc.openbsd
+ii  ncat                             7.95+dfsg-3            
+ii  netcat-openbsd                   1.229-1                
+ii  netcat-traditional               1.10-50                
+8081/tcp
+== riuscita (80), rifiutata (8081), irraggiungibile (8082)
+$ nc.openbsd -v -w 5 192.168.20.20 80
+   3x Connection to 192.168.20.20 80 port [tcp/http] succeeded!|codice 0   (secondi: 5.3 5.3 5.3)
+$ nc.openbsd -v -w 5 192.168.20.20 8081
+   3x nc.openbsd: connect to 192.168.20.20 port 8081 (tcp) failed: Connection refused|codice 1   (secondi: 0.3 0.3 0.3)
+$ nc.openbsd -v -w 5 192.168.20.20 8082
+   3x nc.openbsd: connect to 192.168.20.20 port 8082 (tcp) failed: No route to host|codice 1   (secondi: 0.3 0.3 0.4)
+$ nc.traditional -v -w 5 192.168.20.20 80
+   3x net-rocky.filiale.internal [192.168.20.20] 80 (http) open|codice 0   (secondi: 10.3 10.3 10.3)
+$ nc.traditional -v -w 5 192.168.20.20 8081
+   3x net-rocky.filiale.internal [192.168.20.20] 8081 (tproxy) : Connection refused|codice 1   (secondi: 0.3 0.3 0.3)
+$ nc.traditional -v -w 5 192.168.20.20 8082
+   3x net-rocky.filiale.internal [192.168.20.20] 8082 (?) : No route to host|codice 1   (secondi: 0.3 0.3 0.3)
+== scaduta: la Rocky non sa più rispondere al router
+1
+$ ncat -v -w 5 192.168.20.20 80
+   3x Ncat: Version 7.95 ( https://nmap.org/ncat )|Ncat: TIMEOUT.|codice 1   (secondi: 5.9 5.8 5.8)
+$ nc.openbsd -v -w 5 192.168.20.20 80
+   3x nc.openbsd: connect to 192.168.20.20 port 80 (tcp) failed: No route to host|codice 1   (secondi: 3.4 3.4 3.3)
+$ nc.traditional -v -w 5 192.168.20.20 80
+   3x net-rocky.filiale.internal [192.168.20.20] 80 (http) : No route to host|codice 1   (secondi: 3.4 3.4 3.4)
+== dalla Rocky: ncat 7.92 e curl 7.76
+$ ncat -v -w 5 192.168.10.77 80
+   3x Ncat: Version 7.92 ( https://nmap.org/ncat )|Ncat: TIMEOUT.|codice 1   (secondi: 5.7 5.6 5.6)
+$ curl -sS -m 5 http://192.168.10.77/
+   3x curl: (28) Connection timed out after … milliseconds|codice 28   (secondi: 5.6 5.6 5.5)
+$ curl -sS -m 5 http://192.168.10.1:8081/
+   3x curl: (7) Failed to connect to 192.168.10.1 port 8081: Connection refused|codice 7   (secondi: 0.6 0.5 0.5)
+$ curl -sS -m 5 http://192.168.20.99/
+   3x curl: (7) Failed to connect to 192.168.20.99 port 80: No route to host|codice 7   (secondi: 3.6 3.6 3.5)
+== UDP con -z: porta aperta, chiusa, firewall
+$ nc.openbsd -v -z -u -w 2 192.168.10.1 53
+   3x Connection to 192.168.10.1 53 port [udp/domain] succeeded!|codice 0   (secondi: 2.5 2.5 2.3)
+$ nc.openbsd -v -z -u -w 2 192.168.10.1 5000
+   3x codice 1   (secondi: 0.7 0.6 0.3)
+$ nc.openbsd -v -z -u -w 2 192.168.20.20 5000
+   3x Connection to 192.168.20.20 5000 port [udp/*] succeeded!|codice 0   (secondi: 2.5 2.3 2.7)
+
