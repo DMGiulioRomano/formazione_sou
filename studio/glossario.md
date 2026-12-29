@@ -266,6 +266,48 @@ aliases:
 
 **Raggio d'azione (blast radius):** quante macchine o persone tocca un errore; quello di un router è tutta la rete che ci passa → [[05-dhcp|Networking 05]].
 
+**DNS (Domain Name System):** la base di dati, divisa fra molti server, che lega i nomi agli indirizzi (RFC 1034 e 1035, 1987); ha preso il posto del file unico `HOSTS.TXT` → [[dns|DNS]].
+
+**Risolvere un nome, risolutore (resolver):** trovare l'indirizzo che corrisponde a un nome; il risolutore è il programma o la libreria che lo fa per te → [[06-dns|Networking 06]].
+
+**NSS (Name Service Switch):** «commutatore dei servizi di nomi»: la libreria C legge in `/etc/nsswitch.conf` a quali fonti chiedere utenti e nomi di macchine, e in che ordine; `getent` interroga le stesse fonti, `dig` no → [[nss-utenti|Da dove vengono gli utenti]].
+
+**Risolutore stub (*stub*, «moncone»):** quello di una macchina normale: non cerca da sé, passa la domanda a un server; su Arch è `systemd-resolved`, in ascolto su `127.0.0.53` → [[06-dns|Networking 06]].
+
+**Risolutore ricorsivo (recursive resolver):** il server che fa la ricerca intera al posto di chi chiede, partendo dalla radice; `1.1.1.1` è uno di questi → [[06-dns|Networking 06]].
+
+**Server DNS autorevole (authoritative):** risponde con dati suoi, non riferiti da altri; in `dig` è il flag `aa` → [[06-dns|Networking 06]].
+
+**Inoltro DNS (forwarding):** un server passa a un altro le domande sui nomi che non sono suoi; in `dnsmasq` è la riga `server=`. Non è l'inoltro dei pacchetti di un router → [[06-dns|Networking 06]].
+
+**Record DNS:** una riga dei dati del DNS: nome, TTL, tipo e valore. A dà l'indirizzo IPv4 di un nome, AAAA quello IPv6 → [[dns|DNS]].
+
+**PTR (pointer):** il record che va al contrario, da un indirizzo al nome; è scritto a parte, e può mancare anche se il nome si risolve → [[06-dns|Networking 06]].
+
+**CNAME (canonical name):** il record che dice «questo nome è un altro nome per quello»; dà a un servizio un nome diverso da quello della macchina che lo ospita → [[06-dns|Networking 06]].
+
+**TTL di un record DNS:** per quanti secondi chi riceve la risposta può tenerla in cache; lo decide chi ha i dati. Con il TTL di un pacchetto IP ha in comune solo il nome → [[06-dns|Networking 06]].
+
+**NXDOMAIN (non-existent domain):** lo stato di una risposta DNS che dice «quel nome non esiste»; vale per chi ha risposto, quindi conta a chi è stato chiesto → [[06-dns|Networking 06]].
+
+**SERVFAIL (server failure):** lo stato di una risposta DNS che dice «non sono riuscito a saperlo»; il nome può esistere → [[06-dns|Networking 06]].
+
+**Cache negativa (negative caching):** tenere in cache anche un «non esiste»; la durata sta nel record SOA del dominio (RFC 2308) → [[dns|DNS]].
+
+**`/etc/resolv.conf` (resolver configuration):** il file in cui la libreria C legge a quale server DNS chiedere (`nameserver`); di solito lo scrive il programma che configura la rete, e una modifica a mano sparisce → [[06-dns|Networking 06]].
+
+**`.internal`:** il suffisso riservato dall'ICANN nel 2024 alle reti private; su internet non esisterà mai. `.local` invece è di mDNS → [[06-dns|Networking 06]].
+
+**mDNS (multicast DNS):** i nomi in `.local` che le macchine si annunciano da sole sul cavo, senza un server (RFC 6762) → [[06-dns|Networking 06]].
+
+**Migrazione, disservizio (downtime):** spostare un servizio mentre qualcuno lo usa; il tempo in cui, nel frattempo, non risponde → [[06-dns|Networking 06]].
+
+**Propagazione (propagation):** l'attesa dopo aver cambiato un record DNS; nessuno spedisce il record nuovo, sono le copie vecchie che scadono → [[06-dns|Networking 06]].
+
+**Monitoraggio (monitoring):** le prove che si ripetono da sole e avvisano quando falliscono → [[06-dns|Networking 06]].
+
+**Falso allarme (false positive):** un controllo è rosso e il servizio funziona; qualcosa di diverso da ciò che il controllo dice può essere rotto davvero → [[06-dns|Networking 06]].
+
 **RTC (Real-Time Clock):** l'orologio della scheda madre, a batteria; se la batteria è scarica la data torna a quella del firmware → [[orologio-firme-certificati|Orologio, firme e certificati]].
 
 **NTP (Network Time Protocol):** protocollo per prendere l'ora esatta da un server in rete; sulla live di Arch lo accende `timedatectl set-ntp true` → [[orologio-firme-certificati|Orologio, firme e certificati]].

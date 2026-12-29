@@ -693,4 +693,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[04-il-nat|Lezione 04 — Il NAT fatto da te]] · → Lezione 06 — DNS (in preparazione) · ↑ [[networking/00-percorso|Il percorso]] · [[mappa-networking|Networking]]
+← [[04-il-nat|Lezione 04 — Il NAT fatto da te]] · → [[06-dns|Lezione 06 — DNS]] · ↑ [[networking/00-percorso|Il percorso]] · [[mappa-networking|Networking]]
