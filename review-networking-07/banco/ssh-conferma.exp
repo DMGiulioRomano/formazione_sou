@@ -1,0 +1,10 @@
+#!/usr/bin/env expect
+# Il collegamento SSH come sul Mac, con conferma dell'host: ssh-conferma.exp <known_hosts> <porta> <host> <comando>
+set timeout 40
+lassign $argv kh porta host cmd
+spawn ssh -F /dev/null -i $env(LAV)/vm/key -o UserKnownHostsFile=$kh -o StrictHostKeyChecking=ask -o HashKnownHosts=no -p $porta remoto@$host $cmd
+expect {
+  -re {yes/no} { send "yes\r"; exp_continue }
+  timeout { puts "TEMPO SCADUTO" }
+  eof
+}

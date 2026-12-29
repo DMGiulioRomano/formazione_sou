@@ -1,0 +1,10 @@
+GNU bash, version 3.2.57(1)-release (x86_64-unknown-linux-gnu)
+script: /home/user/pr23
+== cosa mostra il registro dopo il guasto (parole della causa, contate)
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+journalctl -n 60 --no-pager: 2 righe con la spiegazione
+journalctl -xe --no-pager: 42 righe con la spiegazione
+journalctl --since @$(cat /tmp/da) --no-pager: 8 righe con la spiegazione
+tail -n 40 /var/log/secure: 4 righe con la spiegazione
+FINE CORRETTO [14:47:22]

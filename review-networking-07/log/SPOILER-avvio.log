@@ -1,0 +1,66 @@
+== sano: riavvio, e lanci di fila
+[15:44:18] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:44:23] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:44:28] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:44:33] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:44:39] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:44:44] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:44:49] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:44:53] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:44:56] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:44:59] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:45:02] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:45:05] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:45:09] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:45:12] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:45:15] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:45:18] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:45:21] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:45:24] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:45:28] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:45:31] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:45:34] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:45:37] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:45:40] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:46:47] Lezione 07: guasto pronto.
+LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=2018,fd=3))
+sito: failed enabled
+sito-prova: active enabled
+127.0.0.1 0
+192.168.20.20 7
+sito-prova.service sito.service 
+/tmp/tmp.6ocAhJ2HU5
+== guastata: riavvio, e lanci di fila
+[15:47:13] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:47:18] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:47:23] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:47:28] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:47:33] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:47:38] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:47:43] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:47:48] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:47:53] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:47:56] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:47:59] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:48:02] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:48:05] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:48:08] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:48:12] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:48:15] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:48:18] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:48:21] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:48:24] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:48:27] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:48:31] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:48:34] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:48:37] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:48:40] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+[15:48:43] SSH non entra dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.20, poi rilancia.
+LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=704,fd=3))
+sito: failed enabled
+sito-prova: active enabled
+127.0.0.1 0
+192.168.20.20 7
+sito-prova.service sito.service 
+/tmp/tmp.6ocAhJ2HU5
+FINE [15:48:57]

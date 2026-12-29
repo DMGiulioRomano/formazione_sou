@@ -1,0 +1,85 @@
+
+=== riparato con disable --now + start  [13:50:35]
+Removed "/etc/systemd/system/multi-user.target.wants/sito-prova.service".
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=13293,fd=3))
+sito: failed enabled
+sito-prova: active enabled
+127.0.0.1 0
+192.168.20.20 7
+sito-prova.service sito.service 
+
+=== riparato: file tolto, daemon-reload  [13:51:33]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=13768,fd=3))
+sito: failed enabled
+sito-prova: active enabled
+127.0.0.1 0
+192.168.20.20 7
+sito-prova.service sito.service 
+
+=== file della copia tolto, senza daemon-reload né stop: il processo resta  [13:52:31]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=14147,fd=3))
+sito: failed enabled
+sito-prova: active enabled
+127.0.0.1 0
+192.168.20.20 7
+sito-prova.service sito.service 
+
+=== copia su 8081  [13:53:13]
+LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=14284,fd=3))
+sito: active enabled
+sito-prova: active enabled
+127.0.0.1 0
+192.168.20.20 0
+sito-prova.service sito.service 
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=14666,fd=3))
+sito: failed enabled
+sito-prova: active enabled
+127.0.0.1 0
+192.168.20.20 7
+sito-prova.service sito.service 
+
+=== copia su 0.0.0.0  [13:54:15]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=15138,fd=3))
+sito: failed enabled
+sito-prova: active enabled
+127.0.0.1 0
+192.168.20.20 7
+sito-prova.service sito.service 
+
+=== sito su 192.168.20.20  [13:55:16]
+LISTEN 0 5 192.168.20.20:80 0.0.0.0:* users:(("python3",pid=15269,fd=3))
+LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=15138,fd=3))
+sito: active enabled
+sito-prova: active enabled
+127.0.0.1 0
+192.168.20.20 0
+sito-prova.service sito.service 
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=15812,fd=3))
+sito: failed enabled
+sito-prova: active enabled
+127.0.0.1 0
+192.168.20.20 7
+sito-prova.service sito.service 
+
+=== copia uccisa, sito avviato  [13:56:29]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=16269,fd=3))
+sito: failed enabled
+sito-prova: active enabled
+127.0.0.1 0
+192.168.20.20 7
+sito-prova.service sito.service 
+FINE [13:57:22]

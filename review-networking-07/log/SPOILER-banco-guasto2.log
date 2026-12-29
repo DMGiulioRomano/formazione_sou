@@ -1,0 +1,59 @@
+
+######## guasto  [16:13:50]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+
+######## dalla Arch  [16:15:09]
+curl: (7) Failed to connect to sito.filiale.internal:80 after 128 ms: Could not connect to server
+codice 7
+Ncat: Connection refused.
+
+######## riparazione: sudo sed -i "s/server 80 /server 8081 /; s,127.0.0.1/\$,127.0.0.1:8081/," /etc/systemd/system/sito-prova.service; sudo systemctl daemon-reload; sudo systemctl restart sito-prova; sudo systemctl start sito  [16:15:15]
+
+######## Verifica: Arch  [16:15:42]
+Sito della filiale
+codice 0
+
+######## Verifica: Rocky  [16:15:49]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      5            0.0.0.0:80        0.0.0.0:*    users:(("python3",pid=2797,fd=3))
+MainPID=2797
+active
+active
+enabled
+enabled
+
+######## Mac: make rete-spegni, make rete-avvia  [16:16:01]
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+net-rocky: spegnimento chiesto
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+16:19:23
+
+######## Verifica: Arch  [16:19:23]
+Sito della filiale
+codice 0
+
+######## Verifica: Rocky  [16:19:29]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                          
+LISTEN 0      5            0.0.0.0:80        0.0.0.0:*    users:(("python3",pid=910,fd=3))
+MainPID=910
+active
+active
+enabled
+enabled
+
+######## venti secondi dopo  [16:20:13]
+
+######## Verifica: Arch  [16:20:13]
+Sito della filiale
+codice 0
+
+######## Verifica: Rocky  [16:20:22]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                          
+LISTEN 0      5            0.0.0.0:80        0.0.0.0:*    users:(("python3",pid=910,fd=3))
+MainPID=910
+active
+active
+enabled
+enabled

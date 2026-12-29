@@ -1,0 +1,167 @@
+GNU bash, version 3.2.57(1)-release (x86_64-unknown-linux-gnu)
+script: /home/user/pr23c
+== cosa mostra il registro dopo il guasto (parole della causa, contate)
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+journalctl -n 60 --no-pager: 2 righe con la spiegazione
+journalctl -xe --no-pager: 38 righe con la spiegazione
+journalctl --since @$(cat /tmp/da) --no-pager: 4 righe con la spiegazione
+tail -n 40 /var/log/secure: 0 righe con la spiegazione
+
+=== buco nero rimasto sul router (passo 7 a metà)  [14:48:25]
+Il guasto non è pronto: net-debian non risponde a net-rocky. Se si sta avviando aspetta un minuto e rilancia; se la lezione è ferma a metà del passo 6 o del 7, finiscilo e rilancia; altrimenti riparti dall'inizio della lezione 07, con NOME=inizio-07 make rete-ripristina a VM spente.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+dal router: curl: (7) Failed to connect to 192.168.20.20 port 80 after 0 ms: Couldn't connect to server
+tolto il buco: Sito della filiale
+FINE [14:49:34]
+
+=== riparato con disable --now + start  [14:49:34]
+Failed to disable unit: Unit file sito-prova.service does not exist.
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=34003,fd=3))
+sito: failed enabled
+sito-prova: active enabled
+127.0.0.1 0
+192.168.20.20 7
+sito-prova.service sito.service 
+FINE [14:50:30]
+
+=== file della copia tolto, senza daemon-reload né stop: il processo resta  [14:50:30]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=34400,fd=3))
+sito: failed enabled
+sito-prova: active enabled
+127.0.0.1 0
+192.168.20.20 7
+sito-prova.service sito.service 
+FINE [14:51:28]
+
+=== porta 80 presa da un processo a mano  [14:51:28]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=34851,fd=3))
+sito: failed enabled
+sito-prova: active enabled
+127.0.0.1 0
+192.168.20.20 7
+sito-prova.service sito.service 
+FINE [14:53:21]
+
+=== firewalld fermato  [14:53:21]
+Il guasto non è pronto: il firewall di net-rocky non è come alla fine della lezione 06. Accendilo con sudo systemctl enable --now firewalld, rifai le due righe di firewall-cmd di «Il sito», in «Prima di cominciare» della 06, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+Warning: ALREADY_ENABLED: http
+success
+success
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=35444,fd=3))
+sito: failed enabled
+sito-prova: active enabled
+127.0.0.1 0
+192.168.20.20 7
+sito-prova.service sito.service 
+FINE [14:54:53]
+
+=== sito.service cancellato  [14:54:53]
+Removed "/etc/systemd/system/multi-user.target.wants/sito.service".
+Il guasto non è pronto: su net-rocky non c'è il sito della lezione 06. Rifai «Il sito», in «Prima di cominciare» della 06, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+
+=== rifatto «Il sito» come dice il messaggio  [14:55:16]
+success
+success
+Sito della filiale
+codice 0
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=36131,fd=3))
+sito: failed enabled
+sito-prova: active enabled
+127.0.0.1 0
+192.168.20.20 7
+sito-prova.service sito.service 
+FINE [14:56:48]
+
+=== sito congelato (passo 6 a metà)  [14:56:48]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=36912,fd=3))
+sito: failed enabled
+sito-prova: active enabled
+127.0.0.1 0
+192.168.20.20 7
+sito-prova.service sito.service 
+FINE [14:58:51]
+== ^C dopo 0.5 s
+ritardo 0.5: rc=0; ultime: 
+   stato: DIVERSO
+   0a1
+   > 9eb618ba5e4e372cb22c30d86bcdf6ee1582a0097ab4169cbd0ed807bf903534  /etc/systemd/system/sito-prova.service
+   1a3
+   > unconfined_u:object_r:systemd_unit_file_t:s0 /etc/systemd/system/sito-prova.service
+   3,5c5,8
+   < sito active enabled
+   < sito-prova inactive Failed to get unit file state for sito-prova.service: No such file or directory
+   < 0
+   ---
+   > sito failed enabled
+   > sito-prova active enabled
+   > sito.service
+   > 7
+== ^C dopo 2 s
+ritardo 2: rc=2; ultime: Interrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== ^C dopo 4 s
+ritardo 4: rc=2; ultime: Interrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== ^C dopo 6 s
+ritardo 6: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== ^C dopo 9 s
+ritardo 9: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== ^C dopo 13 s
+ritardo 13: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== ^C dopo 18 s
+ritardo 18: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+FINE [15:11:19]
+== doppio lancio a 1 s
+   primo: Lezione 07: guasto pronto. [password chieste: 1] rc=0 
+   secondo: make: *** [Makefile:170: rete-guasto] Error 1 [password chieste: 1] rc=2 
+   LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=41888,fd=3))
+   sito: failed enabled
+   sito-prova: active enabled
+   127.0.0.1 0
+   192.168.20.20 7
+   sito-prova.service sito.service 
+   /tmp/tmp.6ocAhJ2HU5
+== doppio lancio a 4 s
+   primo: Lezione 07: guasto pronto. [password chieste: 1] rc=0 
+   secondo: make: *** [Makefile:170: rete-guasto] Error 1 [password chieste: 1] rc=2 
+   LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=42724,fd=3))
+   sito: failed enabled
+   sito-prova: active enabled
+   127.0.0.1 0
+   192.168.20.20 7
+   sito-prova.service sito.service 
+   /tmp/tmp.6ocAhJ2HU5
+== doppio lancio a 9 s
+   primo: Lezione 07: guasto pronto. [password chieste: 1] rc=0 
+   secondo: make: *** [Makefile:170: rete-guasto] Error 1 [password chieste: 1] rc=2 
+   LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=43560,fd=3))
+   sito: failed enabled
+   sito-prova: active enabled
+   127.0.0.1 0
+   192.168.20.20 7
+   sito-prova.service sito.service 
+   /tmp/tmp.6ocAhJ2HU5
+FINE [15:17:48]
+FINE CORRETTO [15:17:48]

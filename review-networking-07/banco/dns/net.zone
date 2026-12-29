@@ -1,0 +1,8 @@
+$ORIGIN net.
+$TTL 172800
+@ 900 IN SOA a.gtld-servers.net. nstld.verisign-grs.com. 1766900000 1800 900 604800 900
+@ IN NS a.gtld-servers.net.
+a.gtld-servers IN A 192.5.6.30
+iana-servers IN NS a.iana-servers.net.
+a.iana-servers IN A 199.43.135.53
+root-servers IN NS a.root-servers.net.

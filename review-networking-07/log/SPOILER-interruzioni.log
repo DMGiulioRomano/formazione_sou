@@ -1,0 +1,82 @@
+== password sbagliata tre volte
+Il guasto non è pronto (codice 1): se la password era sbagliata, rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 3] rc=2
+   stato: come prima
+== una sbagliata, poi giusta
+Lezione 07: guasto pronto.
+[password chieste: 2] rc=0
+== ^C dopo 0.5 s
+ritardo 0.5: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== ^C dopo 2 s
+ritardo 2: rc=2; ultime: Interrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== ^C dopo 4 s
+ritardo 4: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== ^C dopo 6 s
+ritardo 6: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== ^C dopo 9 s
+ritardo 9: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== ^C dopo 13 s
+ritardo 13: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== ^C dopo 18 s
+ritardo 18: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== ^C dopo 5 s, con il guasto già messo
+ritardo 5: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== connessione persa dopo 3 s
+    (file "./interrompi.exp" line 6)
+   stato: DIVERSO
+   0a1
+   > 9eb618ba5e4e372cb22c30d86bcdf6ee1582a0097ab4169cbd0ed807bf903534  /etc/systemd/system/sito-prova.service
+   1a3
+   > unconfined_u:object_r:systemd_unit_file_t:s0 /etc/systemd/system/sito-prova.service
+   3,5c5,8
+   < sito active enabled
+   < sito-prova inactive Failed to get unit file state for sito-prova.service: No such file or directory
+   < 0
+   ---
+   > sito failed enabled
+   > sito-prova active enabled
+   > sito.service
+   > 7
+== connessione persa dopo 8 s
+ritardo 8: rc=2; ultime: Interrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== connessione persa dopo 14 s
+ritardo 14: rc=2; ultime: Interrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== doppio lancio a 1 s
+   primo: Lezione 07: guasto pronto. [password chieste: 1] rc=0 
+   secondo: make: *** [Makefile:170: rete-guasto] Error 1 [password chieste: 1] rc=2 
+   LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=30445,fd=3))
+   sito: failed enabled
+   sito-prova: active enabled
+   127.0.0.1 0
+   192.168.20.20 7
+   sito-prova.service sito.service 
+== doppio lancio a 4 s
+   primo: Lezione 07: guasto pronto. [password chieste: 1] rc=0 
+   secondo: make: *** [Makefile:170: rete-guasto] Error 1 [password chieste: 1] rc=2 
+   LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=31274,fd=3))
+   sito: failed enabled
+   sito-prova: active enabled
+   127.0.0.1 0
+   192.168.20.20 7
+   sito-prova.service sito.service 
+== doppio lancio a 9 s
+   primo: Lezione 07: guasto pronto. [password chieste: 1] rc=0 
+   secondo: make: *** [Makefile:170: rete-guasto] Error 1 [password chieste: 1] rc=2 
+   LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=32103,fd=3))
+   sito: failed enabled
+   sito-prova: active enabled
+   127.0.0.1 0
+   192.168.20.20 7
+   sito-prova.service sito.service 
+FINE [14:45:59]

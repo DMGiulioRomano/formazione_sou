@@ -1,0 +1,552 @@
+
+######## Mac  [15:31:35]
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-06
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-06
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-06
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: inizio-06
+    scheda 1  nat             -          cavo off  080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            0d24347f-3722-425e-9faf-b231a37f3cea
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    
+mac$ NOME=inizio-07 make rete-istantanea
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 57c02031-8953-4016-a1ff-3b97151f53a9
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 84de5f3e-c9e0-4bf2-97c9-9f7815cf29f7
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: f6bd23ce-ccc4-40a7-9695-8bd40fa49b9e
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: ffcf8a57-fabb-4c43-843e-0f2c2f7ac6fd
+Istantanea 'inizio-07' su: net-debian net-arch net-rocky net-arch2
+mac$ make rete-avvia
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+
+######## Rocky: la bacheca  [15:35:05]
+Bacheca della filiale
+[Unit]
+Description=Bacheca della filiale
+
+[Service]
+ExecStart=/usr/bin/python3 -m http.server 8080 --bind 127.0.0.1 --directory /srv/bacheca
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target
+Bacheca della filiale
+codice 0
+
+######## 1: Rocky  [15:35:49]
+active
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                                   
+LISTEN 0      5            0.0.0.0:80        0.0.0.0:*    users:(("python3",pid=882,fd=3))                         
+LISTEN 0      4096         0.0.0.0:111       0.0.0.0:*    users:(("rpcbind",pid=684,fd=4),("systemd",pid=1,fd=117))
+LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=851,fd=7))                            
+LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*    users:(("python3",pid=1615,fd=3))                        
+LISTEN 0      4096            [::]:111          [::]:*    users:(("rpcbind",pid=684,fd=6),("systemd",pid=1,fd=119))
+LISTEN 0      128             [::]:22           [::]:*    users:(("sshd",pid=851,fd=8))                            
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                                   
+UNCONN 0      0            0.0.0.0:111       0.0.0.0:*    users:(("rpcbind",pid=684,fd=5),("systemd",pid=1,fd=118))
+UNCONN 0      0          127.0.0.1:323       0.0.0.0:*    users:(("chronyd",pid=740,fd=5))                         
+UNCONN 0      0               [::]:111          [::]:*    users:(("rpcbind",pid=684,fd=7),("systemd",pid=1,fd=120))
+UNCONN 0      0              [::1]:323          [::]:*    users:(("chronyd",pid=740,fd=6))                         
+● bacheca.service - Bacheca della filiale
+     Loaded: loaded (/etc/systemd/system/bacheca.service; disabled; preset: disabled)
+     Active: active (running) since Tue 2026-12-29 15:35:42 UTC; 25s ago
+   Main PID: 1615 (python3)
+      Tasks: 1 (limit: 4290)
+     Memory: 9.7M (peak: 10.0M)
+        CPU: 1.838s
+     CGroup: /system.slice/bacheca.service
+             └─1615 /usr/bin/python3 -m http.server 8080 --bind 127.0.0.1 --directory /srv/bacheca
+
+######## 2: Arch  [15:36:11]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connected to 192.168.20.20:80.
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.9.25
+Date: Tue, 29 Dec 2026 15:36:19 GMT
+Content-type: text/html
+Content-Length: 19
+Last-Modified: Tue, 29 Dec 2026 15:16:34 GMT
+
+Sito della filiale
+Ncat: 18 bytes sent, 204 bytes received in 0.77 seconds.
+codice 0
+Sito della filiale
+codice 0
+---- la cattura, dal router
+16:36:18.724095 IP 192.168.10.10.58156 > 192.168.20.20.80: Flags [S], seq 1702556981, win 64240, options [mss 1460,sackOK,TS val 4196392371 ecr 0,nop,wscale 7], length 0
+16:36:18.727776 IP 192.168.20.20.80 > 192.168.10.10.58156: Flags [S.], seq 3685716712, ack 1702556982, win 65160, options [mss 1460,sackOK,TS val 3531740204 ecr 4196392371,nop,wscale 7], len
+16:36:18.729534 IP 192.168.10.10.58156 > 192.168.20.20.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 4196392377 ecr 3531740204], length 0
+16:36:18.737220 IP 192.168.10.10.58156 > 192.168.20.20.80: Flags [P.], seq 1:19, ack 1, win 502, options [nop,nop,TS val 4196392385 ecr 3531740204], length 18: HTTP: GET / HTTP/1.0
+16:36:18.741598 IP 192.168.10.10.58156 > 192.168.20.20.80: Flags [F.], seq 19, ack 1, win 502, options [nop,nop,TS val 4196392386 ecr 3531740204], length 0
+16:36:18.743644 IP 192.168.20.20.80 > 192.168.10.10.58156: Flags [.], ack 19, win 509, options [nop,nop,TS val 3531740215 ecr 4196392385], length 0
+16:36:18.786273 IP 192.168.20.20.80 > 192.168.10.10.58156: Flags [.], ack 20, win 509, options [nop,nop,TS val 3531740262 ecr 4196392386], length 0
+16:36:19.018126 IP 192.168.20.20.80 > 192.168.10.10.58156: Flags [P.], seq 1:186, ack 20, win 509, options [nop,nop,TS val 3531740494 ecr 4196392386], length 185: HTTP: HTTP/1.0 200 OK
+16:36:19.019259 IP 192.168.10.10.58156 > 192.168.20.20.80: Flags [.], ack 186, win 501, options [nop,nop,TS val 4196392667 ecr 3531740494], length 0
+16:36:19.025097 IP 192.168.20.20.80 > 192.168.10.10.58156: Flags [P.], seq 186:205, ack 20, win 509, options [nop,nop,TS val 3531740502 ecr 4196392667], length 19: HTTP
+16:36:19.025850 IP 192.168.10.10.58156 > 192.168.20.20.80: Flags [.], ack 205, win 501, options [nop,nop,TS val 4196392674 ecr 3531740502], length 0
+16:36:19.031696 IP 192.168.20.20.80 > 192.168.10.10.58156: Flags [F.], seq 205, ack 20, win 509, options [nop,nop,TS val 3531740508 ecr 4196392674], length 0
+16:36:19.032119 IP 192.168.10.10.58156 > 192.168.20.20.80: Flags [.], ack 206, win 501, options [nop,nop,TS val 4196392680 ecr 3531740508], length 0
+16:36:19.387716 IP 192.168.10.10.58158 > 192.168.20.20.80: Flags [S], seq 3641625714, win 64240, options [mss 1460,sackOK,TS val 2280281822 ecr 0,nop,wscale 7], length 0
+16:36:19.389562 IP 192.168.20.20.80 > 192.168.10.10.58158: Flags [S.], seq 1476412651, ack 3641625715, win 65160, options [mss 1460,sackOK,TS val 3531740866 ecr 2280281822,nop,wscale 7], len
+16:36:19.390543 IP 192.168.10.10.58158 > 192.168.20.20.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 2280281825 ecr 3531740866], length 0
+16:36:19.395233 IP 192.168.10.10.58158 > 192.168.20.20.80: Flags [P.], seq 1:78, ack 1, win 502, options [nop,nop,TS val 2280281830 ecr 3531740866], length 77: HTTP: GET / HTTP/1.1
+16:36:19.397663 IP 192.168.20.20.80 > 192.168.10.10.58158: Flags [.], ack 78, win 509, options [nop,nop,TS val 3531740874 ecr 2280281830], length 0
+16:36:19.438837 IP 192.168.20.20.80 > 192.168.10.10.58158: Flags [P.], seq 1:186, ack 78, win 509, options [nop,nop,TS val 3531740915 ecr 2280281830], length 185: HTTP: HTTP/1.0 200 OK
+16:36:19.439718 IP 192.168.20.20.80 > 192.168.10.10.58158: Flags [FP.], seq 186:205, ack 78, win 509, options [nop,nop,TS val 3531740916 ecr 2280281830], length 19: HTTP
+16:36:19.440382 IP 192.168.10.10.58158 > 192.168.20.20.80: Flags [.], ack 186, win 501, options [nop,nop,TS val 2280281875 ecr 3531740915], length 0
+16:36:19.452630 IP 192.168.10.10.58158 > 192.168.20.20.80: Flags [F.], seq 78, ack 206, win 501, options [nop,nop,TS val 2280281887 ecr 3531740916], length 0
+16:36:19.454533 IP 192.168.20.20.80 > 192.168.10.10.58158: Flags [.], ack 79, win 509, options [nop,nop,TS val 3531740930 ecr 2280281887], length 0
+
+
+######## 3: Arch  [15:36:28]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: No route to host.
+codice 1
+curl: (7) Failed to connect to 192.168.20.20:8080 after 17 ms: Could not connect to server
+codice 7
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: No route to host.
+codice 1
+---- la cattura, dal router
+16:36:31.706281 IP 192.168.10.10.40958 > 192.168.20.20.8080: Flags [S], seq 1539834408, win 64240, options [mss 1460,sackOK,TS val 2394787599 ecr 0,nop,wscale 7], length 0
+16:36:31.712374 IP 192.168.20.20 > 192.168.10.10: ICMP host 192.168.20.20 unreachable - admin prohibited filter, length 68
+16:36:31.927669 IP 192.168.10.10.40964 > 192.168.20.20.8080: Flags [S], seq 854347862, win 64240, options [mss 1460,sackOK,TS val 2098292651 ecr 0,nop,wscale 7], length 0
+16:36:31.929722 IP 192.168.20.20 > 192.168.10.10: ICMP host 192.168.20.20 unreachable - admin prohibited filter, length 68
+16:36:37.493311 IP 192.168.10.10.32786 > 192.168.20.99.8080: Flags [S], seq 468062304, win 64240, options [mss 1460,sackOK,TS val 1617157097 ecr 0,nop,wscale 7], length 0
+16:36:38.552646 IP 192.168.10.10.32786 > 192.168.20.99.8080: Flags [S], seq 468062304, win 64240, options [mss 1460,sackOK,TS val 1617158156 ecr 0,nop,wscale 7], length 0
+16:36:39.575233 IP 192.168.10.10.32786 > 192.168.20.99.8080: Flags [S], seq 468062304, win 64240, options [mss 1460,sackOK,TS val 1617159180 ecr 0,nop,wscale 7], length 0
+16:36:40.572410 IP 192.168.10.1 > 192.168.10.10: ICMP host 192.168.20.99 unreachable, length 68
+16:36:40.573336 IP 192.168.10.1 > 192.168.10.10: ICMP host 192.168.20.99 unreachable, length 68
+16:36:40.573584 IP 192.168.10.1 > 192.168.10.10: ICMP host 192.168.20.99 unreachable, length 68
+
+
+######## 3: Rocky, apri la porta  [15:36:46]
+public (active)
+  target: default
+  icmp-block-inversion: no
+  interfaces: enp0s8 enp0s9
+  sources: 
+  services: cockpit dhcpv6-client http ssh
+  ports: 
+  protocols: 
+  forward: yes
+  masquerade: no
+  forward-ports: 
+  source-ports: 
+  icmp-blocks: 
+  rich rules: 
+success
+
+success
+8080/tcp
+
+######## 4: Arch  [15:37:22]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connection refused.
+codice 1
+curl: (7) Failed to connect to 192.168.20.20:8080 after 16 ms: Could not connect to server
+codice 7
+
+######## 4: Rocky, ferma il sito  [15:37:28]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*    users:(("python3",pid=1615,fd=3))
+
+######## 4: Arch  [15:37:39]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connection refused.
+codice 1
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connection refused.
+codice 1
+
+######## 4: Rocky, riaccendi  [15:37:47]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      5            0.0.0.0:80        0.0.0.0:*    users:(("python3",pid=2355,fd=3))
+---- la cattura, dal router
+16:37:28.231666 IP 192.168.10.10.45304 > 192.168.20.20.8080: Flags [S], seq 922955512, win 64240, options [mss 1460,sackOK,TS val 2429860057 ecr 0,nop,wscale 7], length 0
+16:37:28.243292 IP 192.168.20.20.8080 > 192.168.10.10.45304: Flags [R.], seq 0, ack 922955513, win 0, length 0
+16:37:28.454665 IP 192.168.10.10.45320 > 192.168.20.20.8080: Flags [S], seq 2356777569, win 64240, options [mss 1460,sackOK,TS val 2541064018 ecr 0,nop,wscale 7], length 0
+16:37:28.456858 IP 192.168.20.20.8080 > 192.168.10.10.45320: Flags [R.], seq 0, ack 2356777570, win 0, length 0
+16:37:46.334667 IP 192.168.10.10.59242 > 192.168.20.20.80: Flags [S], seq 2545044667, win 64240, options [mss 1460,sackOK,TS val 1286132479 ecr 0,nop,wscale 7], length 0
+16:37:46.336669 IP 192.168.20.20.80 > 192.168.10.10.59242: Flags [R.], seq 0, ack 2545044668, win 0, length 0
+16:37:46.817283 IP 192.168.10.10.58172 > 192.168.20.20.8080: Flags [S], seq 917487315, win 64240, options [mss 1460,sackOK,TS val 2183924365 ecr 0,nop,wscale 7], length 0
+16:37:46.819389 IP 192.168.20.20.8080 > 192.168.10.10.58172: Flags [R.], seq 0, ack 917487316, win 0, length 0
+
+
+######## 5: le tre prove  [15:38:05]
+Bacheca della filiale
+127.0.0.1: codice 0
+192.168.20.20: codice 7
+192.168.20.20: codice 7
+192.168.56.20: codice 7
+
+######## 5: Rocky, 192.168.20.20  [15:38:18]
+ExecStart=/usr/bin/python3 -m http.server 8080 --bind 192.168.20.20 --directory /srv/bacheca
+Warning: The unit file, source configuration file or drop-ins of bacheca.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*    users:(("python3",pid=2488,fd=3))
+
+######## 5: Rocky, davvero  [15:38:32]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      5      192.168.20.20:8080      0.0.0.0:*    users:(("python3",pid=2596,fd=3))
+
+######## 5: le tre prove  [15:38:53]
+127.0.0.1: codice 7
+Bacheca della filiale
+192.168.20.20: codice 0
+Bacheca della filiale
+192.168.20.20: codice 0
+192.168.56.20: codice 7
+
+######## 5: Rocky, 0.0.0.0  [15:39:07]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      5            0.0.0.0:8080      0.0.0.0:*    users:(("python3",pid=2770,fd=3))
+
+######## 5: le tre prove  [15:39:28]
+Bacheca della filiale
+127.0.0.1: codice 0
+Bacheca della filiale
+192.168.20.20: codice 0
+Bacheca della filiale
+192.168.20.20: codice 0
+Bacheca della filiale
+192.168.56.20: codice 0
+
+######## 5: una porta, un socket  [15:39:41]
+Ncat: bind to 0.0.0.0:8080: Address already in use. QUITTING.
+codice 2
+Ncat: bind to 127.0.0.1:8080: Address already in use. QUITTING.
+codice 2
+
+######## 5: prima del riavvio  [15:39:47]
+active
+active
+enabled
+disabled
+
+######## Mac  [15:39:53]
+mac$ make rete-spegni
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+net-rocky: spegnimento chiesto
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            0d24347f-3722-425e-9faf-b231a37f3cea
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    
+mac$ make rete-avvia
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+15:43:17
+
+######## Arch, dopo il riavvio  [15:43:17]
+Sito della filiale
+codice 0
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connection refused.
+codice 1
+
+######## Rocky: enable e riavvio  [15:43:25]
+Created symlink /etc/systemd/system/multi-user.target.wants/bacheca.service → /etc/systemd/system/bacheca.service.
+15:46:41
+
+######## Rocky, dopo il secondo riavvio  [15:46:41]
+enabled
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                          
+LISTEN 0      5            0.0.0.0:8080      0.0.0.0:*    users:(("python3",pid=700,fd=3))
+
+######## 5: le tre prove  [15:46:56]
+Bacheca della filiale
+127.0.0.1: codice 0
+Bacheca della filiale
+192.168.20.20: codice 0
+Bacheca della filiale
+192.168.20.20: codice 0
+Bacheca della filiale
+192.168.56.20: codice 0
+
+######## 6: Arch, prima  [15:47:20]
+Sito della filiale
+codice 0
+
+######## 6: Debian, buco nero  [15:47:24]
+blackhole 192.168.20.20 
+
+######## 6: Arch  [15:47:29]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: TIMEOUT.
+
+real	0m5.511s
+user	0m0.404s
+sys	0m0.069s
+codice 1
+curl: (28) Connection timed out after 5001 milliseconds
+codice 28
+
+######## 6: Mac  [15:47:43]
+Sito della filiale
+codice 0
+
+######## 6: Debian, togli  [15:47:43]
+
+######## 6: Arch  [15:47:48]
+Sito della filiale
+codice 0
+
+######## 6: Rocky, congela  [15:47:52]
+active
+
+######## 6: Arch  [15:48:13]
+curl: (28) Operation timed out after 5002 milliseconds with 0 bytes received
+codice 28
+
+######## 6: Rocky, scongela  [15:48:25]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                          
+LISTEN 1      5            0.0.0.0:80        0.0.0.0:*    users:(("python3",pid=869,fd=3))
+---- la cattura, dal router
+16:47:32.403527 enp0s9 In  IP 192.168.10.10.34628 > 192.168.20.20.80: Flags [S], seq 227452103, win 64240, options [mss 1460,sackOK,TS val 1063550320 ecr 0,nop,wscale 7], length 0
+16:47:33.462784 enp0s9 In  IP 192.168.10.10.34628 > 192.168.20.20.80: Flags [S], seq 227452103, win 64240, options [mss 1460,sackOK,TS val 1063551378 ecr 0,nop,wscale 7], length 0
+16:47:34.485642 enp0s9 In  IP 192.168.10.10.34628 > 192.168.20.20.80: Flags [S], seq 227452103, win 64240, options [mss 1460,sackOK,TS val 1063552402 ecr 0,nop,wscale 7], length 0
+16:47:35.509233 enp0s9 In  IP 192.168.10.10.34628 > 192.168.20.20.80: Flags [S], seq 227452103, win 64240, options [mss 1460,sackOK,TS val 1063553426 ecr 0,nop,wscale 7], length 0
+16:47:36.533054 enp0s9 In  IP 192.168.10.10.34628 > 192.168.20.20.80: Flags [S], seq 227452103, win 64240, options [mss 1460,sackOK,TS val 1063554450 ecr 0,nop,wscale 7], length 0
+16:47:37.644169 enp0s9 In  IP 192.168.10.10.34806 > 192.168.20.20.80: Flags [S], seq 685232867, win 64240, options [mss 1460,sackOK,TS val 1599357911 ecr 0,nop,wscale 7], length 0
+16:47:38.645274 enp0s9 In  IP 192.168.10.10.34806 > 192.168.20.20.80: Flags [S], seq 685232867, win 64240, options [mss 1460,sackOK,TS val 1599358912 ecr 0,nop,wscale 7], length 0
+16:47:39.669266 enp0s9 In  IP 192.168.10.10.34806 > 192.168.20.20.80: Flags [S], seq 685232867, win 64240, options [mss 1460,sackOK,TS val 1599359936 ecr 0,nop,wscale 7], length 0
+16:47:40.692885 enp0s9 In  IP 192.168.10.10.34806 > 192.168.20.20.80: Flags [S], seq 685232867, win 64240, options [mss 1460,sackOK,TS val 1599360960 ecr 0,nop,wscale 7], length 0
+16:47:41.716926 enp0s9 In  IP 192.168.10.10.34806 > 192.168.20.20.80: Flags [S], seq 685232867, win 64240, options [mss 1460,sackOK,TS val 1599361984 ecr 0,nop,wscale 7], length 0
+16:47:51.210819 enp0s9 In  IP 192.168.10.10.34106 > 192.168.20.20.80: Flags [S], seq 3784677476, win 64240, options [mss 1460,sackOK,TS val 3980466436 ecr 0,nop,wscale 7], length 0
+16:47:51.211306 enp0s10 Out IP 192.168.10.10.34106 > 192.168.20.20.80: Flags [S], seq 3784677476, win 64240, options [mss 1460,sackOK,TS val 3980466436 ecr 0,nop,wscale 7], length 0
+16:47:51.214152 enp0s10 In  IP 192.168.20.20.80 > 192.168.10.10.34106: Flags [S.], seq 2389698730, ack 3784677477, win 65160, options [mss 1460,sackOK,TS val 1492590033 ecr 3980466436,nop,ws
+16:47:51.214519 enp0s9 Out IP 192.168.20.20.80 > 192.168.10.10.34106: Flags [S.], seq 2389698730, ack 3784677477, win 65160, options [mss 1460,sackOK,TS val 1492590033 ecr 3980466436,nop,wsc
+16:47:51.215424 enp0s9 In  IP 192.168.10.10.34106 > 192.168.20.20.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 3980466441 ecr 1492590033], length 0
+16:47:51.215517 enp0s10 Out IP 192.168.10.10.34106 > 192.168.20.20.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 3980466441 ecr 1492590033], length 0
+16:47:51.221333 enp0s9 In  IP 192.168.10.10.34106 > 192.168.20.20.80: Flags [P.], seq 1:78, ack 1, win 502, options [nop,nop,TS val 3980466446 ecr 1492590033], length 77: HTTP: GET / HTTP/1.
+16:47:51.221444 enp0s10 Out IP 192.168.10.10.34106 > 192.168.20.20.80: Flags [P.], seq 1:78, ack 1, win 502, options [nop,nop,TS val 3980466446 ecr 1492590033], length 77: HTTP: GET / HTTP/1
+16:47:51.222677 enp0s10 In  IP 192.168.20.20.80 > 192.168.10.10.34106: Flags [.], ack 78, win 509, options [nop,nop,TS val 1492590043 ecr 3980466446], length 0
+16:47:51.222773 enp0s9 Out IP 192.168.20.20.80 > 192.168.10.10.34106: Flags [.], ack 78, win 509, options [nop,nop,TS val 1492590043 ecr 3980466446], length 0
+16:47:51.239389 enp0s10 In  IP 192.168.20.20.80 > 192.168.10.10.34106: Flags [P.], seq 1:186, ack 78, win 509, options [nop,nop,TS val 1492590059 ecr 3980466446], length 185: HTTP: HTTP/1.0 
+16:47:51.239556 enp0s9 Out IP 192.168.20.20.80 > 192.168.10.10.34106: Flags [P.], seq 1:186, ack 78, win 509, options [nop,nop,TS val 1492590059 ecr 3980466446], length 185: HTTP: HTTP/1.0 2
+16:47:51.240446 enp0s9 In  IP 192.168.10.10.34106 > 192.168.20.20.80: Flags [.], ack 186, win 501, options [nop,nop,TS val 3980466466 ecr 1492590059], length 0
+16:47:51.240540 enp0s10 Out IP 192.168.10.10.34106 > 192.168.20.20.80: Flags [.], ack 186, win 501, options [nop,nop,TS val 3980466466 ecr 1492590059], length 0
+16:47:51.242009 enp0s10 In  IP 192.168.20.20.80 > 192.168.10.10.34106: Flags [P.], seq 186:205, ack 78, win 509, options [nop,nop,TS val 1492590062 ecr 3980466466], length 19: HTTP
+16:47:51.242101 enp0s9 Out IP 192.168.20.20.80 > 192.168.10.10.34106: Flags [P.], seq 186:205, ack 78, win 509, options [nop,nop,TS val 1492590062 ecr 3980466466], length 19: HTTP
+16:47:51.242829 enp0s9 In  IP 192.168.10.10.34106 > 192.168.20.20.80: Flags [.], ack 205, win 501, options [nop,nop,TS val 3980466468 ecr 1492590062], length 0
+16:47:51.242903 enp0s10 Out IP 192.168.10.10.34106 > 192.168.20.20.80: Flags [.], ack 205, win 501, options [nop,nop,TS val 3980466468 ecr 1492590062], length 0
+16:47:51.243288 enp0s10 In  IP 192.168.20.20.80 > 192.168.10.10.34106: Flags [F.], seq 205, ack 78, win 509, options [nop,nop,TS val 1492590063 ecr 3980466466], length 0
+16:47:51.243456 enp0s9 Out IP 192.168.20.20.80 > 192.168.10.10.34106: Flags [F.], seq 205, ack 78, win 509, options [nop,nop,TS val 1492590063 ecr 3980466466], length 0
+16:47:51.250714 enp0s9 In  IP 192.168.10.10.34106 > 192.168.20.20.80: Flags [F.], seq 78, ack 206, win 501, options [nop,nop,TS val 3980466476 ecr 1492590063], length 0
+16:47:51.250805 enp0s10 Out IP 192.168.10.10.34106 > 192.168.20.20.80: Flags [F.], seq 78, ack 206, win 501, options [nop,nop,TS val 3980466476 ecr 1492590063], length 0
+16:47:51.251549 enp0s10 In  IP 192.168.20.20.80 > 192.168.10.10.34106: Flags [.], ack 79, win 509, options [nop,nop,TS val 1492590072 ecr 3980466476], length 0
+16:47:51.251643 enp0s9 Out IP 192.168.20.20.80 > 192.168.10.10.34106: Flags [.], ack 79, win 509, options [nop,nop,TS val 1492590072 ecr 3980466476], length 0
+16:48:19.014382 enp0s9 In  IP 192.168.10.10.45420 > 192.168.20.20.80: Flags [S], seq 3203653080, win 64240, options [mss 1460,sackOK,TS val 2680352668 ecr 0,nop,wscale 7], length 0
+16:48:19.014740 enp0s10 Out IP 192.168.10.10.45420 > 192.168.20.20.80: Flags [S], seq 3203653080, win 64240, options [mss 1460,sackOK,TS val 2680352668 ecr 0,nop,wscale 7], length 0
+16:48:19.023733 enp0s10 In  IP 192.168.20.20.80 > 192.168.10.10.45420: Flags [S.], seq 2764613730, ack 3203653081, win 65160, options [mss 1460,sackOK,TS val 1492617843 ecr 2680352668,nop,ws
+16:48:19.023894 enp0s9 Out IP 192.168.20.20.80 > 192.168.10.10.45420: Flags [S.], seq 2764613730, ack 3203653081, win 65160, options [mss 1460,sackOK,TS val 1492617843 ecr 2680352668,nop,wsc
+16:48:19.024620 enp0s9 In  IP 192.168.10.10.45420 > 192.168.20.20.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 2680352679 ecr 1492617843], length 0
+16:48:19.024727 enp0s10 Out IP 192.168.10.10.45420 > 192.168.20.20.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 2680352679 ecr 1492617843], length 0
+16:48:19.029491 enp0s9 In  IP 192.168.10.10.45420 > 192.168.20.20.80: Flags [P.], seq 1:78, ack 1, win 502, options [nop,nop,TS val 2680352684 ecr 1492617843], length 77: HTTP: GET / HTTP/1.
+16:48:19.029610 enp0s10 Out IP 192.168.10.10.45420 > 192.168.20.20.80: Flags [P.], seq 1:78, ack 1, win 502, options [nop,nop,TS val 2680352684 ecr 1492617843], length 77: HTTP: GET / HTTP/1
+16:48:19.030766 enp0s10 In  IP 192.168.20.20.80 > 192.168.10.10.45420: Flags [.], ack 78, win 509, options [nop,nop,TS val 1492617850 ecr 2680352684], length 0
+16:48:19.030862 enp0s9 Out IP 192.168.20.20.80 > 192.168.10.10.45420: Flags [.], ack 78, win 509, options [nop,nop,TS val 1492617850 ecr 2680352684], length 0
+16:48:24.007420 enp0s9 In  IP 192.168.10.10.45420 > 192.168.20.20.80: Flags [F.], seq 78, ack 1, win 502, options [nop,nop,TS val 2680357661 ecr 1492617850], length 0
+16:48:24.007692 enp0s10 Out IP 192.168.10.10.45420 > 192.168.20.20.80: Flags [F.], seq 78, ack 1, win 502, options [nop,nop,TS val 2680357661 ecr 1492617850], length 0
+16:48:24.050367 enp0s10 In  IP 192.168.20.20.80 > 192.168.10.10.45420: Flags [.], ack 79, win 509, options [nop,nop,TS val 1492622869 ecr 2680357661], length 0
+16:48:24.050936 enp0s9 Out IP 192.168.20.20.80 > 192.168.10.10.45420: Flags [.], ack 79, win 509, options [nop,nop,TS val 1492622869 ecr 2680357661], length 0
+16:48:34.648656 enp0s10 In  IP 192.168.20.20.80 > 192.168.10.10.45420: Flags [P.], seq 1:186, ack 79, win 509, options [nop,nop,TS val 1492633466 ecr 2680357661], length 185: HTTP: HTTP/1.0 
+16:48:34.648937 enp0s9 Out IP 192.168.20.20.80 > 192.168.10.10.45420: Flags [P.], seq 1:186, ack 79, win 509, options [nop,nop,TS val 1492633466 ecr 2680357661], length 185: HTTP: HTTP/1.0 2
+16:48:34.653358 enp0s9 In  IP 192.168.10.10.45420 > 192.168.20.20.80: Flags [R], seq 3203653159, win 0, length 0
+16:48:34.653631 enp0s10 Out IP 192.168.10.10.45420 > 192.168.20.20.80: Flags [R], seq 3203653159, win 0, length 0
+
+
+######## 7: Arch  [15:48:44]
+192.168.20.20
+codice 0
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connected to 192.168.10.1:53.
+Ncat: 5 bytes sent, 0 bytes received in 2.99 seconds.
+codice 0
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connected to 192.168.10.1:5000.
+Ncat: Connection refused.
+codice 1
+
+######## 7: Debian, buco nero  [15:48:59]
+
+######## 7: Arch  [15:49:05]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connected to 192.168.20.20:5000.
+Ncat: 5 bytes sent, 0 bytes received in 2.99 seconds.
+codice 0
+
+######## 7: Debian, togli  [15:49:11]
+
+######## 7: Arch, strada libera  [15:49:16]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connected to 192.168.20.20:5000.
+Ncat: No route to host.
+codice 1
+---- la cattura, dal router
+16:48:51.599481 IP 192.168.10.10.50801 > 192.168.10.1.53: 41354+ [1au] A? net-rocky.filiale.internal. (67)
+16:48:51.601881 IP 192.168.10.1.53 > 192.168.10.10.50801: 41354* 1/0/1 A 192.168.20.20 (71)
+16:48:52.255638 IP 192.168.10.10.40198 > 192.168.10.1.53: domain [length 5 < 12] (invalid)
+16:48:55.428364 IP 192.168.10.10.57325 > 192.168.10.1.5000: UDP, length 5
+16:48:55.429949 IP 192.168.10.1 > 192.168.10.10: ICMP 192.168.10.1 udp port 5000 unreachable, length 41
+16:49:07.938216 IP 192.168.10.10.36981 > 192.168.20.20.5000: UDP, length 5
+16:49:19.201251 IP 192.168.10.10.50699 > 192.168.20.20.5000: UDP, length 5
+16:49:19.210217 IP 192.168.20.20 > 192.168.10.10: ICMP host 192.168.20.20 unreachable - admin prohibited filter, length 41
+
+
+######## 8.1  [15:49:28]
+active
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                          
+LISTEN 0      5            0.0.0.0:8080      0.0.0.0:*    users:(("python3",pid=700,fd=3))
+
+######## 8.2  [15:49:38]
+Bacheca della filiale
+codice 0
+
+######## 8.3  [15:49:44]
+cockpit dhcpv6-client http ssh
+8080/tcp
+
+######## 8.4 e 8.5  [15:50:01]
+192.168.20.20   net-rocky.filiale.internal
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connected to 192.168.20.20:8080.
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.9.25
+Date: Tue, 29 Dec 2026 15:50:16 GMT
+Content-type: text/html
+Content-Length: 22
+Last-Modified: Tue, 29 Dec 2026 15:35:22 GMT
+
+Bacheca della filiale
+Ncat: 18 bytes sent, 207 bytes received in 0.60 seconds.
+codice 0
+Bacheca della filiale
+codice 0
+Ncat: Version 7.95 ( https://nmap.org/ncat )
+Ncat: Connected to 192.168.20.20:8080.
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.9.25
+Date: Tue, 29 Dec 2026 15:50:10 GMT
+Content-type: text/html
+Content-Length: 22
+Last-Modified: Tue, 29 Dec 2026 15:35:22 GMT
+
+Bacheca della filiale
+Ncat: 18 bytes sent, 207 bytes received in 0.84 seconds.
+codice 0
+tcpdump: WARNING: any: That device doesn't support promiscuous mode
+(Promiscuous mode not supported on the "any" device)
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on any, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 262144 bytes
+16:50:15.220329 enp0s9 In  IP 192.168.10.10.53984 > 192.168.20.20.8080: Flags [S], seq 891673475, win 64240, options [mss 1460,sackOK,TS val 3757093259 ecr 0,nop,wscale 7], length 0
+16:50:15.220724 enp0s10 Out IP 192.168.10.10.53984 > 192.168.20.20.8080: Flags [S], seq 891673475, win 64240, options [mss 1460,sackOK,TS val 3757093259 ecr 0,nop,wscale 7], length 0
+16:50:15.222985 enp0s10 In  IP 192.168.20.20.8080 > 192.168.10.10.53984: Flags [S.], seq 1861338454, ack 891673476, win 65160, options [mss 1460,sackOK,TS val 1492734043 ecr 3757093259,nop,w
+16:50:15.223093 enp0s9 Out IP 192.168.20.20.8080 > 192.168.10.10.53984: Flags [S.], seq 1861338454, ack 891673476, win 65160, options [mss 1460,sackOK,TS val 1492734043 ecr 3757093259,nop,ws
+16:50:15.224796 enp0s9 In  IP 192.168.10.10.53984 > 192.168.20.20.8080: Flags [.], ack 1, win 502, options [nop,nop,TS val 3757093264 ecr 1492734043], length 0
+16:50:15.224888 enp0s10 Out IP 192.168.10.10.53984 > 192.168.20.20.8080: Flags [.], ack 1, win 502, options [nop,nop,TS val 3757093264 ecr 1492734043], length 0
+16:50:15.232590 enp0s9 In  IP 192.168.10.10.53984 > 192.168.20.20.8080: Flags [P.], seq 1:19, ack 1, win 502, options [nop,nop,TS val 3757093271 ecr 1492734043], length 18: HTTP: GET / HTTP/
+16:50:15.232593 enp0s9 In  IP 192.168.10.10.53984 > 192.168.20.20.8080: Flags [F.], seq 19, ack 1, win 502, options [nop,nop,TS val 3757093272 ecr 1492734043], length 0
+16:50:15.232710 enp0s10 Out IP 192.168.10.10.53984 > 192.168.20.20.8080: Flags [P.], seq 1:19, ack 1, win 502, options [nop,nop,TS val 3757093271 ecr 1492734043], length 18: HTTP: GET / HTTP
+16:50:15.232815 enp0s10 Out IP 192.168.10.10.53984 > 192.168.20.20.8080: Flags [F.], seq 19, ack 1, win 502, options [nop,nop,TS val 3757093272 ecr 1492734043], length 0
+16:50:15.233761 enp0s10 In  IP 192.168.20.20.8080 > 192.168.10.10.53984: Flags [.], ack 19, win 509, options [nop,nop,TS val 1492734054 ecr 3757093271], length 0
+16:50:15.233859 enp0s9 Out IP 192.168.20.20.8080 > 192.168.10.10.53984: Flags [.], ack 19, win 509, options [nop,nop,TS val 1492734054 ecr 3757093271], length 0
+16:50:15.250909 enp0s10 In  IP 192.168.20.20.8080 > 192.168.10.10.53984: Flags [P.], seq 1:186, ack 20, win 509, options [nop,nop,TS val 1492734070 ecr 3757093272], length 185: HTTP: HTTP/1.
+16:50:15.251038 enp0s9 Out IP 192.168.20.20.8080 > 192.168.10.10.53984: Flags [P.], seq 1:186, ack 20, win 509, options [nop,nop,TS val 1492734070 ecr 3757093272], length 185: HTTP: HTTP/1.0
+16:50:15.252228 enp0s9 In  IP 192.168.10.10.53984 > 192.168.20.20.8080: Flags [.], ack 186, win 501, options [nop,nop,TS val 3757093291 ecr 1492734070], length 0
+16:50:15.252326 enp0s10 Out IP 192.168.10.10.53984 > 192.168.20.20.8080: Flags [.], ack 186, win 501, options [nop,nop,TS val 3757093291 ecr 1492734070], length 0
+16:50:15.253435 enp0s10 In  IP 192.168.20.20.8080 > 192.168.10.10.53984: Flags [FP.], seq 186:208, ack 20, win 509, options [nop,nop,TS val 1492734073 ecr 3757093272], length 22: HTTP
+16:50:15.253523 enp0s9 Out IP 192.168.20.20.8080 > 192.168.10.10.53984: Flags [FP.], seq 186:208, ack 20, win 509, options [nop,nop,TS val 1492734073 ecr 3757093272], length 22: HTTP
+16:50:15.254433 enp0s9 In  IP 192.168.10.10.53984 > 192.168.20.20.8080: Flags [.], ack 209, win 501, options [nop,nop,TS val 3757093294 ecr 1492734073], length 0
+16:50:15.254674 enp0s10 Out IP 192.168.10.10.53984 > 192.168.20.20.8080: Flags [.], ack 209, win 501, options [nop,nop,TS val 3757093294 ecr 1492734073], length 0
+16:50:15.568260 enp0s9 In  IP 192.168.10.10.53998 > 192.168.20.20.8080: Flags [S], seq 2481763950, win 64240, options [mss 1460,sackOK,TS val 1158323761 ecr 0,nop,wscale 7], length 0
+16:50:15.568538 enp0s10 Out IP 192.168.10.10.53998 > 192.168.20.20.8080: Flags [S], seq 2481763950, win 64240, options [mss 1460,sackOK,TS val 1158323761 ecr 0,nop,wscale 7], length 0
+16:50:15.569805 enp0s10 In  IP 192.168.20.20.8080 > 192.168.10.10.53998: Flags [S.], seq 3822378476, ack 2481763951, win 65160, options [mss 1460,sackOK,TS val 1492734390 ecr 1158323761,nop,
+16:50:15.570015 enp0s9 Out IP 192.168.20.20.8080 > 192.168.10.10.53998: Flags [S.], seq 3822378476, ack 2481763951, win 65160, options [mss 1460,sackOK,TS val 1492734390 ecr 1158323761,nop,w
+16:50:15.571062 enp0s9 In  IP 192.168.10.10.53998 > 192.168.20.20.8080: Flags [.], ack 1, win 502, options [nop,nop,TS val 1158323764 ecr 1492734390], length 0
+16:50:15.571183 enp0s10 Out IP 192.168.10.10.53998 > 192.168.20.20.8080: Flags [.], ack 1, win 502, options [nop,nop,TS val 1158323764 ecr 1492734390], length 0
+16:50:15.579716 enp0s9 In  IP 192.168.10.10.53998 > 192.168.20.20.8080: Flags [P.], seq 1:91, ack 1, win 502, options [nop,nop,TS val 1158323773 ecr 1492734390], length 90: HTTP: GET / HTTP/
+16:50:15.579839 enp0s10 Out IP 192.168.10.10.53998 > 192.168.20.20.8080: Flags [P.], seq 1:91, ack 1, win 502, options [nop,nop,TS val 1158323773 ecr 1492734390], length 90: HTTP: GET / HTTP
+16:50:15.581310 enp0s10 In  IP 192.168.20.20.8080 > 192.168.10.10.53998: Flags [.], ack 91, win 509, options [nop,nop,TS val 1492734401 ecr 1158323773], length 0
+16:50:15.581409 enp0s9 Out IP 192.168.20.20.8080 > 192.168.10.10.53998: Flags [.], ack 91, win 509, options [nop,nop,TS val 1492734401 ecr 1158323773], length 0
+16:50:15.595269 enp0s10 In  IP 192.168.20.20.8080 > 192.168.10.10.53998: Flags [P.], seq 1:186, ack 91, win 509, options [nop,nop,TS val 1492734415 ecr 1158323773], length 185: HTTP: HTTP/1.
+16:50:15.595384 enp0s9 Out IP 192.168.20.20.8080 > 192.168.10.10.53998: Flags [P.], seq 1:186, ack 91, win 509, options [nop,nop,TS val 1492734415 ecr 1158323773], length 185: HTTP: HTTP/1.0
+16:50:15.595908 enp0s10 In  IP 192.168.20.20.8080 > 192.168.10.10.53998: Flags [FP.], seq 186:208, ack 91, win 509, options [nop,nop,TS val 1492734416 ecr 1158323773], length 22: HTTP
+16:50:15.596056 enp0s9 Out IP 192.168.20.20.8080 > 192.168.10.10.53998: Flags [FP.], seq 186:208, ack 91, win 509, options [nop,nop,TS val 1492734416 ecr 1158323773], length 22: HTTP
+16:50:15.596442 enp0s9 In  IP 192.168.10.10.53998 > 192.168.20.20.8080: Flags [.], ack 186, win 501, options [nop,nop,TS val 1158323790 ecr 1492734415], length 0
+16:50:15.596495 enp0s10 Out IP 192.168.10.10.53998 > 192.168.20.20.8080: Flags [.], ack 186, win 501, options [nop,nop,TS val 1158323790 ecr 1492734415], length 0
+16:50:15.605256 enp0s9 In  IP 192.168.10.10.53998 > 192.168.20.20.8080: Flags [F.], seq 91, ack 209, win 501, options [nop,nop,TS val 1158323798 ecr 1492734416], length 0
+16:50:15.605358 enp0s10 Out IP 192.168.10.10.53998 > 192.168.20.20.8080: Flags [F.], seq 91, ack 209, win 501, options [nop,nop,TS val 1158323798 ecr 1492734416], length 0
+16:50:15.606269 enp0s10 In  IP 192.168.20.20.8080 > 192.168.10.10.53998: Flags [.], ack 92, win 509, options [nop,nop,TS val 1492734426 ecr 1158323798], length 0
+16:50:15.606381 enp0s9 Out IP 192.168.20.20.8080 > 192.168.10.10.53998: Flags [.], ack 92, win 509, options [nop,nop,TS val 1492734426 ecr 1158323798], length 0
+
+40 packets captured
+44 packets received by filter
+0 packets dropped by kernel
+
+######## 8: togli la bacheca, Rocky  [15:50:52]
+Removed "/etc/systemd/system/multi-user.target.wants/bacheca.service".
+success
+success
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+

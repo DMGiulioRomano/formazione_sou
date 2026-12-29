@@ -1,0 +1,28 @@
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 10987b85-5744-4783-9177-381748f9da2f
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 6cb39ff6-76ea-48e1-bf36-c1fae8f3b423
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: ccafbf53-24d3-4140-89c9-9284a9f479d4
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 6d3ad28a-680b-47e4-90ec-54e2cf5f15b5
+Istantanea 'fine-07' su: net-debian net-arch net-rocky net-arch2
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+net-rocky: spegnimento chiesto
+Restoring snapshot 'fine-07' (10987b85-5744-4783-9177-381748f9da2f)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Restoring snapshot 'fine-07' (6cb39ff6-76ea-48e1-bf36-c1fae8f3b423)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Restoring snapshot 'fine-07' (ccafbf53-24d3-4140-89c9-9284a9f479d4)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Restoring snapshot 'fine-07' (6d3ad28a-680b-47e4-90ec-54e2cf5f15b5)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Ripristinata 'fine-07' su: net-debian net-arch net-rocky net-arch2
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.

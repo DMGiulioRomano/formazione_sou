@@ -1,0 +1,10 @@
+== connessione persa dopo 3 s
+ritardo 3: rc=2; ultime: Interrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== connessione persa dopo 8 s
+ritardo 8: rc=2; ultime: Interrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== connessione persa dopo 14 s
+ritardo 14: rc=2; ultime: Interrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+FINE [15:22:27]

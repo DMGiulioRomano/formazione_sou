@@ -1,0 +1,238 @@
+
+=== GIUSTA disable --now, start
+We trust you have received the usual lecture from the local System
+Administrator. It usually boils down to these three things:
+    #1) Respect the privacy of others.
+    #2) Think before you type.
+    #3) With great power comes great responsibility.
+For security reasons, the password you type will not be visible.
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+Removed "/etc/systemd/system/multi-user.target.wants/sito-prova.service".
+-- Verifica prima [14:02:24]
+da fuori: Sito della filiale
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess 
+LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=12928,fd=3))
+MainPID=12928
+active
+active
+enabled
+enabled
+failed: 
+running
+-- Verifica dopo il riavvio [14:05:36]
+da fuori: Sito della filiale
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess 
+LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=832,fd=3))
+MainPID=832
+active
+active
+enabled
+enabled
+failed: 
+
+=== SBAGLIATA copia uccisa, sito avviato
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+-- Verifica prima [14:06:57]
+da fuori: Sito della filiale
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess 
+LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=2381,fd=3))
+MainPID=2381
+active
+active
+enabled
+enabled
+failed: 
+degraded
+-- Verifica dopo il riavvio [14:11:06]
+da fuori: curl: (7) Failed to connect to 192.168.20.20 port 80 after 7 ms: Couldn't connect to server
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess 
+LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=714,fd=3))
+MainPID=0
+failed
+active
+enabled
+enabled
+failed: sito.service 
+
+=== SBAGLIATA riavviato solo sito
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+-- Verifica prima [14:12:32]
+da fuori: curl: (7) Failed to connect to 192.168.20.20 port 80 after 1 ms: Couldn't connect to server
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess 
+LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=2328,fd=3))
+MainPID=0
+failed
+active
+enabled
+enabled
+failed: sito.service 
+degraded
+-- Verifica dopo il riavvio [14:16:03]
+da fuori: curl: (7) Failed to connect to 192.168.20.20 port 80 after 8 ms: Couldn't connect to server
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess 
+LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=711,fd=3))
+MainPID=0
+failed
+active
+enabled
+enabled
+failed: sito.service 
+
+=== GIUSTA copia su 8081, cambiata solo la riga ExecStart (e non il controllo di ExecStartPost)
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+Job for sito-prova.service failed because the control process exited with error code.
+See "systemctl status sito-prova.service" and "journalctl -xeu sito-prova.service" for details.
+-- Verifica prima [14:18:01]
+da fuori: Sito della filiale
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess 
+LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=2453,fd=3))
+MainPID=2453
+active
+active
+enabled
+enabled
+failed: sito-prova.service 
+degraded
+-- Verifica dopo il riavvio [14:21:42]
+da fuori: Sito della filiale
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess 
+LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=895,fd=3))
+MainPID=895
+active
+active
+enabled
+enabled
+failed: sito-prova.service 
+
+=== SBAGLIATA ordine rovesciato: sito prima della copia
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+-- Verifica prima [14:23:04]
+da fuori: Sito della filiale
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess 
+LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=2438,fd=3))
+MainPID=2438
+active
+active
+enabled
+enabled
+failed: 
+degraded
+-- Verifica dopo il riavvio [14:26:24]
+da fuori: curl: (7) Failed to connect to 192.168.20.20 port 80 after 7 ms: Couldn't connect to server
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess 
+LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=831,fd=3))
+MainPID=0
+failed
+active
+enabled
+enabled
+failed: sito.service 
+
+=== SBAGLIATA copia su 0.0.0.0
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+-- Verifica prima [14:27:48]
+da fuori: Sito della filiale
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess 
+LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=2422,fd=3))
+MainPID=0
+failed
+active
+enabled
+enabled
+failed: sito.service 
+degraded
+-- Verifica dopo il riavvio [14:31:04]
+da fuori: Sito della filiale
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess 
+LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=711,fd=3))
+MainPID=0
+failed
+active
+enabled
+enabled
+failed: sito.service 
+
+=== SBAGLIATA sito su 192.168.20.20
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+-- Verifica prima [14:32:21]
+da fuori: Sito della filiale
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess 
+LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=2331,fd=3))
+LISTEN 0 5 192.168.20.20:80 0.0.0.0:* users:(("python3",pid=2429,fd=3))
+MainPID=2429
+active
+active
+enabled
+enabled
+failed: 
+running
+-- Verifica dopo il riavvio [14:35:11]
+da fuori: Sito della filiale
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess 
+LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=708,fd=3))
+LISTEN 0 5 192.168.20.20:80 0.0.0.0:* users:(("python3",pid=830,fd=3))
+MainPID=830
+active
+active
+enabled
+enabled
+failed: 
+
+=== GIUSTA file tolto
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+Removed "/etc/systemd/system/multi-user.target.wants/sito-prova.service".
+-- Verifica prima [14:36:38]
+da fuori: Sito della filiale
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess 
+LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=2463,fd=3))
+MainPID=2463
+active
+active
+enabled
+enabled
+failed: 
+running
+-- Verifica dopo il riavvio [14:40:43]
+da fuori: Sito della filiale
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess 
+LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=833,fd=3))
+MainPID=833
+active
+active
+enabled
+enabled
+failed: 
+
+=== SBAGLIATA Restart=always su sito
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+-- Verifica prima [14:42:46]
+da fuori: Sito della filiale
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess 
+LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=2431,fd=3))
+MainPID=2431
+active
+active
+enabled
+enabled
+failed: 
+running
+-- Verifica dopo il riavvio [14:47:23]
+da fuori: curl: (7) Failed to connect to 192.168.20.20 port 80 after 7 ms: Couldn't connect to server
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess 
+LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=732,fd=3))
+MainPID=0
+activating
+active
+enabled
+enabled
+failed: 
+FINE [14:47:30]

@@ -1,0 +1,33 @@
+
+== collegato e nessuna risposta, per colpa della strada (MTU)
+LISTEN 0      10     0.0.0.0:8090 0.0.0.0:*
+LISTEN 0      10        [::]:8090    [::]:*
+curl: (28) Operation timed out after 6002 milliseconds with 0 bytes received
+strada stretta: codice 28
+LISTEN 0      10     0.0.0.0:8090 0.0.0.0:*
+LISTEN 0      10        [::]:8090    [::]:*
+6000 byte
+strada a posto: codice 0
+Failed to stop pagina.service: Unit pagina.service not loaded.
+
+== venti rifiuti del firewall di fila, dal Mac (gestione), veloci
+Ncat: No route to host. 58 ms
+Ncat: No route to host. 80 ms
+Ncat: No route to host. 76 ms
+Ncat: No route to host. 77 ms
+Ncat: No route to host. 77 ms
+Ncat: No route to host. 56 ms
+Ncat: No route to host. 1080 ms
+Ncat: No route to host. 1087 ms
+Ncat: No route to host. 1051 ms
+Ncat: No route to host. 1086 ms
+Ncat: No route to host. 1086 ms
+Ncat: No route to host. 1053 ms
+Ncat: No route to host. 1053 ms
+Ncat: No route to host. 1086 ms
+Ncat: No route to host. 49 ms
+Ncat: No route to host. 1066 ms
+Ncat: No route to host. 1057 ms
+Ncat: No route to host. 1082 ms
+Ncat: No route to host. 1056 ms
+Ncat: No route to host. 1084 ms

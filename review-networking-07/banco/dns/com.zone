@@ -1,0 +1,5 @@
+$ORIGIN com.
+$TTL 172800
+@ 900 IN SOA a.gtld-servers.net. nstld.verisign-grs.com. 1766900000 1800 900 604800 900
+@ IN NS a.gtld-servers.net.
+example IN NS a.iana-servers.net.

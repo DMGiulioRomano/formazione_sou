@@ -1,0 +1,36 @@
+
+######## guasto  [16:21:41]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+
+######## dalla Arch  [16:23:12]
+curl: (7) Failed to connect to sito.filiale.internal:80 after 106 ms: Could not connect to server
+codice 7
+Ncat: Connection refused.
+
+######## riparazione: sudo systemctl disable --now sito-prova; sudo rm /etc/systemd/system/sito-prova.service; sudo systemctl daemon-reload; sudo systemctl restart sito  [16:23:20]
+Removed "/etc/systemd/system/multi-user.target.wants/sito-prova.service".
+
+######## Verifica: Arch  [16:23:49]
+Sito della filiale
+codice 0
+
+######## Verifica: Rocky  [16:23:58]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      5            0.0.0.0:80        0.0.0.0:*    users:(("python3",pid=2658,fd=3))
+MainPID=2658
+active
+active
+enabled
+enabled
+
+######## È rimasto qualcosa? Debian  [16:24:08]
+inactive
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+######## Rocky  [16:24:16]
+inactive
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+0 loaded units listed.

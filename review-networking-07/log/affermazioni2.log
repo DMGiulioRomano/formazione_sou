@@ -1,0 +1,37 @@
+
+== ritmo dei SYN dalla Arch e dalla Rocky, con il buco nero (20 s)
+Ncat: No route to host.
+In 1798559621.126862 192.168.20.20.57994 192.168.10.10.81:
+In 1798559622.776482 192.168.10.10.55898 192.168.20.20.80:
+In 1798559623.175242 192.168.20.20.57994 192.168.10.10.81:
+In 1798559623.828971 192.168.10.10.55898 192.168.20.20.80:
+In 1798559624.852989 192.168.10.10.55898 192.168.20.20.80:
+In 1798559625.877059 192.168.10.10.55898 192.168.20.20.80:
+In 1798559626.900807 192.168.10.10.55898 192.168.20.20.80:
+In 1798559627.205202 192.168.20.20.57994 192.168.10.10.81:
+In 1798559627.925228 192.168.10.10.55898 192.168.20.20.80:
+In 1798559629.973048 192.168.10.10.55898 192.168.20.20.80:
+In 1798559635.589497 192.168.20.20.57994 192.168.10.10.81:
+   
+
+== collegato e nessuna risposta, per colpa della strada (MTU)
+curl: (7) Failed to connect to 192.168.20.20:8090 after 26 ms: Could not connect to server
+codice 7
+curl: (7) Failed to connect to 192.168.20.20:8090 after 31 ms: Could not connect to server
+0 byte
+strada a posto: codice 7
+
+== senza -w e -m: ncat e curl
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: TIMEOUT.
+
+real	0m11.814s
+user	0m0.790s
+sys	0m0.198s
+curl: (28) Failed to connect to 192.168.20.20:80 after 136115 ms: Could not connect to server
+
+real	2m17.317s
+user	0m0.429s
+sys	0m0.186s
+./affermazioni07.sh: line 21: syntax error near unexpected token `)'
+./affermazioni07.sh: line 21: `nc) 2>&1; readlink -f $(command -v nc) /dev/null; command -v ncat curl'; done; }'

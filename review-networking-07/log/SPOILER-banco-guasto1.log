@@ -1,0 +1,112 @@
+
+######## Il sintomo: Arch  [16:04:45]
+curl: (7) Failed to connect to sito.filiale.internal:80 after 148 ms: Could not connect to server
+codice 7
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connection refused.
+codice 1
+
+######## Il sintomo: Rocky  [16:04:51]
+Sito della filiale
+codice 0
+
+######## indizio 2: la prova del collega con l'indirizzo vero  [16:05:05]
+curl: (7) Failed to connect to 192.168.20.20 port 80: Connection refused
+codice 7
+
+######## indizio 3: ss, e il PID  [16:05:10]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      5          127.0.0.1:80        0.0.0.0:*    users:(("python3",pid=3902,fd=3))
+● sito-prova.service - Sito della filiale, copia di prova
+     Loaded: loaded (/etc/systemd/system/sito-prova.service; enabled; preset: disabled)
+     Active: active (running) since Tue 2026-12-29 16:04:01 UTC; 1min 16s ago
+    Process: 3903 ExecStartPost=/usr/bin/curl -s -o /dev/null --retry 30 --retry-delay 1 --retry-connrefused http://127.0.0.1/ (code=exited, status=0/SUCCESS)
+   Main PID: 3902 (python3)
+      Tasks: 1 (limit: 4290)
+     Memory: 9.7M (peak: 11.5M)
+        CPU: 2.152s
+     CGroup: /system.slice/sito-prova.service
+             └─3902 /usr/bin/python3 -m http.server 80 --bind 127.0.0.1 --directory /srv/sito
+
+######## indizio 4: il registro  [16:05:18]
+× sito.service - Sito della filiale
+     Loaded: loaded (/etc/systemd/system/sito.service; enabled; preset: disabled)
+     Active: failed (Result: exit-code) since Tue 2026-12-29 16:04:04 UTC; 1min 18s ago
+   Duration: 2.821s
+    Process: 3907 ExecStart=/usr/bin/python3 -m http.server 80 --bind 0.0.0.0 --directory /srv/sito (code=exited, status=1/FAILURE)
+   Main PID: 3907 (code=exited, status=1/FAILURE)
+        CPU: 1.711s
+
+Dec 29 16:04:04 net-rocky python3[3907]:   File "/usr/lib64/python3.9/http/server.py", line 1302, in server_bind
+Dec 29 16:04:04 net-rocky python3[3907]:     return super().server_bind()
+Dec 29 16:04:04 net-rocky python3[3907]:   File "/usr/lib64/python3.9/http/server.py", line 137, in server_bind
+Dec 29 16:04:04 net-rocky python3[3907]:     socketserver.TCPServer.server_bind(self)
+Dec 29 16:04:04 net-rocky python3[3907]:   File "/usr/lib64/python3.9/socketserver.py", line 466, in server_bind
+Dec 29 16:04:04 net-rocky python3[3907]:     self.socket.bind(self.server_address)
+Dec 29 16:04:04 net-rocky python3[3907]: OSError: [Errno 98] Address already in use
+Dec 29 16:04:04 net-rocky systemd[1]: sito.service: Main process exited, code=exited, status=1/FAILURE
+Dec 29 16:04:04 net-rocky systemd[1]: sito.service: Failed with result 'exit-code'.
+Dec 29 16:04:04 net-rocky systemd[1]: sito.service: Consumed 1.711s CPU time.
+Dec 29 16:04:04 net-rocky python3[3907]:   File "/usr/lib64/python3.9/socketserver.py", line 452, in __init__
+Dec 29 16:04:04 net-rocky python3[3907]:     self.server_bind()
+Dec 29 16:04:04 net-rocky python3[3907]:   File "/usr/lib64/python3.9/http/server.py", line 1302, in server_bind
+Dec 29 16:04:04 net-rocky python3[3907]:     return super().server_bind()
+Dec 29 16:04:04 net-rocky python3[3907]:   File "/usr/lib64/python3.9/http/server.py", line 137, in server_bind
+Dec 29 16:04:04 net-rocky python3[3907]:     socketserver.TCPServer.server_bind(self)
+Dec 29 16:04:04 net-rocky python3[3907]:   File "/usr/lib64/python3.9/socketserver.py", line 466, in server_bind
+Dec 29 16:04:04 net-rocky python3[3907]:     self.socket.bind(self.server_address)
+Dec 29 16:04:04 net-rocky python3[3907]: OSError: [Errno 98] Address already in use
+Dec 29 16:04:04 net-rocky systemd[1]: sito.service: Main process exited, code=exited, status=1/FAILURE
+Dec 29 16:04:04 net-rocky systemd[1]: sito.service: Failed with result 'exit-code'.
+Dec 29 16:04:04 net-rocky systemd[1]: sito.service: Consumed 1.711s CPU time.
+
+######## riparazione: sudo systemctl disable --now sito-prova; sudo systemctl start sito  [16:05:24]
+Removed "/etc/systemd/system/multi-user.target.wants/sito-prova.service".
+
+######## Verifica: Arch  [16:05:50]
+Sito della filiale
+codice 0
+
+######## Verifica: Rocky  [16:06:00]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      5            0.0.0.0:80        0.0.0.0:*    users:(("python3",pid=4171,fd=3))
+MainPID=4171
+active
+active
+enabled
+enabled
+
+######## Mac: make rete-spegni, make rete-avvia  [16:06:16]
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+net-rocky: spegnimento chiesto
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+16:11:12
+
+######## Verifica: Arch  [16:11:12]
+Sito della filiale
+codice 0
+
+######## Verifica: Rocky  [16:11:17]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                          
+LISTEN 0      5            0.0.0.0:80        0.0.0.0:*    users:(("python3",pid=888,fd=3))
+MainPID=888
+active
+failed
+enabled
+enabled
+
+######## venti secondi dopo  [16:12:01]
+
+######## Verifica: Arch  [16:12:01]
+Sito della filiale
+codice 0
+
+######## Verifica: Rocky  [16:12:08]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                          
+LISTEN 0      5            0.0.0.0:80        0.0.0.0:*    users:(("python3",pid=888,fd=3))
+MainPID=888
+active
+failed
+enabled
+enabled

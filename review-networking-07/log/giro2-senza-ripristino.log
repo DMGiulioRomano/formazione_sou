@@ -1,0 +1,210 @@
+
+######## Rocky: la bacheca  [16:24:25]
+Bacheca della filiale
+[Unit]
+Description=Bacheca della filiale
+
+[Service]
+ExecStart=/usr/bin/python3 -m http.server 8080 --bind 127.0.0.1 --directory /srv/bacheca
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target
+Bacheca della filiale
+codice 0
+
+######## 1: Rocky  [16:24:57]
+active
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                                   
+LISTEN 0      5            0.0.0.0:80        0.0.0.0:*    users:(("python3",pid=2658,fd=3))                        
+LISTEN 0      4096         0.0.0.0:111       0.0.0.0:*    users:(("rpcbind",pid=676,fd=4),("systemd",pid=1,fd=101))
+LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=879,fd=7))                            
+LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*    users:(("python3",pid=2909,fd=3))                        
+LISTEN 0      4096            [::]:111          [::]:*    users:(("rpcbind",pid=676,fd=6),("systemd",pid=1,fd=103))
+LISTEN 0      128             [::]:22           [::]:*    users:(("sshd",pid=879,fd=8))                            
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                                   
+UNCONN 0      0          127.0.0.1:323       0.0.0.0:*    users:(("chronyd",pid=743,fd=5))                         
+UNCONN 0      0            0.0.0.0:111       0.0.0.0:*    users:(("rpcbind",pid=676,fd=5),("systemd",pid=1,fd=102))
+UNCONN 0      0              [::1]:323          [::]:*    users:(("chronyd",pid=743,fd=6))                         
+UNCONN 0      0               [::]:111          [::]:*    users:(("rpcbind",pid=676,fd=7),("systemd",pid=1,fd=104))
+● bacheca.service - Bacheca della filiale
+     Loaded: loaded (/etc/systemd/system/bacheca.service; disabled; preset: disabled)
+     Active: active (running) since Tue 2026-12-29 16:24:50 UTC; 20s ago
+   Main PID: 2909 (python3)
+      Tasks: 1 (limit: 4290)
+     Memory: 9.7M (peak: 10.0M)
+        CPU: 2.387s
+     CGroup: /system.slice/bacheca.service
+             └─2909 /usr/bin/python3 -m http.server 8080 --bind 127.0.0.1 --directory /srv/bacheca
+
+######## 3: Arch  [16:25:14]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: No route to host.
+codice 1
+curl: (7) Failed to connect to 192.168.20.20:8080 after 25 ms: Could not connect to server
+codice 7
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: No route to host.
+codice 1
+---- la cattura, dal router
+17:25:27.275745 IP 192.168.10.10.46290 > 192.168.20.20.8080: Flags [S], seq 2774593039, win 64240, options [mss 1460,sackOK,TS val 601794241 ecr 0,nop,wscale 7], length 0
+17:25:27.285705 IP 192.168.20.20 > 192.168.10.10: ICMP host 192.168.20.20 unreachable - admin prohibited filter, length 68
+17:25:27.599395 IP 192.168.10.10.46304 > 192.168.20.20.8080: Flags [S], seq 1706856724, win 64240, options [mss 1460,sackOK,TS val 600694653 ecr 0,nop,wscale 7], length 0
+17:25:27.602619 IP 192.168.20.20 > 192.168.10.10: ICMP host 192.168.20.20 unreachable - admin prohibited filter, length 68
+17:25:33.620270 IP 192.168.10.10.33574 > 192.168.20.99.8080: Flags [S], seq 607170843, win 64240, options [mss 1460,sackOK,TS val 1253257462 ecr 0,nop,wscale 7], length 0
+17:25:34.682129 IP 192.168.10.10.33574 > 192.168.20.99.8080: Flags [S], seq 607170843, win 64240, options [mss 1460,sackOK,TS val 1253258522 ecr 0,nop,wscale 7], length 0
+17:25:35.704421 IP 192.168.10.10.33574 > 192.168.20.99.8080: Flags [S], seq 607170843, win 64240, options [mss 1460,sackOK,TS val 1253259546 ecr 0,nop,wscale 7], length 0
+17:25:36.682203 IP 192.168.10.1 > 192.168.10.10: ICMP host 192.168.20.99 unreachable, length 68
+17:25:36.683109 IP 192.168.10.1 > 192.168.10.10: ICMP host 192.168.20.99 unreachable, length 68
+17:25:36.683323 IP 192.168.10.1 > 192.168.10.10: ICMP host 192.168.20.99 unreachable, length 68
+
+
+######## 3: Rocky, apri la porta  [16:25:43]
+public (active)
+  target: default
+  icmp-block-inversion: no
+  interfaces: enp0s8 enp0s9
+  sources: 
+  services: cockpit dhcpv6-client http ssh
+  ports: 
+  protocols: 
+  forward: yes
+  masquerade: no
+  forward-ports: 
+  source-ports: 
+  icmp-blocks: 
+  rich rules: 
+success
+
+success
+8080/tcp
+
+######## 4: Arch  [16:26:42]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connection refused.
+codice 1
+curl: (7) Failed to connect to 192.168.20.20:8080 after 43 ms: Could not connect to server
+codice 7
+
+######## 4: Rocky, ferma il sito  [16:26:53]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*    users:(("python3",pid=2909,fd=3))
+
+######## 4: Arch  [16:27:08]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connection refused.
+codice 1
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connection refused.
+codice 1
+
+######## 4: Rocky, riaccendi  [16:27:19]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      5            0.0.0.0:80        0.0.0.0:*    users:(("python3",pid=3215,fd=3))
+---- la cattura, dal router
+17:26:52.440177 IP 192.168.10.10.45878 > 192.168.20.20.8080: Flags [S], seq 2533197468, win 64240, options [mss 1460,sackOK,TS val 726672340 ecr 0,nop,wscale 7], length 0
+17:26:52.447800 IP 192.168.20.20.8080 > 192.168.10.10.45878: Flags [R.], seq 0, ack 2533197469, win 0, length 0
+17:26:52.822178 IP 192.168.10.10.45890 > 192.168.20.20.8080: Flags [S], seq 3227446959, win 64240, options [mss 1460,sackOK,TS val 3840576850 ecr 0,nop,wscale 7], length 0
+17:26:52.825183 IP 192.168.20.20.8080 > 192.168.10.10.45890: Flags [R.], seq 0, ack 3227446960, win 0, length 0
+17:27:18.345309 IP 192.168.10.10.59302 > 192.168.20.20.80: Flags [S], seq 396254828, win 64240, options [mss 1460,sackOK,TS val 2278419712 ecr 0,nop,wscale 7], length 0
+17:27:18.351357 IP 192.168.20.20.80 > 192.168.10.10.59302: Flags [R.], seq 0, ack 396254829, win 0, length 0
+17:27:18.860263 IP 192.168.10.10.43904 > 192.168.20.20.8080: Flags [S], seq 1218329585, win 64240, options [mss 1460,sackOK,TS val 1931308901 ecr 0,nop,wscale 7], length 0
+17:27:18.862133 IP 192.168.20.20.8080 > 192.168.10.10.43904: Flags [R.], seq 0, ack 1218329586, win 0, length 0
+
+
+######## 5: le tre prove  [16:27:43]
+Bacheca della filiale
+127.0.0.1: codice 0
+192.168.20.20: codice 7
+192.168.20.20: codice 7
+192.168.56.20: codice 7
+
+######## 5: Rocky, 192.168.20.20  [16:28:01]
+ExecStart=/usr/bin/python3 -m http.server 8080 --bind 192.168.20.20 --directory /srv/bacheca
+Warning: The unit file, source configuration file or drop-ins of bacheca.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*    users:(("python3",pid=3358,fd=3))
+
+######## 5: Rocky, davvero  [16:28:24]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      5      192.168.20.20:8080      0.0.0.0:*    users:(("python3",pid=3466,fd=3))
+
+######## 5: le tre prove  [16:28:55]
+127.0.0.1: codice 7
+Bacheca della filiale
+192.168.20.20: codice 0
+Bacheca della filiale
+192.168.20.20: codice 0
+192.168.56.20: codice 7
+
+######## 5: Rocky, 0.0.0.0  [16:29:14]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      5            0.0.0.0:8080      0.0.0.0:*    users:(("python3",pid=3646,fd=3))
+
+######## 5: le tre prove  [16:29:46]
+Bacheca della filiale
+127.0.0.1: codice 0
+Bacheca della filiale
+192.168.20.20: codice 0
+Bacheca della filiale
+192.168.20.20: codice 0
+Bacheca della filiale
+192.168.56.20: codice 0
+
+######## 5: una porta, un socket  [16:30:05]
+Ncat: bind to 0.0.0.0:8080: Address already in use. QUITTING.
+codice 2
+Ncat: bind to 127.0.0.1:8080: Address already in use. QUITTING.
+codice 2
+
+######## 8: togli la bacheca, Rocky  [16:30:12]
+success
+success
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+
+
+######## È rimasto qualcosa? Debian  [16:30:56]
+inactive
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+######## Rocky  [16:31:04]
+inactive
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+0 loaded units listed.
+
+######## Fine: Mac  [16:31:11]
+mac$ make rete-spegni
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+net-rocky: spegnimento chiesto
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            0d24347f-3722-425e-9faf-b231a37f3cea
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    

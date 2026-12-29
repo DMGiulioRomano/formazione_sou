@@ -1,0 +1,56 @@
+### /home/user/pr23
+== ^C dopo 0.2 s
+ritardo 0.2: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== ^C dopo 0.5 s
+ritardo 0.5: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== ^C dopo 0.8 s
+ritardo 0.8: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== ^C dopo 1.2 s
+ritardo 1.2: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+FINE [15:27:26]
+### /home/user/pr23c
+== ^C dopo 0.2 s
+ritardo 0.2: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== ^C dopo 0.5 s
+ritardo 0.5: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== ^C dopo 0.8 s
+ritardo 0.8: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== ^C dopo 1.2 s
+ritardo 1.2: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+FINE [15:32:55]
+### /home/user/pr23
+== ^C dopo 0.2 s
+ritardo 0.2: rc=2; ultime: Il guasto non è pronto (codice 1): se la password era sbagliata, rilancia.
+   stato: come prima
+== ^C dopo 0.5 s
+ritardo 0.5: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== ^C dopo 0.8 s
+ritardo 0.8: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== ^C dopo 1.2 s
+ritardo 1.2: rc=2; ultime: Interrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+FINE [15:37:49]
+### /home/user/pr23c
+== ^C dopo 0.2 s
+ritardo 0.2: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== ^C dopo 0.5 s
+ritardo 0.5: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== ^C dopo 0.8 s
+ritardo 0.8: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+== ^C dopo 1.2 s
+ritardo 1.2: rc=2; ultime: Interrotto: il guasto non è pronto, rilancia.
+   stato: come prima
+FINE [15:42:52]

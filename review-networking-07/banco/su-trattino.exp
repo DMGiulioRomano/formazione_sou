@@ -1,0 +1,9 @@
+#!/usr/bin/expect -f
+# su-trattino.exp: la Arch come dice il testo, da remoto con «su -», e un comando della lezione in quella shell
+set timeout 60
+spawn ssh -t remoto@192.168.56.10
+expect -re {\$ $}; send "su -\r"
+expect -re {[Pp]assword: }; send "root\r"
+expect -re {# $}; send "id -un; echo \$PATH; networkctl reconfigure enp0s9; echo \"codice \$?\"\r"
+expect -re {codice [0-9]+.*# $}; send "exit\r"
+expect -re {\$ $}; send "exit\r"; expect eof

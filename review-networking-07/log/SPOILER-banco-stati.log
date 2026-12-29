@@ -1,0 +1,55 @@
+
+######## net-arch in stato paused (finto)  [16:00:25]
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+
+######## net-arch in stato saved (finto)  [16:00:25]
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+
+######## net-arch in stato poweroff (finto)  [16:00:26]
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+
+######## net-arch in stato starting (finto)  [16:00:26]
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+
+######## net-arch in stato aborted (finto)  [16:00:27]
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+
+######## net-rocky in pausa davvero  [16:00:27]
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+
+######## il consiglio del messaggio: make rete-avvia  [16:00:27]
+net-rocky: era in pausa, ripresa
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+VMState="running"
+
+######## rilancio  [16:00:28]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+
+######## rotta di prova ancora sul router (passo 6 o 7 a metà)  [16:02:13]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+dalla Arch:
+curl: (28) Connection timed out after 5001 milliseconds
+codice 28
+Ncat: TIMEOUT.
+
+######## tolta la rotta  [16:04:40]
+curl: (7) Failed to connect to sito.filiale.internal:80 after 142 ms: Could not connect to server
+codice 7
+Ncat: Connection refused.
+./SPOILER-banco07.sh: line 19: unexpected EOF while looking for matching `"'

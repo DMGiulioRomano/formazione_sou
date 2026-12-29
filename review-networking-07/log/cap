@@ -1,0 +1,9 @@
+17:26:52.440177 IP 192.168.10.10.45878 > 192.168.20.20.8080: Flags [S], seq 2533197468, win 64240, options [mss 1460,sackOK,TS val 726672340 ecr 0,nop,wscale 7], length 0
+17:26:52.447800 IP 192.168.20.20.8080 > 192.168.10.10.45878: Flags [R.], seq 0, ack 2533197469, win 0, length 0
+17:26:52.822178 IP 192.168.10.10.45890 > 192.168.20.20.8080: Flags [S], seq 3227446959, win 64240, options [mss 1460,sackOK,TS val 3840576850 ecr 0,nop,wscale 7], length 0
+17:26:52.825183 IP 192.168.20.20.8080 > 192.168.10.10.45890: Flags [R.], seq 0, ack 3227446960, win 0, length 0
+17:27:18.345309 IP 192.168.10.10.59302 > 192.168.20.20.80: Flags [S], seq 396254828, win 64240, options [mss 1460,sackOK,TS val 2278419712 ecr 0,nop,wscale 7], length 0
+17:27:18.351357 IP 192.168.20.20.80 > 192.168.10.10.59302: Flags [R.], seq 0, ack 396254829, win 0, length 0
+17:27:18.860263 IP 192.168.10.10.43904 > 192.168.20.20.8080: Flags [S], seq 1218329585, win 64240, options [mss 1460,sackOK,TS val 1931308901 ecr 0,nop,wscale 7], length 0
+17:27:18.862133 IP 192.168.20.20.8080 > 192.168.10.10.43904: Flags [R.], seq 0, ack 1218329586, win 0, length 0
+

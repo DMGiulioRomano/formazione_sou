@@ -1,0 +1,15 @@
+
+######## rotta di prova ancora sul router (passo 6 o 7 a metà)  [16:20:48]
+Il guasto non è pronto: net-debian non risponde a net-rocky. Se si sta avviando aspetta un minuto e rilancia; se la lezione è ferma a metà del passo 6 o del 7, finiscilo e rilancia; altrimenti riparti dall'inizio della lezione 07, con NOME=inizio-07 make rete-ripristina a VM spente.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+dalla Arch:
+curl: (28) Connection timed out after 5002 milliseconds
+codice 28
+Ncat: TIMEOUT.
+
+######## tolta la rotta  [16:21:37]
+Sito della filiale
+codice 0
+Ncat: Connected to 192.168.20.20:80.
+Ncat: 0 bytes sent, 0 bytes received in 0.78 seconds.
