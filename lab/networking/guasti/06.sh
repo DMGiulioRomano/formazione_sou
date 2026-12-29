@@ -46,12 +46,16 @@ done
 # /etc/hosts, un /etc/resolv.conf scritto a mano o bloccato con chattr.
 # Da lì i nomi devono risolversi come alla fine della lezione. Se non
 # succede tutto torna com'era, e il codice dice cosa manca:
-#   3: il server non ha indirizzo e gateway della lezione, o il suo DNS
-#      non è quello del passo 5
+#   3: il server non ha il gateway della lezione, o il suo DNS non è
+#      quello del passo 5
 #   5: il sito non risponde neanche con l'indirizzo
 #   6: il DNS del router non risponde o non ha i nomi
-# Solo dopo mette il guasto, e guarda che si veda: il nome non si deve
-# risolvere, l'indirizzo sì. All'uscita con un errore, o con Ctrl+C,
+#   7: il server non ha 192.168.20.20: è rimasto a metà del passo 7
+#   8: un altro lancio è in corso
+# Solo dopo mette il guasto, e guarda che ci sia per intero: il nome non
+# si deve risolvere, l'indirizzo sì, e NetworkManager deve aver davvero
+# smesso di scrivere il file, o alla prima riattivazione del profilo il
+# guasto si riparerebbe da solo. All'uscita con un errore, o con Ctrl+C,
 # tornano i file di prima.
 IFS= read -r -d '' programma << 'FINE' || true
 export LC_ALL=C
@@ -60,10 +64,13 @@ export LC_ALL=C
 trap 'exit 130' INT TERM HUP
 nm=/etc/NetworkManager
 sito=sito.filiale.internal
+# Il lucchetto sparisce con il processo, comunque finisca
+exec 9> /run/guasto06.lock || exit 4
+flock -n 9 || exit 8
 p="$(nmcli -g GENERAL.CONNECTION device show enp0s9 2> /dev/null)"
 [ -n "$p" ] || exit 3
 nmcli -g ipv4.addresses connection show "$p" | tr -d ' ' | tr ',' '\n' \
-  | grep -qx '192.168.20.20/24' || exit 3
+  | grep -qx '192.168.20.20/24' || exit 7
 [ "$(nmcli -g ipv4.gateway connection show "$p")" = 192.168.20.1 ] || exit 3
 curl -s -m 5 http://192.168.20.20/ > /dev/null || exit 5
 dig +short +tries=2 +time=3 @192.168.20.1 "$sito" 2> /dev/null \
@@ -71,13 +78,17 @@ dig +short +tries=2 +time=3 @192.168.20.1 "$sito" 2> /dev/null \
 
 t="$(mktemp -d)" || exit 4
 finito=0
-# metti <file nuovo> <file vero>: con un mv, che è intero o non è avvenuto
+# metti <file nuovo> <file vero>: con un mv, che è intero o non è avvenuto.
+# Se la scrittura o il mv falliscono lo dice il codice, e solo lui: il
+# messaggio di mv farebbe vedere il file
 metti() {
   local q
-  q="$(mktemp "${2%/*}/.guasto06.XXXXXX")" || return 1
-  if [ -e "$2" ]; then cp -p "$2" "$q"; else chmod 644 "$q"; fi
-  cat "$1" > "$q" && mv -f "$q" "$2" && restorecon "$2" 2> /dev/null
-  return 0
+  q="$(mktemp "${2%/*}/.guasto06.XXXXXX" 2> /dev/null)" || return 1
+  {
+    if [ -e "$2" ]; then cp -p "$2" "$q"; else chmod 644 "$q"; fi \
+      && cat "$1" > "$q" && mv -f "$q" "$2" || { rm -f "$q"; return 1; }
+    restorecon "$2" || true
+  } 2> /dev/null
 }
 # prima: i file com'erano. Quelli di conf.d nati dopo si tolgono
 prima() {
@@ -104,7 +115,8 @@ cp -a "$nm/NetworkManager.conf" "$nm/conf.d" /etc/hosts "$t/" || exit 4
 cp -a /etc/resolv.conf "$t/" 2> /dev/null || : > "$t/resolv.conf"
 trap esci EXIT
 
-chattr -i /etc/resolv.conf 2> /dev/null
+chattr -i /etc/resolv.conf /etc/hosts "$nm/NetworkManager.conf" \
+  "$nm"/conf.d/*.conf 2> /dev/null
 for f in "$nm/NetworkManager.conf" "$nm"/conf.d/*.conf; do
   [ -f "$f" ] || continue
   grep -qE '^[[:space:]]*(dns|rc-manager)[[:space:]]*=' "$f" || continue
@@ -133,6 +145,9 @@ metti "$t/n" /etc/resolv.conf || exit 4
 if getent hosts "$sito" > /dev/null; then exit 4; fi
 curl -s -m 5 http://192.168.20.20/ > /dev/null || exit 4
 grep -qx 'nameserver 1.1.1.1' /etc/resolv.conf || exit 4
+busctl get-property org.freedesktop.NetworkManager \
+  /org/freedesktop/NetworkManager/DnsManager \
+  org.freedesktop.NetworkManager.DnsManager Mode | grep -q '"none"' || exit 4
 finito=1
 FINE
 
@@ -164,6 +179,12 @@ case "$rc" in
     exit 130 ;;
   3)
     echo "Il guasto non è pronto: $SERVER non è come alla fine della lezione 06. Rifai il riquadro della Rocky al passo 5, poi rilancia." >&2
+    exit 1 ;;
+  7)
+    echo "Il guasto non è pronto: $SERVER non ha l'indirizzo della fine del passo 7. Rifai «Con metodo», al passo 7, poi rilancia." >&2
+    exit 1 ;;
+  8)
+    echo "Un altro lancio è ancora in corso: aspetta che finisca. Se non ha detto «guasto pronto», rilancia." >&2
     exit 1 ;;
   5)
     echo "Il guasto non è pronto: il sito non risponde neanche con l'indirizzo. Se le VM si stanno avviando aspetta un minuto e rilancia; altrimenti rifai «Il sito», in «Prima di cominciare», poi rilancia." >&2

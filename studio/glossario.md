@@ -270,6 +270,8 @@ aliases:
 
 **Risolvere un nome, risolutore (resolver):** trovare l'indirizzo che corrisponde a un nome; il risolutore è il programma o la libreria che lo fa per te → [[06-dns|Networking 06]].
 
+**NSS (Name Service Switch):** «commutatore dei servizi di nomi»: la libreria C legge in `/etc/nsswitch.conf` a quali fonti chiedere utenti e nomi di macchine, e in che ordine; `getent` interroga le stesse fonti, `dig` no → [[nss-utenti|Da dove vengono gli utenti]].
+
 **Risolutore stub (*stub*, «moncone»):** quello di una macchina normale: non cerca da sé, passa la domanda a un server; su Arch è `systemd-resolved`, in ascolto su `127.0.0.53` → [[06-dns|Networking 06]].
 
 **Risolutore ricorsivo (recursive resolver):** il server che fa la ricerca intera al posto di chi chiede, partendo dalla radice; `1.1.1.1` è uno di questi → [[06-dns|Networking 06]].
@@ -299,6 +301,10 @@ aliases:
 **mDNS (multicast DNS):** i nomi in `.local` che le macchine si annunciano da sole sul cavo, senza un server (RFC 6762) → [[06-dns|Networking 06]].
 
 **Migrazione, disservizio (downtime):** spostare un servizio mentre qualcuno lo usa; il tempo in cui, nel frattempo, non risponde → [[06-dns|Networking 06]].
+
+**Propagazione (propagation):** l'attesa dopo aver cambiato un record DNS; nessuno spedisce il record nuovo, sono le copie vecchie che scadono → [[06-dns|Networking 06]].
+
+**Monitoraggio (monitoring):** le prove che si ripetono da sole e avvisano quando falliscono → [[06-dns|Networking 06]].
 
 **Falso allarme (false positive):** un controllo è rosso e il servizio funziona; qualcosa di diverso da ciò che il controllo dice può essere rotto davvero → [[06-dns|Networking 06]].
 

@@ -37,7 +37,7 @@ La domanda da farsi davanti a un nome che non va è sempre la stessa: **chi ha r
 |---|---|---|
 | Stato | `status:` | vedi sotto |
 | Chi ha risposto | `SERVER:`, in fondo | l'indirizzo a cui `dig` ha chiesto. `127.0.0.53` è il risolutore della macchina: chi ha i dati sta più indietro |
-| Dati suoi o riferiti | `aa` fra i `flags` | *authoritative answer*: il server è autorevole per quel nome. Senza `aa` la risposta viene da un altro, o da una cache |
+| Dati suoi o riferiti | `aa` fra i `flags` | *authoritative answer*: il server è autorevole per quel nome. Senza `aa` la risposta viene di solito da un altro, o da una cache; `dnsmasq` però lo toglie anche ai suoi «non c'è» |
 | Per quanto vale | secondo campo della risposta | il TTL, in secondi. Se scende da una domanda all'altra, stai leggendo una cache |
 
 | Stato | Vuol dire | Dove si guarda |
@@ -74,7 +74,7 @@ Per quanti secondi chi riceve la risposta può riusarla. Lo decide chi ha i dati
 |---|---|---|
 | Arch con `systemd-resolved` | nessuno: è un collegamento a un file di `systemd-resolved`, con dentro sempre `127.0.0.53` | nel DHCP, o `DNS=` nel file `.network` della scheda; si legge con `resolvectl status` |
 | Debian con `ifupdown` e `dhcpcd` | `dhcpcd`, a ogni lease | `/etc/dhcpcd.conf`, `static domain_name_servers=` sotto `interface` |
-| Rocky | NetworkManager, a ogni attivazione, se almeno un profilo attivo ha un DNS: altrimenti lascia il file com'era | nel profilo, `nmcli connection modify <profilo> ipv4.dns <indirizzo>` |
+| Rocky | NetworkManager, a ogni attivazione, se almeno un profilo attivo ha un DNS: altrimenti a un'attivazione o a un riavvio lascia il file com'era | nel profilo, `nmcli connection modify <profilo> ipv4.dns <indirizzo>` |
 
 Dipende da come è installata la macchina, non solo dalla distribuzione: prima si guarda, poi si cambia.
 
