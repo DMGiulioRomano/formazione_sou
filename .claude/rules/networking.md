@@ -16,7 +16,7 @@ Una lezione di networking è un laboratorio con due parti, e ogni passo dice in 
 
 ## Comandi e kit
 
-- I comandi sul Mac e nelle VM li lancio io e incollo l'output. Ogni riquadro dice su quale macchina va lanciato.
+- Per i comandi sul Mac e nelle VM vale «Comandi e output» di `CLAUDE.md`. Ogni riquadro dice su quale macchina va lanciato.
 - Il guasto lo prepara il kit (`LEZIONE=NN make rete-guasto`, che lancia `lab/networking/guasti/NN.sh`) senza mostrare cosa cambia. Gli script dei guasti sono l'unica eccezione alla regola «le soluzioni non vanno nel repo». Non citarne il contenuto finché non ho risolto.
 - La lezione finisce con il ritorno allo stato di partenza: prima i comandi che riparano, poi, se serve, `make rete-ripristina`.
 

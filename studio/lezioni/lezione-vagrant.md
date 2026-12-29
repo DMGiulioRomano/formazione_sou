@@ -14,7 +14,7 @@ Prepara i due esercizi di [Track 1, step 9](../../esercizi/track-1/9/README.md):
 
 Vale la «Modalità lezione»: un passo alla volta, prima la domanda, poi la spiegazione, poi i comandi. I riquadri **Spiegazione** e **Comandi** restano chiusi finché non ho risposto. I due esercizi li faccio dopo, da solo, con le regole di «Esercizi dei tutor»: la lezione usa esempi diversi e non contiene la soluzione.
 
-I comandi si lanciano sul Mac, salvo dove c'è scritto **nella VM**. Si lavora fuori dal repo:
+I comandi si lanciano sul Mac, salvo dove c'è scritto **nella VM**. Quelli che cambiano qualcosa vanno nella sessione registrata, aperta sul Mac con `lab/sessione.sh avvia` prima di `vagrant ssh`. Si lavora fuori dal repo:
 
 ```bash
 mkdir -p ~/prove-vagrant/uno ~/prove-vagrant/due

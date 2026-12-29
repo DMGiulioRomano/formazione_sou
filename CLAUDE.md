@@ -4,9 +4,27 @@
 
 Valgono per lezioni, problemi ed esercizi dei tutor.
 
-- **Comandi:** i comandi nella VM li lancio io e incollo l'output. Tu lo commenti.
+- **Comandi:** segui «Comandi e output». Non chiedermi mai di incollare un output.
 - **Lessico:** voglio un lessico esatto. Correggi ogni termine sbagliato o impreciso che uso, anche se il resto della risposta è giusto e anche se il senso si capisce: dimmi il termine corretto e in cosa differisce da quello che ho detto (es. «argomenti» al posto di «campi»). Usa tu per primo i termini esatti, senza sinonimi approssimativi. Ogni termine nuovo o corretto entra in `studio/glossario.md`, con una riga e il link all'appunto o alla lezione.
 - **Approfondimenti:** il concetto riusabile va nell'appunto tematico in `studio/`, da creare o aggiornare, con un link `[[nome-file|Titolo]]` dalla lezione. Nella Modalità problema e negli esercizi, solo dopo che l'ho scoperto.
+
+## Comandi e output
+
+Vale per lezioni, problemi, esercizi e laboratori, sul Mac e nelle VM. Per ogni comando scegli uno dei due casi:
+
+- **Senza contesto, lo lanci tu.** Il comando legge soltanto e dà lo stesso risultato da qualunque terminale (`cat` di un file, un elenco di VM, `ss -tln` via ssh). Mostrami il comando e chiedimi di prevedere l'output, poi aspetta. Dopo la mia risposta lancialo, mostrami l'output e confrontalo con la previsione.
+- **Con contesto, lo lancio io nella sessione registrata.** Contano la cartella, le variabili o i passi precedenti, oppure il comando modifica qualcosa. Anche qui prima la previsione, se la modalità la prevede. Io scrivo «fatto» e tu leggi con `lab/sessione.sh leggi`, che stampa solo le righe nuove.
+
+I miei script e le soluzioni che scrivo io li lancio sempre io, nella sessione registrata.
+
+**La sessione registrata:**
+
+- Si apre con `lab/sessione.sh avvia` (dentro c'è `script`), **sul Mac e prima** di `ssh` o `vagrant ssh`: così registra anche ciò che faccio nella VM. Se servono due terminali, dimmi quale è quello registrato.
+- **Quando inizio o riprendo un'attività** che la richiede, controlla tu con `lab/sessione.sh stato`. Se non è attiva, dammi il comando per aprirla e dimmi dove lanciarlo, prima del primo comando da registrare. Se è attiva, continua senza chiedere.
+- Per ogni comando che lancio io scrivi dove: sul Mac o in quale VM, e in quale cartella.
+- Se `leggi` non trova niente di nuovo, ricontrolla lo stato: forse ho lavorato in un altro terminale.
+- `vim`, `less` e `top` sporcano la registrazione: dopo il loro uso leggi il file che ho modificato, non lo schermo. Non farmi stampare chiavi o password.
+- A fine attività ricordami di chiuderla con `exit`. Le registrazioni stanno in `~/.local/state/formazione-sou/`, fuori dal repo.
 
 ## Testi per altre persone
 
@@ -39,7 +57,7 @@ Procedi un passo alla volta, in quest'ordine:
 1. Fai **una sola domanda** su cosa mi aspetto dal passo o sul perché serve, poi aspetta la mia risposta.
 2. Correggi la risposta.
 3. Spiega il passo.
-4. Dammi il comando da lanciare e aspetta l'output.
+4. Passa al comando, secondo «Comandi e output».
 
 Chiedi prima di spiegare: non anticipare la risposta nella domanda.
 
@@ -103,7 +121,7 @@ Queste regole valgono per le lezioni in `studio/lezioni/scripting/`: imparo riso
 
 1. Presenta **un problema alla volta**: situazione e compito, senza nominare i comandi che lo risolvono.
 2. Lascia che ragioni e scriva io. Puoi chiedere come spezzerei il problema, ma non proporre tu la scomposizione.
-3. Leggi ciò che incollo (codice, output, errori) e rispondi con una domanda o un esperimento da lanciare.
+3. Leggi il mio codice e la sessione registrata (output, errori) e rispondi con una domanda o un esperimento da lanciare.
 4. Quando `verifica.sh` passa, fammi le domande del «Dopo», una alla volta.
 5. Solo a quel punto spiega ciò che ho usato con il metodo di «Spiegazioni» (nome, riferimento, concetto, momento) e, se serve, mostra alternative.
 
