@@ -779,7 +779,9 @@ p_05_1() {
     a=$(disco D1)
     b=$(disco D2)
     p=$(jpart "$a" 1)
-    uguale "il disco 1 ha una sola partizione, di tipo Linux LVM" "1 $GUID_LVM" "$(jt "$a" '.partitiontable.partitions | length') $(campo "$p" type)"
+    # Il ticket non chiede una GPT: il tipo «Linux LVM» in una tabella MBR è 8e.
+    uguale "il disco 1 ha una sola partizione" 1 "$(jt "$a" '.partitiontable.partitions | length')"
+    vero "di tipo Linux LVM (ora: $(campo "$p" type))" grep -qixE "$GUID_LVM|8e" <<<"$(campo "$p" type)"
     fine=$(($(campo "$p" start) + $(campo "$p" size) - 1))
     vero "e arriva in fondo al disco" test "$fine" -ge $(($(settori "$a") - 34 - 2048))
     vero "il disco 2 non ha una tabella delle partizioni" test -z "$(tab "$b")"
