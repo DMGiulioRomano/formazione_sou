@@ -16,6 +16,7 @@ BERSAGLI=$STATO/bersagli      # righe "D1 seriale VB..." oppure "D1 loop /var/li
 IMMAGINI=$STATO/immagini
 BASE=$STATO/base              # fotografia del sistema al momento dell'inventario
 CORRENTE=$STATO/corrente      # "NN P": lezione e problema preparati ora
+A_META=$STATO/a-meta          # lo scenario che si è interrotto mentre si preparava
 ESITI=$STATO/esiti            # una riga per ogni verifica: lezione, problema, esito, data
 PROVA=/run/lab-linux          # montaggi temporanei del kit e del correttore
 IN_CORSO=/run/lab-linux.pid   # chi sta lavorando adesso: PID, istante in cui è nato, script

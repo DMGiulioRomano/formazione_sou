@@ -101,8 +101,8 @@ inventario() {
     fi
     # m4: con uno scenario in piedi l'inventario nuovo rinumererebbe i bersagli, e utenti e
     # righe di fstab del kit finirebbero nella fotografia «di base».
-    if ((rifai)) && [[ -s $CORRENTE || -s $DA_RIPORTARE ]]; then
-        errore "C'è ancora uno scenario preparato ($(corrente || echo 'parti da riportare')): lancia prima sudo ./prepara.sh azzera."
+    if ((rifai)) && [[ -s $CORRENTE || -s $DA_RIPORTARE || -s $A_META ]]; then
+        errore "C'è ancora uno scenario preparato ($(corrente || cat "$A_META" 2>/dev/null || echo 'parti da riportare')): lancia prima sudo ./prepara.sh azzera."
         exit 2
     fi
     # Senza terminale la domanda sul seriale non può arrivare a nessuno.
@@ -1330,7 +1330,7 @@ azzera() {
     elif ((httpd_fermato)); then
         riaccendi start httpd || errore "  httpd non riparte: controlla a mano (systemctl status httpd)"
     fi
-    ((A_SECCO)) || rm -f "$CORRENTE" "$DA_RIPORTARE"
+    ((A_SECCO)) || rm -f "$CORRENTE" "$DA_RIPORTARE" "$A_META"
     echo "Bersagli azzerati: ${dischi[*]}"
     ((!AZZERA_INCOMPLETO)) || errore "azzera non ha potuto togliere tutto: leggi i messaggi sopra."
 }
@@ -4062,10 +4062,13 @@ prepara() {
         mkdir -p "$STATO/l$LEZIONE"
         cp -p /etc/fstab "$STATO/l$LEZIONE/ppulizia.fstab"
     fi
+    # Se lo scenario si interrompe qui, l'inventario non si rifà finché azzera non lo toglie:
+    # utenti e righe di fstab del kit finirebbero nella fotografia «di base».
+    ((A_SECCO)) || echo "$LEZIONE $PROBLEMA, interrotto a metà" >"$A_META"
     "l${LEZIONE}_p$PROBLEMA"
     nascondi_comandi_lvm "$segno"
     ((A_SECCO)) || [[ $PROBLEMA != pulizia ]] || ricorda_per_la_pulizia
-    ((A_SECCO)) || echo "$LEZIONE $PROBLEMA" >"$CORRENTE"
+    ((A_SECCO)) || { echo "$LEZIONE $PROBLEMA" >"$CORRENTE"; rm -f "$A_META"; }
     echo "Pronto: lezione $LEZIONE, problema $PROBLEMA."
 }
 
