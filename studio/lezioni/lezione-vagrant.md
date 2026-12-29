@@ -37,7 +37,7 @@ Ambiente: Vagrant 2.4.9, VirtualBox 7.2.20, box `bento/rockylinux-9` 202510.26.0
 
 | # | Passo | Stato |
 |---|---|---|
-| 1 | `Vagrantfile` e `.vagrant/`: la descrizione e lo stato | — |
+| 1 | `Vagrantfile` e `.vagrant/`: la descrizione e lo stato | ⏳ |
 | 2 | Leggere e scrivere un Vagrantfile | — |
 | 3 | Il provisioner shell: chi esegue, dove, quando | — |
 | 4 | Lo stesso script due volte: l'idempotenza | — |
