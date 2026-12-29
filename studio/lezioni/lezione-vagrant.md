@@ -87,6 +87,8 @@ Ambiente: Vagrant 2.4.9, VirtualBox 7.2.20, box `bento/rockylinux-9` 202510.26.0
 
 ## 2. Leggere e scrivere un Vagrantfile
 
+Prima di questo passo: [[lezione-ruby-vagrantfile|Ruby per leggere un Vagrantfile]].
+
 **Situazione.** Serve una macchina con un nome e con risorse scelte, non quelle predefinite della box (3 GB di RAM e 2 CPU).
 
 In `~/prove-vagrant/uno/Vagrantfile`:

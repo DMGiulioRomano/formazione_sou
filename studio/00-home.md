@@ -28,6 +28,7 @@ Appunti del corso di Sistemi Operativi. Ogni area ha una mappa; le note sono bre
 - [[lezione-comandi-essenziali|Lezione — Comandi essenziali]]
 - [[lezione-git-branch-merge|Lezione — Git, branch e merge]]
 - [[lezione-git-remoti|Lezione — Git, i remoti]]
+- [[lezione-ruby-vagrantfile|Lezione — Ruby per leggere un Vagrantfile]] — la sintassi che compare in un Vagrantfile
 - [[lezione-vagrant|Lezione — Vagrant]] — una macchina descritta in un file, poi due nodi con Docker
 - [[laboratorio-installazione-arch|Laboratorio — Installazione manuale di Arch Linux]]
 - [[laboratorio-vm-headless-ssh|Laboratorio — VM senza interfaccia e accesso via SSH]]

@@ -1129,3 +1129,45 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 - **Livello:** 1 · **Prossima:** 2027-01-12
 - **Esiti:** 2026-12-28 ◐ lezione («non ho idea di come funziona»; con il disegno arrivato a cosa contiene lo specchio, al branch cancellato e a `master` uguale ad A) · 2026-12-28 ◐ esercizio 5 (eseguito con i comandi suggeriti) · 2026-12-29 ✅ quotidiano
 - **Forme usate:** previsione, che fine fanno in B un branch e un commit che in A non ci sono (2026-12-28); crocette, `push --mirror` da uno specchio vecchio di una settimana (2026-12-29)
+
+### Ruby: `"a" + 1` dà `TypeError`, le stringhe non si convertono da sole
+- **Fonte:** [[lezione-ruby-vagrantfile|Lezione Ruby]] passo 1
+- **Livello:** 0 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-29 ❌ lezione (previsto `a1`)
+- **Forme usate:** previsione, `puts "a" + 1` in fondo a uno script (2026-12-29)
+
+### Ruby: un metodo come `upcase` restituisce un valore nuovo e la variabile non cambia
+- **Fonte:** [[lezione-ruby-vagrantfile|Lezione Ruby]] passo 2
+- **Livello:** 0 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-29 ❌ lezione (previsto che `nome` non fosse più riconosciuto; visto l'output, spiegato da solo che `upcase` restituisce senza modificare)
+- **Forme usate:** previsione, `puts nome` dopo due `nome.upcase` (2026-12-29)
+
+### Ruby: `m.memoria = 1024` chiama il metodo `memoria=`, creato da `attr_accessor`
+- **Fonte:** [[lezione-ruby-vagrantfile|Lezione Ruby]] passo 3
+- **Livello:** 0 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-29 ◐ lezione («non lo so», poi creduto che la riga usasse `attr_accessor`; con l'indizio della classe vuota arrivato a `memoria=`)
+- **Forme usate:** aperta, che cosa fa Ruby a `m.memoria = 1024` dopo l'errore su `colore=` (2026-12-29)
+
+### Ruby: le coppie `chiave: valore` in fondo a una chiamata sono un solo hash
+- **Fonte:** [[lezione-ruby-vagrantfile|Lezione Ruby]] passo 4
+- **Livello:** 0 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-29 ❌ lezione (previsto un errore per tre argomenti su due parametri; poi riconosciuto da solo l'array associativo)
+- **Forme usate:** previsione, `network "forwarded_port", guest: 22, host: 2230` con due parametri (2026-12-29); riscrittura della chiamata con parentesi e graffe (2026-12-29)
+
+### Ruby: i blocchi `do |x| … end` e `yield`
+- **Fonte:** [[lezione-ruby-vagrantfile|Lezione Ruby]] passo 5
+- **Livello:** 0 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-29 ❌ lezione (letto `do … end` come un ciclo; non trovata la riga che esegue il blocco, spiegazione chiesta) · 2026-12-29 ✅ lezione (con l'esempio del panino: ordine delle righe e valore del parametro)
+- **Forme usate:** previsione, `configura do |config|` con `yield m` (2026-12-29); previsione, il panino con e senza parametro (2026-12-29)
+
+### Ruby: `each` chiama il blocco con uno `yield` per elemento
+- **Fonte:** [[lezione-ruby-vagrantfile|Lezione Ruby]] passo 7
+- **Livello:** 0 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-29 ◐ lezione (creduto che con `each` il blocco non passasse da `yield`; scritto `due_nodi` con più indizi, prima con `alfa` senza virgolette)
+- **Forme usate:** scrittura di un metodo che imita `each` con due `yield` (2026-12-29)
+
+### Ruby: leggere un hash, `h["chiave"]` dà solo il valore, il ciclo dà la coppia
+- **Fonte:** [[lezione-ruby-vagrantfile|Lezione Ruby]] passo 7
+- **Livello:** 0 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-29 ❌ lezione (`yield dizionario[alfa]`, senza virgolette e senza il nome; con il `for` chiesto come indicizzare, soluzione chiesta)
+- **Forme usate:** scrittura, `due_nodi` con l'hash come argomento e poi con un `for` (2026-12-29)

@@ -411,3 +411,39 @@ aliases:
 **SSSD (*System Security Services Daemon*):** servizio locale che chiede gli utenti a un server centrale (LDAP, Active Directory) e ne tiene una cache; è la fonte `sss` di NSS → [[nss-utenti|NSS e utenti]].
 
 **`getent` (*get entries*):** cerca una voce passando da NSS, quindi in tutte le fonti: `getent passwd mario` → [[nss-utenti|NSS e utenti]].
+
+**Vagrantfile:** il file, scritto in Ruby, che descrive la macchina voluta e che Vagrant legge → [[lezione-vagrant|Vagrant]].
+
+**Provider (Vagrant):** il programma che crea davvero le macchine, comandato da Vagrant; qui VirtualBox → [[lezione-vagrant|Vagrant]].
+
+**Imperativo / dichiarativo:** nel primo caso scrivo i passi da eseguire, nel secondo il risultato voluto, e i passi li decide il programma → [[vagrant-e-makefile|Vagrant e il mio Makefile]].
+
+**Interpolazione (Ruby):** inserimento del valore di un'espressione in una stringa con `#{…}`, solo fra virgolette doppie; in Bash l'equivalente è l'espansione dei parametri → [[lezione-ruby-vagrantfile|Ruby]].
+
+**Metodo:** operazione che appartiene a un oggetto, chiamata con il punto (`nome.upcase`). L'oggetto a sinistra del punto è il *ricevente* → [[lezione-ruby-vagrantfile|Ruby]].
+
+**Argomento, parametro, valore di ritorno:** l'argomento è il valore che passo nella chiamata, il parametro il nome che lo riceve nella definizione, il valore di ritorno ciò che il metodo restituisce a chi lo ha chiamato → [[lezione-ruby-vagrantfile|Ruby]].
+
+**Classe:** il tipo di un oggetto, che definisce i suoi metodi; `Macchina.new` ne crea un oggetto → [[lezione-ruby-vagrantfile|Ruby]].
+
+**`attr_accessor` (*attribute accessor*):** crea due metodi per un attributo, uno che legge (`memoria`) e uno che scrive (`memoria=`) → [[lezione-ruby-vagrantfile|Ruby]].
+
+**Hash (Ruby):** raccolta di coppie chiave e valore, come l'array associativo di Bash; `guest: 22` e `:guest => 22` sono la stessa coppia → [[lezione-ruby-vagrantfile|Ruby]].
+
+**Simbolo (Ruby):** nome fisso usato come etichetta, con i due punti davanti (`:guest`) → [[lezione-ruby-vagrantfile|Ruby]].
+
+**Blocco (Ruby):** funzione senza nome, fra `do` ed `end` o fra graffe, consegnata a un metodo insieme alla chiamata; altrove si chiama *callback*. Non è un ciclo né una macro → [[lezione-ruby-vagrantfile|Ruby]].
+
+**`yield` (Ruby):** «cedere»; chiama il blocco ricevuto e gli passa i valori che seguono. Diverso dallo `yield` di Python, che costruisce generatori → [[lezione-ruby-vagrantfile|Ruby]].
+
+**Istanza:** un oggetto creato da una classe con `.new` → [[lezione-ruby-vagrantfile|Ruby]].
+
+**Modulo (Ruby):** contenitore con un nome che raccoglie metodi e classi; non se ne creano istanze. `Vagrant` è un modulo e `configure` un suo metodo → [[lezione-ruby-vagrantfile|Ruby]].
+
+**Backtrace:** l'elenco delle chiamate aperte quando avviene un errore, dalla più recente alla più vecchia → [[lezione-ruby-vagrantfile|Ruby]].
+
+**Scope (ambito):** la zona del programma in cui un nome è visibile. In Ruby `def` ne apre uno chiuso, un blocco no; in Bash le variabili sono globali, salvo `local` → [[lezione-ruby-vagrantfile|Ruby]].
+
+**`nil`:** il valore di Ruby per «niente», per esempio un parametro del blocco a cui `yield` non passa nulla → [[lezione-ruby-vagrantfile|Ruby]].
+
+**Chiamate concatenate (`a.b.c`):** ogni punto chiama un metodo sull'oggetto restituito dal precedente, da sinistra a destra → [[lezione-ruby-vagrantfile|Ruby]].
