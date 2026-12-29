@@ -218,7 +218,7 @@ Quando il banco non serve più, nell'ordine:
 | 3 | 03 | [[03-il-router\|Il router]] | Due reti in filiale: i pacchetti partono e non tornano | base, senza NAT | 02; [[27-rotte-ping\|Scripting 27]], problema 0 | — |
 | 4 | 04 | [[04-il-nat\|Il NAT fatto da te]] | L'ufficio esce su internet con un solo indirizzo | base | 03; [[nat-port-forwarding\|NAT e inoltro di porta]] | — |
 | 5 | 05 | [[05-dhcp\|DHCP]] | Il portatile clonato prende l'indirizzo di un altro | base più `arch2`; `rocky` spenta | 04 | — |
-| 6 | 06 | DNS | Con l'indirizzo il sito si apre, con il nome no | base | 05; [[nss-utenti\|Le fonti degli utenti]] | — |
+| 6 | 06 | [[06-dns\|DNS]] | Con l'indirizzo il sito si apre, con il nome no | base | 05; [[nss-utenti\|Le fonti degli utenti]] | — |
 | 7 | 07 | Porte, TCP e UDP | Il servizio è acceso, ma da fuori non risponde | base | 06; [[ss-porte\|Leggere ss]] | — |
 | 8 | — | [[laboratorio-port-scanner\|Port scanner con nc]] | L'esercizio del tutor: cosa è raggiungibile? | la sua: `rock_clone` e `deb_clone` su `labnet` | 07 | — |
 | 9 | 08 | Il firewall | Chiudere tutto tranne web e SSH, senza chiudersi fuori | base | 07, port scanner | — |
