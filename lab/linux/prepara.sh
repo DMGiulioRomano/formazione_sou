@@ -380,11 +380,20 @@ togli_utenti_del_kit() {
     fi
 }
 
+# Il nome serve a uno scenario: se è di un utente o di un gruppo che non è del kit, rifiuta.
+nome_libero() { # utente|gruppo NOME
+    local db=group
+    [[ $1 == gruppo ]] || db=passwd
+    getent "$db" "$2" >/dev/null || return 0
+    grep -qxF -- "$1 $2" "$UTENTI_KIT" 2>/dev/null && return 0
+    [[ $1 != utente || $(getent passwd "$2" | cut -d: -f5) != "$COMMENTO_UTENTI" ]] ||
+        rifiuta "esiste già un utente $2 con il commento del kit, ma il kit non l'ha registrato (forse la macchina si è spenta durante un prepara): se non è tuo, toglilo con sudo userdel $2 e rilancia."
+    rifiuta "questo problema crea un $1 che si chiama $2, ma su questa macchina ce n'è già uno che non è del kit. Rinominalo (usermod -l o groupmod -n) o salta il problema."
+}
+
 gruppo_kit() {
-    if getent group "$1" >/dev/null; then
-        grep -qxF -- "gruppo $1" "$UTENTI_KIT" 2>/dev/null || rifiuta "esiste già un gruppo $1 che non è del kit."
-        return 0
-    fi
+    nome_libero gruppo "$1"
+    ! getent group "$1" >/dev/null || return 0
     registra_kit gruppo "$1"
     fai groupadd "$1"
 }
@@ -398,14 +407,8 @@ registra_kit() { # utente|gruppo NOME
 }
 
 utente_kit() { # NOME [GRUPPO]
-    if getent passwd "$1" >/dev/null; then
-        if ! grep -qxF -- "utente $1" "$UTENTI_KIT" 2>/dev/null; then
-            [[ $(getent passwd "$1" | cut -d: -f5) == "$COMMENTO_UTENTI" ]] &&
-                rifiuta "esiste già un utente $1 con il commento del kit, ma il kit non l'ha registrato (forse la macchina si è spenta durante un prepara): se non è tuo, toglilo con sudo userdel $1 e rilancia."
-            rifiuta "esiste già un utente $1 che non è del kit."
-        fi
-        return 0
-    fi
+    nome_libero utente "$1"
+    ! getent passwd "$1" >/dev/null || return 0
     registra_kit utente "$1"
     fai useradd -M -s /sbin/nologin -c "$COMMENTO_UTENTI" ${2:+-G "$2"} "$1"
 }
@@ -3983,13 +3986,13 @@ nascondi_comandi_lvm() { # SEGNO: il file creato all'inizio di prepara
     done
 }
 
-# requisiti FUNZ: i dischi e la password di root che FUNZ chiederà, cercati nel suo corpo e
+# requisiti FUNZ: i dischi, gli utenti e la password di root che FUNZ chiederà, cercati nel suo corpo e
 # in quello delle funzioni che chiama. Si controllano prima di azzera, così un prerequisito
 # che manca non lascia la macchina già azzerata a metà strada (m6).
 requisiti() {
     # Non si scende in prepara (la parola compare nei ticket), azzera e negli altri problemi.
     local -A visti=([prepara]=1 [requisiti]=1 [azzera]=1)
-    local da_vedere=("$1") f t servono="" root=0
+    local da_vedere=("$1") f t servono="" nomi="" root=0
     while ((${#da_vedere[@]})); do
         f=${da_vedere[0]} da_vedere=("${da_vedere[@]:1}")
         [[ -z ${visti[$f]:-} ]] || continue
@@ -3997,6 +4000,7 @@ requisiti() {
         local corpo
         corpo=$(declare -f "$f" | tail -n +2)
         servono+=" $(grep -oE 'bersaglio D[0-9]+' <<<"$corpo" | cut -d' ' -f2 | paste -sd' ' - || true)"
+        nomi+=$'\n'$(grep -oE '(utente|gruppo)_kit [a-z][a-z0-9]*' <<<"$corpo" | sed 's/_kit//' || true)
         [[ $corpo != *serve_password_root* ]] || root=1
         while read -r t; do
             if [[ $t != l[0-9]*_p* ]] && declare -F "$t" >/dev/null; then da_vedere+=("$t"); fi
@@ -4008,6 +4012,9 @@ requisiti() {
             exit 2
         }
     done
+    while read -r t f; do
+        [[ -z $t ]] || nome_libero "$t" "$f"
+    done < <(sort -u <<<"$nomi")
     ((!root)) || serve_password_root
 }
 
