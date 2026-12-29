@@ -1,0 +1,15 @@
+8080/tcp 8081/tcp
+
+######## curl -v nei due casi  [12:15:30]
+*   Trying 192.168.20.20:8081...
+* connect to 192.168.20.20 port 8081 from 192.168.10.10 port 47696 failed: Connection refused
+* Failed to connect to 192.168.20.20:8081 after 29 ms: Could not connect to server
+* closing connection #0
+curl: (7) Failed to connect to 192.168.20.20:8081 after 29 ms: Could not connect to server
+*   Trying 192.168.20.20:8082...
+* connect to 192.168.20.20 port 8082 from 192.168.10.10 port 36588 failed: No route to host
+* Failed to connect to 192.168.20.20:8082 after 23 ms: Could not connect to server
+* closing connection #0
+curl: (7) Failed to connect to 192.168.20.20:8082 after 23 ms: Could not connect to server
+success
+8080/tcp

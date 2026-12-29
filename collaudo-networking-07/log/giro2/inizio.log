@@ -1,0 +1,61 @@
+
+######## Prima di cominciare: Mac  [11:55:44]
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            07adb2c6-8e93-4dcc-9623-d4ef20e1e0fb
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    
+mac$ NOME=inizio-07 make rete-istantanea
+Un'istantanea 'inizio-07' c'è già su: net-debian net-arch net-rocky net-arch2.
+Se è di un tentativo fallito, toglila e rilancia:
+  VBoxManage snapshot net-debian delete inizio-07
+  VBoxManage snapshot net-arch delete inizio-07
+  VBoxManage snapshot net-rocky delete inizio-07
+  VBoxManage snapshot net-arch2 delete inizio-07
+make: *** [Makefile:164: rete-istantanea] Error 1
+mac$ make rete-avvia
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+
+######## Prima di cominciare: Rocky, la bacheca  [11:58:41]
+Bacheca della filiale
+[Unit]
+Description=Bacheca della filiale
+
+[Service]
+ExecStart=/usr/bin/python3 -m http.server 8080 --bind 127.0.0.1 --directory /srv/bacheca
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target
+Bacheca della filiale
+codice 0

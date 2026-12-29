@@ -1,0 +1,41 @@
+
+######## 3: Arch  [12:00:03]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: No route to host.
+codice 1
+curl: (7) Failed to connect to 192.168.20.20:8080 after 17 ms: Could not connect to server
+codice 7
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: No route to host.
+codice 1
+---- tcpdump sulla Debian
+13:00:08.132708 IP 192.168.10.10.44800 > 192.168.20.20.8080: Flags [S], seq 4086301789, win 64240, options [mss 1460,sackOK,TS val 3097974764 ecr 0,nop,wscale 7], length 0
+13:00:08.141885 IP 192.168.20.20 > 192.168.10.10: ICMP host 192.168.20.20 unreachable - admin prohibited filter, length 68
+13:00:08.353845 IP 192.168.10.10.44814 > 192.168.20.20.8080: Flags [S], seq 2842529260, win 64240, options [mss 1460,sackOK,TS val 1545857108 ecr 0,nop,wscale 7], length 0
+13:00:08.357145 IP 192.168.20.20 > 192.168.10.10: ICMP host 192.168.20.20 unreachable - admin prohibited filter, length 68
+13:00:13.952793 IP 192.168.10.10.53876 > 192.168.20.99.8080: Flags [S], seq 2783256806, win 64240, options [mss 1460,sackOK,TS val 3131889510 ecr 0,nop,wscale 7], length 0
+13:00:14.995329 IP 192.168.10.10.53876 > 192.168.20.99.8080: Flags [S], seq 2783256806, win 64240, options [mss 1460,sackOK,TS val 3131890553 ecr 0,nop,wscale 7], length 0
+13:00:16.019105 IP 192.168.10.10.53876 > 192.168.20.99.8080: Flags [S], seq 2783256806, win 64240, options [mss 1460,sackOK,TS val 3131891577 ecr 0,nop,wscale 7], length 0
+13:00:17.012086 IP 192.168.10.1 > 192.168.10.10: ICMP host 192.168.20.99 unreachable, length 68
+13:00:17.012686 IP 192.168.10.1 > 192.168.10.10: ICMP host 192.168.20.99 unreachable, length 68
+13:00:17.012809 IP 192.168.10.1 > 192.168.10.10: ICMP host 192.168.20.99 unreachable, length 68
+
+######## 3: Rocky, apri la porta  [12:00:25]
+public (active)
+  target: default
+  icmp-block-inversion: no
+  interfaces: enp0s8 enp0s9
+  sources: 
+  services: cockpit dhcpv6-client http ssh
+  ports: 
+  protocols: 
+  forward: yes
+  masquerade: no
+  forward-ports: 
+  source-ports: 
+  icmp-blocks: 
+  rich rules: 
+success
+
+success
+8080/tcp

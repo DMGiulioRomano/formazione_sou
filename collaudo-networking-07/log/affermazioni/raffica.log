@@ -1,0 +1,8 @@
+
+######## venti prove di fila contro il firewall  [12:14:32]
+527 589 543 542 510 543 539 516 547 537 442 439 470 1573 585 1588 478 507 1590 533 ms
+1000
+net.ipv4.icmp_ratelimit = 1000
+net.ipv4.icmp_ratemask = 6168
+net.ipv4.icmp_msgs_per_sec = 1000
+net.ipv4.icmp_msgs_burst = 50

@@ -1,0 +1,39 @@
+
+######## Stato  [11:49:41]
+[Unit]
+Description=Sito della filiale
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 -m http.server 80 --bind 0.0.0.0 --directory /srv/sito
+DynamicUser=yes
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=multi-user.target
+/etc/systemd/system/dbus-org.bluez.service
+/etc/systemd/system/dbus-org.fedoraproject.FirewallD1.service
+/etc/systemd/system/dbus-org.freedesktop.nm-dispatcher.service
+/etc/systemd/system/dbus.service
+/etc/systemd/system/sito.service
+sito
+LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=883,fd=3))
+enabled
+enabled
+cockpit dhcpv6-client http ssh
+cockpit dhcpv6-client http ssh
+porte: [] []
+d3096534f815781d9ce50fdead4213ca  -
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 1002 
+10.0.2.0/24 dev enp0s3 proto dhcp scope link src 10.0.2.15 metric 1002 
+192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.1 
+192.168.20.0/24 dev enp0s10 proto kernel scope link src 192.168.20.1 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.30 
+05f284c6d6ca525f72282b2dda0d55dd  -
+192.168.10.10   net-arch.filiale.internal
+192.168.10.1    net-debian.filiale.internal
+192.168.20.1    net-debian.filiale.internal
+192.168.20.20   net-rocky.filiale.internal
+192.168.20.20   net-rocky.filiale.internal
+Sito della filiale

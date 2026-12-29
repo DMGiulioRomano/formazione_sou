@@ -1,0 +1,18 @@
+
+######## UDP tre volte, dalla Arch  [12:07:51]
+$ (echo ciao; sleep 3) | ncat -v -u 192.168.10.1 53
+   1x Ncat: Version 7.993 ( https://nmap.org/ncat )|Ncat: Connected to 192.168.10.1:53.|Ncat: 5 bytes sent, 0 bytes received in 2.98 seconds.|codice 0   (secondi: 3.6)
+   2x Ncat: Version 7.993 ( https://nmap.org/ncat )|Ncat: Connected to 192.168.10.1:53.|Ncat: 5 bytes sent, 0 bytes received in 2.99 seconds.|codice 0   (secondi: 3.7 3.6)
+$ (echo ciao; sleep 3) | ncat -v -u 192.168.10.1 5000
+   3x Ncat: Version 7.993 ( https://nmap.org/ncat )|Ncat: Connected to 192.168.10.1:5000.|Ncat: Connection refused.|codice 1   (secondi: 3.7 3.6 3.6)
+$ echo ciao | ncat -v -u 192.168.10.1 5000
+   1x Ncat: Version 7.993 ( https://nmap.org/ncat )|Ncat: Connected to 192.168.10.1:5000.|Ncat: 5 bytes sent, 0 bytes received in 0.52 seconds.|codice 0   (secondi: 0.9)
+   1x Ncat: Version 7.993 ( https://nmap.org/ncat )|Ncat: Connected to 192.168.10.1:5000.|Ncat: 5 bytes sent, 0 bytes received in 0.45 seconds.|codice 0   (secondi: 0.9)
+   1x Ncat: Version 7.993 ( https://nmap.org/ncat )|Ncat: Connected to 192.168.10.1:5000.|Ncat: 5 bytes sent, 0 bytes received in 0.40 seconds.|codice 0   (secondi: 0.9)
+$ (echo ciao; sleep 3) | ncat -v -u 192.168.20.20 5001
+   3x Ncat: Version 7.993 ( https://nmap.org/ncat )|Ncat: Connected to 192.168.20.20:5001.|Ncat: No route to host.|codice 1   (secondi: 3.5 3.6 3.8)
+Rocky, porta aperta nel firewall e senza nessuno:
+$ (echo ciao; sleep 3) | ncat -v -u 192.168.20.20 5000
+   3x Ncat: Version 7.993 ( https://nmap.org/ncat )|Ncat: Connected to 192.168.20.20:5000.|Ncat: Connection refused.|codice 1   (secondi: 3.7 3.6 3.5)
+success
+8080/tcp

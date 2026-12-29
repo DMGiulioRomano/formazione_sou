@@ -1,0 +1,28 @@
+
+######## versioni  [12:03:16]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+curl 8.24.0 (x86_64-pc-linux-gnu) libcurl/8.24.0 OpenSSL/4.1
+7.3.11-arch1-2
+systemd 263 (263-1-arch)
+tcpdump version 4.99.7
+ss utility, iproute2-7.4.0
+Ncat: Version 7.95 ( https://nmap.org/ncat )
+bash: line 2: curl: command not found
+/usr/bin/ncat
+ii iproute2 6.15.0-1
+ii ncat 7.95+dfsg-3
+ii netcat-traditional 1.10-50
+ii tcpdump 4.99.5-2
+6.12.122+deb13-amd64
+13.8
+Ncat: Version 7.92 ( https://nmap.org/ncat )
+curl 7.76.1 (x86_64-redhat-linux-gnu) libcurl/7.76.1 OpenSSL
+/usr/bin/ncat
+5.14.0-687.10.1.el9_8.0.1.x86_64
+firewalld-1.3.4-20.el9_8.noarch
+systemd-252-67.el9.rocky.0.1.x86_64
+tcpdump-4.99.0-9.el9.x86_64
+iproute-6.17.0-2.el9.x86_64
+python3-3.9.25-7.el9_8.x86_64
+NetworkManager-1.54.3-2.el9.x86_64
+Rocky Linux release 9.8 (Blue Onyx)

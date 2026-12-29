@@ -1,0 +1,10 @@
+
+######## nc -l e nc -lk: dopo la prima connessione  [12:14:58]
+prova 1
+-l, connessione 1: codice 0
+Ncat: Connection refused.
+-l, connessione 2: codice 1
+prova 1
+-lk, connessione 1: codice 0
+prova 2
+-lk, connessione 2: codice 0

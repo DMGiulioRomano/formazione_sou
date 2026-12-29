@@ -1,0 +1,35 @@
+8080/tcp 8081/tcp
+
+######## gli altri nc, dalla Debian  [12:10:29]
+$ nc -v -w 5 192.168.20.20 8080
+   1x Ncat: Version 7.95 ( https://nmap.org/ncat )|Ncat: Connected to 192.168.20.20:8080.|Ncat: 0 bytes sent, 0 bytes received in 0.66 seconds.|codice 0   (secondi: 1.1)
+   1x Ncat: Version 7.95 ( https://nmap.org/ncat )|Ncat: Connected to 192.168.20.20:8080.|Ncat: 0 bytes sent, 0 bytes received in 0.57 seconds.|codice 0   (secondi: 0.9)
+   1x Ncat: Version 7.95 ( https://nmap.org/ncat )|Ncat: Connected to 192.168.20.20:8080.|Ncat: 0 bytes sent, 0 bytes received in 0.52 seconds.|codice 0   (secondi: 0.8)
+$ nc -v -w 5 192.168.20.20 8081
+   3x Ncat: Version 7.95 ( https://nmap.org/ncat )|Ncat: Connection refused.|codice 1   (secondi: 0.7 0.8 0.8)
+$ nc -v -w 5 192.168.20.20 8082
+   3x Ncat: Version 7.95 ( https://nmap.org/ncat )|Ncat: No route to host.|codice 1   (secondi: 0.8 0.8 0.9)
+$ ncat -v -w 5 192.168.20.20 8080
+   1x Ncat: Version 7.95 ( https://nmap.org/ncat )|Ncat: Connected to 192.168.20.20:8080.|Ncat: 0 bytes sent, 0 bytes received in 0.52 seconds.|codice 0   (secondi: 0.8)
+   1x Ncat: Version 7.95 ( https://nmap.org/ncat )|Ncat: Connected to 192.168.20.20:8080.|Ncat: 0 bytes sent, 0 bytes received in 0.50 seconds.|codice 0   (secondi: 0.8)
+   1x Ncat: Version 7.95 ( https://nmap.org/ncat )|Ncat: Connected to 192.168.20.20:8080.|Ncat: 0 bytes sent, 0 bytes received in 0.55 seconds.|codice 0   (secondi: 0.9)
+$ ncat -v -w 5 192.168.20.20 8081
+   3x Ncat: Version 7.95 ( https://nmap.org/ncat )|Ncat: Connection refused.|codice 1   (secondi: 0.8 0.8 1.1)
+$ ncat -v -w 5 192.168.20.20 8082
+   3x Ncat: Version 7.95 ( https://nmap.org/ncat )|Ncat: No route to host.|codice 1   (secondi: 1 0.8 0.8)
+$ nc.traditional -v -w 5 192.168.20.20 8080
+   3x net-rocky.filiale.internal [192.168.20.20] 8080 (http-alt) open|codice 0   (secondi: 10.3 10.4 10.3)
+$ nc.traditional -v -w 5 192.168.20.20 8081
+   3x net-rocky.filiale.internal [192.168.20.20] 8081 (tproxy) : Connection refused|codice 1   (secondi: 0.3 0.3 0.3)
+$ nc.traditional -v -w 5 192.168.20.20 8082
+   3x net-rocky.filiale.internal [192.168.20.20] 8082 (?) : No route to host|codice 1   (secondi: 0.4 0.4 0.3)
+
+######## dalla Rocky  [12:13:18]
+$ nc -v -w 5 192.168.10.1 8081
+   3x Ncat: Version 7.92 ( https://nmap.org/ncat )|Ncat: Connection refused.|codice 1   (secondi: 0.8 0.6 1.1)
+$ curl -sS -m 5 http://192.168.10.1:8081/
+   3x curl: (7) Failed to connect to 192.168.10.1 port 8081: Connection refused|codice 7   (secondi: 0.6 0.5 0.5)
+$ nc -v -w 5 192.168.20.99 80
+   3x Ncat: Version 7.92 ( https://nmap.org/ncat )|Ncat: No route to host.|codice 1   (secondi: 3.7 3.8 3.7)
+success
+8080/tcp

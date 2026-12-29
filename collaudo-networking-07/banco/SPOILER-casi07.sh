@@ -22,6 +22,8 @@ ripara() { MR 'systemctl disable --now sito-prova 2>/dev/null; rm -f /etc/system
 password() { echo; echo "== password sbagliata tre volte  [$(date +%T)]"; impronta; g a b c; impronta; }
 ctrlc() { echo; echo "== Ctrl+C alla password  [$(date +%T)]"; impronta; g ^C; impronta; }
 interrotto() { local t; for t in ${T:-0.3 1 2 4 8 12 16 20 26 32}; do echo; echo "== Ctrl+C dopo $t s  [$(date +%T)]"; impronta; dentro ./interrompi.exp 07 $t | cut -c1-220; sleep 8; impronta; done; }
+# chiuso: la connessione muore di colpo (terminale chiuso, Mac sospeso), senza Ctrl+C
+chiuso() { local t; for t in ${T:-3 12 25}; do echo; echo "== ssh ucciso dopo $t s  [$(date +%T)]"; impronta; dentro ./interrompi.exp 07 $t kill | cut -c1-220; sleep 60; impronta; fuori; ripara; done; }
 rilancio() { echo; echo "== rilancio  [$(date +%T)]"; g remoto; impronta; fuori; }
 doppio() { echo; echo "== due lanci insieme  [$(date +%T)]"; local a b; a=$(mktemp); b=$(mktemp); g remoto > "$a" & sleep 2; g remoto > "$b"; wait; cat "$a"; echo --; cat "$b"; rm -f "$a" "$b"; impronta; fuori; }
 bash32() { echo; echo "== con bash 3.2  [$(date +%T)]"; (PATH=$LAV/vm/bin32:$PATH; bash --version | head -1; g remoto); impronta; fuori; }

@@ -1,0 +1,69 @@
+
+######## Fine: Mac  [11:46:05]
+mac$ make rete-spegni
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+net-rocky: spegnimento chiesto
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            07adb2c6-8e93-4dcc-9623-d4ef20e1e0fb
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    
+
+######## istantanea dello stato finale  [11:46:31]
+Istantanea 'fine-07' su: net-debian net-arch net-rocky net-arch2
+
+######## Tornare: NOME=inizio-07 make rete-ripristina  [11:46:32]
+Restoring snapshot 'inizio-07' (858b4637-90e3-4579-87f0-ea5f2abfc240)
+Restoring snapshot 'inizio-07' (3965748a-affb-433f-8545-43eda3b2e9dd)
+Restoring snapshot 'inizio-07' (d9f03671-d382-474c-94b7-250ef4b26738)
+Restoring snapshot 'inizio-07' (da770240-7c84-46f8-9642-732a18b48f18)
+Ripristinata 'inizio-07' su: net-debian net-arch net-rocky net-arch2
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+net-rocky: spegnimento chiesto
+
+######## lo stato finale, da un'istantanea  [11:51:03]
+Restoring snapshot 'fine-07' (6a7d4537-5c91-44e9-8ed6-5689f167c789)
+Restoring snapshot 'fine-07' (cce853b2-7b47-488c-8a6b-85ad2c7d9c18)
+Restoring snapshot 'fine-07' (815072d2-bc69-4e08-867c-1652bfac97a7)
+Restoring snapshot 'fine-07' (490b7a1e-d678-4791-84fa-2b86e4299ee5)
+Ripristinata 'fine-07' su: net-debian net-arch net-rocky net-arch2
+
+######## È rimasto qualcosa? Debian  [11:55:18]
+inactive
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+######## Rocky  [11:55:20]
+inactive
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+0 loaded units listed.
+
+######## differenze fra l'inizio e la fine della 07 (non devono essercene)  [11:55:26]
+nessuna

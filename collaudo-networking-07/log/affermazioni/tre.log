@@ -1,0 +1,29 @@
+8080/tcp 8081/tcp
+
+######## tre volte, dalla Arch: riuscita  [12:03:41]
+$ ncat -v -w 5 192.168.20.20 8080
+   1x Ncat: Version 7.993 ( https://nmap.org/ncat )|Ncat: Connected to 192.168.20.20:8080.|Ncat: 0 bytes sent, 0 bytes received in 0.45 seconds.|codice 0   (secondi: 1)
+   1x Ncat: Version 7.993 ( https://nmap.org/ncat )|Ncat: Connected to 192.168.20.20:8080.|Ncat: 0 bytes sent, 0 bytes received in 0.61 seconds.|codice 0   (secondi: 1.4)
+   1x Ncat: Version 7.993 ( https://nmap.org/ncat )|Ncat: Connected to 192.168.20.20:8080.|Ncat: 0 bytes sent, 0 bytes received in 0.44 seconds.|codice 0   (secondi: 1)
+$ curl -sS -m 5 http://192.168.20.20:8080/
+   3x Bacheca della filiale|codice 0   (secondi: 0.7 0.5 0.6)
+
+######## tre volte, dalla Arch: rifiutata  [12:04:17]
+$ ncat -v -w 5 192.168.20.20 8081
+   3x Ncat: Version 7.993 ( https://nmap.org/ncat )|Ncat: Connection refused.|codice 1   (secondi: 1.1 0.8 0.8)
+$ curl -sS -m 5 http://192.168.20.20:8081/
+   3x curl: (7) Failed to connect to 192.168.20.20:8081 after … ms: Could not connect to server|codice 7   (secondi: 0.6 0.5 0.5)
+
+######## tre volte, dalla Arch: firewall  [12:04:49]
+$ ncat -v -w 5 192.168.20.20 8082
+   3x Ncat: Version 7.993 ( https://nmap.org/ncat )|Ncat: No route to host.|codice 1   (secondi: 1 0.8 0.9)
+$ curl -sS -m 5 http://192.168.20.20:8082/
+   3x curl: (7) Failed to connect to 192.168.20.20:8082 after … ms: Could not connect to server|codice 7   (secondi: 0.6 0.5 1.1)
+
+######## tre volte, dalla Arch: host che non c'è  [12:05:21]
+$ ncat -v -w 5 192.168.20.99 8080
+   3x Ncat: Version 7.993 ( https://nmap.org/ncat )|Ncat: No route to host.|codice 1   (secondi: 4 3.8 4.4)
+$ curl -sS -m 5 http://192.168.20.99:8080/
+   3x curl: (7) Failed to connect to 192.168.20.99:8080 after … ms: Could not connect to server|codice 7   (secondi: 3.8 3.6 3.6)
+success
+8080/tcp

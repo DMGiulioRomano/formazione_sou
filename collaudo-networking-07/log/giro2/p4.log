@@ -1,0 +1,33 @@
+
+######## 4: Arch  [12:01:09]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connection refused.
+codice 1
+curl: (7) Failed to connect to 192.168.20.20:8080 after 15 ms: Could not connect to server
+codice 7
+---- tcpdump sulla Debian
+13:01:14.961274 IP 192.168.10.10.37206 > 192.168.20.20.8080: Flags [S], seq 327881358, win 64240, options [mss 1460,sackOK,TS val 2917383573 ecr 0,nop,wscale 7], length 0
+13:01:14.966391 IP 192.168.20.20.8080 > 192.168.10.10.37206: Flags [R.], seq 0, ack 327881359, win 0, length 0
+13:01:15.176301 IP 192.168.10.10.37210 > 192.168.20.20.8080: Flags [S], seq 3206843157, win 64240, options [mss 1460,sackOK,TS val 1227116926 ecr 0,nop,wscale 7], length 0
+13:01:15.178223 IP 192.168.20.20.8080 > 192.168.10.10.37210: Flags [R.], seq 0, ack 3206843158, win 0, length 0
+
+######## 4: Rocky, ferma il sito  [12:01:20]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*    users:(("python3",pid=1643,fd=3))
+
+######## 4: Arch  [12:01:33]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connection refused.
+codice 1
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connection refused.
+codice 1
+---- tcpdump sulla Debian
+13:01:38.642816 IP 192.168.10.10.51468 > 192.168.20.20.80: Flags [S], seq 1001162286, win 64240, options [mss 1460,sackOK,TS val 521785730 ecr 0,nop,wscale 7], length 0
+13:01:38.651533 IP 192.168.20.20.80 > 192.168.10.10.51468: Flags [R.], seq 0, ack 1001162287, win 0, length 0
+13:01:39.416098 IP 192.168.10.10.37356 > 192.168.20.20.8080: Flags [S], seq 4004848695, win 64240, options [mss 1460,sackOK,TS val 3909373261 ecr 0,nop,wscale 7], length 0
+13:01:39.422963 IP 192.168.20.20.8080 > 192.168.10.10.37356: Flags [R.], seq 0, ack 4004848696, win 0, length 0
+
+######## 4: Rocky, riaccendi  [12:01:45]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      5            0.0.0.0:80        0.0.0.0:*    users:(("python3",pid=2237,fd=3))

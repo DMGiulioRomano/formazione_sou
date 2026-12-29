@@ -1,0 +1,23 @@
+
+######## senza limite: Arch e Rocky insieme  [12:15:49]
+nc -v -w 5 192.168.20.77 82: bash: line 1: nc: command not found  (8 decimi)
+nc -v -w 5 192.168.10.77 82: Ncat: TIMEOUT.  (66 decimi)
+ncat -v 192.168.20.77 80: Ncat: TIMEOUT.  (115 decimi)
+ncat -v 192.168.10.77 80: Ncat: TIMEOUT.  (116 decimi)
+curl -sS http://192.168.10.77:81/: curl: (28) Failed to connect to 192.168.10.77 port 81: Connection timed out  (1313 decimi)
+net.ipv4.tcp_syn_retries = 6
+sysctl: cannot stat /proc/sys/net/ipv4/tcp_syn_linear_timeouts: No such file or directory
+5.14.0-687.10.1.el9_8.0.1.x86_64
+curl -sS http://192.168.20.77:81/: curl: (28) Failed to connect to 192.168.20.77:81 after 135541 ms: Could not connect to server  (1368 decimi)
+net.ipv4.tcp_syn_retries = 6
+net.ipv4.tcp_syn_linear_timeouts = 4
+7.3.11-arch1-2
+SYN visti dal router (secondi dal primo):
+   192.168.10.10 > 192.168.20.77.81 0 1 2 3 4 5 7 11 19 36 68
+   192.168.10.10 > 192.168.20.77.80 0 1 2 3 4 5 7
+   192.168.20.20 > 192.168.10.77.81 0 1 3 7 16 32 64
+   192.168.20.20 > 192.168.10.77.82 0 1 3
+   192.168.20.20 > 192.168.10.77.80 0 1 3 7
+   192.168.20.20 > 1.1.1.1.80 0
+   192.168.20.20 > 1.1.1.1.80 0
+   192.168.20.20 > 1.1.1.1.80 0
