@@ -763,6 +763,8 @@ p_04_3() {
     uguale "/etc/fstab non lo cita più" 0 "$(righe_fstab | awk -v f="$f" '$1 == f' | grep -c .)"
     uguale "la swap sulla partizione resta attiva, con priorità 10" "partition 10" "$(swap_attiva "$p")"
     uguale "e resta in /etc/fstab" 1 "$(conta "$(fstab_swap_per "$p")")"
+    campi_fstab "$(fstab_swap_per "$p" | head -1)"
+    vero "con la stessa priorità" ha_opzione "$F4" pri=10
     uguale "vm.swappiness vale 10 adesso" 10 "$(sysctl -n vm.swappiness)"
     uguale "e varrà 10 a ogni avvio (ultimo valore nella configurazione di sysctl)" 10 \
         "$(/usr/lib/systemd/systemd-sysctl --cat-config 2>/dev/null | sed -nE 's|^[[:space:]]*-?vm[./]swappiness[[:space:]]*=[[:space:]]*([0-9]*).*|\1|p' | tail -1)"
