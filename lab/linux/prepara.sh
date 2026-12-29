@@ -188,23 +188,29 @@ inventario() {
 
 unita_del_kit() { systemctl list-units --all --plain --no-legend 'lab-occupa-*' 2>/dev/null | awk '{ print $1 }'; }
 
+# I dispositivi a cui porta oggi la sorgente di una riga di fstab; niente se non c'è.
+dispositivi_di_sorgente() {
+    local f1=${1//\"/}
+    case $f1 in
+        /dev/*) [[ ! -b $f1 ]] || realpath -- "$f1" ;;
+        UUID=* | LABEL=* | PARTUUID=* | PARTLABEL=*) blkid -c /dev/null -o device -t "$f1" 2>/dev/null || true ;;
+    esac
+}
+
 # Toglie da fstab le righe che citano i bersagli o i punti del kit.
 # La riga di fstab con questa sorgente (primo campo) monta qualcosa che non è del kit?
 # Vero se la sorgente porta oggi a un dispositivo fuori dai bersagli, se è un filesystem
 # senza dispositivo (tmpfs, NFS…) o un bind da fuori dai punti del kit. Una sorgente che
 # non porta a niente è il resto di un esercizio: non è di nessuno.
 fstab_altrui() {
-    # dev parte vuota: con una sorgente /dev/… che non c'è più non la assegna nessuno.
-    local f1=${1//\"/} dev="" x p
+    local f1=${1//\"/} dev x p
     case $f1 in
         UUID=* | LABEL=* | PARTUUID=* | PARTLABEL=* | /dev/*)
-            if [[ $f1 == /dev/* ]]; then
-                [[ -b $f1 ]] && dev=$(realpath -- "$f1")
-            else
-                dev=$(findfs "$f1" 2>/dev/null) || dev=
-            fi
-            [[ -n $dev ]] || return 1
-            for x in $(disco_di "$dev"); do e_bersaglio "$x" || return 0; done
+            # Tutti i dispositivi con quell'identificativo, non solo il primo che trova findfs:
+            # una partizione di sistema copiata su un bersaglio ha lo stesso UUID dell'originale.
+            for dev in $(dispositivi_di_sorgente "$f1"); do
+                for x in $(disco_di "$dev"); do e_bersaglio "$x" || return 0; done
+            done
             return 1 ;;
         /*)
             for p in "${PUNTI_KIT[@]}"; do [[ $f1 == "$p"/* ]] && return 1; done
@@ -249,11 +255,11 @@ pulisci_fstab() {
         case $f1 in
             UUID=* | PARTUUID=*)
                 chiave=${f1%%=*} valore=${f1#*=} valore=${valore//\"/}
-                grep -qixF -- "$chiave=$valore" "$id_file" && via=1 ;;
+                grep -qixF -- "$chiave=$valore" "$id_file" && ! fstab_altrui "$f1" && via=1 ;;
             LABEL=* | PARTLABEL=*)
                 # Le etichette distinguono le maiuscole: «backup» non è «BACKUP».
                 chiave=${f1%%=*} valore=${f1#*=} valore=${valore//\"/}
-                grep -qxF -- "$chiave=$valore" "$id_file" && via=1 ;;
+                grep -qxF -- "$chiave=$valore" "$id_file" && ! fstab_altrui "$f1" && via=1 ;;
             /dev/*)
                 reale=$(realpath -q -- "$f1" || echo "$f1")
                 grep -qxF -- "DEV=$reale" "$id_file" && via=1
