@@ -1,7 +1,7 @@
 # Terza review della PR 4: stato
 
 - Testa esaminata: `4de1cf7` (branch `ccr-3fb0cb12-u6ejlf`). Merge provato con `main` a `3f6d1be`.
-- Consegna: un commento sulla PR 4 (testo in `commento.md`) e `proposte.diff`, collaudato e non applicato.
+- Consegna: un commento sulla PR 4 (testo in `commento.md`) e `proposte.diff`, collaudato. Il 29 dicembre, con il via del proprietario, è stato applicato al branch della PR in tredici commit (`d437369`..`b18e3a7`): i file sono identici a quelli collaudati.
 - Verdetto: si può unire dopo le correzioni dei reperti 1-5.
 
 ## Cosa c'è nella cartella
@@ -23,3 +23,5 @@
 - [x] `proposte.diff` collaudato, con regressione su otto scenari
 - [x] Riavvio dopo il reperto 1 (`prove/boot_riavvio.sh`): `/boot` non montata
 - [x] Commento pubblicato: https://github.com/DMGiulioRomano/formazione_sou/pull/4#issuecomment-8130649273
+- [x] Correzioni applicate alla PR
+- [ ] Conflitto con `main` a `ff4920b` in `studio/00-home.md` (due voci dell'elenco), indipendente dalle correzioni: da decidere
