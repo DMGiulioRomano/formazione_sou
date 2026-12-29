@@ -947,4 +947,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[05-dhcp|Lezione 05 — DHCP]] · → Lezione 07 — Porte, TCP e UDP (in preparazione) · ↑ [[networking/00-percorso|Il percorso]] · [[mappa-networking|Networking]]
+← [[05-dhcp|Lezione 05 — DHCP]] · → [[07-porte-tcp-udp|Lezione 07 — Porte, TCP e UDP]] · ↑ [[networking/00-percorso|Il percorso]] · [[mappa-networking|Networking]]
