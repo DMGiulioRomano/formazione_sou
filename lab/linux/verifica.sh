@@ -1688,8 +1688,10 @@ avvio_senza_soccorso() { mai_raggiunto emergency.target && mai_raggiunto rescue.
 cambiati_dopo_avvio() {
     local btime
     btime=$(awk '$1 == "btime" { print $2 }' /proc/stat)
+    # La cartella multi-user.target.wants non conta, i link che contiene sì: man-db la cambia da
+    # sé all'avvio, se il riavvio di prima ha interrotto l'indice di man.
     find /etc/fstab /etc/default/grub /boot/loader/entries /etc/systemd/system /etc/firewalld/zones /etc/selinux/config \
-        -newermt "@$btime" -print 2>/dev/null | paste -sd' ' -
+        ! -path /etc/systemd/system/multi-user.target.wants -newermt "@$btime" -print 2>/dev/null | paste -sd' ' -
 }
 # sezione NOME [DA DOVE PARTIRE]: apre un'area di controlli; nel riassunto chiude la precedente.
 sezione() {
