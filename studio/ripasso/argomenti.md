@@ -733,9 +733,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Vagrant: box, Vagrantfile, `.vagrant/` fuori da git, inoltro ssh con `id: "ssh"`
 - **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
-- **Livello:** 0 · **Prossima:** 2027-01-04
-- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 5 (`vagrant init --minimal` senza il nome della box: sarebbe uscito `config.vm.box = "base"`; giusti `.vagrant/` nel `.gitignore` per la `private_key`, `halt` contro `destroy`, `reload` per applicare la rete) · 2026-12-22 ❌ quotidiano («non ricordo»; dopo un indizio rimandato su mia richiesta, da rivedere in settimana) · 2026-12-28 ❌ settimanale (rimandato di nuovo su mia richiesta, senza risposta)
-- **Forme usate:** aperta, `vagrant up` di un collega dal repo clonato, senza `.vagrant/` (2026-12-22); aperta, repo con `.vagrant/` e senza `Vagrantfile`, non risposta (2026-12-28)
+- **Livello:** 0 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 5 (`vagrant init --minimal` senza il nome della box: sarebbe uscito `config.vm.box = "base"`; giusti `.vagrant/` nel `.gitignore` per la `private_key`, `halt` contro `destroy`, `reload` per applicare la rete) · 2026-12-22 ❌ quotidiano («non ricordo»; dopo un indizio rimandato su mia richiesta, da rivedere in settimana) · 2026-12-28 ❌ settimanale (rimandato di nuovo su mia richiesta, senza risposta) · 2026-12-29 ❌ lezione (giusti il collega che clona e `.vagrant/` cancellata; previsto che `vagrant up` funzionasse senza `Vagrantfile`)
+- **Forme usate:** aperta, `vagrant up` di un collega dal repo clonato, senza `.vagrant/` (2026-12-22); aperta, repo con `.vagrant/` e senza `Vagrantfile`, non risposta (2026-12-28); previsione, i due casi e dove sta il disco della VM (2026-12-29)
 
 ### Docker sul Mac: i container usano il kernel Linux, Colima crea una VM con `dockerd`
 - **Fonte:** track 1 step 5 (`esercizi/track-1/5`)

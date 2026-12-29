@@ -489,3 +489,7 @@ aliases:
 **`nil`:** il valore di Ruby per «niente», per esempio un parametro del blocco a cui `yield` non passa nulla → [[lezione-ruby-vagrantfile|Ruby]].
 
 **Chiamate concatenate (`a.b.c`):** ogni punto chiama un metodo sull'oggetto restituito dal precedente, da sinistra a destra → [[lezione-ruby-vagrantfile|Ruby]].
+
+**Box (Vagrant):** un disco con il sistema già installato, più i metadati, da cui Vagrant crea le macchine; sta in `~/.vagrant.d/boxes` → [[lezione-vagrant|Vagrant]].
+
+**`.vagrant/`:** lo stato di un progetto Vagrant su questo computer: l'`id` della VM e la chiave privata, non il disco. Non va su git → [[lezione-vagrant|Vagrant]].

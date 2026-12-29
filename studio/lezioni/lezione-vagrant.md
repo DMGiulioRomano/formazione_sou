@@ -37,8 +37,8 @@ Ambiente: Vagrant 2.4.9, VirtualBox 7.2.20, box `bento/rockylinux-9` 202510.26.0
 
 | # | Passo | Stato |
 |---|---|---|
-| 1 | `Vagrantfile` e `.vagrant/`: la descrizione e lo stato | ⏳ |
-| 2 | Leggere e scrivere un Vagrantfile | — |
+| 1 | `Vagrantfile` e `.vagrant/`: la descrizione e lo stato | ✅ |
+| 2 | Leggere e scrivere un Vagrantfile | ⏳ |
 | 3 | Il provisioner shell: chi esegue, dove, quando | — |
 | 4 | Lo stesso script due volte: l'idempotenza | — |
 | 5 | Quando il provisioning fallisce | — |
@@ -84,6 +84,18 @@ Ambiente: Vagrant 2.4.9, VirtualBox 7.2.20, box `bento/rockylinux-9` 202510.26.0
 > - **Box** («scatola»): un disco con un sistema già installato, più i metadati. Sta in `~/.vagrant.d/boxes`, una volta sola per tutti i progetti. `vagrant up` la importa e ne fa una VM.
 > - **`.vagrant/`**: lo **stato** su questo computer. Contiene l'`id` della VM in VirtualBox, la chiave privata per entrarci, il segno che il provisioning è già stato fatto. Altrove non vuol dire niente, e la chiave non va pubblicata.
 > - Vagrant cerca il `Vagrantfile` nella cartella corrente e poi risalendo le cartelle superiori. Senza `Vagrantfile` non sa che cosa costruire. Senza `.vagrant/` crea una macchina nuova: quella vecchia resta in VirtualBox, orfana, perché nessuno ne ricorda più l'`id`.
+
+> **D1.** Un collega clona il repo, senza `.vagrant/`, e lancia `vagrant up`: funziona? Trova il mio `appunti.txt`?
+> **R.** Funziona, e il file non c'è: ottiene una macchina nuova, fatta allo stesso modo. ✅ Avevo detto che il file sta in `.vagrant/`: no, sta nel disco della VM, un `.vmdk` in `~/VirtualBox VMs/`.
+
+> **D2.** Quanto occupa `.vagrant/`?
+> **R.** Kilobyte. ✅ 48 KB, contro 1,9 GB della cartella della VM. Contiene l'`id` della macchina e la chiave privata, non il disco.
+
+> **D3.** Se cancello `.vagrant/` mentre la VM esiste?
+> **R.** La VM resta in VirtualBox, e `vagrant up` ne crea un'altra. ✅ La prima diventa orfana: Vagrant ha perso l'`id`.
+
+> **D4.** Resta `.vagrant/` ma manca il `Vagrantfile`: che cosa fa `vagrant up`?
+> **R.** Avevo previsto che funzionasse, perché la macchina c'è già. ❌ Si rifiuta (`A Vagrant environment or target machine is required`, codice 1): manca la descrizione, cioè box e porta. `.vagrant/` lo ricrea `vagrant up`, il `Vagrantfile` no.
 
 ## 2. Leggere e scrivere un Vagrantfile
 
@@ -131,6 +143,20 @@ end
 > | `suspend` | congelata, RAM salvata su disco | resta |
 > | `reload` | riavviata con il file riletto | resta |
 > | `destroy` | cancellata | cancellato |
+
+> **D1.** Quali righe valgono anche per un altro provider?
+> **R.** `box` e `hostname`. ✅ Il blocco `provider "virtualbox"` vale solo per VirtualBox. La box deve esistere anche per l'altro provider.
+
+> **D2.** Dopo `vagrant validate` esiste una VM nuova?
+> **R.** No. ✅ Avevo detto che controlla solo la sintassi: esegue anche il file e controlla le opzioni, quindi trova più errori di `ruby -c`. Crea però la cartella `.vagrant/`, ancora senza `id`.
+
+> **D3.** Quale file compare in `.vagrant/` con `vagrant up`, e che cosa decide il nome della macchina?
+> **R.** `id`, e `config.vm.hostname = "uno"`. ✅ Compare anche `private_key`: Vagrant sostituisce la chiave pubblica nota della box con una coppia nuova.
+
+> **D4.** `Fixed port collision for 22 => 2222. Now on port 2200`: chi usa già la 2222 sul Mac?
+> **R.** Ancora aperta.
+
+Da riprendere da qui: la D4, `vagrant ssh -c 'hostname; free -m; nproc'`, poi la RAM a 1536 e la domanda 2 del passo.
 
 ## 3. Il provisioner shell: chi esegue, dove, quando
 
