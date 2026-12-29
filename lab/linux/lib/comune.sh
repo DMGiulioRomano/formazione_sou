@@ -54,7 +54,8 @@ righe_dispositivi_di() {
 UTENTI_KIT=$STATO/utenti-kit  # utenti e gruppi creati dagli scenari: righe "utente NOME" o "gruppo NOME"
 PV_TOLTI=$STATO/pv-tolti      # UUID dei PV che uno scenario ha cancellato apposta (06 3)
 
-errore() { printf '%s\n' "$*" >&2; }
+DETTO=0                       # il kit ha già spiegato un errore? (alla_fine, in prepara.sh)
+errore() { DETTO=1; printf '%s\n' "$*" >&2; }
 
 rifiuta() {
     errore "RIFIUTO: $*"

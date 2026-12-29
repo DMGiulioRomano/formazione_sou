@@ -27,11 +27,12 @@ source "$RADICE/lib/dati.sh" || { echo "Non trovo $RADICE/lib/dati.sh: lancia il
 PALESTRA=${PALESTRA:-$RADICE/palestra}
 
 # Un comando che fallisce ferma lo script con il codice suo: fuori da quelli documentati
-# (LVM esce con 5) diventa 1, e si dice che lo scenario non è pronto. Da 128 in su è un
-# segnale, per esempio Ctrl-C: resta com'è.
+# (LVM esce con 5) diventa 1, e si dice che lo scenario non è pronto. Da 1 a 4 può essere il
+# kit, che ha già spiegato perché, o un comando (mkfs esce con 1, useradd con 4): senza
+# spiegazione è un comando. Da 128 in su è un segnale, per esempio Ctrl-C: resta com'è.
 alla_fine() {
     local codice=$?
-    ((codice > 4 && codice < 128)) || return 0
+    ((codice > 4 && codice < 128)) || ((codice > 0 && codice < 5 && !DETTO)) || return 0
     errore "Mi sono fermato a metà: il comando qui sopra è uscito con $codice. Lo scenario non è pronto: rilancia, e se si ripete segnalalo con l'output."
     exit 1
 }
@@ -4123,7 +4124,7 @@ al_massimo() {
 case ${1:-} in
     "" | -h | --help)
         sed -n '2,17s/^# \{0,1\}//p' "$0"
-        [[ -n ${1:-} ]] || exit 2
+        [[ -n ${1:-} ]] || { DETTO=1; exit 2; }
         ;;
     dischi)
         serve_root
