@@ -10,6 +10,7 @@ Repository personale di studio autonomo durante lo stage: sistemi operativi Linu
 | `esercizi/` | esercizi dei tutor: consegna, implementazione, resoconto | tutor |
 | `studio/` | vault Obsidian con appunti e lezioni, si parte da `00-home.md` | io |
 | `lab/vm/` | script per creare e gestire le VM, con i profili per distribuzione | io |
+| `lab/sessione.sh` | registra il terminale durante le lezioni, così Claude legge gli output | io |
 | `lab/scripting/` | kit delle lezioni di scripting: `prepara.sh`, `verifica.sh` | io |
 | `lab/networking/` | banco delle lezioni di networking: rete di gestione e cloni collegati, comandi `make rete-*`, i guasti delle lezioni in `guasti/` | io |
 
