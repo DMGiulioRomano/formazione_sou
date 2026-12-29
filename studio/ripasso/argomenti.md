@@ -131,9 +131,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Le fonti degli utenti: `nsswitch.conf`, SSSD, `getent`
 - **Fonte:** [[02-decisioni]] P1 D13
-- **Livello:** 1 · **Prossima:** 2026-12-17
-- **Esiti:** 2026-11-26 ❌ lezione · 2026-12-03 ✅ settimanale
-- **Forme usate:** crocette, `id` trova l'utente e `grep` su `/etc/passwd` no (2026-12-03)
+- **Livello:** 0 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-11-26 ❌ lezione · 2026-12-03 ✅ settimanale · 2026-12-29 ❌ quotidiano (giusto che gli utenti stiano in un database centrale; non ricordati il ruolo di `nsswitch.conf` e `getent`, ripasso chiesto)
+- **Forme usate:** crocette, `id` trova l'utente e `grep` su `/etc/passwd` no (2026-12-03); aperta, `mario` entra via ssh ma `grep` su `/etc/passwd` non lo trova, riga `passwd: files sss` (2026-12-29)
 
 ### `grep`: cosa conta come corrispondenza (punto, `-w`, `-F`, ancore di riga)
 - **Fonte:** [[02-decisioni]] P1; P2
@@ -305,9 +305,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Page cache: scritto in RAM non vuol dire scritto su disco
 - **Fonte:** resoconto W48 (repo git nella VM riparato)
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-12-04 ◐ mensile · 2026-12-07 ◐ settimanale
-- **Forme usate:** aperta, i file di `.git` vuoti dopo lo spegnimento forzato, e cosa fa `poweroff` (2026-12-04); aperta, `cp` di 4 GB su una chiavetta finito in due secondi, staccarla subito, cosa fa «espelli» (2026-12-07)
+- **Livello:** 1 · **Prossima:** 2027-01-12
+- **Esiti:** 2026-12-04 ◐ mensile · 2026-12-07 ◐ settimanale · 2026-12-29 ✅ quotidiano («versione virtualizzata» per page cache, «dispositivo raw» per dispositivo a blocchi)
+- **Forme usate:** aperta, i file di `.git` vuoti dopo lo spegnimento forzato, e cosa fa `poweroff` (2026-12-04); aperta, `cp` di 4 GB su una chiavetta finito in due secondi, staccarla subito, cosa fa «espelli» (2026-12-07); previsione, `dd` su una chiavetta in 1,6 s e poi `sync` per 1m12s (2026-12-29)
 
 ### `printf %q`: scrivere argomenti che la shell rilegge uguali
 - **Fonte:** [[13-espansioni]] P3
@@ -679,9 +679,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### VirtualBox in NAT: una rete privata per ogni VM, per questo `10.0.2.15` su tutte
 - **Fonte:** [[laboratorio-port-scanner]] P2
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-14 ❌ settimanale («reti compartimentate», poi «due schede diverse»; risposta chiesta)
-- **Forme usate:** aperta, come Rocky e Debian in NAT hanno lo stesso `10.0.2.15` senza conflitto (2026-12-14)
+- **Livello:** 0 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-14 ❌ settimanale («reti compartimentate», poi «due schede diverse»; risposta chiesta) · 2026-12-29 ◐ quotidiano (giusto l'isolamento e la rete NAT; previsti pacchetti persi per il ping al proprio indirizzo, corretto con il confronto con `127.0.0.1`)
+- **Forme usate:** aperta, come Rocky e Debian in NAT hanno lo stesso `10.0.2.15` senza conflitto (2026-12-14); previsione, `ping 10.0.2.15` da Rocky con Debian allo stesso indirizzo (2026-12-29)
 
 ### LVM e XFS: lo spazio libero nel VG serve a far crescere, perché XFS non si riduce
 - **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
@@ -920,9 +920,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Trappola su `EXIT` e `wait`: niente processi in background lasciati vivi (orfani) dopo lo script
 - **Fonte:** track 1 step 8 (`esercizi/track-1/8`)
-- **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-18 ◐ esercizio track 1 step 8 (senza la trappola e con Ctrl+C detto «viene scritto l'echo», che era nella trappola tolta; con «arriva al `kill` finale?» arrivato a «la barra resta aperta»; `wait` prima riformulato come domanda, poi con l'indizio dello `sleep` detto che la barra è ancora attiva) · 2026-12-22 ❌ quotidiano («non lo so»)
-- **Forme usate:** crocette, ciclo in background e `exit 0` senza `trap` (2026-12-22)
+- **Livello:** 0 · **Prossima:** alla ripresa delle lezioni bash
+- **Esiti:** 2026-12-18 ◐ esercizio track 1 step 8 (senza la trappola e con Ctrl+C detto «viene scritto l'echo», che era nella trappola tolta; con «arriva al `kill` finale?» arrivato a «la barra resta aperta»; `wait` prima riformulato come domanda, poi con l'indizio dello `sleep` detto che la barra è ancora attiva) · 2026-12-22 ❌ quotidiano («non lo so») · 2026-12-29 ❌ quotidiano («non ricordo più»; rimandato su mia richiesta a quando riprendo le lezioni bash)
+- **Forme usate:** crocette, ciclo in background e `exit 0` senza `trap` (2026-12-22); previsione, `sleep 300 &` con e senza `trap … EXIT` (non risposta) (2026-12-29)
 
 ### Array senza `declare -A`: l'indice è aritmetico, una parola vale 0 e i valori si sovrascrivono
 - **Fonte:** track 1 step 8 (`esercizi/track-1/8`)
@@ -1078,9 +1078,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Righe adiacenti e hunk: quando il merge va in conflitto
 - **Fonte:** esercizio 4 git track extra (`esercizi/track-extra/git`); [[git-strategie-merge|Strategie di merge]]
-- **Livello:** 0 · **Prossima:** 2027-01-04
-- **Esiti:** 2026-12-28 ◐ esercizio 4 (detto che servono le stesse righe; non saputo cosa aspettarsi con le righe 2 e 3; con un indizio arrivato a «lo stesso hunk»)
-- **Forme usate:** previsione, `master` cambia la riga 3 e `devel` la 2 (2026-12-28)
+- **Livello:** 1 · **Prossima:** 2027-01-12
+- **Esiti:** 2026-12-28 ◐ esercizio 4 (detto che servono le stesse righe; non saputo cosa aspettarsi con le righe 2 e 3; con un indizio arrivato a «lo stesso hunk») · 2026-12-29 ✅ quotidiano
+- **Forme usate:** previsione, `master` cambia la riga 3 e `devel` la 2 (2026-12-28); crocette, quale di quattro casi dà conflitto (2026-12-29)
 
 ### Ignorare gli spazi nel merge: `-X ignore-space-change` e `-X ignore-all-space`
 - **Fonte:** esercizio 4 git track extra (`esercizi/track-extra/git`); [[git-strategie-merge|Strategie di merge]]
@@ -1090,42 +1090,42 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Prevenire i conflitti di indentazione: linter, formatter, hook e CI
 - **Fonte:** esercizio 4 git track extra (`esercizi/track-extra/git`); [[git-strategie-merge|Strategie di merge]]
-- **Livello:** 0 · **Prossima:** 2027-01-04
-- **Esiti:** 2026-12-28 ◐ esercizio 4 (giusto quando è innocuo ignorare gli spazi; «LSP» per linter o formatter; controllo «prima del commit», che si può saltare: serve anche la CI)
-- **Forme usate:** aperta, in quale momento far partire il controllo perché nessuno lo salti (2026-12-28)
+- **Livello:** 1 · **Prossima:** 2027-01-12
+- **Esiti:** 2026-12-28 ◐ esercizio 4 (giusto quando è innocuo ignorare gli spazi; «LSP» per linter o formatter; controllo «prima del commit», che si può saltare: serve anche la CI) · 2026-12-29 ✅ quotidiano
+- **Forme usate:** aperta, in quale momento far partire il controllo perché nessuno lo salti (2026-12-28); crocette, l'hook `pre-commit` che al collega non parte dopo il clone (2026-12-29)
 
 ### Che cos'è un remoto e dove sta il suo indirizzo
 - **Fonte:** [[lezione-git-remoti|Lezione git, i remoti]]
-- **Livello:** 0 · **Prossima:** 2027-01-04
-- **Esiti:** 2026-12-28 ◐ lezione (detto un riferimento, in `refs`; con un indizio su cosa contiene un riferimento arrivato a `config`; giusto che `remote add` non controlli l'indirizzo)
-- **Forme usate:** previsione, `git remote add` verso una cartella che non esiste (2026-12-28)
+- **Livello:** 0 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-28 ◐ lezione (detto un riferimento, in `refs`; con un indizio su cosa contiene un riferimento arrivato a `config`; giusto che `remote add` non controlli l'indirizzo) · 2026-12-29 ◐ quotidiano (pensato al reflog, domanda non capita; giusto dopo la riformulazione)
+- **Forme usate:** previsione, `git remote add` verso una cartella che non esiste (2026-12-28); crocette, dov'è scritto l'indirizzo vecchio di un remoto spostato (2026-12-29)
 
 ### Repository bare
 - **Fonte:** [[lezione-git-remoti|Lezione git, i remoti]]
-- **Livello:** 0 · **Prossima:** 2027-01-04
-- **Esiti:** 2026-12-28 ◐ lezione (giusto che serva solo `.git`; previsto di trovarci dentro la cartella `.git`, corretto con un indizio) · 2026-12-28 ◐ esercizio 5 (dimenticato `git init --bare`, trovato con un indizio)
-- **Forme usate:** previsione, `ls -F` dentro un repository bare (2026-12-28)
+- **Livello:** 0 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-28 ◐ lezione (giusto che serva solo `.git`; previsto di trovarci dentro la cartella `.git`, corretto con un indizio) · 2026-12-28 ◐ esercizio 5 (dimenticato `git init --bare`, trovato con un indizio) · 2026-12-29 ◐ quotidiano («non lo so»; con gli indizi: creduto fermo `master` del remoto, poi spostata `HEAD`; index e staging area da chiarire)
+- **Forme usate:** previsione, `ls -F` dentro un repository bare (2026-12-28); aperta, push verso un repository con il branch estratto: cosa cambia e perché è un problema (2026-12-29)
 
 ### Remote-tracking branch e `fetch`
 - **Fonte:** [[lezione-git-remoti|Lezione git, i remoti]]
-- **Livello:** 1 · **Prossima:** 2027-01-11
-- **Esiti:** 2026-12-28 ✅ lezione (dove stanno i tre `master` dopo un commit senza push; merge possibile senza rete, fetch no)
-- **Forme usate:** previsione, `master`, `ufficio/master` e il `master` del remoto dopo un commit; aperta, merge e fetch senza rete (2026-12-28)
+- **Livello:** 2 · **Prossima:** 2027-01-28
+- **Esiti:** 2026-12-28 ✅ lezione (dove stanno i tre `master` dopo un commit senza push; merge possibile senza rete, fetch no) · 2026-12-29 ✅ quotidiano
+- **Forme usate:** previsione, `master`, `ufficio/master` e il `master` del remoto dopo un commit; aperta, merge e fetch senza rete (2026-12-28); previsione, `cat` e `wc -l` in un secondo clone prima e dopo il merge (2026-12-29)
 
 ### Push rifiutato e regola del fast-forward
 - **Fonte:** [[lezione-git-remoti|Lezione git, i remoti]]
-- **Livello:** 0 · **Prossima:** 2027-01-04
-- **Esiti:** 2026-12-28 ◐ lezione (giusto che il remoto non possa accettare; la domanda sui due push dopo il merge capita solo riformulata)
-- **Forme usate:** previsione, push con `quarto` sul remoto e `quinto` in locale (2026-12-28)
+- **Livello:** 1 · **Prossima:** 2027-01-12
+- **Esiti:** 2026-12-28 ◐ lezione (giusto che il remoto non possa accettare; la domanda sui due push dopo il merge capita solo riformulata) · 2026-12-29 ✅ quotidiano
+- **Forme usate:** previsione, push con `quarto` sul remoto e `quinto` in locale (2026-12-28); crocette, stesso push subito dopo il solo `fetch` (2026-12-29)
 
 ### `pull` = fetch + merge
 - **Fonte:** [[lezione-git-remoti|Lezione git, i remoti]]
-- **Livello:** 0 · **Prossima:** 2027-01-04
-- **Esiti:** 2026-12-28 ◐ lezione (detto fetch e rebase)
-- **Forme usate:** aperta, i due comandi dentro `pull` (2026-12-28)
+- **Livello:** 1 · **Prossima:** 2027-01-12
+- **Esiti:** 2026-12-28 ◐ lezione (detto fetch e rebase) · 2026-12-29 ✅ quotidiano (il rebase confuso con un fast-forward, corretto)
+- **Forme usate:** aperta, i due comandi dentro `pull` (2026-12-28); aperta, stesso `git pull --no-rebase` con e senza commit di merge (2026-12-29)
 
 ### Mirroring: `clone --mirror` e `push --mirror`
 - **Fonte:** [[lezione-git-remoti|Lezione git, i remoti]]
-- **Livello:** 0 · **Prossima:** 2027-01-04
-- **Esiti:** 2026-12-28 ◐ lezione («non ho idea di come funziona»; con il disegno arrivato a cosa contiene lo specchio, al branch cancellato e a `master` uguale ad A) · 2026-12-28 ◐ esercizio 5 (eseguito con i comandi suggeriti)
-- **Forme usate:** previsione, che fine fanno in B un branch e un commit che in A non ci sono (2026-12-28)
+- **Livello:** 1 · **Prossima:** 2027-01-12
+- **Esiti:** 2026-12-28 ◐ lezione («non ho idea di come funziona»; con il disegno arrivato a cosa contiene lo specchio, al branch cancellato e a `master` uguale ad A) · 2026-12-28 ◐ esercizio 5 (eseguito con i comandi suggeriti) · 2026-12-29 ✅ quotidiano
+- **Forme usate:** previsione, che fine fanno in B un branch e un commit che in A non ci sono (2026-12-28); crocette, `push --mirror` da uno specchio vecchio di una settimana (2026-12-29)

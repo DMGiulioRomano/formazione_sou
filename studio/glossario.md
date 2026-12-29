@@ -340,6 +340,8 @@ aliases:
 
 **`ort`:** strategia di merge predefinita di Git, riscrittura di `recursive` (*Ostensibly Recursive's Twin*) → [[lezione-git-branch-merge|Lezione git]].
 
+**Index (*staging area*, area di staging):** il file `.git/index`, con ogni percorso tracciato e l'hash del suo blob. Due nomi per la stessa cosa: `git add` lo aggiorna, `git commit` costruisce il commit da lì, non dalla working tree → [[git-remoti|Remoti in Git]].
+
 **Stage (nell'`index`):** numero accanto a ogni file; 0 senza conflitto, 1 antenato, 2 branch corrente (*ours*), 3 branch che si unisce (*theirs*) → [[lezione-git-branch-merge|Lezione git]].
 
 **Strategia di merge:** algoritmo con cui Git calcola il risultato di un merge, scelto con `-s`; diversa dall'opzione di strategia (`-X`), che ne modifica il comportamento → [[git-strategie-merge|Strategie di merge]].
@@ -382,6 +384,10 @@ aliases:
 
 **Remoto (*remote*) di Git:** un altro repository con cui il mio scambia commit, indicato nel `config` da un nome e un indirizzo; non è un riferimento → [[git-remoti|Remoti in Git]].
 
+**Working tree:** la copia estratta dei file del progetto, quella su cui si lavora: la cartella tranne `.git`. Diversa dall'oggetto *tree*, l'elenco dei file salvato in un commit → [[git-remoti|Remoti in Git]].
+
+**Rebase:** riscrive i miei commit sopra un'altra base, con hash nuovi, senza commit di merge. Diverso dal fast-forward, che sposta solo il riferimento → [[git-remoti|Remoti in Git]].
+
 **Repository bare:** repository senza working tree («spoglio»), fatto solo per ricevere e dare commit → [[git-remoti|Remoti in Git]].
 
 **Remote-tracking branch:** riferimento in `refs/remotes/`, come `ufficio/master`: la memoria di dov'era il branch del remoto all'ultimo contatto → [[git-remoti|Remoti in Git]].
@@ -395,3 +401,13 @@ aliases:
 **Tag:** nome fisso per un commit, in `refs/tags/`; a differenza di un branch non si sposta con i commit nuovi → [[git-remoti|Remoti in Git]].
 
 **Mirroring:** copia di tutti i riferimenti di un repository su un altro, che diventa identico: cancella anche ciò che nel primo non c'è → [[git-remoti|Remoti in Git]].
+
+**Page cache:** la parte di RAM in cui il kernel tiene le pagine di file e dispositivi. `write` finisce qui e torna subito; `sync` aspetta che i dati arrivino sul disco → [[mount-fstab|Mount e fstab]].
+
+**Dispositivo a blocchi:** dispositivo letto e scritto a blocchi, passando dalla page cache (`/dev/sdb`). Il dispositivo *raw* del Mac (`/dev/rdiskN`) la salta → [[laboratorio-installazione-arch|Installazione di Arch]].
+
+**NSS (*Name Service Switch*):** il meccanismo della libreria C che sceglie dove cercare utenti, gruppi e nomi host; fonti e ordine stanno in `/etc/nsswitch.conf` → [[nss-utenti|NSS e utenti]].
+
+**SSSD (*System Security Services Daemon*):** servizio locale che chiede gli utenti a un server centrale (LDAP, Active Directory) e ne tiene una cache; è la fonte `sss` di NSS → [[nss-utenti|NSS e utenti]].
+
+**`getent` (*get entries*):** cerca una voce passando da NSS, quindi in tutte le fonti: `getent passwd mario` → [[nss-utenti|NSS e utenti]].

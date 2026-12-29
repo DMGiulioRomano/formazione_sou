@@ -23,6 +23,12 @@ Un **remoto** è un altro repository con cui il mio scambia commit. Nel mio è s
 
 Un push passa solo se per il branch remoto è un fast-forward: il mio commit deve avere fra gli antenati quello su cui sta il remoto. Altrimenti `[rejected] (fetch first)`: ricevo, unisco in locale, poi invio.
 
+## Perché chi riceve è bare
+
+Un push sposta il `master` del remoto, ma non tocca il suo index (la *staging area*) né la sua working tree. Se là `master` è estratto, `HEAD` porta al commit nuovo mentre i file restano vecchi: `git status` li mostra modificati e già in stage, e un `git commit` fatto lì annulla le modifiche appena arrivate.
+
+Per questo Git rifiuta il push sul branch estratto (`receive.denyCurrentBranch`). Un repository bare non ha working tree, quindi il problema non si pone.
+
 ## Due remoti
 
 Ogni remoto ha la sua memoria (`ufficio/master`, `riserva/master`) e ogni push ne aggiorna una sola. Niente tiene allineati i due remoti fra loro: bisogna pubblicare su entrambi.
