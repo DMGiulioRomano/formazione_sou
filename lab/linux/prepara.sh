@@ -197,6 +197,16 @@ dispositivi_di_sorgente() {
     esac
 }
 
+# Una riga dell'utente su un punto del kit, con il dispositivo oggi scollegato (il disco di
+# backup che va e viene): c'era già all'inventario, quindi non è il resto di un esercizio.
+fstab_di_prima_senza_disco() { # RIGA SORGENTE
+    grep -qsxF -- "$1" "$BASE/fstab" || return 1
+    case ${2//\"/} in
+        UUID=* | LABEL=* | PARTUUID=* | PARTLABEL=* | /dev/*) [[ -z $(dispositivi_di_sorgente "$2") ]] ;;
+        *) return 1 ;;
+    esac
+}
+
 # Toglie da fstab le righe che citano i bersagli o i punti del kit.
 # La riga di fstab con questa sorgente (primo campo) monta qualcosa che non è del kit?
 # Vero se la sorgente porta oggi a un dispositivo fuori dai bersagli, se è un filesystem
@@ -227,7 +237,8 @@ fstab_sui_punti_del_kit() {
     while IFS= read -r riga || [[ -n $riga ]]; do
         [[ $riga =~ ^[[:space:]]*(#|$) ]] && continue
         read -r f1 f2 _ <<<"$riga"
-        if punto_del_kit "$f2" && fstab_altrui "$f1"; then altrui+=("$riga"); fi
+        punto_del_kit "$f2" || continue
+        if fstab_altrui "$f1" || fstab_di_prima_senza_disco "$riga" "$f1"; then altrui+=("$riga"); fi
     done </etc/fstab
     ((${#altrui[@]} == 0)) && return 0
     errore "RIFIUTO: in /etc/fstab ci sono righe tue su punti che servono al kit (${PUNTI_KIT[*]}):"
