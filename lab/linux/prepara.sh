@@ -4069,6 +4069,8 @@ prepara() {
         errore "$PALESTRA/l$LEZIONE è un link simbolico: toglilo e rilancia."
         exit 2
     fi
+    # Dopo un riavvio i loop dell'inventario non ci sono: senza, requisiti li direbbe scollegati.
+    ricollega_loop
     requisiti "l${LEZIONE}_p$PROBLEMA"
     local segno=$STATO/inizio-prepara
     ((A_SECCO)) || touch "$segno"
