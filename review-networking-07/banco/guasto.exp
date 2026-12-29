@@ -1,6 +1,6 @@
 #!/usr/bin/expect -f
 # guasto.exp <NN> [password ...]: LEZIONE=NN make rete-guasto, digitando le password quando sudo le chiede
-set timeout 130; log_user 1
+set timeout 300; log_user 1
 set nn [lindex $argv 0]; set pw [lrange $argv 1 end]; set n 0
 spawn env LEZIONE=$nn make -s -C $env(KIT) rete-guasto
 expect {

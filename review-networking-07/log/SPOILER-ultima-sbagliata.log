@@ -1,0 +1,47 @@
+
+######## guasto  [17:02:51]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+
+######## dalla Arch  [17:04:03]
+curl: (7) Failed to connect to sito.filiale.internal:80 after 105 ms: Could not connect to server
+codice 7
+Ncat: Connection refused.
+active
+
+######## guasto  [17:04:30]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+
+######## dalla Arch  [17:05:41]
+curl: (7) Failed to connect to sito.filiale.internal:80 after 114 ms: Could not connect to server
+codice 7
+Ncat: Connection refused.
+
+######## riparazione: sudo systemctl disable --now sito-prova; sudo systemctl start sito  [17:05:47]
+Removed "/etc/systemd/system/multi-user.target.wants/sito-prova.service".
+
+######## Verifica: Arch  [17:06:12]
+Sito della filiale
+codice 0
+
+######## Verifica: Rocky  [17:06:22]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      5            0.0.0.0:80        0.0.0.0:*    users:(("python3",pid=3155,fd=3))
+MainPID=3155
+active
+active
+enabled
+enabled
+[Unit]
+Description=Sito della filiale
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 -m http.server 80 --bind 0.0.0.0 --directory /srv/sito
+DynamicUser=yes
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=multi-user.target

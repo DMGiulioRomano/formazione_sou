@@ -26,7 +26,8 @@
 | `SPOILER-riparazioni07.sh` | riparazioni giuste e sbagliate, con la «Verifica» prima e dopo un riavvio |
 | `SPOILER-interruzioni07.sh` | password sbagliata, Ctrl+C, connessione persa, doppio lancio |
 | `SPOILER-corretto07.sh` | lo script corretto, con bash 3.2 |
-| `SPOILER-avvio07.sh` | lo script del guasto lanciato mentre la Rocky si avvia |
+| `SPOILER-avvio07.sh`, `SPOILER-avvio-banco.sh` | lo script del guasto lanciato mentre la Rocky si avvia |
+| `SPOILER-ultima-sbagliata.sh` | il guasto rifatto dopo l'ultima riparazione sbagliata |
 | `SPOILER-banco07.sh`, `SPOILER-giro-guasto.sh` | il guasto sul banco intero: indizi, riparazioni con il riavvio delle VM, stati delle VM, poi la lezione rifatta senza ripristino e lo stato finale |
 | `primo-minuto.sh` | dopo un riavvio, chi risponde prima fra SSH e il sito |
 | `mini.sh`, `mini-prep.sh`, `SPOILER-m.sh` | una Rocky vera da sola, con router e DNS finti |
@@ -42,6 +43,7 @@
 | `giro1.log` | la lezione 07, dalla partenza al passo 8, con due riavvii di tutte le VM |
 | `giro2-senza-ripristino.log` | i passi 1, 3, 4 e 5 rifatti subito dopo il guasto, come dice «Per rifare la lezione da capo» |
 | `affermazioni1.log`, `2`, `3` | le frasi del testo che nessun riquadro prova; il reperto 6 è in `affermazioni3.log` |
+| `primo-minuto.log` | reperto 7: dopo un riavvio, SSH e poi il sito |
 | `ritorno-inizio.log`, `stato-finale.log` | `inizio-07` dopo il guasto; lo stato finale ripreso da un'istantanea |
 | `SPOILER-*.log` | il guasto |
 
@@ -50,3 +52,4 @@
 - Senza accelerazione hardware la Rocky è lenta: una volta `firewalld` ha superato i 90 secondi di systemd all'avvio ed è rimasto spento. Ho tolto alla CPU emulata `erms`, `fsrm`, `fzrm`, `fsrs` e `fsrc`, come nel banco dell'autore, e ho rifatto il giro. La prova andata male è in fondo a `SPOILER-banco-guasto1.log`: `firewalld` è `failed`.
 - In `SPOILER-interruzioni.log` la prima «connessione persa» risulta diversa da prima: lo script di prova uccideva la connessione sbagliata. Rifatta in `SPOILER-rete.log`, torna tutto.
 - In `SPOILER-corretto.log` un `Ctrl+C` a mezzo secondo dal lancio non è arrivato allo script, che ha finito e detto «guasto pronto», come era vero. Ripetuto quattro volte su tutti e due gli script in `SPOILER-ctrlc-presto.log`: sempre interrotti, Rocky com'era.
+- In `SPOILER-avvio-corretto.log` c'è un `TIMEOUT`: è del mio `expect`, che concedeva 130 secondi allo script su una Rocky appena accesa e carica. Ora sono 300. Lo script, interrotto lì e rilanciato, ha preparato il guasto.
