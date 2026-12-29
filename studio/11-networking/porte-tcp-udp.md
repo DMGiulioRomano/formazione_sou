@@ -56,7 +56,7 @@ Non c'è un'apertura, quindi non c'è un esito.
 | ICMP *admin prohibited* | un firewall la rifiuta |
 | niente | aperta e zitta, oppure filtrata, oppure persa: da fuori non si distingue |
 
-«Connected» di `ncat -u` non dice niente: non è ancora partito nessun pacchetto. Un servizio UDP si prova con un programma che parla la sua lingua (`dig` per il DNS), oppure dal server: `ss -ulnp` e `tcpdump`.
+«Connected» di `ncat -u` non dice niente: non è ancora partito nessun pacchetto. Lo stesso vale per il `succeeded!` di `nc -z -u` di OpenBSD, che esce anche per una porta rifiutata dal firewall. Un servizio UDP si prova con un programma che parla la sua lingua (`dig` per il DNS), oppure dal server: `ss -ulnp` e `tcpdump`.
 
 ## L'ordine dei controlli
 

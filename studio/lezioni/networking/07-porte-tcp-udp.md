@@ -620,6 +620,18 @@ Il secondo `ip route show` non stampa niente, e il sito si riapre.
 >
 > Qui la rete non c'entra, e riaprire porte o cambiare rotte non serve: si guarda il programma.
 
+**Le stesse cose, dette da altri programmi.** I quattro esiti sono sempre quelli, le frasi no. Queste le ho viste provando ogni programma tre volte; i puntini stanno per l'indirizzo e la porta.
+
+| Programma | Riuscita | Rifiutata | Irraggiungibile | Scaduta |
+|---|---|---|---|---|
+| `ncat` 7.92 (Rocky), 7.95 (Debian), 7.993 (Arch) | `Connected to …` | `Connection refused.` | `No route to host.` | `TIMEOUT.` |
+| `nc` di OpenBSD 1.229 (Debian, pacchetto `netcat-openbsd`) | `Connection to … succeeded!` | `… failed: Connection refused` | `… failed: No route to host` | `… timed out: Operation now in progress` |
+| `nc` tradizionale 1.10 (Debian, pacchetto `netcat-traditional`) | `… open` | `… : Connection refused` | `… : No route to host` | `… : Connection timed out` |
+| `curl` 8.24 (Arch) | la pagina | 7, `Could not connect to server` | 7, la stessa frase | 28, `Connection timed out after …` |
+| `curl` 7.76 (Rocky) | la pagina | 7, `Connection refused` | 7, `No route to host` | 28, `Connection timed out after …` |
+
+I tre netcat danno codice 0 se si collegano e 1 negli altri casi. Il nome `nc` non dice quale hai davanti: sulla Rocky è `ncat`, su una Debian dipende dal pacchetto installato, sulla Arch di questa lezione non c'è.
+
 **I nomi di chi fa le scansioni.** Chi prova le porte una per una, con un programma come `nmap` o con uno script tuo nel [[laboratorio-port-scanner|laboratorio port scanner]], raggruppa i quattro esiti in tre stati (`man nmap`, sulla Arch):
 
 | Stato | Esito | Cosa vuol dire |
@@ -703,6 +715,8 @@ Una porta chiusa costa un attimo, una filtrata costa tutto il tempo di attesa: �
 | ICMP *port unreachable* | chiusa: la macchina è viva, e lì non ascolta nessuno |
 | ICMP *admin prohibited* | un firewall la rifiuta |
 | niente | aperta e zitta, oppure filtrata, oppure il datagramma o la risposta si sono persi. Gli scanner scrivono `open\|filtered`, «aperta o filtrata» |
+
+Anche una frase incoraggiante può voler dire «niente». L'`nc` di OpenBSD con `-z` (*zero I/O*, «senza scambiare dati») prova una porta e chiude. Con `nc -v -z -u` ha scritto `succeeded!`, codice 0, per la porta 53 del router, che è aperta, e anche per la 5000 della Rocky, che il firewall rifiuta.
 
 **Perché in TCP il silenzio dice qualcosa e in UDP no.** In TCP a un `SYN` arrivato si risponde, sì o no: se non torna niente, qualcosa si è messo in mezzo, o il server ha la fila piena. In UDP nessuno è obbligato a niente. Quindi un servizio UDP si prova in due modi: con un programma che parla la sua lingua, come `dig` per il DNS, oppure dal server, con `sudo ss -ulnp` e `tcpdump`, dove si vede se il datagramma è arrivato.
 
@@ -906,11 +920,12 @@ La Arch stampa `Sito della filiale`, codice 0. `ss` dà una riga sola, `0.0.0.0:
 
 ## Da verificare al primo giro
 
-DA CONFERMARE Ho collaudato la lezione da capo a fondo, con i comandi copiati dal testo, su tre VM con i sistemi veri: Arch (`ncat` 7.993, `curl` 8.24.0), Debian 13.8 (`tcpdump` 4.99.5), Rocky 9.8 (kernel 5.14, systemd 252, `firewalld` 1.3.4, `ncat` 7.92, `curl` 7.76). Le accendeva QEMU al posto di VirtualBox, con le stesse schede e gli stessi MAC. Il Mac era un Linux con un `VBoxManage` simulato.
+Ho rifatto i passi due volte, dalla partenza al ritorno, con i comandi copiati dal testo, e il guasto dopo il primo giro, su tre VM con i sistemi veri: Arch (`ncat` 7.993, `curl` 8.24.0), Debian 13.8 (`ncat` 7.95, `tcpdump` 4.99.5), Rocky 9.8 (kernel 5.14, systemd 252, `firewalld` 1.3.4, `ncat` 7.92, `curl` 7.76). Le accendeva QEMU al posto di VirtualBox, con le stesse schede e gli stessi MAC. Il Mac era un Linux con un `VBoxManage` simulato. Ogni esito l'ho ripetuto tre volte, da connessioni nuove: messaggio e codice erano sempre gli stessi.
 
 Con VirtualBox e macOS veri restano da vedere:
 
 - **`curl` di macOS** (passi 5 e 6): la frase cambia con la versione. Contano la pagina e il codice: 0 per «sì», 7 per «no».
+- **`nc` di macOS**, se lo usi al posto di `curl`: deriva da quello di OpenBSD, e non l'ho provato. `nc -v -w 5 192.168.56.20 80`, sul Mac, dovrebbe dire `succeeded!`.
 - **Le porte in ascolto** (passo 1): `sudo ss -tlnp` sulla tua Rocky può avere righe in più o in meno di quelle scritte. Devono esserci le tre della Verifica.
 - **I tempi:** la Rocky del banco era lenta, e Python ci metteva da tre a dieci secondi per mettersi in ascolto. Su una VM di VirtualBox `sleep 5` dovrebbe avanzare: se `ss` non mostra ancora la riga, ripeti.
 - **Il messaggio per `192.168.20.99`** (passo 3): `No route to host` dopo circa tre secondi, con l'ICMP mandato da `192.168.10.1`. Lo mostra la cattura sulla Debian.
