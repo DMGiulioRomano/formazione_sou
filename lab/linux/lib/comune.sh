@@ -87,6 +87,10 @@ nato() { sed 's/.*) //' "/proc/$1/stat" 2>/dev/null | cut -d' ' -f20; }
 # PID che non c'è più, o che oggi è un altro processo, non conta.
 uno_alla_volta() {
     local pid="" quando="" chi=""
+    # Una prova a secco non crea nemmeno questo file: se non c'è, non lavora nessuno.
+    if ((A_SECCO)) && [[ ! -e $IN_CORSO ]]; then return 0; fi
+    # Il file si legge e si scrive sotto lo stesso blocco, e 9>> lo apre senza svuotarlo.
+    # shellcheck disable=SC2094
     {
         flock 9
         read -r pid quando chi <"$IN_CORSO" || true
@@ -169,6 +173,10 @@ ricollega_loop() {
         [[ ! -e $id ]] || immagine_del_kit "$id" || rifiuta "l'inventario dice che $n è $id, che non è un'immagine del kit ($IMMAGINI/*.img)."
         [[ -n $(losetup -nO NAME -j "$id" 2>/dev/null) ]] && continue
         [[ -f $id ]] || rifiuta "manca l'immagine $id di $n: rifai l'inventario con prepara.sh dischi --loop."
+        if ((A_SECCO)); then
+            errore "$n ($id) non è collegato, e una prova a secco non lo collega: lancia prima sudo ./prepara.sh azzera, poi riprova."
+            exit 2
+        fi
         losetup -f -P "$id"
     done <"$BERSAGLI"
     udevadm settle 2>/dev/null || true
@@ -232,7 +240,8 @@ ammesso() {
     return 0
 }
 
-# fai COMANDO...: esegue, o con --a-secco stampa soltanto. Tutte le scritture passano da qui.
+# fai COMANDO...: esegue, o con --a-secco stampa soltanto. Una scrittura che non passa da qui
+# (mkfs, i dati degli scenari) sta dentro un controllo su A_SECCO, su un disco dato da `bersaglio`.
 A_SECCO=0
 fai() {
     if ((A_SECCO)); then
