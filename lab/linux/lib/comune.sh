@@ -135,9 +135,11 @@ percorso_bersaglio() {
 
 seriale_di() { lsblk -dno SERIAL "$1" 2>/dev/null | sed 's/ *$//'; }
 
+# Ogni disco una volta sola, anche se l'inventario è rovinato e lo cita due volte: a lsblk
+# (util-linux 2.37) lo stesso disco passato due volte fa girare un ciclo infinito.
 tutti_i_bersagli() {
     local n
-    for n in $(bersagli_registrati); do percorso_bersaglio "$n"; done
+    for n in $(bersagli_registrati); do percorso_bersaglio "$n"; done | awk '!visto[$0]++'
 }
 
 # Nome (D1, D2, ...) del bersaglio che oggi si chiama DISCO.
