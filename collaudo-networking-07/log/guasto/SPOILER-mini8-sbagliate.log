@@ -1,0 +1,78 @@
+
+######## XX-solo-srv  [09:37:58]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+guasto: 74 s; da fuori: curl: (7) Failed to connect to 192.168.20.20 port 80 after 1 ms: Couldn't connect to server codice 7
+Sito della filiale codice 0
+   LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=14982,fd=3))
+   LISTEN 0 5 192.168.20.20:80 0.0.0.0:* users:(("python3",pid=15369,fd=3))
+   ---
+   MainPID=15369
+   active
+   active
+   enabled
+   enabled
+   Verifica subito: BOCCIATA
+XX-solo-srv: 101 s
+
+######## XX-copia-ovunque  [09:39:39]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+guasto: 83 s; da fuori: curl: (7) Failed to connect to 192.168.20.20 port 80 after 5 ms: Couldn't connect to server codice 7
+Sito della filiale codice 0
+   LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=16205,fd=3))
+   ---
+   MainPID=0
+   failed
+   active
+   enabled
+   enabled
+   Verifica subito: BOCCIATA
+XX-copia-ovunque: 112 s
+
+######## XX-firewall  [09:41:31]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+guasto: 57 s; da fuori: curl: (7) Failed to connect to 192.168.20.20 port 80 after 10 ms: Couldn't connect to server codice 7
+Removed "/etc/systemd/system/multi-user.target.wants/firewalld.service".
+Removed "/etc/systemd/system/dbus-org.fedoraproject.FirewallD1.service".
+curl: (7) Failed to connect to 192.168.20.20 port 80 after 1 ms: Couldn't connect to server codice 7
+   LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=16793,fd=3))
+   ---
+   MainPID=0
+   failed
+   inactive
+   enabled
+   disabled
+   Verifica subito: BOCCIATA
+XX-firewall: 84 s
+
+######## XX-riavvia-sito  [09:42:55]
+Il guasto non è pronto: il firewall di net-rocky non è come alla fine della lezione 06. Accendilo con sudo systemctl enable --now firewalld, rifai le due righe di firewall-cmd di «Il sito», in «Prima di cominciare» della 06, poi rilancia.
+[password chieste: 1] rc=2
+guasto: 6 s; da fuori: curl: (7) Failed to connect to 192.168.20.20 port 80 after 9 ms: Couldn't connect to server codice 7
+curl: (7) Failed to connect to 192.168.20.20 port 80 after 4 ms: Couldn't connect to server codice 7
+   LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=16793,fd=3))
+   ---
+   MainPID=0
+   failed
+   inactive
+   enabled
+   disabled
+   Verifica subito: BOCCIATA
+XX-riavvia-sito: 23 s
+
+######## cancella  [09:43:18]
+Il guasto non è pronto: il firewall di net-rocky non è come alla fine della lezione 06. Accendilo con sudo systemctl enable --now firewalld, rifai le due righe di firewall-cmd di «Il sito», in «Prima di cominciare» della 06, poi rilancia.
+[password chieste: 1] rc=2
+guasto: 8 s; da fuori: curl: (7) Failed to connect to 192.168.20.20 port 80 after 4 ms: Couldn't connect to server codice 7
+Removed "/etc/systemd/system/multi-user.target.wants/sito-prova.service".
+Sito della filiale codice 0
+   LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=17201,fd=3))
+   ---
+   MainPID=17201
+   active
+   inactive
+   enabled
+   disabled
+   Verifica subito: BOCCIATA

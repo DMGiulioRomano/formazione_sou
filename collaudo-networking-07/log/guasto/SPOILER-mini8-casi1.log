@@ -1,0 +1,83 @@
+riparato: Sito della filiale codice 0
+
+== password sbagliata tre volte  [09:56:42]
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+Password di remoto per sudo: 
+Sorry, try again.
+Password di remoto per sudo: 
+Sorry, try again.
+Password di remoto per sudo: 
+sudo: 3 incorrect password attempts
+Il guasto non è pronto (codice 1): se la password era sbagliata, rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 3] rc=2
+   (13 s)
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+
+== Ctrl+C alla password  [09:57:11]
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+Password di remoto per sudo: 
+sudo: a password is required
+Il guasto non è pronto (codice 1): se la password era sbagliata, rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+   (4 s)
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+
+== Ctrl+C dopo 0.3 s  [09:57:26]
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+ritardo 0.3: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+
+== Ctrl+C dopo 1 s  [09:57:49]
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+ritardo 1: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+
+== Ctrl+C dopo 2 s  [09:58:11]
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+ritardo 2: rc=2; ultime: Interrotto: il guasto non è pronto, rilancia.
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+
+== Ctrl+C dopo 4 s  [09:58:38]
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+ritardo 4: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+
+== Ctrl+C dopo 8 s  [09:59:06]
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+ritardo 8: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+
+== Ctrl+C dopo 12 s  [09:59:57]
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+ritardo 12: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+
+== Ctrl+C dopo 16 s  [10:00:45]
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+ritardo 16: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+
+== Ctrl+C dopo 20 s  [10:01:37]
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+ritardo 20: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+
+== Ctrl+C dopo 26 s  [10:02:35]
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+ritardo 26: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+
+== Ctrl+C dopo 32 s  [10:03:33]
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+ritardo 32: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+unità ea4a36cb systemd_unit_file_t | attive active,inactive | avvio enabled | ss 0.0.0.0:80 | resti 0
+
+== rilancio  [10:04:45]
+Password di remoto per sudo: 
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+   (45 s)
+unità 2723d270 systemd_unit_file_t | attive failed,active | avvio enabled,enabled | ss 127.0.0.1:80 | resti 0
+curl: (7) Failed to connect to 192.168.20.20 port 80 after 1 ms: Couldn't connect to server codice 7

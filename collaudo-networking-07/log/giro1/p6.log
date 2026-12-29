@@ -1,0 +1,95 @@
+
+######## 6: com'è quando funziona  [11:23:00]
+Sito della filiale
+codice 0
+---- tcpdump sulla Debian
+12:23:11.128572 enp0s9 In  IP 192.168.10.10.60782 > 192.168.20.20.80: Flags [S], seq 255971282, win 64240, options [mss 1460,sackOK,TS val 3257222707 ecr 0,nop,wscale 7], length 0
+12:23:11.129071 enp0s10 Out IP 192.168.10.10.60782 > 192.168.20.20.80: Flags [S], seq 255971282, win 64240, options [mss 1460,sackOK,TS val 3257222707 ecr 0,nop,wscale 7], length 0
+12:23:11.130304 enp0s10 In  IP 192.168.20.20.80 > 192.168.10.10.60782: Flags [S.], seq 2974133500, ack 255971283, win 65160, options [mss 1460,sackOK,TS val 948619570 ecr 3257222707,nop,wscale 7], length 0
+12:23:11.130464 enp0s9 Out IP 192.168.20.20.80 > 192.168.10.10.60782: Flags [S.], seq 2974133500, ack 255971283, win 65160, options [mss 1460,sackOK,TS val 948619570 ecr 3257222707,nop,wscale 7], length 0
+12:23:11.131456 enp0s9 In  IP 192.168.10.10.60782 > 192.168.20.20.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 3257222710 ecr 948619570], length 0
+12:23:11.131563 enp0s10 Out IP 192.168.10.10.60782 > 192.168.20.20.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 3257222710 ecr 948619570], length 0
+12:23:11.135664 enp0s9 In  IP 192.168.10.10.60782 > 192.168.20.20.80: Flags [P.], seq 1:78, ack 1, win 502, options [nop,nop,TS val 3257222714 ecr 948619570], length 77: HTTP: GET / HTTP/1.1
+12:23:11.135798 enp0s10 Out IP 192.168.10.10.60782 > 192.168.20.20.80: Flags [P.], seq 1:78, ack 1, win 502, options [nop,nop,TS val 3257222714 ecr 948619570], length 77: HTTP: GET / HTTP/1.1
+12:23:11.137226 enp0s10 In  IP 192.168.20.20.80 > 192.168.10.10.60782: Flags [.], ack 78, win 509, options [nop,nop,TS val 948619577 ecr 3257222714], length 0
+12:23:11.137317 enp0s9 Out IP 192.168.20.20.80 > 192.168.10.10.60782: Flags [.], ack 78, win 509, options [nop,nop,TS val 948619577 ecr 3257222714], length 0
+12:23:11.373275 enp0s10 In  IP 192.168.20.20.80 > 192.168.10.10.60782: Flags [P.], seq 1:186, ack 78, win 509, options [nop,nop,TS val 948619812 ecr 3257222714], length 185: HTTP: HTTP/1.0 200 OK
+12:23:11.373577 enp0s9 Out IP 192.168.20.20.80 > 192.168.10.10.60782: Flags [P.], seq 1:186, ack 78, win 509, options [nop,nop,TS val 948619812 ecr 3257222714], length 185: HTTP: HTTP/1.0 200 OK
+12:23:11.374932 enp0s9 In  IP 192.168.10.10.60782 > 192.168.20.20.80: Flags [.], ack 186, win 501, options [nop,nop,TS val 3257222953 ecr 948619812], length 0
+12:23:11.375072 enp0s10 Out IP 192.168.10.10.60782 > 192.168.20.20.80: Flags [.], ack 186, win 501, options [nop,nop,TS val 3257222953 ecr 948619812], length 0
+12:23:11.381266 enp0s10 In  IP 192.168.20.20.80 > 192.168.10.10.60782: Flags [P.], seq 186:205, ack 78, win 509, options [nop,nop,TS val 948619820 ecr 3257222953], length 19: HTTP
+12:23:11.381475 enp0s9 Out IP 192.168.20.20.80 > 192.168.10.10.60782: Flags [P.], seq 186:205, ack 78, win 509, options [nop,nop,TS val 948619820 ecr 3257222953], length 19: HTTP
+12:23:11.382439 enp0s9 In  IP 192.168.10.10.60782 > 192.168.20.20.80: Flags [.], ack 205, win 501, options [nop,nop,TS val 3257222961 ecr 948619820], length 0
+12:23:11.382620 enp0s10 Out IP 192.168.10.10.60782 > 192.168.20.20.80: Flags [.], ack 205, win 501, options [nop,nop,TS val 3257222961 ecr 948619820], length 0
+12:23:11.387603 enp0s10 In  IP 192.168.20.20.80 > 192.168.10.10.60782: Flags [F.], seq 205, ack 78, win 509, options [nop,nop,TS val 948619827 ecr 3257222961], length 0
+12:23:11.387745 enp0s9 Out IP 192.168.20.20.80 > 192.168.10.10.60782: Flags [F.], seq 205, ack 78, win 509, options [nop,nop,TS val 948619827 ecr 3257222961], length 0
+12:23:11.389815 enp0s9 In  IP 192.168.10.10.60782 > 192.168.20.20.80: Flags [F.], seq 78, ack 206, win 501, options [nop,nop,TS val 3257222968 ecr 948619827], length 0
+12:23:11.389927 enp0s10 Out IP 192.168.10.10.60782 > 192.168.20.20.80: Flags [F.], seq 78, ack 206, win 501, options [nop,nop,TS val 3257222968 ecr 948619827], length 0
+12:23:11.391159 enp0s10 In  IP 192.168.20.20.80 > 192.168.10.10.60782: Flags [.], ack 79, win 509, options [nop,nop,TS val 948619831 ecr 3257222968], length 0
+12:23:11.391305 enp0s9 Out IP 192.168.20.20.80 > 192.168.10.10.60782: Flags [.], ack 79, win 509, options [nop,nop,TS val 948619831 ecr 3257222968], length 0
+
+######## 6: Debian, buco nero  [11:23:22]
+blackhole 192.168.20.20 
+
+######## 6: Arch  [11:23:26]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: TIMEOUT.
+
+real	0m5.538s
+user	0m0.411s
+sys	0m0.077s
+codice 1
+curl: (28) Connection timed out after 5002 milliseconds
+codice 28
+
+######## 6: Mac  [11:23:41]
+mac$ curl -sS -m 5 http://192.168.56.20/; echo "codice $?"
+Sito della filiale
+codice 0
+---- tcpdump sulla Debian
+12:23:30.671708 enp0s9 In  IP 192.168.10.10.53720 > 192.168.20.20.80: Flags [S], seq 2099741595, win 64240, options [mss 1460,sackOK,TS val 442203650 ecr 0,nop,wscale 7], length 0
+12:23:31.737609 enp0s9 In  IP 192.168.10.10.53720 > 192.168.20.20.80: Flags [S], seq 2099741595, win 64240, options [mss 1460,sackOK,TS val 442204714 ecr 0,nop,wscale 7], length 0
+12:23:32.760483 enp0s9 In  IP 192.168.10.10.53720 > 192.168.20.20.80: Flags [S], seq 2099741595, win 64240, options [mss 1460,sackOK,TS val 442205738 ecr 0,nop,wscale 7], length 0
+12:23:33.783742 enp0s9 In  IP 192.168.10.10.53720 > 192.168.20.20.80: Flags [S], seq 2099741595, win 64240, options [mss 1460,sackOK,TS val 442206762 ecr 0,nop,wscale 7], length 0
+12:23:34.807897 enp0s9 In  IP 192.168.10.10.53720 > 192.168.20.20.80: Flags [S], seq 2099741595, win 64240, options [mss 1460,sackOK,TS val 442207786 ecr 0,nop,wscale 7], length 0
+12:23:35.888057 enp0s9 In  IP 192.168.10.10.53734 > 192.168.20.20.80: Flags [S], seq 1718809515, win 64240, options [mss 1460,sackOK,TS val 3132660472 ecr 0,nop,wscale 7], length 0
+12:23:36.920100 enp0s9 In  IP 192.168.10.10.53734 > 192.168.20.20.80: Flags [S], seq 1718809515, win 64240, options [mss 1460,sackOK,TS val 3132661504 ecr 0,nop,wscale 7], length 0
+12:23:37.944094 enp0s9 In  IP 192.168.10.10.53734 > 192.168.20.20.80: Flags [S], seq 1718809515, win 64240, options [mss 1460,sackOK,TS val 3132662528 ecr 0,nop,wscale 7], length 0
+12:23:38.968605 enp0s9 In  IP 192.168.10.10.53734 > 192.168.20.20.80: Flags [S], seq 1718809515, win 64240, options [mss 1460,sackOK,TS val 3132663552 ecr 0,nop,wscale 7], length 0
+12:23:39.992117 enp0s9 In  IP 192.168.10.10.53734 > 192.168.20.20.80: Flags [S], seq 1718809515, win 64240, options [mss 1460,sackOK,TS val 3132664576 ecr 0,nop,wscale 7], length 0
+
+######## 6: Debian, via il buco nero  [11:23:46]
+
+######## 6: Arch  [11:23:50]
+Sito della filiale
+codice 0
+
+######## 6: Rocky, congela  [11:24:02]
+active
+
+######## 6: Arch  [11:24:09]
+curl: (28) Operation timed out after 5002 milliseconds with 0 bytes received
+codice 28
+
+######## 6: Rocky, scongela  [11:24:19]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                          
+LISTEN 1      5            0.0.0.0:80        0.0.0.0:*    users:(("python3",pid=878,fd=3))
+---- tcpdump sulla Debian
+12:24:14.290685 enp0s9 In  IP 192.168.10.10.48716 > 192.168.20.20.80: Flags [S], seq 175555510, win 64240, options [mss 1460,sackOK,TS val 1102858487 ecr 0,nop,wscale 7], length 0
+12:24:14.291269 enp0s10 Out IP 192.168.10.10.48716 > 192.168.20.20.80: Flags [S], seq 175555510, win 64240, options [mss 1460,sackOK,TS val 1102858487 ecr 0,nop,wscale 7], length 0
+12:24:14.302819 enp0s10 In  IP 192.168.20.20.80 > 192.168.10.10.48716: Flags [S.], seq 2605020086, ack 175555511, win 65160, options [mss 1460,sackOK,TS val 948682741 ecr 1102858487,nop,wscale 7], length 0
+12:24:14.303089 enp0s9 Out IP 192.168.20.20.80 > 192.168.10.10.48716: Flags [S.], seq 2605020086, ack 175555511, win 65160, options [mss 1460,sackOK,TS val 948682741 ecr 1102858487,nop,wscale 7], length 0
+12:24:14.304768 enp0s9 In  IP 192.168.10.10.48716 > 192.168.20.20.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 1102858501 ecr 948682741], length 0
+12:24:14.304916 enp0s10 Out IP 192.168.10.10.48716 > 192.168.20.20.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 1102858501 ecr 948682741], length 0
+12:24:14.311729 enp0s9 In  IP 192.168.10.10.48716 > 192.168.20.20.80: Flags [P.], seq 1:78, ack 1, win 502, options [nop,nop,TS val 1102858508 ecr 948682741], length 77: HTTP: GET / HTTP/1.1
+12:24:14.311867 enp0s10 Out IP 192.168.10.10.48716 > 192.168.20.20.80: Flags [P.], seq 1:78, ack 1, win 502, options [nop,nop,TS val 1102858508 ecr 948682741], length 77: HTTP: GET / HTTP/1.1
+12:24:14.313008 enp0s10 In  IP 192.168.20.20.80 > 192.168.10.10.48716: Flags [.], ack 78, win 509, options [nop,nop,TS val 948682752 ecr 1102858508], length 0
+12:24:14.313140 enp0s9 Out IP 192.168.20.20.80 > 192.168.10.10.48716: Flags [.], ack 78, win 509, options [nop,nop,TS val 948682752 ecr 1102858508], length 0
+12:24:19.284052 enp0s9 In  IP 192.168.10.10.48716 > 192.168.20.20.80: Flags [F.], seq 78, ack 1, win 502, options [nop,nop,TS val 1102863480 ecr 948682752], length 0
+12:24:19.284322 enp0s10 Out IP 192.168.10.10.48716 > 192.168.20.20.80: Flags [F.], seq 78, ack 1, win 502, options [nop,nop,TS val 1102863480 ecr 948682752], length 0
+12:24:19.326433 enp0s10 In  IP 192.168.20.20.80 > 192.168.10.10.48716: Flags [.], ack 79, win 509, options [nop,nop,TS val 948687765 ecr 1102863480], length 0
+12:24:19.326670 enp0s9 Out IP 192.168.20.20.80 > 192.168.10.10.48716: Flags [.], ack 79, win 509, options [nop,nop,TS val 948687765 ecr 1102863480], length 0
+12:24:27.394154 enp0s10 In  IP 192.168.20.20.80 > 192.168.10.10.48716: Flags [P.], seq 1:186, ack 79, win 509, options [nop,nop,TS val 948695833 ecr 1102863480], length 185: HTTP: HTTP/1.0 200 OK
+12:24:27.394457 enp0s9 Out IP 192.168.20.20.80 > 192.168.10.10.48716: Flags [P.], seq 1:186, ack 79, win 509, options [nop,nop,TS val 948695833 ecr 1102863480], length 185: HTTP: HTTP/1.0 200 OK
+12:24:27.397318 enp0s9 In  IP 192.168.10.10.48716 > 192.168.20.20.80: Flags [R], seq 175555589, win 0, length 0
+12:24:27.397808 enp0s10 Out IP 192.168.10.10.48716 > 192.168.20.20.80: Flags [R], seq 175555589, win 0, length 0

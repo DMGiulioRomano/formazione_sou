@@ -1,0 +1,40 @@
+
+######## 2: Arch  [11:12:00]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connected to 192.168.20.20:80.
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.9.25
+Date: Tue, 29 Dec 2026 11:12:05 GMT
+Content-type: text/html
+Content-Length: 19
+Last-Modified: Tue, 29 Dec 2026 11:04:30 GMT
+
+Sito della filiale
+Ncat: 18 bytes sent, 204 bytes received in 0.74 seconds.
+codice 0
+Sito della filiale
+codice 0
+---- tcpdump sulla Debian
+12:12:05.311150 IP 192.168.10.10.56122 > 192.168.20.20.80: Flags [S], seq 3638246233, win 64240, options [mss 1460,sackOK,TS val 4106178346 ecr 0,nop,wscale 7], length 0
+12:12:05.320710 IP 192.168.20.20.80 > 192.168.10.10.56122: Flags [S.], seq 1688804223, ack 3638246234, win 65160, options [mss 1460,sackOK,TS val 1993178919 ecr 4106178346,nop,wscale 7], length 0
+12:12:05.322379 IP 192.168.10.10.56122 > 192.168.20.20.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 4106178358 ecr 1993178919], length 0
+12:12:05.329579 IP 192.168.10.10.56122 > 192.168.20.20.80: Flags [P.], seq 1:19, ack 1, win 502, options [nop,nop,TS val 4106178365 ecr 1993178919], length 18: HTTP: GET / HTTP/1.0
+12:12:05.330216 IP 192.168.10.10.56122 > 192.168.20.20.80: Flags [F.], seq 19, ack 1, win 502, options [nop,nop,TS val 4106178366 ecr 1993178919], length 0
+12:12:05.330671 IP 192.168.20.20.80 > 192.168.10.10.56122: Flags [.], ack 19, win 509, options [nop,nop,TS val 1993178930 ecr 4106178365], length 0
+12:12:05.372621 IP 192.168.20.20.80 > 192.168.10.10.56122: Flags [.], ack 20, win 509, options [nop,nop,TS val 1993178971 ecr 4106178366], length 0
+12:12:05.593870 IP 192.168.20.20.80 > 192.168.10.10.56122: Flags [P.], seq 1:186, ack 20, win 509, options [nop,nop,TS val 1993179193 ecr 4106178366], length 185: HTTP: HTTP/1.0 200 OK
+12:12:05.594922 IP 192.168.10.10.56122 > 192.168.20.20.80: Flags [.], ack 186, win 501, options [nop,nop,TS val 4106178631 ecr 1993179193], length 0
+12:12:05.602364 IP 192.168.20.20.80 > 192.168.10.10.56122: Flags [P.], seq 186:205, ack 20, win 509, options [nop,nop,TS val 1993179201 ecr 4106178631], length 19: HTTP
+12:12:05.603160 IP 192.168.10.10.56122 > 192.168.20.20.80: Flags [.], ack 205, win 501, options [nop,nop,TS val 4106178639 ecr 1993179201], length 0
+12:12:05.611365 IP 192.168.20.20.80 > 192.168.10.10.56122: Flags [F.], seq 205, ack 20, win 509, options [nop,nop,TS val 1993179210 ecr 4106178639], length 0
+12:12:05.612109 IP 192.168.10.10.56122 > 192.168.20.20.80: Flags [.], ack 206, win 501, options [nop,nop,TS val 4106178648 ecr 1993179210], length 0
+12:12:05.937006 IP 192.168.10.10.49584 > 192.168.20.20.80: Flags [S], seq 1564514288, win 64240, options [mss 1460,sackOK,TS val 3203276803 ecr 0,nop,wscale 7], length 0
+12:12:05.938735 IP 192.168.20.20.80 > 192.168.10.10.49584: Flags [S.], seq 3172639816, ack 1564514289, win 65160, options [mss 1460,sackOK,TS val 1993179538 ecr 3203276803,nop,wscale 7], length 0
+12:12:05.939688 IP 192.168.10.10.49584 > 192.168.20.20.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 3203276806 ecr 1993179538], length 0
+12:12:05.944171 IP 192.168.10.10.49584 > 192.168.20.20.80: Flags [P.], seq 1:78, ack 1, win 502, options [nop,nop,TS val 3203276810 ecr 1993179538], length 77: HTTP: GET / HTTP/1.1
+12:12:05.945137 IP 192.168.20.20.80 > 192.168.10.10.49584: Flags [.], ack 78, win 509, options [nop,nop,TS val 1993179545 ecr 3203276810], length 0
+12:12:05.973317 IP 192.168.20.20.80 > 192.168.10.10.49584: Flags [P.], seq 1:186, ack 78, win 509, options [nop,nop,TS val 1993179572 ecr 3203276810], length 185: HTTP: HTTP/1.0 200 OK
+12:12:05.974095 IP 192.168.10.10.49584 > 192.168.20.20.80: Flags [.], ack 186, win 501, options [nop,nop,TS val 3203276840 ecr 1993179572], length 0
+12:12:05.974485 IP 192.168.20.20.80 > 192.168.10.10.49584: Flags [FP.], seq 186:205, ack 78, win 509, options [nop,nop,TS val 1993179574 ecr 3203276810], length 19: HTTP
+12:12:05.982733 IP 192.168.10.10.49584 > 192.168.20.20.80: Flags [F.], seq 78, ack 206, win 501, options [nop,nop,TS val 3203276849 ecr 1993179574], length 0
+12:12:05.984615 IP 192.168.20.20.80 > 192.168.10.10.49584: Flags [.], ack 79, win 509, options [nop,nop,TS val 1993179584 ecr 3203276849], length 0

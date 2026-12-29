@@ -1,0 +1,79 @@
+
+######## 5, riavvio: Rocky, prima  [11:15:26]
+active
+active
+enabled
+disabled
+
+######## 5, riavvio: Mac  [11:15:30]
+mac$ make rete-spegni
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+net-rocky: spegnimento chiesto
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            07adb2c6-8e93-4dcc-9623-d4ef20e1e0fb
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    
+mac$ make rete-avvia
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+
+######## 5: Arch, dopo il riavvio  [11:18:58]
+Sito della filiale
+codice 0
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connection refused.
+codice 1
+
+######## 5: Rocky, enable e riavvio  [11:19:04]
+Created symlink /etc/systemd/system/multi-user.target.wants/bacheca.service → /etc/systemd/system/bacheca.service.
+
+######## 5: dopo il secondo riavvio, Rocky  [11:22:32]
+enabled
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                          
+LISTEN 0      5            0.0.0.0:8080      0.0.0.0:*    users:(("python3",pid=700,fd=3))
+
+######## 5, prova: Rocky  [11:22:47]
+Bacheca della filiale
+127.0.0.1: codice 0
+Bacheca della filiale
+192.168.20.20: codice 0
+
+######## 5, prova: Arch  [11:22:55]
+Bacheca della filiale
+192.168.20.20: codice 0
+
+######## 5, prova: Mac  [11:23:00]
+mac$ curl -s -m 5 http://192.168.56.20:8080/; echo "192.168.56.20: codice $?"
+Bacheca della filiale
+192.168.56.20: codice 0

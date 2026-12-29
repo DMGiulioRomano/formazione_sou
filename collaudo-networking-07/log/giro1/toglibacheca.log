@@ -1,0 +1,7 @@
+
+######## 8: la bacheca se ne va  [11:26:31]
+Removed "/etc/systemd/system/multi-user.target.wants/bacheca.service".
+success
+success
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+

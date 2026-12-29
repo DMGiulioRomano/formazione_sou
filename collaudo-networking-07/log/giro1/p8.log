@@ -1,0 +1,89 @@
+
+######## 8.1  [11:25:42]
+active
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                          
+LISTEN 0      5            0.0.0.0:8080      0.0.0.0:*    users:(("python3",pid=700,fd=3))
+
+######## 8.2  [11:25:49]
+Bacheca della filiale
+codice 0
+
+######## 8.3  [11:25:52]
+cockpit dhcpv6-client http ssh
+8080/tcp
+
+######## 8.4 (e intanto 8.5)  [11:26:05]
+
+######## 8.5  [11:26:10]
+192.168.20.20   net-rocky.filiale.internal
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connected to 192.168.20.20:8080.
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.9.25
+Date: Tue, 29 Dec 2026 11:26:15 GMT
+Content-type: text/html
+Content-Length: 22
+Last-Modified: Tue, 29 Dec 2026 11:11:13 GMT
+
+Bacheca della filiale
+Ncat: 18 bytes sent, 207 bytes received in 0.57 seconds.
+codice 0
+Bacheca della filiale
+codice 0
+---- 8.4
+bash: line 2: curl: command not found
+codice 127
+tcpdump: WARNING: any: That device doesn't support promiscuous mode
+(Promiscuous mode not supported on the "any" device)
+12:26:15.154814 enp0s9 In  IP 192.168.10.10.42696 > 192.168.20.20.8080: Flags [S], seq 1519961575, win 64240, options [mss 1460,sackOK,TS val 4110934841 ecr 0,nop,wscale 7], length 0
+12:26:15.155844 enp0s10 Out IP 192.168.10.10.42696 > 192.168.20.20.8080: Flags [S], seq 1519961575, win 64240, options [mss 1460,sackOK,TS val 4110934841 ecr 0,nop,wscale 7], length 0
+12:26:15.157455 enp0s10 In  IP 192.168.20.20.8080 > 192.168.10.10.42696: Flags [S.], seq 1723366603, ack 1519961576, win 65160, options [mss 1460,sackOK,TS val 948803597 ecr 4110934841,nop,wscale 7], 
+12:26:15.157567 enp0s9 Out IP 192.168.20.20.8080 > 192.168.10.10.42696: Flags [S.], seq 1723366603, ack 1519961576, win 65160, options [mss 1460,sackOK,TS val 948803597 ecr 4110934841,nop,wscale 7], l
+12:26:15.158967 enp0s9 In  IP 192.168.10.10.42696 > 192.168.20.20.8080: Flags [.], ack 1, win 502, options [nop,nop,TS val 4110934845 ecr 948803597], length 0
+12:26:15.159090 enp0s10 Out IP 192.168.10.10.42696 > 192.168.20.20.8080: Flags [.], ack 1, win 502, options [nop,nop,TS val 4110934845 ecr 948803597], length 0
+12:26:15.167191 enp0s9 In  IP 192.168.10.10.42696 > 192.168.20.20.8080: Flags [P.], seq 1:19, ack 1, win 502, options [nop,nop,TS val 4110934854 ecr 948803597], length 18: HTTP: GET / HTTP/1.0
+12:26:15.167323 enp0s10 Out IP 192.168.10.10.42696 > 192.168.20.20.8080: Flags [P.], seq 1:19, ack 1, win 502, options [nop,nop,TS val 4110934854 ecr 948803597], length 18: HTTP: GET / HTTP/1.0
+12:26:15.167765 enp0s9 In  IP 192.168.10.10.42696 > 192.168.20.20.8080: Flags [F.], seq 19, ack 1, win 502, options [nop,nop,TS val 4110934854 ecr 948803597], length 0
+12:26:15.167892 enp0s10 Out IP 192.168.10.10.42696 > 192.168.20.20.8080: Flags [F.], seq 19, ack 1, win 502, options [nop,nop,TS val 4110934854 ecr 948803597], length 0
+12:26:15.168169 enp0s10 In  IP 192.168.20.20.8080 > 192.168.10.10.42696: Flags [.], ack 19, win 509, options [nop,nop,TS val 948803607 ecr 4110934854], length 0
+12:26:15.168296 enp0s9 Out IP 192.168.20.20.8080 > 192.168.10.10.42696: Flags [.], ack 19, win 509, options [nop,nop,TS val 948803607 ecr 4110934854], length 0
+12:26:15.209710 enp0s10 In  IP 192.168.20.20.8080 > 192.168.10.10.42696: Flags [P.], seq 1:186, ack 20, win 509, options [nop,nop,TS val 948803649 ecr 4110934854], length 185: HTTP: HTTP/1.0 200 OK
+12:26:15.209960 enp0s9 Out IP 192.168.20.20.8080 > 192.168.10.10.42696: Flags [P.], seq 1:186, ack 20, win 509, options [nop,nop,TS val 948803649 ecr 4110934854], length 185: HTTP: HTTP/1.0 200 OK
+12:26:15.211635 enp0s9 In  IP 192.168.10.10.42696 > 192.168.20.20.8080: Flags [.], ack 186, win 501, options [nop,nop,TS val 4110934898 ecr 948803649], length 0
+12:26:15.211777 enp0s10 Out IP 192.168.10.10.42696 > 192.168.20.20.8080: Flags [.], ack 186, win 501, options [nop,nop,TS val 4110934898 ecr 948803649], length 0
+12:26:15.219158 enp0s10 In  IP 192.168.20.20.8080 > 192.168.10.10.42696: Flags [P.], seq 186:208, ack 20, win 509, options [nop,nop,TS val 948803658 ecr 4110934898], length 22: HTTP
+12:26:15.219283 enp0s9 Out IP 192.168.20.20.8080 > 192.168.10.10.42696: Flags [P.], seq 186:208, ack 20, win 509, options [nop,nop,TS val 948803658 ecr 4110934898], length 22: HTTP
+12:26:15.219779 enp0s10 In  IP 192.168.20.20.8080 > 192.168.10.10.42696: Flags [F.], seq 208, ack 20, win 509, options [nop,nop,TS val 948803659 ecr 4110934898], length 0
+12:26:15.219917 enp0s9 Out IP 192.168.20.20.8080 > 192.168.10.10.42696: Flags [F.], seq 208, ack 20, win 509, options [nop,nop,TS val 948803659 ecr 4110934898], length 0
+12:26:15.220253 enp0s9 In  IP 192.168.10.10.42696 > 192.168.20.20.8080: Flags [.], ack 208, win 501, options [nop,nop,TS val 4110934906 ecr 948803658], length 0
+12:26:15.220342 enp0s10 Out IP 192.168.10.10.42696 > 192.168.20.20.8080: Flags [.], ack 208, win 501, options [nop,nop,TS val 4110934906 ecr 948803658], length 0
+12:26:15.220552 enp0s9 In  IP 192.168.10.10.42696 > 192.168.20.20.8080: Flags [.], ack 209, win 501, options [nop,nop,TS val 4110934907 ecr 948803659], length 0
+12:26:15.220611 enp0s10 Out IP 192.168.10.10.42696 > 192.168.20.20.8080: Flags [.], ack 209, win 501, options [nop,nop,TS val 4110934907 ecr 948803659], length 0
+12:26:15.527683 enp0s9 In  IP 192.168.10.10.42706 > 192.168.20.20.8080: Flags [S], seq 3243449994, win 64240, options [mss 1460,sackOK,TS val 78789155 ecr 0,nop,wscale 7], length 0
+12:26:15.527994 enp0s10 Out IP 192.168.10.10.42706 > 192.168.20.20.8080: Flags [S], seq 3243449994, win 64240, options [mss 1460,sackOK,TS val 78789155 ecr 0,nop,wscale 7], length 0
+12:26:15.529347 enp0s10 In  IP 192.168.20.20.8080 > 192.168.10.10.42706: Flags [S.], seq 1231487869, ack 3243449995, win 65160, options [mss 1460,sackOK,TS val 948803969 ecr 78789155,nop,wscale 7], le
+12:26:15.529493 enp0s9 Out IP 192.168.20.20.8080 > 192.168.10.10.42706: Flags [S.], seq 1231487869, ack 3243449995, win 65160, options [mss 1460,sackOK,TS val 948803969 ecr 78789155,nop,wscale 7], len
+12:26:15.530484 enp0s9 In  IP 192.168.10.10.42706 > 192.168.20.20.8080: Flags [.], ack 1, win 502, options [nop,nop,TS val 78789158 ecr 948803969], length 0
+12:26:15.530553 enp0s10 Out IP 192.168.10.10.42706 > 192.168.20.20.8080: Flags [.], ack 1, win 502, options [nop,nop,TS val 78789158 ecr 948803969], length 0
+12:26:15.540914 enp0s9 In  IP 192.168.10.10.42706 > 192.168.20.20.8080: Flags [P.], seq 1:91, ack 1, win 502, options [nop,nop,TS val 78789168 ecr 948803969], length 90: HTTP: GET / HTTP/1.1
+12:26:15.541080 enp0s10 Out IP 192.168.10.10.42706 > 192.168.20.20.8080: Flags [P.], seq 1:91, ack 1, win 502, options [nop,nop,TS val 78789168 ecr 948803969], length 90: HTTP: GET / HTTP/1.1
+12:26:15.542250 enp0s10 In  IP 192.168.20.20.8080 > 192.168.10.10.42706: Flags [.], ack 91, win 509, options [nop,nop,TS val 948803982 ecr 78789168], length 0
+12:26:15.542346 enp0s9 Out IP 192.168.20.20.8080 > 192.168.10.10.42706: Flags [.], ack 91, win 509, options [nop,nop,TS val 948803982 ecr 78789168], length 0
+12:26:15.564085 enp0s10 In  IP 192.168.20.20.8080 > 192.168.10.10.42706: Flags [P.], seq 1:186, ack 91, win 509, options [nop,nop,TS val 948804003 ecr 78789168], length 185: HTTP: HTTP/1.0 200 OK
+12:26:15.564234 enp0s9 Out IP 192.168.20.20.8080 > 192.168.10.10.42706: Flags [P.], seq 1:186, ack 91, win 509, options [nop,nop,TS val 948804003 ecr 78789168], length 185: HTTP: HTTP/1.0 200 OK
+12:26:15.565162 enp0s9 In  IP 192.168.10.10.42706 > 192.168.20.20.8080: Flags [.], ack 186, win 501, options [nop,nop,TS val 78789192 ecr 948804003], length 0
+12:26:15.565268 enp0s10 Out IP 192.168.10.10.42706 > 192.168.20.20.8080: Flags [.], ack 186, win 501, options [nop,nop,TS val 78789192 ecr 948804003], length 0
+12:26:15.567648 enp0s10 In  IP 192.168.20.20.8080 > 192.168.10.10.42706: Flags [P.], seq 186:208, ack 91, win 509, options [nop,nop,TS val 948804007 ecr 78789192], length 22: HTTP
+12:26:15.567754 enp0s9 Out IP 192.168.20.20.8080 > 192.168.10.10.42706: Flags [P.], seq 186:208, ack 91, win 509, options [nop,nop,TS val 948804007 ecr 78789192], length 22: HTTP
+12:26:15.569162 enp0s9 In  IP 192.168.10.10.42706 > 192.168.20.20.8080: Flags [.], ack 208, win 501, options [nop,nop,TS val 78789197 ecr 948804007], length 0
+12:26:15.569273 enp0s10 Out IP 192.168.10.10.42706 > 192.168.20.20.8080: Flags [.], ack 208, win 501, options [nop,nop,TS val 78789197 ecr 948804007], length 0
+12:26:15.571786 enp0s10 In  IP 192.168.20.20.8080 > 192.168.10.10.42706: Flags [F.], seq 208, ack 91, win 509, options [nop,nop,TS val 948804011 ecr 78789197], length 0
+12:26:15.571886 enp0s9 Out IP 192.168.20.20.8080 > 192.168.10.10.42706: Flags [F.], seq 208, ack 91, win 509, options [nop,nop,TS val 948804011 ecr 78789197], length 0
+12:26:15.575374 enp0s9 In  IP 192.168.10.10.42706 > 192.168.20.20.8080: Flags [F.], seq 91, ack 209, win 501, options [nop,nop,TS val 78789203 ecr 948804011], length 0
+12:26:15.575498 enp0s10 Out IP 192.168.10.10.42706 > 192.168.20.20.8080: Flags [F.], seq 91, ack 209, win 501, options [nop,nop,TS val 78789203 ecr 948804011], length 0
+12:26:15.576360 enp0s10 In  IP 192.168.20.20.8080 > 192.168.10.10.42706: Flags [.], ack 92, win 509, options [nop,nop,TS val 948804016 ecr 78789203], length 0
+12:26:15.576509 enp0s9 Out IP 192.168.20.20.8080 > 192.168.10.10.42706: Flags [.], ack 92, win 509, options [nop,nop,TS val 948804016 ecr 78789203], length 0
+
+48 packets captured
+51 packets received by filter
+0 packets dropped by kernel

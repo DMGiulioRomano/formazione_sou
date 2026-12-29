@@ -1,0 +1,25 @@
+Connection 'gestione' (04f400c9-e9e7-4ad7-b5cd-3eba6297ee16) successfully added.
+Connection 'srv' (adeecf30-d9b2-4191-9db5-843374b25d50) successfully added.
+Connection 'nat' (79755adc-96eb-4d54-a731-5d6a000b9712) successfully added.
+lo               UNKNOWN        127.0.0.1/8 
+eth0             UP             10.0.2.15/24 
+Sito della filiale
+[Unit]
+Description=Sito della filiale
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 -m http.server 80 --bind 0.0.0.0 --directory /srv/sito
+DynamicUser=yes
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=multi-user.target
+Created symlink /etc/systemd/system/multi-user.target.wants/sito.service → /etc/systemd/system/sito.service.
+success
+success
+Sito della filiale
+codice 0
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/7)
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/8)

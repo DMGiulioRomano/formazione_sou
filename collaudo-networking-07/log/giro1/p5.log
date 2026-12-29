@@ -1,0 +1,60 @@
+
+######## 5, prova: Rocky  [11:14:05]
+Bacheca della filiale
+127.0.0.1: codice 0
+192.168.20.20: codice 7
+
+######## 5, prova: Arch  [11:14:08]
+192.168.20.20: codice 7
+
+######## 5, prova: Mac  [11:14:15]
+mac$ curl -s -m 5 http://192.168.56.20:8080/; echo "192.168.56.20: codice $?"
+192.168.56.20: codice 7
+
+######## 5: Rocky, restart e basta  [11:14:15]
+ExecStart=/usr/bin/python3 -m http.server 8080 --bind 192.168.20.20 --directory /srv/bacheca
+Warning: The unit file, source configuration file or drop-ins of bacheca.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*    users:(("python3",pid=2299,fd=3))
+
+######## 5: Rocky, daemon-reload  [11:14:28]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      5      192.168.20.20:8080      0.0.0.0:*    users:(("python3",pid=2379,fd=3))
+
+######## 5, prova: Rocky  [11:14:47]
+127.0.0.1: codice 7
+Bacheca della filiale
+192.168.20.20: codice 0
+
+######## 5, prova: Arch  [11:14:52]
+Bacheca della filiale
+192.168.20.20: codice 0
+
+######## 5, prova: Mac  [11:14:57]
+mac$ curl -s -m 5 http://192.168.56.20:8080/; echo "192.168.56.20: codice $?"
+192.168.56.20: codice 7
+
+######## 5: Rocky, 0.0.0.0  [11:14:57]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      5            0.0.0.0:8080      0.0.0.0:*    users:(("python3",pid=2494,fd=3))
+
+######## 5, prova: Rocky  [11:15:15]
+Bacheca della filiale
+127.0.0.1: codice 0
+Bacheca della filiale
+192.168.20.20: codice 0
+
+######## 5, prova: Arch  [11:15:18]
+Bacheca della filiale
+192.168.20.20: codice 0
+
+######## 5, prova: Mac  [11:15:23]
+mac$ curl -s -m 5 http://192.168.56.20:8080/; echo "192.168.56.20: codice $?"
+Bacheca della filiale
+192.168.56.20: codice 0
+
+######## 5: Rocky, una porta un socket  [11:15:23]
+Ncat: bind to 0.0.0.0:8080: Address already in use. QUITTING.
+codice 2
+Ncat: bind to 127.0.0.1:8080: Address already in use. QUITTING.
+codice 2

@@ -1,0 +1,58 @@
+######## dopo «firewall spento»: quello che dice il messaggio, poi si riparte  [09:46:08]
+Created symlink /etc/systemd/system/dbus-org.fedoraproject.FirewallD1.service → /usr/lib/systemd/system/firewalld.service.
+Created symlink /etc/systemd/system/multi-user.target.wants/firewalld.service → /usr/lib/systemd/system/firewalld.service.
+success
+success
+
+######## cancella  [09:47:07]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+guasto: 71 s; da fuori: curl: (7) Failed to connect to 192.168.20.20 port 80 after 1 ms: Couldn't connect to server codice 7
+Removed "/etc/systemd/system/multi-user.target.wants/sito-prova.service".
+Sito della filiale codice 0
+   LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=2523,fd=3))
+   ---
+   MainPID=2523
+   active
+   active
+   enabled
+   enabled
+   Verifica subito: OK
+Connection to 192.168.56.20 closed by remote host.
+Sito della filiale codice 0
+   LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=846,fd=3))
+   ---
+   MainPID=846
+   active
+   active
+   enabled
+   enabled
+   Verifica dopo il riavvio: OK
+cancella: 270 s
+
+######## nuovo  [09:51:37]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+guasto: 84 s; da fuori: curl: (7) Failed to connect to 192.168.20.20 port 80 after 10 ms: Couldn't connect to server codice 7
+Removed "/etc/systemd/system/multi-user.target.wants/sito.service".
+Removed "/etc/systemd/system/multi-user.target.wants/sito-prova.service".
+Created symlink /etc/systemd/system/multi-user.target.wants/sito.service → /etc/systemd/system/sito.service.
+Sito della filiale codice 0
+   LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=2481,fd=3))
+   ---
+   MainPID=2481
+   active
+   active
+   enabled
+   enabled
+   Verifica subito: OK
+Sito della filiale codice 0
+   LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=856,fd=3))
+   ---
+   MainPID=856
+   active
+   active
+   enabled
+   enabled
+   Verifica dopo il riavvio: OK
+nuovo: 279 s

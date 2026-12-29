@@ -1,0 +1,15 @@
+
+######## XX-riavvia-sito  [10:11:59]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+guasto: 44 s; da fuori: curl: (7) Failed to connect to 192.168.20.20 port 80 after 1 ms: Couldn't connect to server codice 7
+curl: (7) Failed to connect to 192.168.20.20 port 80 after 0 ms: Couldn't connect to server codice 7
+   LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=9304,fd=3))
+   ---
+   MainPID=0
+   failed
+   active
+   enabled
+   enabled
+   Verifica subito: BOCCIATA
+XX-riavvia-sito: 59 s

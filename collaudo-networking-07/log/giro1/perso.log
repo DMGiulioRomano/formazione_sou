@@ -1,0 +1,21 @@
+
+######## 7: Debian, buco nero  [11:24:56]
+
+######## 7: Arch  [11:25:05]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connected to 192.168.20.20:5000.
+Ncat: 5 bytes sent, 0 bytes received in 2.98 seconds.
+codice 0
+---- tcpdump sulla Debian
+12:25:11.065950 IP 192.168.10.10.38414 > 192.168.20.20.5000: UDP, length 5
+
+######## 7: Debian, via  [11:25:19]
+
+######## 7: Arch, di nuovo  [11:25:28]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connected to 192.168.20.20:5000.
+Ncat: No route to host.
+codice 1
+---- tcpdump sulla Debian
+12:25:33.438131 IP 192.168.10.10.51538 > 192.168.20.20.5000: UDP, length 5
+12:25:33.446833 IP 192.168.20.20 > 192.168.10.10: ICMP host 192.168.20.20 unreachable - admin prohibited filter, length 41

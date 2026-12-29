@@ -1,0 +1,18 @@
+
+We trust you have received the usual lecture from the local System
+Administrator. It usually boils down to these three things:
+
+    #1) Respect the privacy of others.
+    #2) Think before you type.
+    #3) With great power comes great responsibility.
+
+For security reasons, the password you type will not be visible.
+
+Nothing to do.
+Complete!
+Error: unknown connection 'labnet'.
+Error: cannot delete unknown connection(s): 'labnet'.
+Connection 'gestione' (c2228f3d-5e1c-44dd-b8c8-ba808c1b3e7f) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/6)
+enp0s8           UP             192.168.56.20/24 fe80::3066:45f6:b4b1:d5d3/64 
+Connection 'lan' (a5dd5bf2-b04a-4e80-8b13-2a56752ff0cb) successfully added.

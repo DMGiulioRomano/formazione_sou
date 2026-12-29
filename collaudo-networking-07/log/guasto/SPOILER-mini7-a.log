@@ -1,0 +1,50 @@
+
+######## disabilita  [09:32:00]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+guasto: 57 s; da fuori: curl: (7) Failed to connect to 192.168.20.20 port 80 after 2 ms: Couldn't connect to server codice 7
+Removed "/etc/systemd/system/multi-user.target.wants/sito-prova.service".
+Sito della filiale codice 0
+   LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=16225,fd=3))
+   ---
+   MainPID=16225
+   active
+   active
+   enabled
+   enabled
+   Verifica subito: OK
+Connection to 192.168.56.20 closed by remote host.
+Sito della filiale codice 0
+   LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=850,fd=3))
+   ---
+   MainPID=850
+   active
+   active
+   enabled
+   enabled
+   Verifica dopo il riavvio: OK
+disabilita: 307 s
+
+######## XX-uccidi  [09:37:07]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+guasto: 56 s; da fuori: curl: (7) Failed to connect to 192.168.20.20 port 80 after 1 ms: Couldn't connect to server codice 7
+Sito della filiale codice 0
+   LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=2373,fd=3))
+   ---
+   MainPID=2373
+   active
+   active
+   enabled
+   enabled
+   Verifica subito: OK
+curl: (7) Failed to connect to 192.168.20.20 port 80 after 4 ms: Couldn't connect to server codice 7
+   LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=726,fd=3))
+   ---
+   MainPID=0
+   failed
+   active
+   enabled
+   enabled
+   Verifica dopo il riavvio: BOCCIATA
+XX-uccidi: 299 s

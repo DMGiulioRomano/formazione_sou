@@ -1,0 +1,36 @@
+
+######## 1: Rocky  [11:11:39]
+active
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                                   
+LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*    users:(("python3",pid=1638,fd=3))                        
+LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=838,fd=7))                            
+LISTEN 0      4096         0.0.0.0:111       0.0.0.0:*    users:(("rpcbind",pid=669,fd=4),("systemd",pid=1,fd=116))
+LISTEN 0      5            0.0.0.0:80        0.0.0.0:*    users:(("python3",pid=869,fd=3))                         
+LISTEN 0      128             [::]:22           [::]:*    users:(("sshd",pid=838,fd=8))                            
+LISTEN 0      4096            [::]:111          [::]:*    users:(("rpcbind",pid=669,fd=6),("systemd",pid=1,fd=118))
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                                   
+UNCONN 0      0          127.0.0.1:323       0.0.0.0:*    users:(("chronyd",pid=725,fd=5))                         
+UNCONN 0      0            0.0.0.0:111       0.0.0.0:*    users:(("rpcbind",pid=669,fd=5),("systemd",pid=1,fd=117))
+UNCONN 0      0              [::1]:323          [::]:*    users:(("chronyd",pid=725,fd=6))                         
+UNCONN 0      0               [::]:111          [::]:*    users:(("rpcbind",pid=669,fd=7),("systemd",pid=1,fd=119))
+● bacheca.service - Bacheca della filiale
+     Loaded: loaded (/etc/systemd/system/bacheca.service; disabled; preset: disabled)
+     Active: active (running) since Tue 2026-12-29 11:11:32 UTC; 18s ago
+   Main PID: 1638 (python3)
+      Tasks: 1 (limit: 4290)
+     Memory: 9.7M (peak: 10.0M)
+        CPU: 1.606s
+     CGroup: /system.slice/bacheca.service
+             └─1638 /usr/bin/python3 -m http.server 8080 --bind 127.0.0.1 --directory /srv/bacheca
+
+● session-5.scope - Session 5 of User remoto
+     Loaded: loaded (/run/systemd/transient/session-5.scope; transient)
+  Transient: yes
+     Active: active (running) since Tue 2026-12-29 11:11:42 UTC; 8s ago
+      Tasks: 3
+     Memory: 3.8M (peak: 4.9M)
+        CPU: 3.335s
+     CGroup: /user.slice/user-1000.slice/session-5.scope
+             ├─1704 "sshd-session: remoto [priv]"
+             ├─1707 "sshd-session: remoto@notty"
+             └─1708 systemctl status --no-pager -n 0 1638 1708

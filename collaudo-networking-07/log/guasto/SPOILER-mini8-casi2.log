@@ -1,0 +1,90 @@
+
+== due lanci insieme  [10:05:34]
+Password di remoto per sudo: 
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+   (45 s)
+--
+Password di remoto per sudo: 
+Un altro lancio è ancora in corso: aspetta che finisca. Se non ha detto «guasto pronto», rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+   (5 s)
+unità 2723d270 systemd_unit_file_t | attive failed,active | avvio enabled,enabled | ss 127.0.0.1:80 | resti 0
+curl: (7) Failed to connect to 192.168.20.20 port 80 after 9 ms: Couldn't connect to server codice 7
+
+== con bash 3.2  [10:06:23]
+GNU bash, version 3.2.57(1)-release (x86_64-unknown-linux-gnu)
+Password di remoto per sudo: 
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+   (45 s)
+unità 2723d270 systemd_unit_file_t | attive failed,active | avvio enabled,enabled | ss 127.0.0.1:80 | resti 0
+curl: (7) Failed to connect to 192.168.20.20 port 80 after 3 ms: Couldn't connect to server codice 7
+
+== sito mancante  [10:07:12]
+Password di remoto per sudo: 
+Il guasto non è pronto: su net-rocky non c'è il sito della lezione 06. Rifai «Il sito», in «Prima di cominciare» della 06, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+   (4 s)
+
+== pagina mancante
+Password di remoto per sudo: 
+Il guasto non è pronto: su net-rocky non c'è il sito della lezione 06. Rifai «Il sito», in «Prima di cominciare» della 06, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+   (5 s)
+
+== firewall spento
+Password di remoto per sudo: 
+Il guasto non è pronto: il firewall di net-rocky non è come alla fine della lezione 06. Accendilo con sudo systemctl enable --now firewalld, rifai le due righe di firewall-cmd di «Il sito», in «Prima di cominciare» della 06, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+   (4 s)
+
+== web chiuso nel firewall
+success
+Password di remoto per sudo: 
+Il guasto non è pronto: il firewall di net-rocky non è come alla fine della lezione 06. Accendilo con sudo systemctl enable --now firewalld, rifai le due righe di firewall-cmd di «Il sito», in «Prima di cominciare» della 06, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+   (11 s)
+success
+
+== web aperto per numero, non per nome
+success
+success
+Password di remoto per sudo: 
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+   (46 s)
+success
+unità 2723d270 systemd_unit_file_t | attive failed,active | avvio enabled,enabled | ss 127.0.0.1:80 | resti 0
+
+== senza gateway
+Password di remoto per sudo: 
+Il guasto non è pronto: net-rocky non ha l'indirizzo o il gateway della lezione 06. Se si sta avviando aspetta un minuto e rilancia; altrimenti riparti dall'inizio della lezione 07, con NOME=inizio-07 make rete-ripristina a VM spente.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+   (3 s)
+
+== bacheca rimasta accesa, porta 8080 aperta
+success
+Password di remoto per sudo: 
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+   (44 s)
+unità 2723d270 systemd_unit_file_t | attive failed,active | avvio enabled,enabled | ss 127.0.0.1:80 | resti 0
+curl: (7) Failed to connect to 192.168.20.20 port 80 after 0 ms: Couldn't connect to server codice 7
+success
+
+== sito fermo e non abilitato
+Removed "/etc/systemd/system/multi-user.target.wants/sito.service".
+Removed "/etc/systemd/system/multi-user.target.wants/sito-prova.service".
+Password di remoto per sudo: 
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+   (45 s)
+unità 2723d270 systemd_unit_file_t | attive failed,active | avvio enabled,enabled | ss 127.0.0.1:80 | resti 0
+curl: (7) Failed to connect to 192.168.20.20 port 80 after 0 ms: Couldn't connect to server codice 7

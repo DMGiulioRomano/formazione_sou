@@ -1,0 +1,100 @@
+
+######## porta  [09:42:07]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+guasto: 64 s; da fuori: curl: (7) Failed to connect to 192.168.20.20 port 80 after 3 ms: Couldn't connect to server codice 7
+Sito della filiale codice 0
+   LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=2436,fd=3))
+   ---
+   MainPID=2436
+   active
+   active
+   enabled
+   enabled
+   Verifica subito: OK
+Sito della filiale codice 0
+   LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=854,fd=3))
+   ---
+   MainPID=854
+   active
+   active
+   enabled
+   enabled
+   Verifica dopo il riavvio: OK
+porta: 284 s
+
+######## maschera  [09:46:51]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+guasto: 92 s; da fuori: curl: (7) Failed to connect to 192.168.20.20 port 80 after 2 ms: Couldn't connect to server codice 7
+Created symlink /etc/systemd/system/sito-prova.service → /dev/null.
+Sito della filiale codice 0
+   LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=2452,fd=3))
+   ---
+   MainPID=2452
+   active
+   active
+   enabled
+   enabled
+   Verifica subito: OK
+Connection to 192.168.56.20 closed by remote host.
+Sito della filiale codice 0
+   LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=845,fd=3))
+   ---
+   MainPID=845
+   active
+   active
+   enabled
+   enabled
+   Verifica dopo il riavvio: OK
+maschera: 268 s
+
+######## XX-ferma  [09:51:19]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+guasto: 88 s; da fuori: curl: (7) Failed to connect to 192.168.20.20 port 80 after 3 ms: Couldn't connect to server codice 7
+Sito della filiale codice 0
+   LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=2370,fd=3))
+   ---
+   MainPID=2370
+   active
+   active
+   enabled
+   enabled
+   Verifica subito: OK
+Connection to 192.168.56.20 closed by remote host.
+curl: (7) Failed to connect to 192.168.20.20 port 80 after 5 ms: Couldn't connect to server codice 7
+   LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=721,fd=3))
+   ---
+   MainPID=0
+   failed
+   active
+   enabled
+   enabled
+   Verifica dopo il riavvio: BOCCIATA
+XX-ferma: 284 s
+
+######## XX-a-mano  [09:56:03]
+Lezione 07: guasto pronto.
+[password chieste: 1] rc=0
+guasto: 72 s; da fuori: curl: (7) Failed to connect to 192.168.20.20 port 80 after 3 ms: Couldn't connect to server codice 7
+Running as unit: sito-mano.service
+Sito della filiale codice 0
+   LISTEN 0 5 0.0.0.0:80 0.0.0.0:* users:(("python3",pid=2380,fd=3))
+   ---
+   MainPID=0
+   failed
+   active
+   enabled
+   enabled
+   Verifica subito: BOCCIATA
+curl: (7) Failed to connect to 192.168.20.20 port 80 after 0 ms: Couldn't connect to server codice 7
+   LISTEN 0 5 127.0.0.1:80 0.0.0.0:* users:(("python3",pid=709,fd=3))
+   ---
+   MainPID=0
+   failed
+   active
+   enabled
+   enabled
+   Verifica dopo il riavvio: BOCCIATA
+XX-a-mano: 262 s

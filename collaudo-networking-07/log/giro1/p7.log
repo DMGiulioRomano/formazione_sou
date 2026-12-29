@@ -1,0 +1,18 @@
+
+######## 7: Arch  [11:24:39]
+192.168.20.20
+codice 0
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connected to 192.168.10.1:53.
+Ncat: 5 bytes sent, 0 bytes received in 2.99 seconds.
+codice 0
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connected to 192.168.10.1:5000.
+Ncat: Connection refused.
+codice 1
+---- tcpdump sulla Debian
+12:24:44.482425 IP 192.168.10.10.40723 > 192.168.10.1.53: 6026+ [1au] A? net-rocky.filiale.internal. (67)
+12:24:44.485199 IP 192.168.10.1.53 > 192.168.10.10.40723: 6026* 1/0/1 A 192.168.20.20 (71)
+12:24:45.152454 IP 192.168.10.10.60147 > 192.168.10.1.53: domain [length 5 < 12] (invalid)
+12:24:48.305818 IP 192.168.10.10.40891 > 192.168.10.1.5000: UDP, length 5
+12:24:48.311928 IP 192.168.10.1 > 192.168.10.10: ICMP 192.168.10.1 udp port 5000 unreachable, length 41
