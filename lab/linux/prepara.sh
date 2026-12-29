@@ -1176,6 +1176,18 @@ riga_fstab() {
     systemctl daemon-reload
 }
 
+# Un livello che il kit non costruisce (RAID di mdadm, cryptsetup) sui bersagli: azzera non lo
+# sa spegnere, e si fermerebbe dopo aver già smontato i dischi e tolto LVM e le righe di fstab.
+niente_di_estraneo_acceso() { # DISCHI...
+    local sopra
+    sopra=$(lsblk -nrpo NAME,TYPE "$@" | awk '$2 !~ /^(disk|part|loop|lvm)$/ { print $1 " (" $2 ")" }' | sort -u)
+    [[ -n $sopra ]] || return 0
+    errore "RIFIUTO: sui dischi dedicati è acceso qualcosa che non è del kit:"
+    printf '    %s\n' "$sopra" >&2
+    errore "Spegnilo a mano (mdadm --stop, cryptsetup close, dmsetup remove) e rilancia. Non ho toccato niente."
+    exit 3
+}
+
 azzera() {
     local d dischi=() u
     ricollega_loop
@@ -1184,6 +1196,7 @@ azzera() {
     # Tutti i controlli prima di qualsiasi scrittura.
     for d in "${dischi[@]}"; do ammesso "$d"; done
     fstab_sui_punti_del_kit
+    niente_di_estraneo_acceso "${dischi[@]}"
 
     for u in $(unita_del_kit); do fai systemctl stop "$u"; fai systemctl reset-failed "$u" 2>/dev/null || true; done
     # Le unità del kit e Apache possono tenere occupati i punti del kit: si fermano prima
