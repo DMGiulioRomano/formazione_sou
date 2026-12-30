@@ -165,9 +165,11 @@ pulisci() {
 trap pulisci EXIT
 trap 'exit 130' INT TERM HUP
 
+# sudo scrive nel registro del server il comando che lancia, per intero: il
+# programma ci va in base64, o «journalctl» lo mostrerebbe con i commenti
 rc=0
 ssh -t "${connessione[@]}" \
-  "sudo -p 'Password di %p per sudo: ' bash -c $(printf '%q' "$programma")" || rc=$?
+  "sudo -p 'Password di %p per sudo: ' bash -c 'eval \"\$(base64 -d <<< \"\$0\")\"' $(printf '%s' "$programma" | base64 | tr -d '\n')" || rc=$?
 if (( rc == 255 )) && ssh -O check "${connessione[@]}" > /dev/null 2>&1; then
   rc=130
 fi
