@@ -221,7 +221,7 @@ Quando il banco non serve più, nell'ordine:
 | 6 | 06 | [[06-dns\|DNS]] | Con l'indirizzo il sito si apre, con il nome no | base | 05; [[nss-utenti\|Le fonti degli utenti]] | — |
 | 7 | 07 | [[07-porte-tcp-udp\|Porte, TCP e UDP]] | Il servizio è acceso, ma da fuori non risponde | base | 06; [[ss-porte\|Leggere ss]] | — |
 | 8 | — | [[laboratorio-port-scanner\|Port scanner con nc]] | L'esercizio del tutor: cosa è raggiungibile? | la sua: `rock_clone` e `deb_clone` su `labnet` | 07 | — |
-| 9 | 08 | Il firewall | Chiudere tutto tranne web e SSH, senza chiudersi fuori | base | 07, port scanner | — |
+| 9 | 08 | [[08-firewall\|Il firewall]] | Chiudere tutto tranne web e SSH, senza chiudersi fuori | base | 07, port scanner | — |
 | 10 | 09 | MTU | SSH entra, ma la copia di un file grande si blocca | base, `srv` con MTU più piccola | 08 | — |
 | 11 | 10 | IPv6 | Il server ha un indirizzo che nessuno ha configurato | base, anche in IPv6 | 08 | — |
 | 12 | 11 | SSH: salti e tunnel | Il database ascolta solo in locale e il firewall non si tocca | Mac ─ `debian` ─ `rocky` | 08; [[ssh\|Come funziona SSH]] | — |
@@ -254,7 +254,7 @@ Quando il banco non serve più, nell'ordine:
 **Il port scanner.** L'esercizio del tutor, così com'è: lo script che prova le porte una per una.
 *Perché qui:* dopo la 07 sai cosa succede su una porta aperta, chiusa o filtrata, e il suo passo 9 apre la lezione sul firewall. Dopo questa tappa si può fare anche [[21-rete|Scripting 21]].
 
-**08 — Il firewall.** Netfilter e nftables: tabelle, catene, *hook*, policy e stato delle connessioni. `firewalld` e le zone su Rocky. `DROP` contro `REJECT`.
+**08 — Il firewall.** Netfilter e nftables: tabelle, catene, *hook*, policy e stato delle connessioni. Provare una regola da lontano con il ritorno automatico. `firewalld` e le zone su Rocky. `DROP` contro `REJECT`.
 *Perché qui:* dal port scanner sai riconoscere una porta filtrata. Ora il filtro lo scrivi tu, sul router e sul server.
 
 **09 — MTU.** La dimensione massima di un pacchetto, la frammentazione, il bit DF, la *Path MTU Discovery* e l'MSS. Perché bloccare tutto l'ICMP rompe le connessioni.

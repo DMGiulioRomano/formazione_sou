@@ -16,6 +16,7 @@ Arrivano con le lezioni del percorso: un concetto per nota, collegata dalla lezi
 - [[dhcp|DHCP]] — i quattro messaggi, lease e rinnovo, chi è il client per il server, prenotazioni
 - [[dns|DNS]] — la catena dal nome all'indirizzo, leggere `dig`, il TTL di un record, chi scrive `/etc/resolv.conf`
 - [[porte-tcp-udp|Porte, TCP e UDP]] — i quattro esiti di una connessione e chi ha risposto, l'indirizzo di ascolto, il silenzio di UDP, l'ordine dei controlli
+- [[firewall|Il firewall]] — da quale catena passa un pacchetto, l'ordine di lettura delle regole, lo stato delle connessioni, `drop` o `reject`, cambiare le regole da lontano
 
 ## Le note di rete in altre aree
 
@@ -37,6 +38,7 @@ Arrivano con le lezioni del percorso: un concetto per nota, collegata dalla lezi
 - [[05-dhcp|Networking 05 — DHCP]] — `dnsmasq` sul router, lo scambio visto con `tcpdump`, rinnovo e scadenza, due cloni con lo stesso indirizzo, `machine-id`, prenotazioni
 - [[06-dns|Networking 06 — DNS]] — «chi ha risposto a questo nome?»: `/etc/hosts`, `dig` e `getent`, un server per la filiale, la cache, spostare un sito senza disservizio
 - [[07-porte-tcp-udp|Networking 07 — Porte, TCP e UDP]] — riuscita, rifiutata, irraggiungibile, scaduta: leggere il messaggio e la cattura, `ss`, cambiare l'indirizzo di ascolto di un servizio, UDP
+- [[08-firewall|Networking 08 — Il firewall]] — l'inventario del traffico, un firewall con stato in nftables scritto una regola alla volta, il ritorno automatico, trovare la regola che scarta, `firewalld` sul server
 - [[laboratorio-vm-headless-ssh|VM senza interfaccia e accesso via SSH]] — NAT, inoltro di porta, `sshd`
 - [[laboratorio-port-scanner|Port scanner con nc]] — due VM in rete e uno script che trova le porte aperte
 - [[27-rotte-ping|Scripting 27 — Rotte e ping]] — da che parte escono i pacchetti, e in quale punto si fermano
