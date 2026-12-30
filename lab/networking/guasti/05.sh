@@ -127,9 +127,11 @@ ping -c 1 -W 1 192.168.10.10 > /dev/null 2>&1 || exit 5
 
 mac="$(printf '%s00%02X03' "$MAC_PREFISSO" "$CLIENT_ID" | sed 's/../&:/g; s/:$//')"
 # -t: un terminale per la password di sudo; -q: niente «Connection closed»
+# sudo scrive nel registro del router il comando che lancia, per intero: il
+# programma ci va in base64, o «journalctl» lo mostrerebbe con i commenti
 rc=0
 ssh -t "${connessione[@]}" \
-  "sudo -p 'Password di %p per sudo: ' sh -c $(printf '%q' "$programma") sh $mac" || rc=$?
+  "sudo -p 'Password di %p per sudo: ' sh -c 'eval \"\$(echo \"\$2\" | base64 -d)\"' sh $mac $(printf '%s' "$programma" | base64 | tr -d '\n')" || rc=$?
 if (( rc == 0 )); then
   staccato=1
   VBoxManage controlvm "$CLIENT" setlinkstate3 off
