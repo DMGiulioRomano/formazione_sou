@@ -11,21 +11,17 @@ Il router della filiale fa passare tutto. Un PC della `lan` può bussare a qualu
 
 ## La topologia
 
-```text
-                              Mac 192.168.56.1
-                                     │
- ──┬─────────────────────────┬───────┴────────────────┬───── gestione 192.168.56.0/24
-   │ enp0s8 .10              │ enp0s8 .30             │ enp0s8 .20
-┌──┴─────────┐       ┌───────┴────────┐         ┌─────┴──────┐
-│  net-arch  │       │   net-debian   │         │ net-rocky  │
-│   client   │       │     router     │         │ sito :80   │
-│            │       │ ▓▓ nftables ▓▓ │         │▓ firewalld ▓│
-└──┬─────────┘       └─┬──────┬─────┬─┘         └─────┬──────┘
-   │ enp0s9 .10     .1 │enp0s9│     │ .1 enp0s10      │ enp0s9 .20
-   └─────[ lan ]───────┘      │     └─────[ srv ]─────┘
-     192.168.10.0/24    enp0s3│        192.168.20.0/24
-                              ▼
-                       NAT di VirtualBox, internet
+```mermaid
+flowchart TD
+    MAC["Mac<br/>192.168.56.1"] --- GES(["rete gestione<br/>192.168.56.0/24"])
+    GES ---|"enp0s8 .10"| ARCH["net-arch<br/>client"]
+    GES ---|"enp0s8 .30"| DEB["net-debian<br/>router<br/>firewall: nftables"]
+    GES ---|"enp0s8 .20"| ROCKY["net-rocky<br/>server, sito :80<br/>firewall: firewalld"]
+    ARCH ---|"enp0s9 .10"| LAN(["rete lan<br/>192.168.10.0/24"])
+    DEB ---|"enp0s9 .1"| LAN
+    DEB ---|"enp0s10 .1"| SRV(["rete srv<br/>192.168.20.0/24"])
+    ROCKY ---|"enp0s9 .20"| SRV
+    DEB -->|"enp0s3"| NET(["NAT di VirtualBox,<br/>internet"])
 ```
 
 | VM | In questa lezione | `enp0s8`, gestione | `enp0s9` | `enp0s10` |
@@ -226,10 +222,16 @@ Poi apri quattro terminali: il Mac; la Arch, con `ssh remoto@192.168.56.10`; la 
 >
 > **Perché conta.** La scelta fra `input` e `forward` dipende da una cosa sola: l'indirizzo di destinazione è del router oppure no.
 
-```text
-                            ┌──► input ──► programmi del router ──► output ──┐
- entra ──► prerouting ──► rotta?                                          rotta ──► postrouting ──► esce
-                            └───────────────► forward ───────────────────────┘
+I nomi e l'ordine vengono da `nft(8)`; la prova di questo passo li controlla.
+
+```mermaid
+flowchart TD
+    E(["un pacchetto entra<br/>da una scheda"]) --> PRE["prerouting"]
+    PRE --> R{"Scelta della strada:<br/>per chi è?"}
+    R -->|"per il router"| INP["input"] --> PRG["programmi del router"]
+    R -->|"per un'altra macchina"| FWD["forward"] --> POST["postrouting"]
+    PRG -->|"ciò che scrivono loro"| OUT["output"] --> POST
+    POST --> U(["esce da una scheda"])
 ```
 
 **Previsione.** Per ognuno di questi `ping` scrivi da quali dei cinque punti passa la richiesta: la Arch verso `192.168.10.1`; la Arch verso `192.168.20.20`; il router verso `192.168.20.20`. E la Arch verso `192.168.20.1`, che è l'indirizzo del router **dall'altra parte**?
