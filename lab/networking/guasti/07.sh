@@ -47,6 +47,9 @@ done
 # codice dice cosa manca:
 #   3: sito.service non c'è, o non è quello della lezione 06
 #   5: il firewall è spento, o non lascia passare il web
+#   6: il router non risponde al server con i nomi della lezione 06: è
+#      spento, oppure ha ancora la rotta di prova dei passi 6 e 7, e
+#      allora dal client la connessione scade invece di essere rifiutata
 #   7: il server non ha 192.168.20.20, o il gateway della lezione 03
 #   8: un altro lancio è in corso
 # Solo dopo mette il guasto, e guarda che ci sia per intero: in locale la
@@ -71,6 +74,8 @@ ip route show default | grep -q 'via 192\.168\.20\.1 dev enp0s9' || exit 7
 [ -r /srv/sito/index.html ] || exit 3
 systemctl is-active --quiet firewalld || exit 5
 firewall-cmd -q --query-service=http || firewall-cmd -q --query-port=80/tcp || exit 5
+dig +short +tries=2 +time=3 @192.168.20.1 sito.filiale.internal 2> /dev/null \
+  | grep -qx "$ip" || exit 6
 
 # Il file della lezione 06, riga per riga
 sito06='[Unit]
@@ -213,9 +218,11 @@ pulisci() {
 trap pulisci EXIT
 trap 'exit 130' INT TERM HUP
 
+# sudo scrive nel registro del server il comando che lancia, per intero: il
+# programma ci va in base64, o «journalctl» lo mostrerebbe con i commenti
 rc=0
 ssh -t "${connessione[@]}" \
-  "sudo -p 'Password di %p per sudo: ' bash -c $(printf '%q' "$programma")" || rc=$?
+  "sudo -p 'Password di %p per sudo: ' bash -c 'eval \"\$(base64 -d <<< \"\$0\")\"' $(printf '%s' "$programma" | base64 | tr -d '\n')" || rc=$?
 if (( rc == 255 )) && ssh -O check "${connessione[@]}" > /dev/null 2>&1; then
   rc=130
 fi
@@ -230,6 +237,9 @@ case "$rc" in
     exit 1 ;;
   5)
     echo "Il guasto non è pronto: il firewall di $SERVER non è come alla fine della lezione 06. Accendilo con sudo systemctl enable --now firewalld, rifai le due righe di firewall-cmd di «Il sito», in «Prima di cominciare» della 06, poi rilancia." >&2
+    exit 1 ;;
+  6)
+    echo "Il guasto non è pronto: $ROUTER non risponde a $SERVER. Se si sta avviando aspetta un minuto e rilancia; se la lezione è ferma a metà del passo 6 o del 7, finiscilo e rilancia; altrimenti riparti dall'inizio della lezione 07, con NOME=inizio-07 make rete-ripristina a VM spente." >&2
     exit 1 ;;
   7)
     echo "Il guasto non è pronto: $SERVER non ha l'indirizzo o il gateway della lezione 06. Se si sta avviando aspetta un minuto e rilancia; altrimenti riparti dall'inizio della lezione 07, con NOME=inizio-07 make rete-ripristina a VM spente." >&2
