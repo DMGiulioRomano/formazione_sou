@@ -308,6 +308,50 @@ aliases:
 
 **Falso allarme (false positive):** un controllo è rosso e il servizio funziona; qualcosa di diverso da ciò che il controllo dice può essere rotto davvero → [[06-dns|Networking 06]].
 
+**Porta (port):** un numero da 1 a 65535 scritto in ogni pacchetto TCP o UDP: l'indirizzo trova la macchina, la porta il programma. Le porte TCP e quelle UDP sono separate → [[07-porte-tcp-udp|Networking 07]].
+
+**Porte di sistema, o note (well-known ports):** da 0 a 1023, per i servizi che tutti devono trovare; su Linux per ascoltarci serve un permesso da root. Da 1024 a 49151 sono registrate, da 49152 effimere (RFC 6335) → [[07-porte-tcp-udp|Networking 07]].
+
+**TCP (Transmission Control Protocol):** il protocollo che apre una connessione, numera i byte e rimanda quelli persi (RFC 9293) → [[07-porte-tcp-udp|Networking 07]].
+
+**UDP (User Datagram Protocol):** il protocollo che manda un datagramma e non tiene il conto di niente: né apertura, né conferma, né ritrasmissione (RFC 768) → [[07-porte-tcp-udp|Networking 07]].
+
+**Datagramma (datagram):** un messaggio che sta in piedi da solo, senza una connessione a cui appartenere → [[07-porte-tcp-udp|Networking 07]].
+
+**Socket in ascolto (listening):** la «presa» con cui un programma ha chiesto al kernel le connessioni dirette a un indirizzo e a una porta; si legge con `ss -tlnp` → [[07-porte-tcp-udp|Networking 07]].
+
+**Fila delle connessioni (backlog):** le connessioni che il kernel ha già aperto e il programma non ha ancora preso; in `ss`, sulla riga di un socket in ascolto, `Recv-Q` le conta e `Send-Q` è il limite → [[07-porte-tcp-udp|Networking 07]].
+
+**`bind`:** la chiamata con cui un programma sceglie l'indirizzo e la porta su cui ascoltare; `0.0.0.0` vuol dire tutti gli indirizzi IPv4 della macchina. Se quell'indirizzo con quella porta è già preso: `Address already in use` → [[07-porte-tcp-udp|Networking 07]].
+
+**Stretta di mano a tre (three-way handshake):** l'apertura di una connessione TCP: `SYN`, `SYN` con `ACK`, `ACK`. La fanno i due kernel, prima che il programma lo sappia → [[07-porte-tcp-udp|Networking 07]].
+
+**`SYN`, `ACK`, `FIN`, `RST`:** i segnali di TCP: *synchronize* apre, *acknowledge* conferma, *finish* chiude la propria metà, *reset* dice che la connessione non esiste → [[07-porte-tcp-udp|Networking 07]].
+
+**Connessione rifiutata (connection refused, `ECONNREFUSED`):** la macchina ha risposto con un `RST`: la rete funziona, e su quell'indirizzo e quella porta non ascolta nessuno → [[07-porte-tcp-udp|Networking 07]].
+
+**Connessione scaduta (timed out):** non è arrivata nessuna risposta entro il tempo massimo di attesa del client (*timeout*); non dice né dove né perché → [[07-porte-tcp-udp|Networking 07]].
+
+**Ritrasmissione (retransmission):** TCP rimanda ciò di cui non riceve conferma; un `SYN` ripetuto nella cattura vuol dire che la risposta non torna → [[07-porte-tcp-udp|Networking 07]].
+
+**Porta aperta, chiusa, filtrata:** i tre stati di uno scanner: qualcuno ascolta; la macchina risponde e non ascolta nessuno; qualcosa in mezzo impedisce di saperlo → [[07-porte-tcp-udp|Networking 07]].
+
+**`port unreachable` (porta irraggiungibile):** il messaggio ICMP di tipo 3 e codice 3 con cui il kernel risponde a un datagramma UDP per una porta senza nessuno in ascolto → [[07-porte-tcp-udp|Networking 07]].
+
+**`admin prohibited` (proibito dall'amministratore):** il codice di un ICMP di tipo 3 mandato da un firewall che rifiuta; il client lo racconta come `No route to host` → [[07-porte-tcp-udp|Networking 07]].
+
+**netcat, `nc`, `ncat`:** «`cat` attraverso la rete»: apre una connessione e lascia scrivere e leggere. Ne esistono più versioni, con opzioni e messaggi diversi; `ncat` è quella del progetto Nmap → [[07-porte-tcp-udp|Networking 07]].
+
+**Firewall («parete tagliafuoco»):** il programma che decide quali pacchetti entrano, escono o attraversano una macchina; su Rocky è `firewalld` → [[07-porte-tcp-udp|Networking 07]].
+
+**Rotta `blackhole` («buco nero»):** una riga della tabella di instradamento che fa buttare in silenzio i pacchetti per quella destinazione → [[07-porte-tcp-udp|Networking 07]].
+
+**Unità (unit) e `daemon-reload`:** il file che descrive un servizio a systemd, e il comando che glielo fa rileggere: senza, `restart` usa la versione che ha in memoria → [[07-porte-tcp-udp|Networking 07]].
+
+**Demone (daemon):** un programma che gira senza terminale, in attesa di qualcosa da fare → [[07-porte-tcp-udp|Networking 07]].
+
+**Regressione (regression):** una cosa che funzionava e ha smesso dopo una modifica → [[07-porte-tcp-udp|Networking 07]].
+
 **RTC (Real-Time Clock):** l'orologio della scheda madre, a batteria; se la batteria è scarica la data torna a quella del firmware → [[orologio-firme-certificati|Orologio, firme e certificati]].
 
 **NTP (Network Time Protocol):** protocollo per prendere l'ora esatta da un server in rete; sulla live di Arch lo accende `timedatectl set-ntp true` → [[orologio-firme-certificati|Orologio, firme e certificati]].
