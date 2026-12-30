@@ -1,0 +1,80 @@
+ED25519 key fingerprint is: SHA256:/ZtZV6ymy/9RdU7/tQKjrnO8GI48MW0n6oJRzCUOM6Q
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])?
+Warning: Permanently added '192.168.20.20' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+remoto@192.168.20.20's password:
+Activate the web console with: systemctl enable --now cockpit.socket
+
+######## editor: via la 22 da forward  [15:05:26]
+
+######## 6. Debian: Sulla Debian  [15:05:32]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+conntrack v1.4.8 (conntrack-tools): tcp      6 431988 ESTABLISHED src=192.168.10.10 dst=192.168.20.20 sport=36322 dport=22 src=192.168.20.20 dst=192.168.10.10 sport=22 dport=36322 [ASSURED] mark=0 use=1
+1 flow entries have been shown.
+
+######## 6. Arch: Sulla Arch: una  [15:05:39]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: TIMEOUT.
+
+######## 6. la sessione aperta: uptime  [15:05:49]
+Activate the web console with: systemctl enable --now cockpit.socket
+[remoto@net-rocky ~]$ uptime
+ 15:05:46 up 22 min,  1 user,  load average: 0.47, 0.45, 0.57
+[remoto@net-rocky ~]$
+
+######## 6. Debian: Sulla Debian  [15:05:49]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+conntrack v1.4.8 (conntrack-tools): tcp      6 431989 ESTABLISHED src=192.168.10.10 dst=192.168.20.20 sport=36322 dport=22 src=192.168.20.20 dst=192.168.10.10 sport=22 dport=36322 [ASSURED] mark=0 use=1
+1 flow entries have been deleted.
+table inet filter {
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		ct state established,related counter packets 0 bytes 0 accept
+		ct state invalid counter packets 0 bytes 0 drop
+		iifname { "enp0s9", "enp0s10" } icmp type echo-request counter packets 0 bytes 0 accept
+		iifname { "enp0s9", "enp0s10" } oifname "enp0s3" counter packets 0 bytes 0 accept
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 80 counter packets 0 bytes 0 accept
+		counter packets 0 bytes 0
+	}
+}
+
+######## 6. uptime dopo conntrack -D  [15:06:05]
+Activate the web console with: systemctl enable --now cockpit.socket
+[remoto@net-rocky ~]$ uptime
+ 15:05:46 up 22 min,  1 user,  load average: 0.47, 0.45, 0.57
+[remoto@net-rocky ~]$
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		ct state established,related counter packets 0 bytes 0 accept
+		ct state invalid counter packets 0 bytes 0 drop
+		iifname { "enp0s9", "enp0s10" } icmp type echo-request counter packets 0 bytes 0 accept
+		iifname { "enp0s9", "enp0s10" } oifname "enp0s3" counter packets 0 bytes 0 accept
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 80 counter packets 0 bytes 0 accept
+		counter packets 0 bytes 0
+	}
+}
+
+######## 6. Debian: Sulla Debian  [15:06:12]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## 6. Mac: Sul Mac  [15:06:18]
+mac$ ssh -t remoto@192.168.56.30 'sudo regole tieni'; echo "codice $?"
+Salvate in /etc/nftables.conf
+codice 0
+
+######## 6. la sessione si riprende dopo 4 s  [15:06:28]
+[remoto@net-rocky ~]$ uptime
+ 15:05:46 up 22 min,  1 user,  load average: 0.47, 0.45, 0.57
+[remoto@net-rocky ~]$ uptime
+ 15:06:27 up 23 min,  1 user,  load average: 0.24, 0.39, 0.54
+[remoto@net-rocky ~]$
+[remoto@net-rocky ~]$
+logout
+Connection to 192.168.20.20 closed.
+[remoto@net-arch ~]$
+
+######## flussi, fase 5  [15:06:30]
+flussi, fase 5: 49 su 49

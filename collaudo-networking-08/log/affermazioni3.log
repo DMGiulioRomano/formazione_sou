@@ -1,0 +1,17 @@
+
+######## attesa: lease di due minuti, senza la regola  [17:07:38]
+17:08:02 enp0s9           UP             192.168.10.10/24 metric 1024 
+0
+17:08:48 enp0s9           UP             192.168.10.10/24 metric 1024 
+17:09:29 enp0s9           UP             192.168.10.10/24 metric 1024 
+17:10:11 
+17:10:52 
+17:11:31 
+curl codice 7
+0
+enp0s9           UP             192.168.10.10/24 metric 1024 
+default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.10 metric 1024 
+192.168.10.1 dev enp0s9 proto dhcp scope link src 192.168.10.10 metric 1024 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.10 
+FINE

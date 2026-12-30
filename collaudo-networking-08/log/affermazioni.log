@@ -1,0 +1,98 @@
+
+######## traceroute  [15:19:37]
+traceroute to 192.168.20.20 (192.168.20.20), 30 hops max, 60 byte packets
+ 1  192.168.10.1  13.996 ms
+ 2  192.168.10.1  15.450 ms !X
+traceroute to 192.168.20.20 (192.168.20.20), 30 hops max, 60 byte packets
+ 1  *
+ 2  192.168.20.20  11.129 ms
+traceroute to 1.1.1.1 (1.1.1.1), 30 hops max, 60 byte packets
+ 1  *
+ 2  1.1.1.1  4.816 ms
+
+######## un errore nel file  [15:19:39]
+/run/regole.prova:44:39-39: Error: syntax error, unexpected '}'
+table inet filter { chain input { boh } }
+                                      ^
+/run/regole.prova:45:1-1: Error: syntax error, unexpected end of file
+table inet filter { chain input { boh } }
+^
+codice 1
+inactive
+
+######## tieni dalla stessa sessione  [15:19:45]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+Da quando provi non è entrato nessuno: apri un terminale nuovo, e lancia da lì
+codice 1
+active
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+NEXT                            LEFT LAST PASSED UNIT          ACTIVATES
+Wed 2026-12-30 16:22:51 CET 2min 59s -         - ritorno.timer ritorno.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+inactive
+Nessuna prova in corso: sono in funzione le regole salvate
+codice 1
+uso: regole prova|tieni
+codice 2
+
+######## stop, start, reload  [15:19:52]
+0
+table inet filter
+table ip nat
+reload 0
+/tmp/rotto:44:38-38: Error: syntax error, unexpected newline
+table inet filter { chain input { boh
+table inet filter
+table ip nat
+/tmp/iif:1:65-72: Error: Interface does not exist
+iifname: codice 0
+
+######## IPv6  [15:20:05]
+router: fe80::a00:27ff:fe00:1e03
+2 packets transmitted, 0 received, 100% packet loss, time 1059ms
+
+2 packets transmitted, 0 received, 100% packet loss, time 1025ms
+
+
+######## dhcpcd su enp0s3  [15:20:24]
+enp0s3           UP             10.0.2.15/24 
+sending signal HUP to pid 611
+Dec 30 16:20:27 net-debian sudo[1203]:   remoto : PWD=/home/remoto ; USER=root ; COMMAND=/usr/sbin/dhcpcd -n enp0s3
+Dec 30 16:20:27 net-debian dhcpcd[1208]: sending signal HUP to pid 611
+Dec 30 16:20:27 net-debian dhcpcd[613]: received SIGHUP, rebinding
+Dec 30 16:20:28 net-debian dhcpcd[613]: enp0s3: IAID 27:00:1e:01
+Dec 30 16:20:28 net-debian dhcpcd[613]: enp0s3: soliciting an IPv6 router
+Dec 30 16:20:29 net-debian dhcpcd[613]: enp0s3: rebinding lease of 10.0.2.15
+Dec 30 16:20:29 net-debian dhcpcd[613]: enp0s3: leased 10.0.2.15 for 86400 seconds
+enp0s3           UP             10.0.2.15/24 
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 1002 
+		ct state established,related counter packets 26 bytes 3242 accept
+		counter packets 4 bytes 864
+
+######## attesa: lease di due minuti, con la regola  [15:20:39]
+dhcp-range=192.168.10.100,192.168.10.199,2m
+dhcp-host=08:00:27:00:0a:03,192.168.10.10
+15:21:23 enp0s9           UP             192.168.10.10/24 metric 1024 
+15:22:03 enp0s9           UP             192.168.10.10/24 metric 1024 
+15:22:43 enp0s9           UP             192.168.10.10/24 metric 1024 
+15:23:22 enp0s9           UP             192.168.10.10/24 metric 1024 
+15:24:01 enp0s9           UP             192.168.10.10/24 metric 1024 
+4
+
+######## attesa: senza la regola  [15:24:10]
+sudo: a terminal is required to read the password; either use the -S option to read from standard input or configure an askpass helper
+sudo: a password is required
+15:24:48 enp0s9           UP             192.168.10.10/24 metric 1024 
+15:25:28 enp0s9           UP             192.168.10.10/24 metric 1024 
+15:26:07 enp0s9           UP             192.168.10.10/24 metric 1024 
+15:26:50 enp0s9           UP             192.168.10.10/24 metric 1024 
+15:27:30 enp0s9           UP             192.168.10.10/24 metric 1024 
+3
+enp0s9           UP             192.168.10.10/24 metric 1024 
+default via 192.168.10.1 dev enp0s9 proto dhcp src 192.168.10.10 metric 1024 
+192.168.10.0/24 dev enp0s9 proto kernel scope link src 192.168.10.10 metric 1024 
+192.168.10.1 dev enp0s9 proto dhcp scope link src 192.168.10.10 metric 1024 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.10 
+FINE

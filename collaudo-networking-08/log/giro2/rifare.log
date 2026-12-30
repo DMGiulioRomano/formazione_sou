@@ -1,0 +1,12 @@
+
+######## Tornare Mac: Sul Mac, a VM  [15:55:45]
+mac$ NOME=inizio-08 make rete-ripristina
+Restoring snapshot 'inizio-08' (9a35f6b2-504e-4d15-b977-fd39735c9332)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Restoring snapshot 'inizio-08' (6bd5f33f-2cc3-4dab-83d5-86b225ef27ab)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Restoring snapshot 'inizio-08' (0ef456ae-33cd-4d3b-a274-e068696f9666)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Restoring snapshot 'inizio-08' (c0e93124-882a-4fe9-be31-521b1229cc3c)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Ripristinata 'inizio-08' su: net-debian net-arch net-rocky net-arch2

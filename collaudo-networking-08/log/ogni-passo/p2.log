@@ -1,0 +1,70 @@
+
+######## 2. Debian: Sulla Debian  [17:37:22]
+
+--- 192.168.10.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2005ms
+rtt min/avg/max/mdev = 1.720/1.990/2.177/0.195 ms
+
+######## 2. Debian: Dopo ogni  [17:37:34]
+	chain prerouting {
+		icmp type echo-request counter packets 3 bytes 252
+	chain input {
+		icmp type echo-request counter packets 3 bytes 252
+	chain forward {
+		icmp type echo-request counter packets 0 bytes 0
+	chain output {
+		icmp type echo-request counter packets 0 bytes 0
+	chain postrouting {
+		icmp type echo-request counter packets 0 bytes 0
+
+--- 192.168.20.20 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 2.635/4.003/4.836/0.974 ms
+
+######## 2. Debian: Dopo ogni  [17:37:44]
+	chain prerouting {
+		icmp type echo-request counter packets 3 bytes 252
+	chain input {
+		icmp type echo-request counter packets 0 bytes 0
+	chain forward {
+		icmp type echo-request counter packets 3 bytes 252
+	chain output {
+		icmp type echo-request counter packets 0 bytes 0
+	chain postrouting {
+		icmp type echo-request counter packets 3 bytes 252
+
+--- 192.168.20.20 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+rtt min/avg/max/mdev = 1.488/2.646/4.513/1.332 ms
+
+######## 2. Debian: Dopo ogni  [17:37:54]
+	chain prerouting {
+		icmp type echo-request counter packets 0 bytes 0
+	chain input {
+		icmp type echo-request counter packets 0 bytes 0
+	chain forward {
+		icmp type echo-request counter packets 0 bytes 0
+	chain output {
+		icmp type echo-request counter packets 3 bytes 252
+	chain postrouting {
+		icmp type echo-request counter packets 3 bytes 252
+
+--- 192.168.20.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+rtt min/avg/max/mdev = 1.458/2.362/4.072/1.209 ms
+
+######## 2. Debian: Dopo ogni  [17:38:06]
+	chain prerouting {
+		icmp type echo-request counter packets 3 bytes 252
+	chain input {
+		icmp type echo-request counter packets 3 bytes 252
+	chain forward {
+		icmp type echo-request counter packets 0 bytes 0
+	chain output {
+		icmp type echo-request counter packets 0 bytes 0
+	chain postrouting {
+		icmp type echo-request counter packets 0 bytes 0
+
+######## 2. Debian: Sulla Debian  [17:38:11]
+table inet filter
+table ip nat

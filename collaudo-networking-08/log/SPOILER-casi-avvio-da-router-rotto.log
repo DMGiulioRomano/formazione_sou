@@ -1,0 +1,68 @@
+
+=== tutte e tre in avvio  [16:47:06]
+
+=== spente  [16:47:25]
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+
+=== tentativo 1  [16:47:26]
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+
+=== tentativo 2  [16:47:39]
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+
+=== tentativo 3  [16:47:53]
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+
+=== tentativo 4  [16:48:07]
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+
+=== tentativo 5  [16:48:20]
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+
+=== tentativo 6  [16:48:34]
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+
+=== tentativo 7  [16:48:48]
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+
+=== tentativo 8  [16:49:02]
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+
+=== tentativo 9  [16:49:15]
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+
+=== tentativo 10  [16:49:29]
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 0] rc=2
+
+=== tentativo 11  [16:49:42]
+Il guasto non è pronto: da net-arch il sito non si apre già adesso. Se net-rocky si sta avviando aspetta un minuto e rilancia; altrimenti rifai le prove dei passi 5 e 9, e finisci quello che non torna, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+
+=== tentativo 12  [16:50:39]
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+   dalla Arch il sito: curl codice 28
+FINE [16:51:51]

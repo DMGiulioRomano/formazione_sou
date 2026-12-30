@@ -1,0 +1,79 @@
+
+=== lezione ferma al passo 3  [16:06:10]
+Il guasto non è pronto: le regole salvate su net-debian non chiudono ancora ciò che entra nel router. Finisci il passo 4, poi i passi dopo, e rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+   router: come prima
+   dalla Arch il sito: curl codice 0
+
+=== lezione ferma al passo 4: forward aperta  [16:06:42]
+Il guasto non è pronto: le regole salvate su net-debian non chiudono ancora ciò che attraversa il router. Finisci il passo 5, poi i passi dopo, e rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+   router: come prima
+   dalla Arch il sito: curl codice 0
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+=== passo 6 a metà, con la prova in corso  [16:07:20]
+Il guasto non è pronto: su net-debian un passo è rimasto a metà. O c'è una prova di regole in corso, e allora chiudila con sudo regole tieni o aspetta che scada; oppure /etc/nftables.nuovo non è uguale a /etc/nftables.conf: finisci il passo, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+   router: come prima
+   dalla Arch il sito: curl codice 0
+
+=== passo 6 a metà, prova finita, file di lavoro diverso  [16:07:52]
+Il guasto non è pronto: su net-debian un passo è rimasto a metà. O c'è una prova di regole in corso, e allora chiudila con sudo regole tieni o aspetta che scada; oppure /etc/nftables.nuovo non è uguale a /etc/nftables.conf: finisci il passo, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+   router: come prima
+   dalla Arch il sito: curl codice 0
+
+=== manca la regola del DHCP (il client ha ancora l'indirizzo)  [16:08:32]
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+   router: DIVERSO
+   1,3c1,5
+   < c91d36a7ebfd2c3c7b1434d4027d242f0c4341b366697b616279cf62c67dac78  /etc/nftables.conf
+   < c91d36a7ebfd2c3c7b1434d4027d242f0c4341b366697b616279cf62c67dac78  /etc/nftables.nuovo
+   < 4480b110a258e83133654bfe30d69639e29c3fd7b2d179be0acdae27928ce6c4  -
+   ---
+   > 8daf85baf4c2d90638de7da804bf335a7dfcf1fbb84e7c5d3ab507fc5eef6eac  /etc/nftables.conf
+   > 8daf85baf4c2d90638de7da804bf335a7dfcf1fbb84e7c5d3ab507fc5eef6eac  /etc/nftables.nuovo
+   > c57507e26c1e450565dc3f79ad860242867b23f2e57add2481c94c59d9d200ed  /etc/nftables.d/quarantena.nft
+   > 56019445520742cff421029ebcb3599d2a2a75d888624b054373a82dc3e06d29  -
+   > rete08
+   dalla Arch il sito: curl codice 28
+
+=== manca il DNS  [16:09:42]
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+   router: DIVERSO
+   1,3c1,5
+   < 83923b7bdb3d11e141dbbdf1702845b961a62d5fe59f9dfb2c1cffeaf9168b32  /etc/nftables.conf
+   < 83923b7bdb3d11e141dbbdf1702845b961a62d5fe59f9dfb2c1cffeaf9168b32  /etc/nftables.nuovo
+   < b8fd538e60f98aea9de199781292377833b73c75174e384b60cbd8fd79c50621  -
+   ---
+   > d63bc35f512430f976df18a7486da22c061d4b0058f2fa0a452e54df65775a5b  /etc/nftables.conf
+   > d63bc35f512430f976df18a7486da22c061d4b0058f2fa0a452e54df65775a5b  /etc/nftables.nuovo
+   > c57507e26c1e450565dc3f79ad860242867b23f2e57add2481c94c59d9d200ed  /etc/nftables.d/quarantena.nft
+   > 44a23777f5822e11fc7ac5229821fcb6584247a9e746a72e23ad77b197f4d8cd  -
+   > rete08
+   dalla Arch il sito: curl codice 28
+
+=== manca la regola del sito  [16:10:52]
+Il guasto non è pronto: da net-arch il sito non si apre già adesso. Se net-rocky si sta avviando aspetta un minuto e rilancia; altrimenti rifai le prove dei passi 5 e 9, e finisci quello che non torna, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+   router: come prima
+   dalla Arch il sito: curl codice 7
+
+=== nel file salvato manca la regola di gestione  [16:11:46]
+Il guasto non è pronto: con le regole salvate non si entrerebbe più in net-debian dalla rete di gestione. Ho rimesso tutto com'era: ricontrolla la prima regola del passo 4, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+   router: come prima
+   dalla Arch il sito: curl codice 0
+   SSH da gestione: entra
+
+=== ferma al passo 6: tutto drop, senza reject  [16:12:53]
+Terminated

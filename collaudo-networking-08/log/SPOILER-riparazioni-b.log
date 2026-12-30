@@ -1,0 +1,50 @@
+
+######## caso g5: guasto  [17:12:10]
+Lezione 08: guasto pronto.
+
+[password chieste: 1] rc=0
+curl: (28) Connection timed out after 5002 milliseconds
+codice 28
+Rocky, 80 sito         scaduta
+Sito della filiale
+codice 0
+sintomo: quello della lezione
+SSH da gestione: entra
+
+######## caso g5: riparazione  [17:13:44]
+flussi, fase finale: 49 su 49
+
+######## caso g5: riavvio delle tre VM  [17:14:55]
+flussi, fase finale: 49 su 49
+active enabled ESITO g5: accettata
+
+######## caso g4: guasto  [17:19:51]
+Lezione 08: guasto pronto.
+
+[password chieste: 1] rc=0
+curl: (28) Connection timed out after 5002 milliseconds
+codice 28
+Rocky, 80 sito         scaduta
+Sito della filiale
+codice 0
+sintomo: quello della lezione
+SSH da gestione: entra
+
+######## caso g4: riparazione  [17:21:12]
+flussi, fase finale: 49 su 49
+
+######## caso g4: riavvio delle tre VM  [17:22:02]
+Traceback (most recent call last):
+  File "LAVORO/banco/rete/bin/VBoxManage", line 816, in <module>
+    main()
+    ~~~~^^
+  File "LAVORO/banco/rete/bin/VBoxManage", line 806, in main
+    v = find_vm(s, a[1]); showvminfo(s, v, "--machinereadable" in a); return
+                          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "LAVORO/banco/rete/bin/VBoxManage", line 332, in showvminfo
+    print("\n".join(L))
+    ~~~~~^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+flussi, fase finale: 49 su 49
+active enabled ESITO g4: accettata
+FINE

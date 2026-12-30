@@ -1,0 +1,83 @@
+ED25519 key fingerprint is: SHA256:/ZtZV6ymy/9RdU7/tQKjrnO8GI48MW0n6oJRzCUOM6Q
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])?
+Warning: Permanently added '192.168.20.20' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+remoto@192.168.20.20's password:
+Activate the web console with: systemctl enable --now cockpit.socket
+
+######## editor: via la 22 da forward  [16:41:12]
+
+######## 6. Debian: Sulla Debian  [16:41:18]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+conntrack v1.4.8 (conntrack-tools): tcp      6 431990 ESTABLISHED src=192.168.10.10 dst=192.168.20.20 sport=44430 dport=22 src=192.168.20.20 dst=192.168.10.10 sport=22 dport=44430 [ASSURED] mark=0 use=1
+1 flow entries have been shown.
+
+######## 6. Arch: Sulla Arch: una  [16:41:24]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: TIMEOUT.
+
+######## 6. la sessione aperta: uptime  [16:41:33]
+Activate the web console with: systemctl enable --now cockpit.socket
+[remoto@net-rocky ~]$ uptime
+ 16:41:30 up 21 min,  1 user,  load average: 0.58, 0.49, 0.48
+[remoto@net-rocky ~]$
+
+######## 6. Debian: Sulla Debian  [16:41:33]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+tcp      6 431990 ESTABLISHED src=192.168.10.10 dst=192.168.20.20 sport=44430 dport=22 src=192.168.20.20 dst=192.168.10.10 sport=22 dport=44430 [ASSURED] mark=0 use=1
+conntrack v1.4.8 (conntrack-tools): 1 flow entries have been deleted.
+
+######## 6. uptime dopo conntrack -D  [16:41:47]
+Activate the web console with: systemctl enable --now cockpit.socket
+[remoto@net-rocky ~]$ uptime
+ 16:41:30 up 21 min,  1 user,  load average: 0.58, 0.49, 0.48
+[remoto@net-rocky ~]$
+
+######## 6. Debian: Sulla Debian: dove  [16:41:47]
+table inet filter {
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		ct state established,related counter packets 0 bytes 0 accept
+		ct state invalid counter packets 0 bytes 0 drop
+		iifname { "enp0s9", "enp0s10" } icmp type echo-request counter packets 0 bytes 0 accept
+		iifname { "enp0s9", "enp0s10" } oifname "enp0s3" counter packets 0 bytes 0 accept
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 80 counter packets 0 bytes 0 accept
+		counter packets 16 bytes 3076
+	}
+}
+
+######## 6. Debian: Sulla Debian  [16:41:52]
+table inet filter {
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		ct state established,related counter packets 0 bytes 0 accept
+		ct state invalid counter packets 0 bytes 0 drop
+		iifname { "enp0s9", "enp0s10" } icmp type echo-request counter packets 0 bytes 0 accept
+		iifname { "enp0s9", "enp0s10" } oifname "enp0s3" counter packets 0 bytes 0 accept
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 80 counter packets 0 bytes 0 accept
+		counter packets 17 bytes 3496
+	}
+}
+
+######## 6. Mac: Sul Mac  [16:41:56]
+mac$ ssh -t remoto@192.168.56.30 'sudo regole tieni'; echo "codice $?"
+Salvate in /etc/nftables.conf
+codice 0
+
+######## 6. la sessione si riprende dopo 40 s  [16:42:43]
+** The server may need to be upgraded. See https://openssh.com/pq.html
+remoto@192.168.20.20's password:
+Activate the web console with: systemctl enable --now cockpit.socket
+[remoto@net-rocky ~]$ uptime
+ 16:41:30 up 21 min,  1 user,  load average: 0.58, 0.49, 0.48
+[remoto@net-rocky ~]$
+[remoto@net-rocky ~]$ uptime
+ 16:41:30 up 21 min,  1 user,  load average: 0.58, 0.49, 0.48
+[remoto@net-rocky ~]$
+
+######## flussi, fase 5  [16:42:45]
+NO  arch    rocky-22               scaduta   (atteso riuscita)
+flussi, fase 5: 48 su 49

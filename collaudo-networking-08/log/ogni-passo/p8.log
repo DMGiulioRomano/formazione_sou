@@ -1,0 +1,46 @@
+
+######## 8. Debian: Sulla Debian: azzera  [17:26:54]
+
+######## 8. Arch: Sulla Arch  [17:26:59]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: No route to host.
+
+######## 8. Debian: Sulla Debian  [17:27:05]
+table inet filter {
+	chain forward { # handle 2
+		type filter hook forward priority filter; policy drop;
+		ct state established,related counter packets 0 bytes 0 accept # handle 17
+		ct state invalid counter packets 0 bytes 0 drop # handle 18
+		iifname { "enp0s9", "enp0s10" } icmp type echo-request counter packets 0 bytes 0 accept # handle 20
+		iifname { "enp0s9", "enp0s10" } oifname "enp0s3" counter packets 0 bytes 0 accept # handle 22
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 80 counter packets 0 bytes 0 accept # handle 23
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 22 counter packets 0 bytes 0 accept # handle 24
+		iifname { "enp0s9", "enp0s10" } counter packets 1 bytes 60 reject with icmpx admin-prohibited # handle 26
+		counter packets 0 bytes 0 # handle 27
+	}
+}
+
+######## 8. Arch: Sulla Arch  [17:27:18]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: No route to host.
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connected to 192.168.20.20:80.
+Ncat: 0 bytes sent, 0 bytes received in 0.30 seconds.
+
+######## 8. Debian: Sulla Debian  [17:27:11]
+trace id fb2643a9 inet traccia prerouting packet: iif "enp0s9" ether saddr 08:00:27:00:0a:03 ether daddr 08:00:27:00:1e:03 ip saddr 192.168.10.10 ip daddr 192.168.20.20 ip dscp cs0 ip ecn not-ect ip ttl 64 ip id 61549 ip protocol tcp ip length 60 tcp sport 51706 tcp dport 443 tcp flags == syn tcp window 64240 
+trace id fb2643a9 inet traccia prerouting rule ip saddr 192.168.10.10 ip daddr 192.168.20.20 tcp dport { 80, 443 } tcp flags syn meta nftrace set 1 (verdict continue)
+trace id fb2643a9 inet traccia prerouting policy accept 
+trace id fb2643a9 inet filter forward packet: iif "enp0s9" oif "enp0s10" ether saddr 08:00:27:00:0a:03 ether daddr 08:00:27:00:1e:03 ip saddr 192.168.10.10 ip daddr 192.168.20.20 ip dscp cs0 ip ecn not-ect ip ttl 63 ip id 61549 ip protocol tcp ip length 60 tcp sport 51706 tcp dport 443 tcp flags == syn tcp window 64240 
+trace id fb2643a9 inet filter forward rule iifname { "enp0s9", "enp0s10" } counter packets 1 bytes 60 reject with icmpx admin-prohibited (verdict drop)
+trace id 2880da0d inet traccia prerouting packet: iif "enp0s9" ether saddr 08:00:27:00:0a:03 ether daddr 08:00:27:00:1e:03 ip saddr 192.168.10.10 ip daddr 192.168.20.20 ip dscp cs0 ip ecn not-ect ip ttl 64 ip id 11497 ip protocol tcp ip length 60 tcp sport 35346 tcp dport 80 tcp flags == syn tcp window 64240 
+trace id 2880da0d inet traccia prerouting rule ip saddr 192.168.10.10 ip daddr 192.168.20.20 tcp dport { 80, 443 } tcp flags syn meta nftrace set 1 (verdict continue)
+trace id 2880da0d inet traccia prerouting policy accept 
+trace id 2880da0d inet filter forward packet: iif "enp0s9" oif "enp0s10" ether saddr 08:00:27:00:0a:03 ether daddr 08:00:27:00:1e:03 ip saddr 192.168.10.10 ip daddr 192.168.20.20 ip dscp cs0 ip ecn not-ect ip ttl 63 ip id 11497 ip protocol tcp ip length 60 tcp sport 35346 tcp dport 80 tcp flags == syn tcp window 64240 
+trace id 2880da0d inet filter forward rule iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 80 counter packets 0 bytes 0 accept (verdict accept)
+trace id 2880da0d ip nat postrouting packet: iif "enp0s9" oif "enp0s10" ether saddr 08:00:27:00:0a:03 ether daddr 08:00:27:00:1e:03 ip saddr 192.168.10.10 ip daddr 192.168.20.20 ip dscp cs0 ip ecn not-ect ip ttl 63 ip id 11497 ip length 60 tcp sport 35346 tcp dport 80 tcp flags == syn tcp window 64240 
+trace id 2880da0d ip nat postrouting policy accept 
+
+######## 8. Debian: Sulla Debian: togli  [17:27:36]
+table inet filter
+table ip nat

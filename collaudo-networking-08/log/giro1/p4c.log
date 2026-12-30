@@ -1,0 +1,23 @@
+(editor: riquadro nft 6 sotto tcp dport 53 input)
+
+######## 4. Debian: Sulla Debian  [14:59:39]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## 4. Arch, root: Sulla Arch, da root  [14:59:44]
+bash: line 1: /tmp/riq.sh: Permission denied
+/tmp/riq.sh: line 1: /tmp/ap: Permission denied
+bash: /root/prove.sh: No such file or directory
+
+######## 4. Debian: Sulla Debian: e adesso  [14:59:50]
+
+######## flussi, fase 4  [15:00:00]
+NO  arch    rocky-udp-5000         muta   (atteso irraggiungibile)
+flussi, fase 4: 48 su 49
+
+######## 4. Mac: Sul Mac  [15:01:07]
+mac$ ssh -t remoto@192.168.56.30 'sudo regole tieni'; echo "codice $?"
+Salvate in /etc/nftables.conf
+codice 0
+mac$ ssh -p 2230 -o ConnectTimeout=5 remoto@127.0.0.1 true; echo "codice $?"
+Connection timed out during banner exchange
+codice 255

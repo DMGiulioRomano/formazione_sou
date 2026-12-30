@@ -1,0 +1,139 @@
+(editor: riquadro nft 7 catena forward)
+
+######## 5. Debian: Dopo ogni modifica  [16:36:50]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## 5. Arch: Sulla Arch: le quattro  [16:36:56]
+PING 192.168.20.20 (192.168.20.20) 56(84) bytes of data.
+64 bytes from 192.168.20.20: icmp_seq=1 ttl=63 time=5.22 ms
+
+--- 192.168.20.20 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 5.220/5.220/5.220/0.000 ms
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connected to 1.1.1.1:80.
+Ncat: 0 bytes sent, 0 bytes received in 0.50 seconds.
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connected to 192.168.20.20:80.
+Ncat: 0 bytes sent, 0 bytes received in 0.38 seconds.
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connected to 192.168.20.20:22.
+Ncat: 0 bytes sent, 0 bytes received in 0.37 seconds.
+
+######## 5. Debian: Dopo ogni prova  [16:37:05]
+table inet filter {
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+		ct state established,related counter packets 18 bytes 925 accept
+		ct state invalid counter packets 0 bytes 0 drop
+		counter packets 4 bytes 264
+	}
+}
+(editor: riquadro nft 8 sopra ^\t\tcounter$ forward)
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## Arch: ping -c 1 192.168.20.20  [16:37:21]
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 3.647/3.647/3.647/0.000 ms
+
+######## 5. Debian: Dopo ogni prova  [16:37:26]
+table inet filter {
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+		ct state established,related counter packets 1 bytes 84 accept
+		ct state invalid counter packets 0 bytes 0 drop
+		iifname { "enp0s9", "enp0s10" } icmp type echo-request counter packets 1 bytes 84 accept
+		counter packets 0 bytes 0
+	}
+}
+(editor: riquadro nft 9 sopra ^\t\tcounter$ forward)
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## Arch: ncat -z -v -w 3 1.1.1.1 80  [16:37:42]
+Ncat: Connected to 1.1.1.1:80.
+Ncat: 0 bytes sent, 0 bytes received in 0.39 seconds.
+
+######## 5. Debian: Dopo ogni prova  [16:37:47]
+table inet filter {
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+		ct state established,related counter packets 6 bytes 244 accept
+		ct state invalid counter packets 0 bytes 0 drop
+		iifname { "enp0s9", "enp0s10" } icmp type echo-request counter packets 0 bytes 0 accept
+		iifname { "enp0s9", "enp0s10" } oifname "enp0s3" counter packets 1 bytes 60 accept
+		counter packets 0 bytes 0
+	}
+}
+(editor: riquadro nft 10 sopra ^\t\tcounter$ forward)
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## Arch: ncat -z -v -w 3 192.168.20.20 80  [16:38:02]
+Ncat: Connected to 192.168.20.20:80.
+Ncat: 0 bytes sent, 0 bytes received in 0.47 seconds.
+
+######## 5. Debian: Dopo ogni prova  [16:38:07]
+table inet filter {
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+		ct state established,related counter packets 6 bytes 320 accept
+		ct state invalid counter packets 0 bytes 0 drop
+		iifname { "enp0s9", "enp0s10" } icmp type echo-request counter packets 0 bytes 0 accept
+		iifname { "enp0s9", "enp0s10" } oifname "enp0s3" counter packets 0 bytes 0 accept
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 80 counter packets 1 bytes 60 accept
+		counter packets 0 bytes 0
+	}
+}
+(editor: riquadro nft 11 sopra ^\t\tcounter$ forward)
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## Arch: ncat -z -v -w 3 192.168.20.20 22  [16:38:22]
+Ncat: Connected to 192.168.20.20:22.
+Ncat: 0 bytes sent, 0 bytes received in 0.37 seconds.
+
+######## 5. Debian: Dopo ogni prova  [16:38:28]
+table inet filter {
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+		ct state established,related counter packets 6 bytes 329 accept
+		ct state invalid counter packets 0 bytes 0 drop
+		iifname { "enp0s9", "enp0s10" } icmp type echo-request counter packets 0 bytes 0 accept
+		iifname { "enp0s9", "enp0s10" } oifname "enp0s3" counter packets 0 bytes 0 accept
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 80 counter packets 0 bytes 0 accept
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 22 counter packets 1 bytes 60 accept
+		counter packets 0 bytes 0
+	}
+}
+
+######## 5. Arch: Sulla Arch e sulla Rocky  [16:38:33]
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+ping Rocky             riuscita
+ping internet          riuscita
+internet, 80           riuscita
+Rocky, 80 sito         riuscita
+Rocky, 22 SSH          riuscita
+Rocky, 8080            irraggiungibile
+router, 22 SSH         scaduta
+
+######## 5. Rocky: Sulla Arch e sulla Rocky  [16:38:47]
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+internet, 80           riuscita
+Arch, 22 SSH           riuscita
+router, 22 SSH         scaduta
+
+######## 5. Debian: Sulla Debian  [16:39:01]
+table inet filter {
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+		ct state established,related counter packets 39 bytes 2052 accept
+		ct state invalid counter packets 0 bytes 0 drop
+		iifname { "enp0s9", "enp0s10" } icmp type echo-request counter packets 2 bytes 168 accept
+		iifname { "enp0s9", "enp0s10" } oifname "enp0s3" counter packets 2 bytes 120 accept
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 80 counter packets 1 bytes 60 accept
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 22 counter packets 2 bytes 120 accept
+		counter packets 2 bytes 120
+	}
+}

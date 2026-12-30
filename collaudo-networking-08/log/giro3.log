@@ -1,0 +1,22 @@
+giro3 rifare: codice 0 [16:19:25] 
+giro3 riparti: codice 0 [16:23:45] flussi, fase 07: 49 su 49 
+giro3 p1: codice 0 [16:24:23] 
+giro3 p2: codice 0 [16:25:17] 
+giro3 p3: codice 0 [16:27:35] 
+giro3 p3bis: codice 0 [16:30:32] 
+giro3 p4: codice 0 [16:31:29] 
+giro3 p4b: codice 0 [16:35:07] 
+giro3 p4c: codice 0 [16:36:45] flussi, fase 4: 49 su 49 
+giro3 p5: codice 0 [16:39:08] 
+giro3 p5b: codice 0 [16:40:52] flussi, fase 5: 49 su 49 
+giro3 p6: codice 0 [16:43:26] flussi, fase 5: 48 su 49 
+== ripresa da fine passo 5: ./lez08.sh p6 rifatto, vedi README [16:45:53]
+flussi, fase 5: 49 su 49
+giro3 p6: codice 0 [16:49:20] flussi, fase 5: 49 su 49 
+giro3 p7: codice 0 [16:52:51] flussi, fase 7: 49 su 49 flussi, fase 7: 49 su 49 
+giro3 p8: codice 0 [16:53:57] 
+giro3 p9: codice 0 [16:57:15] flussi, fase finale: 49 su 49 
+giro3 p10: codice 0 [17:03:13] flussi, fase finale: 49 su 49 
+giro3 guasto: codice 0 [17:04:06] 
+giro3 sintomo: codice 0 [17:04:37] 
+giro3 resto: codice 0 [17:07:38] 

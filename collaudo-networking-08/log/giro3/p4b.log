@@ -1,0 +1,119 @@
+(editor: riquadro nft 1 sotto tcp dport 22 input)
+
+######## 4. Debian: Sulla Debian  [16:31:34]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=255 time=1.28 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=255 time=1.06 ms
+
+--- 1.1.1.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 1.061/1.171/1.281/0.110 ms
+codice 2
+
+######## 4. Arch: Sulla Arch: e da  [16:32:00]
+nome, UDP              nessuna risposta
+nome, TCP              nessuna risposta
+ping router            nessuna risposta
+ping Rocky             riuscita
+ping internet          riuscita
+internet, 80           riuscita
+Rocky, 80 sito         riuscita
+Rocky, 22 SSH          riuscita
+Rocky, 8080            irraggiungibile
+router, 22 SSH         scaduta
+(editor: riquadro nft 2 sotto ct state invalid input)
+
+######## 4. Debian: Sulla Debian  [16:32:29]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+192.168.20.20   net-rocky.filiale.internal sito.filiale.internal
+codice 0
+
+######## 4. Arch: Sulla Arch: e da  [16:32:35]
+nome, UDP              nessuna risposta
+nome, TCP              nessuna risposta
+ping router            nessuna risposta
+ping Rocky             riuscita
+ping internet          riuscita
+internet, 80           riuscita
+Rocky, 80 sito         riuscita
+Rocky, 22 SSH          riuscita
+Rocky, 8080            irraggiungibile
+router, 22 SSH         scaduta
+(editor: riquadro nft 3 sotto iifname."lo" input)
+
+######## 4. Debian: Dopo ogni  [16:33:05]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## 4. Arch: Dopo ogni riga, sulla Arch  [16:33:10]
+nome, UDP              nessuna risposta
+nome, TCP              nessuna risposta
+ping router            riuscita
+ping Rocky             riuscita
+ping internet          riuscita
+internet, 80           riuscita
+Rocky, 80 sito         riuscita
+Rocky, 22 SSH          riuscita
+Rocky, 8080            irraggiungibile
+router, 22 SSH         scaduta
+(editor: riquadro nft 4 sotto icmp.type input)
+
+######## 4. Debian: Dopo ogni  [16:33:37]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## 4. Arch: Dopo ogni riga, sulla Arch  [16:33:43]
+nome, UDP              riuscita
+nome, TCP              nessuna risposta
+ping router            riuscita
+ping Rocky             riuscita
+ping internet          riuscita
+internet, 80           riuscita
+Rocky, 80 sito         riuscita
+Rocky, 22 SSH          riuscita
+Rocky, 8080            irraggiungibile
+router, 22 SSH         scaduta
+(editor: riquadro nft 5 sotto udp.dport.53 input)
+
+######## 4. Debian: Dopo ogni  [16:34:07]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## 4. Arch: Dopo ogni riga, sulla Arch  [16:34:13]
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+ping Rocky             riuscita
+ping internet          riuscita
+internet, 80           riuscita
+Rocky, 80 sito         riuscita
+Rocky, 22 SSH          riuscita
+Rocky, 8080            irraggiungibile
+router, 22 SSH         scaduta
+
+######## 4. Rocky: Dopo la terza  [16:34:27]
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+internet, 80           riuscita
+Arch, 22 SSH           riuscita
+router, 22 SSH         scaduta
+
+######## 4. Arch, root: Sulla Arch, da root (`su -`)  [16:34:40]
+/tmp/riq-0.sh: line 1: /tmp/ap: Permission denied
+codice 0
+         DHCPv4 Client State: renewing
+
+######## 4. Debian: Sulla Debian: che cosa ha visto  [16:34:53]
+0
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iifname "enp0s8" tcp dport 22 counter packets 46 bytes 9946 accept
+		ct state established,related counter packets 31 bytes 3555 accept
+		ct state invalid counter packets 0 bytes 0 drop
+		iifname "lo" counter packets 19 bytes 1273 accept
+		icmp type echo-request counter packets 2 bytes 168 accept
+		iifname { "enp0s9", "enp0s10" } udp dport 53 counter packets 2 bytes 180 accept
+		iifname { "enp0s9", "enp0s10" } tcp dport 53 counter packets 2 bytes 120 accept
+		counter packets 6 bytes 628
+	}
+}

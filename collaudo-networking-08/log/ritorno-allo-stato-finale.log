@@ -1,0 +1,120 @@
+
+######## Stato Debian: Sulla Debian: `/etc  [17:57:55]
+#!/usr/sbin/nft -f
+
+flush ruleset
+
+table inet filter {
+	# Pacchetti per il router
+	chain input {
+		type filter hook input priority filter; policy drop;
+
+		# La gestione, prima di qualunque scarto: qui non si aggiunge niente sopra
+		iifname "enp0s8" tcp dport 22 counter accept
+
+		ct state established,related counter accept
+		ct state invalid counter drop
+		iifname "lo" counter accept
+
+		# Servizi del router
+		icmp type echo-request counter accept
+		iifname { "enp0s9", "enp0s10" } udp dport 53 counter accept
+		iifname { "enp0s9", "enp0s10" } tcp dport 53 counter accept
+		iifname "enp0s9" udp dport 67 counter accept
+
+		# Dentro si risponde di no, verso internet si tace
+		iifname { "enp0s9", "enp0s10" } counter reject with icmpx admin-prohibited
+		counter
+	}
+
+	# Pacchetti che attraversano il router
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+
+		ct state established,related counter accept
+		ct state invalid counter drop
+		iifname { "enp0s9", "enp0s10" } icmp type echo-request counter accept
+		iifname { "enp0s9", "enp0s10" } oifname "enp0s3" counter accept
+
+		# Dalla lan al server: il sito e SSH
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 80 counter accept
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 22 counter accept
+
+		iifname { "enp0s9", "enp0s10" } counter reject with icmpx admin-prohibited
+		counter
+	}
+
+	# Pacchetti del router
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}
+
+# Il NAT della lezione 04
+table ip nat {
+	chain postrouting {
+		type nat hook postrouting priority srcnat; policy accept;
+		oifname "enp0s3" masquerade
+	}
+}
+
+######## Stato Debian: Sulla Debian: in prova  [17:58:04]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## Stato Mac: Sul Mac  [17:58:10]
+mac$ ssh -t remoto@192.168.56.30 'sudo regole tieni'; echo "codice $?"
+Salvate in /etc/nftables.conf
+codice 0
+
+######## Tornare Debian: Sulla Debian e sulla  [17:58:14]
+NEXT LEFT LAST PASSED UNIT ACTIVATES
+
+0 timers listed.
+Pass --all to see loaded but inactive timers, too.
+table inet filter
+table ip nat
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+######## Tornare Rocky: Sulla Debian e sulla  [17:58:19]
+NEXT LEFT LAST PASSED UNIT ACTIVATES
+
+0 timers listed.
+Pass --all to see loaded but inactive timers, too.
+table inet firewalld
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+0 loaded units listed.
+ok  mac     rocky-9090-gestione    chiusa
+ok  mac     gestione-verso-lan     chiusa
+flussi, fase finale: 49 su 49
+NO  arch    rocky-gestione-80      irraggiungibile   (atteso riuscita)
+NO  mac     sito-da-gestione       chiusa   (atteso riuscita)
+
+== la sequenza s6, Stato finale, flussi rifatta due volte
+== volta 1 [18:05:21]
+ESITO s6: bocciata, come deve (prima 13, dopo il riavvio 0)
+18:09:56
+NO  arch    rocky-gestione-80      irraggiungibile   (atteso riuscita)
+NO  mac     sito-da-gestione       chiusa   (atteso riuscita)
+flussi, fase 7: 47 su 49
+18:10:59
+flussi, fase finale: 49 su 49
+== volta 2 [18:12:06]
+ESITO s6: bocciata, come deve (prima 13, dopo il riavvio 0)
+18:16:29
+NO  arch    rocky-gestione-80      irraggiungibile   (atteso riuscita)
+NO  mac     sito-da-gestione       chiusa   (atteso riuscita)
+flussi, fase 7: 47 su 49
+18:17:28
+flussi, fase finale: 49 su 49
+
+== otto giri di fila
+flussi, fase finale: 49 su 49
+flussi, fase finale: 49 su 49
+flussi, fase finale: 49 su 49
+flussi, fase finale: 49 su 49
+flussi, fase finale: 49 su 49
+flussi, fase finale: 49 su 49
+flussi, fase finale: 49 su 49
+flussi, fase finale: 49 su 49

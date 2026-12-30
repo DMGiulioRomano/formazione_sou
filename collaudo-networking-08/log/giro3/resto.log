@@ -1,0 +1,20 @@
+
+######## Tornare Debian: Sulla Debian e sulla  [17:07:22]
+NEXT LEFT LAST PASSED UNIT ACTIVATES
+
+0 timers listed.
+Pass --all to see loaded but inactive timers, too.
+table inet filter
+table ip nat
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+######## Tornare Rocky: Sulla Debian e sulla  [17:07:27]
+NEXT LEFT LAST PASSED UNIT ACTIVATES
+
+0 timers listed.
+Pass --all to see loaded but inactive timers, too.
+table inet firewalld
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+0 loaded units listed.

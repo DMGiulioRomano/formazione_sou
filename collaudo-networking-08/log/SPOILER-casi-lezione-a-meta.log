@@ -1,0 +1,126 @@
+FINE [16:13:07]
+
+######## Il guasto: Mac  [16:13:07]
+spawn env LEZIONE=08 make -s -C LAVORO/kit08 rete-guasto
+Password di remoto per sudo: 
+Lezione 08: guasto pronto.
+
+[password chieste: 1] rc=0
+
+######## Il guasto Arch: Sulla Arch  [16:14:01]
+curl: (28) Connection timed out after 5001 milliseconds
+codice 28
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+ping Rocky             riuscita
+ping internet          riuscita
+internet, 80           riuscita
+Rocky, 80 sito         scaduta
+Rocky, 22 SSH          riuscita
+Rocky, 8080            irraggiungibile
+router, 22 SSH         irraggiungibile
+
+######## Il guasto Rocky: Sulla Rocky  [16:14:18]
+Sito della filiale
+codice 0
+
+=== manca la regola del DHCP (il client ha ancora l'indirizzo)  [16:15:29]
+Il guasto non è pronto: da net-arch un esito non è ancora quello della fine della lezione. Se una macchina si sta avviando aspetta un minuto e rilancia; altrimenti rifai le prove del passo 4, finiscilo, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+   router: come prima
+   dalla Arch il sito: curl codice 0
+
+=== manca il DNS  [16:16:19]
+Il guasto non è pronto: net-arch non risolve sito.filiale.internal in 192.168.20.20. Se net-debian si sta avviando aspetta un minuto e rilancia; altrimenti ricontrolla il passo 4, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+   router: come prima
+   dalla Arch il sito: curl codice 0
+
+=== manca il DNS in TCP  [16:17:08]
+Il guasto non è pronto: net-arch non risolve sito.filiale.internal in 192.168.20.20. Se net-debian si sta avviando aspetta un minuto e rilancia; altrimenti ricontrolla il passo 4, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+   router: come prima
+   dalla Arch il sito: curl codice 0
+
+=== manca la regola verso internet  [16:18:02]
+Il guasto non è pronto: da net-arch un esito non è ancora quello della fine della lezione. Se una macchina si sta avviando aspetta un minuto e rilancia; altrimenti rifai le prove del passo 5, finiscilo, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+   router: come prima
+   dalla Arch il sito: curl codice 0
+
+=== passo 7 a metà: reject solo in forward  [16:19:03]
+Il guasto non è pronto: da net-arch un esito non è ancora quello della fine della lezione. Se una macchina si sta avviando aspetta un minuto e rilancia; altrimenti rifai le prove del passo 7, finiscilo, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+   router: come prima
+   dalla Arch il sito: curl codice 0
+
+=== passo 9 non fatto: enp0s8 ancora in public  [16:21:00]
+Il guasto non è pronto: da net-arch un esito non è ancora quello della fine della lezione. Se una macchina si sta avviando aspetta un minuto e rilancia; altrimenti rifai le prove del passo 9, finiscilo, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+   router: come prima
+   dalla Arch il sito: curl codice 0
+gestione   interfaces: enp0s8 public   interfaces: enp0s9 
+=== internet non c'è nemmeno per il router  [16:22:52]
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+   router: DIVERSO
+   1,3c1,5
+   < 823a9076a28d3ef9d1d969b8a4f1ad505c50f0a2367a722a2b4379a4f79d419a  /etc/nftables.conf
+   < 823a9076a28d3ef9d1d969b8a4f1ad505c50f0a2367a722a2b4379a4f79d419a  /etc/nftables.nuovo
+   < b286dd2b6d361d29df5e0fc91c1f1dda20ef8529490e9a4f47e3dba31ed22351  -
+   ---
+   > 60dacbbe6852e858c6e747361652380c0451a892e42097345bf7c37b6aa0469e  /etc/nftables.conf
+   > 60dacbbe6852e858c6e747361652380c0451a892e42097345bf7c37b6aa0469e  /etc/nftables.nuovo
+   > c57507e26c1e450565dc3f79ad860242867b23f2e57add2481c94c59d9d200ed  /etc/nftables.d/quarantena.nft
+   > 3bfaceb16664207c9c278ab92ea7b4729ad92da287ad34d9e7e74ad6b9e9e188  -
+   > rete08
+   dalla Arch il sito: curl codice 28
+
+=== ferma al passo 6: tutto drop, senza reject  [16:24:23]
+Il guasto non è pronto: da net-arch un esito non è ancora quello della fine della lezione. Se una macchina si sta avviando aspetta un minuto e rilancia; altrimenti rifai le prove del passo 7, finiscilo, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+   router: come prima
+   dalla Arch il sito: curl codice 0
+
+=== regole scritte in un altro modo, senza file di lavoro  [16:25:26]
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+   router: DIVERSO
+   1,2c1,4
+   < f3161a961c6de07ee8d29bd52c8f1e2b06727f2f043bb957cb513e4add362baa  /etc/nftables.conf
+   < a5f90325e5fa4d9fccec4e04e8ff3efaab5283483955869e70b7a4ca7e6a3424  -
+   ---
+   > 2d7a65eddc5698f7cfd3f695b8a4a19fa07533c8752c5ec2a26de44a4d1c3848  /etc/nftables.conf
+   > c57507e26c1e450565dc3f79ad860242867b23f2e57add2481c94c59d9d200ed  /etc/nftables.d/quarantena.nft
+   > 71e192fd2ec061f01b12ba20afb953070a94ec2d28db45779c836ae07486d5b6  -
+   > rete08
+   dalla Arch il sito: curl codice 28
+	}
+}
+
+include "/etc/nftables.d/quarantena.nft"
+ls: cannot access '/etc/nftables.nuovo': No such file or directory
+
+=== manca la regola del sito  [16:26:41]
+Il guasto non è pronto: da net-arch il sito non si apre già adesso. Se net-rocky si sta avviando aspetta un minuto e rilancia; altrimenti rifai le prove dei passi 5 e 9, e finisci quello che non torna, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+   router: come prima
+   dalla Arch il sito: curl codice 7
+
+=== nel file salvato manca la regola di gestione  [16:27:29]
+Il guasto non è pronto: con le regole salvate non si entrerebbe più in net-debian dalla rete di gestione. Ho rimesso tutto com'era: ricontrolla la prima regola del passo 4, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+   router: come prima
+   dalla Arch il sito: curl codice 0
+   SSH da gestione: entra
+FINE [16:28:16]

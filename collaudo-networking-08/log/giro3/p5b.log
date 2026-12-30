@@ -1,0 +1,33 @@
+
+######## editor: policy drop in forward  [16:39:08]
+
+######## 5. Debian: Sulla Debian  [16:39:11]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## 5. Arch: Sulla Arch e sulla Rocky  [16:39:16]
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+ping Rocky             riuscita
+ping internet          riuscita
+internet, 80           riuscita
+Rocky, 80 sito         riuscita
+Rocky, 22 SSH          riuscita
+Rocky, 8080            scaduta
+router, 22 SSH         scaduta
+
+######## 5. Rocky: Sulla Arch e sulla Rocky  [16:39:31]
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+internet, 80           riuscita
+Arch, 22 SSH           scaduta
+router, 22 SSH         scaduta
+
+######## 5. Mac: Sul Mac  [16:39:48]
+mac$ ssh -t remoto@192.168.56.30 'sudo regole tieni'; echo "codice $?"
+Salvate in /etc/nftables.conf
+codice 0
+
+######## flussi, fase 5  [16:39:55]
+flussi, fase 5: 49 su 49

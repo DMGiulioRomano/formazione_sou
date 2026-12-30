@@ -1,0 +1,18 @@
+
+######## Il guasto Arch: Sulla Arch  [17:04:07]
+curl: (28) Connection timed out after 5003 milliseconds
+codice 28
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+ping Rocky             riuscita
+ping internet          riuscita
+internet, 80           riuscita
+Rocky, 80 sito         scaduta
+Rocky, 22 SSH          riuscita
+Rocky, 8080            irraggiungibile
+router, 22 SSH         irraggiungibile
+
+######## Il guasto Rocky: Sulla Rocky  [17:04:25]
+Sito della filiale
+codice 0

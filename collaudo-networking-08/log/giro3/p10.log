@@ -1,0 +1,126 @@
+
+######## 10. Mac: Sul Mac  [16:57:15]
+mac$ make rete-spegni
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+net-rocky: spegnimento chiesto
+Traceback (most recent call last):
+  File "LAVORO/banco/rete/bin/VBoxManage", line 816, in <module>
+    main()
+    ~~~~^^
+  File "LAVORO/banco/rete/bin/VBoxManage", line 806, in main
+    v = find_vm(s, a[1]); showvminfo(s, v, "--machinereadable" in a); return
+                          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "LAVORO/banco/rete/bin/VBoxManage", line 332, in showvminfo
+    print("\n".join(L))
+    ~~~~~^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-08
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-08
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-08
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: inizio-08
+    scheda 1  nat             -          cavo off  080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            06a6ed06-2ed0-4abf-96b0-d79c8fb2b4f8
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    
+mac$ make rete-avvia
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+
+######## 10. Debian: Sulla Debian  [17:01:13]
+active
+active
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iifname "enp0s8" tcp dport 22 counter packets 66 bytes 14497 accept
+		ct state established,related counter packets 186 bytes 21907 accept
+		ct state invalid counter packets 0 bytes 0 drop
+		iifname "lo" counter packets 107 bytes 7169 accept
+		icmp type echo-request counter packets 0 bytes 0 accept
+		iifname { "enp0s9", "enp0s10" } udp dport 53 counter packets 20 bytes 1419 accept
+		iifname { "enp0s9", "enp0s10" } tcp dport 53 counter packets 0 bytes 0 accept
+		iifname "enp0s9" udp dport 67 counter packets 2 bytes 660 accept
+		iifname { "enp0s9", "enp0s10" } counter packets 0 bytes 0 reject with icmpx admin-prohibited
+		counter packets 4 bytes 384
+	}
+}
+table inet filter {
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		ct state established,related counter packets 2 bytes 302 accept
+		ct state invalid counter packets 0 bytes 0 drop
+		iifname { "enp0s9", "enp0s10" } icmp type echo-request counter packets 0 bytes 0 accept
+		iifname { "enp0s9", "enp0s10" } oifname "enp0s3" counter packets 2 bytes 152 accept
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 80 counter packets 0 bytes 0 accept
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 22 counter packets 0 bytes 0 accept
+		iifname { "enp0s9", "enp0s10" } counter packets 0 bytes 0 reject with icmpx admin-prohibited
+		counter packets 0 bytes 0
+	}
+}
+
+######## 10. Arch: Sulla Arch  [17:01:18]
+enp0s9           UP             192.168.10.10/24 metric 1024 
+Sito della filiale
+codice 0
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+ping Rocky             riuscita
+ping internet          riuscita
+internet, 80           riuscita
+Rocky, 80 sito         riuscita
+Rocky, 22 SSH          riuscita
+Rocky, 8080            irraggiungibile
+router, 22 SSH         irraggiungibile
+
+######## 10. Rocky: Sulla Rocky  [17:01:33]
+gestione
+  interfaces: enp0s8
+public
+  interfaces: enp0s9
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+internet, 80           riuscita
+Arch, 22 SSH           irraggiungibile
+router, 22 SSH         irraggiungibile
+
+######## 10. Mac: Sul Mac  [17:02:13]
+mac$ ssh remoto@192.168.56.30 true; echo "codice $?"
+codice 0
+mac$ ssh -p 2230 -o ConnectTimeout=5 remoto@127.0.0.1 true; echo "codice $?"
+Connection timed out during banner exchange
+codice 255
+mac$ curl -sS -m 5 http://192.168.56.20/; echo "codice $?"
+curl: (7) Failed to connect to 192.168.56.20 port 80 after 3 ms: Couldn't connect to server
+codice 7
+
+######## flussi, fase finale  [17:02:23]
+flussi, fase finale: 49 su 49

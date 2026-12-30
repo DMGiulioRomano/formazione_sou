@@ -1,0 +1,58 @@
+
+######## traceroute come nella lezione 03, uno per volta  [15:28:08]
+traceroute to 192.168.20.20 (192.168.20.20), 30 hops max, 60 byte packets
+ 1  192.168.10.1  3.898 ms  3.319 ms  2.859 ms
+ 2  192.168.10.1  2.674 ms !X  1.946 ms !X  1.882 ms !X
+codice 0
+traceroute to 192.168.20.20 (192.168.20.20), 30 hops max, 60 byte packets
+ 1  192.168.10.1  2.930 ms  2.198 ms  2.001 ms
+ 2  192.168.20.20  5.855 ms * *
+codice 0
+traceroute to 1.1.1.1 (1.1.1.1), 5 hops max, 60 byte packets
+ 1  192.168.10.1  1.930 ms  0.913 ms  0.630 ms
+ 2  10.0.2.2  1.607 ms  1.057 ms  1.284 ms
+ 3  1.1.1.1  1.004 ms  1.520 ms  1.404 ms
+
+######## IPv6: il ping dalla Arch e dalla Rocky al router, con e senza regole  [15:28:25]
+lo               UNKNOWN        ::1/128 
+enp0s8           UP             fe80::a00:27ff:fe00:a02/64 
+enp0s9           UP             fe80::a00:27ff:fe00:a03/64 
+0
+lo               UNKNOWN        ::1/128 
+enp0s3           UP             fe80::6a92:825f:f494:eee4/64 
+enp0s8           UP             fe80::a00:27ff:fe00:1e02/64 
+enp0s9           UP             fe80::a00:27ff:fe00:1e03/64 
+enp0s10          UP             fe80::a00:27ff:fe00:1e04/64 
+-- con regole
+--- fe80::a00:27ff:fe00:1e03%enp0s9 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2055ms
+
+fe80::a00:27ff:fe00:1e03 FAILED 
+--- fe80::a00:27ff:fe00:1e04%enp0s9 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2084ms
+
+fe80::a00:27ff:fe00:1e04 FAILED 
+-- senza regole
+--- fe80::a00:27ff:fe00:1e03%enp0s9 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2058ms
+
+fe80::a00:27ff:fe00:1e03 FAILED 
+--- fe80::a00:27ff:fe00:1e04%enp0s9 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2059ms
+
+fe80::a00:27ff:fe00:1e04 FAILED 
+
+######## nomi: chi arriva in fondo a input, mentre il router rinnova e i vicini ripartono  [15:29:16]
+		iifname { "enp0s9", "enp0s10" } counter packets 0 bytes 0 reject with icmpx admin-prohibited
+		log prefix "fondo: "
+		counter packets 0 bytes 0
+	}
+}
+sending signal HUP to pid 611
+-- riavvio di Arch e Rocky
+fondo: IN=enp0s3 OUT= SRC=10.0.2.2 DST=255.255.255.255 LEN=576 PROTO=UDP SPT=67 DPT=68 LEN=556 
+fondo: IN=enp0s3 OUT= SRC=fe80:0000:0000:0000:0000:0000:0000:0002 DST=ff02:0000:0000:0000:0000:0000:0000:0001 LEN=96 PROTO=ICMPv6 TYPE=134 CODE=0 
+fondo: IN=enp0s3 OUT= SRC=fe80:0000:0000:0000:0000:0000:0000:0002 DST=ff02:0000:0000:0000:0000:0000:0000:0001 LEN=96 PROTO=ICMPv6 TYPE=134 CODE=0 
+fondo: IN=enp0s3 OUT= SRC=fe80:0000:0000:0000:0000:0000:0000:0002 DST=ff02:0000:0000:0000:0000:0000:0000:0001 LEN=96 PROTO=ICMPv6 TYPE=134 CODE=0 
+fondo: IN=enp0s3 OUT= SRC=fe80:0000:0000:0000:0000:0000:0000:0002 DST=ff02:0000:0000:0000:0000:0000:0000:0001 LEN=96 PROTO=ICMPv6 TYPE=134 CODE=0 
+FINE

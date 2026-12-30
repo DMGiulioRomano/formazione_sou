@@ -1,0 +1,22 @@
+(editor: riquadro nft 6 sotto tcp dport 53 input)
+
+######## 4. Debian: Sulla Debian  [16:35:12]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## 4. Arch, root: Sulla Arch, da root  [16:35:17]
+/tmp/riq-0.sh: line 1: /tmp/ap: Permission denied
+         DHCPv4 Client State: bound
+
+######## 4. Debian: Sulla Debian: e adesso  [16:35:30]
+Dec 30 17:35:25 net-debian dnsmasq-dhcp[764]: DHCPACK(enp0s9) 192.168.10.10 08:00:27:00:0a:03 net-arch
+
+######## flussi, fase 4  [16:35:42]
+flussi, fase 4: 49 su 49
+
+######## 4. Mac: Sul Mac  [16:36:36]
+mac$ ssh -t remoto@192.168.56.30 'sudo regole tieni'; echo "codice $?"
+Salvate in /etc/nftables.conf
+codice 0
+mac$ ssh -p 2230 -o ConnectTimeout=5 remoto@127.0.0.1 true; echo "codice $?"
+Connection timed out during banner exchange
+codice 255

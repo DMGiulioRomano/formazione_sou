@@ -1,0 +1,74 @@
+
+######## 7. Arch, root: Sulla Arch, da root  [16:43:26]
+/tmp/riq-0.sh: line 1: /tmp/ap: Permission denied
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: TIMEOUT.
+
+real	0m5.386s
+user	0m0.309s
+sys	0m0.042s
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-30 16:43 +0000
+Nmap scan report for 192.168.20.20
+Host is up, received user-set (0.0032s latency).
+
+PORT     STATE    SERVICE    REASON
+22/tcp   filtered ssh        no-response
+80/tcp   open     http       syn-ack ttl 63
+8080/tcp filtered http-proxy no-response
+
+Nmap done: 1 IP address (1 host up) scanned in 1.68 seconds
+(editor: riquadro nft 12 sopra ^\t\tcounter$ forward)
+
+######## 7. Debian: Sulla Debian  [16:43:45]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## 7. Arch, root: Sulla Arch, da root  [16:43:51]
+/tmp/riq-0.sh: line 1: /tmp/ap: Permission denied
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: No route to host.
+
+real	0m0.542s
+user	0m0.423s
+sys	0m0.062s
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-30 16:43 +0000
+Nmap scan report for 192.168.20.20
+Host is up, received user-set (0.0052s latency).
+
+PORT     STATE    SERVICE    REASON
+22/tcp   filtered ssh        admin-prohibited from 192.168.10.1 ttl 64
+80/tcp   open     http       syn-ack ttl 63
+8080/tcp filtered http-proxy admin-prohibited from 192.168.10.1 ttl 64
+
+Nmap done: 1 IP address (1 host up) scanned in 0.42 seconds
+(editor: riquadro nft 12 sopra ^\t\tcounter$ input)
+
+######## 7. Debian: Sulla Debian: anche  [16:44:07]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## 7. Arch: Sulla Arch e sulla Rocky  [16:44:13]
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+ping Rocky             riuscita
+ping internet          riuscita
+internet, 80           riuscita
+Rocky, 80 sito         riuscita
+Rocky, 22 SSH          irraggiungibile
+Rocky, 8080            irraggiungibile
+router, 22 SSH         irraggiungibile
+
+######## 7. Rocky: Sulla Arch e sulla Rocky  [16:44:23]
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+internet, 80           riuscita
+Arch, 22 SSH           irraggiungibile
+router, 22 SSH         irraggiungibile
+
+######## 7. Mac: Sul Mac  [16:44:30]
+mac$ ssh -t remoto@192.168.56.30 'sudo regole tieni'; echo "codice $?"
+Salvate in /etc/nftables.conf
+codice 0
+
+######## flussi, fase 7  [16:44:36]
+flussi, fase 7: 49 su 49

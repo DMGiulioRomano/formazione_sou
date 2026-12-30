@@ -1,0 +1,124 @@
+
+######## 3. Debian: Sulla Debian: una copia  [14:49:50]
+#!/usr/sbin/nft -f
+
+flush ruleset
+
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy drop;
+	}
+	chain forward {
+		type filter hook forward priority filter;
+	}
+	chain output {
+		type filter hook output priority filter;
+	}
+}
+table ip nat {
+	chain postrouting {
+		type nat hook postrouting priority srcnat; policy accept;
+		oifname "enp0s3" masquerade
+	}
+}
+codice 0
+
+######## 3. il terminale della Debian  [14:50:03]
+permitted by applicable law.
+remoto@net-debian:~$ sudo(){ command sudo -A "$@"; }; export SUDO_ASKPASS=/tmp/ap
+remoto@net-debian:~$ sudo systemd-run --unit=ritorno --on-active=60 --timer-property=AccuracySec=1s /usr/sbin/nft -f /etc/nftables.conf
+Running timer as unit: ritorno.timer
+Will run service as unit: ritorno.service
+remoto@net-debian:~$ systemctl list-timers --no-pager ritorno.timer
+NEXT                        LEFT LAST PASSED UNIT          ACTIVATES
+Wed 2026-12-30 15:51:06 CET  59s -         - ritorno.timer ritorno.service
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+remoto@net-debian:~$ sudo nft -f /etc/nftables.nuovo
+remoto@net-debian:~$
+
+######## 3. Mac: Subito, sul Mac  [14:50:13]
+mac$ ssh -o ConnectTimeout=5 remoto@192.168.56.30 true; echo "codice $?"
+ssh: connect to host 192.168.56.30 port 22: Connection timed out
+codice 255
+
+######## 3. Arch: i due ping  [14:50:18]
+3 packets transmitted, 3 received, 0% packet loss, time 2005ms
+rtt min/avg/max/mdev = 2.996/5.051/6.953/1.619 ms
+3 packets transmitted, 0 received, 100% packet loss, time 2053ms
+
+
+######## 3. dopo Invio e date  [14:50:40]
+Wed 2026-12-30 15:51:06 CET  59s -         - ritorno.timer ritorno.service
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+remoto@net-debian:~$ sudo nft -f /etc/nftables.nuovo
+remoto@net-debian:~$
+
+######## 3. il terminale si è sbloccato dopo altri 70 secondi  [14:51:50]
+NEXT                        LEFT LAST PASSED UNIT          ACTIVATES
+Wed 2026-12-30 15:51:06 CET  59s -         - ritorno.timer ritorno.service
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+remoto@net-debian:~$ sudo nft -f /etc/nftables.nuovo
+remoto@net-debian:~$
+
+######## 3. Mac: Subito, sul Mac  [14:51:50]
+mac$ ssh -o ConnectTimeout=5 remoto@192.168.56.30 true; echo "codice $?"
+codice 0
+
+######## 3. Debian: Sulla Debian  [14:51:51]
+#!/bin/sh
+# regole prova   mette in funzione /etc/nftables.nuovo; dopo 3 minuti torna /etc/nftables.conf
+# regole tieni   ferma il ritorno e salva in /etc/nftables.conf le regole in prova
+set -eu
+export LC_ALL=C
+nuovo=/etc/nftables.nuovo
+buono=/etc/nftables.conf
+prova=/run/regole.prova
+prima=/run/regole.prima
+
+# Le connessioni SSH aperte in questo momento, una per riga
+sessioni() { ss -Htn state established 'sport = :22' | awk '{ print $4 }' | sort; }
+
+case "${1:-}" in
+prova)
+  cp "$nuovo" "$prova"
+  nft -c -f "$prova"
+  nft -c -f "$buono"
+  sessioni > "$prima"
+  systemctl stop ritorno.timer 2> /dev/null || true
+  systemd-run --quiet --collect --unit=ritorno --on-active=180 \
+    --timer-property=AccuracySec=1s /usr/sbin/nft -f "$buono"
+  nft -f "$prova"
+  echo "In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni"
+  ;;
+tieni)
+  if ! systemctl is-active --quiet ritorno.timer; then
+    echo "Nessuna prova in corso: sono in funzione le regole salvate" >&2
+    exit 1
+  fi
+  if [ -z "$(sessioni | comm -13 "$prima" -)" ]; then
+    echo "Da quando provi non è entrato nessuno: apri un terminale nuovo, e lancia da lì" >&2
+    exit 1
+  fi
+  systemctl stop ritorno.timer
+  cp "$prova" "$buono"
+  echo "Salvate in $buono"
+  ;;
+*)
+  echo "uso: regole prova|tieni" >&2
+  exit 2
+  ;;
+esac
+
+######## 3. regole prova dal terminale  [14:52:00]
+15:51:57
+remoto@net-debian:~$ sudo regole prova
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+remoto@net-debian:~$
+
+######## 3. Mac: Sul Mac, subito  [14:52:03]
+mac$ ssh -o ConnectTimeout=5 remoto@192.168.56.30 'sudo regole tieni'; echo "codice $?"
+ssh: connect to host 192.168.56.30 port 22: Connection timed out
+codice 255

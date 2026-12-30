@@ -1,0 +1,7 @@
+
+######## Il guasto: Mac  [17:03:13]
+spawn env LEZIONE=08 make -s -C LAVORO/kit08 rete-guasto
+Password di remoto per sudo: 
+Lezione 08: guasto pronto.
+
+[password chieste: 1] rc=0

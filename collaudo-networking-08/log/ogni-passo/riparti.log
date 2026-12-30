@@ -1,0 +1,23 @@
+
+######## Prima Arch: Sulla Arch e sulla Rocky  [17:34:52]
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+ping Rocky             riuscita
+ping internet          riuscita
+internet, 80           riuscita
+Rocky, 80 sito         riuscita
+Rocky, 22 SSH          riuscita
+Rocky, 8080            irraggiungibile
+router, 22 SSH         riuscita
+
+######## Prima Rocky: Sulla Arch e sulla Rocky  [17:35:02]
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+internet, 80           riuscita
+Arch, 22 SSH           riuscita
+router, 22 SSH         riuscita
+
+######## flussi, fase 07  [17:35:20]
+flussi, fase 07: 49 su 49

@@ -1,0 +1,79 @@
+
+######## 1. Debian: Sulla Debian: che cosa offre  [16:00:30]
+Netid State  Recv-Q Send-Q                      Local Address:Port Peer Address:PortProcess                           
+udp   UNCONN 0      0                               127.0.0.1:53        0.0.0.0:*    users:(("dnsmasq",pid=742,fd=10))
+udp   UNCONN 0      0                            192.168.10.1:53        0.0.0.0:*    users:(("dnsmasq",pid=742,fd=8)) 
+udp   UNCONN 0      0                            192.168.20.1:53        0.0.0.0:*    users:(("dnsmasq",pid=742,fd=6)) 
+udp   UNCONN 0      0                          0.0.0.0%enp0s9:67        0.0.0.0:*    users:(("dnsmasq",pid=742,fd=4)) 
+udp   UNCONN 0      0                               10.0.2.15:68        0.0.0.0:*    users:(("dhcpcd",pid=768,fd=3))  
+udp   UNCONN 0      0              [fec0::6023:268a:44c5:c41]:546          [::]:*    users:(("dhcpcd",pid=732,fd=3))  
+udp   UNCONN 0      0      [fe80::6a92:825f:f494:eee4]%enp0s3:546          [::]:*    users:(("dhcpcd",pid=708,fd=3))  
+udp   UNCONN 0      0                                   [::1]:53           [::]:*    users:(("dnsmasq",pid=742,fd=16))
+udp   UNCONN 0      0       [fe80::a00:27ff:fe00:1e03]%enp0s9:53           [::]:*    users:(("dnsmasq",pid=742,fd=14))
+udp   UNCONN 0      0      [fe80::a00:27ff:fe00:1e04]%enp0s10:53           [::]:*    users:(("dnsmasq",pid=742,fd=12))
+tcp   LISTEN 0      32                              127.0.0.1:53        0.0.0.0:*    users:(("dnsmasq",pid=742,fd=11))
+tcp   LISTEN 0      128                               0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=733,fd=6))    
+tcp   LISTEN 0      32                           192.168.20.1:53        0.0.0.0:*    users:(("dnsmasq",pid=742,fd=7)) 
+tcp   LISTEN 0      32                           192.168.10.1:53        0.0.0.0:*    users:(("dnsmasq",pid=742,fd=9)) 
+tcp   LISTEN 0      32                                  [::1]:53           [::]:*    users:(("dnsmasq",pid=742,fd=17))
+tcp   LISTEN 0      128                                  [::]:22           [::]:*    users:(("sshd",pid=733,fd=7))    
+tcp   LISTEN 0      32     [fe80::a00:27ff:fe00:1e04]%enp0s10:53           [::]:*    users:(("dnsmasq",pid=742,fd=13))
+tcp   LISTEN 0      32      [fe80::a00:27ff:fe00:1e03]%enp0s9:53           [::]:*    users:(("dnsmasq",pid=742,fd=15))
+
+######## 1. Arch: Sulla Arch e sulla Rocky  [16:00:36]
+Sito della filiale
+
+######## 1. Rocky: Sulla Arch e sulla Rocky  [16:00:49]
+Sito della filiale
+
+######## 1. Debian: Sulla Debian: che cosa è  [16:01:01]
+icmp     1 20 src=192.168.20.20 dst=192.168.20.1 type=8 code=0 id=5 src=192.168.20.1 dst=192.168.20.20 type=0 code=0 id=5 mark=0 use=1
+icmp     1 6 src=192.168.10.10 dst=1.1.1.1 type=8 code=0 id=40641 src=1.1.1.1 dst=10.0.2.15 type=0 code=0 id=40641 mark=0 use=1
+icmp     1 6 src=192.168.10.10 dst=192.168.10.1 type=8 code=0 id=40639 src=192.168.10.1 dst=192.168.10.10 type=0 code=0 id=40639 mark=0 use=1
+icmp     1 6 src=192.168.10.10 dst=192.168.20.20 type=8 code=0 id=40640 src=192.168.20.20 dst=192.168.10.10 type=0 code=0 id=40640 mark=0 use=1
+tcp      6 0 TIME_WAIT src=192.168.10.10 dst=1.1.1.1 sport=44506 dport=80 src=1.1.1.1 dst=10.0.2.15 sport=80 dport=44506 [ASSURED] mark=0 use=1
+tcp      6 0 TIME_WAIT src=192.168.10.10 dst=192.168.20.20 sport=54380 dport=80 src=192.168.20.20 dst=192.168.10.10 sport=80 dport=54380 [ASSURED] mar
+tcp      6 1 SYN_SENT src=192.168.10.10 dst=192.168.20.20 sport=48018 dport=8080 [UNREPLIED] src=192.168.20.20 dst=192.168.10.10 sport=8080 dport=4801
+tcp      6 101 TIME_WAIT src=192.168.10.10 dst=192.168.20.20 sport=55594 dport=80 src=192.168.20.20 dst=192.168.10.10 sport=80 dport=55594 [ASSURED] m
+tcp      6 110 TIME_WAIT src=192.168.20.20 dst=1.1.1.1 sport=47918 dport=80 src=1.1.1.1 dst=10.0.2.15 sport=80 dport=47918 [ASSURED] mark=0 use=1
+tcp      6 110 TIME_WAIT src=192.168.20.20 dst=192.168.20.1 sport=45333 dport=53 src=192.168.20.1 dst=192.168.20.20 sport=53 dport=45333 [ASSURED] mar
+tcp      6 116 TIME_WAIT src=192.168.56.1 dst=192.168.56.30 sport=34034 dport=22 src=192.168.56.30 dst=192.168.56.1 sport=22 dport=34034 [ASSURED] mar
+tcp      6 2 CLOSE src=192.168.20.20 dst=192.168.10.10 sport=44518 dport=22 src=192.168.10.10 dst=192.168.20.20 sport=22 dport=44518 [ASSURED] mark=0 
+tcp      6 2 CLOSE src=192.168.20.20 dst=192.168.20.1 sport=46894 dport=22 src=192.168.20.1 dst=192.168.20.20 sport=22 dport=46894 [ASSURED] mark=0 us
+tcp      6 24 TIME_WAIT src=192.168.20.20 dst=192.168.20.1 sport=44381 dport=53 src=192.168.20.1 dst=192.168.20.20 sport=53 dport=44381 [ASSURED] mark
+tcp      6 26 TIME_WAIT src=192.168.20.20 dst=1.1.1.1 sport=39104 dport=80 src=1.1.1.1 dst=10.0.2.15 sport=80 dport=39104 [ASSURED] mark=0 use=1
+tcp      6 28 SYN_SENT src=192.168.56.1 dst=192.168.10.10 sport=36426 dport=22 [UNREPLIED] src=192.168.10.10 dst=192.168.56.1 sport=22 dport=36426 mar
+tcp      6 38 TIME_WAIT src=10.0.2.2 dst=10.0.2.15 sport=38238 dport=22 src=10.0.2.15 dst=10.0.2.2 sport=22 dport=38238 [ASSURED] mark=0 use=1
+tcp      6 38 TIME_WAIT src=192.168.56.1 dst=192.168.56.30 sport=34140 dport=22 src=192.168.56.30 dst=192.168.56.1 sport=22 dport=34140 [ASSURED] mark
+tcp      6 43 TIME_WAIT src=10.0.2.15 dst=1.1.1.1 sport=39556 dport=80 src=1.1.1.1 dst=10.0.2.15 sport=80 dport=39556 [ASSURED] mark=0 use=1
+tcp      6 43 TIME_WAIT src=192.168.20.1 dst=192.168.20.20 sport=57114 dport=80 src=192.168.20.20 dst=192.168.20.1 sport=80 dport=57114 [ASSURED] mark
+tcp      6 43 TIME_WAIT src=192.168.56.1 dst=192.168.56.30 sport=34134 dport=22 src=192.168.56.30 dst=192.168.56.1 sport=22 dport=34134 [ASSURED] mark
+tcp      6 431998 ESTABLISHED src=192.168.56.1 dst=192.168.56.30 sport=40434 dport=22 src=192.168.56.30 dst=192.168.56.1 sport=22 dport=40434 [ASSURED
+tcp      6 51 TIME_WAIT src=192.168.20.20 dst=192.168.20.1 sport=45167 dport=53 src=192.168.20.1 dst=192.168.20.20 sport=53 dport=45167 [ASSURED] mark
+tcp      6 55 TIME_WAIT src=192.168.20.20 dst=1.1.1.1 sport=54564 dport=80 src=1.1.1.1 dst=10.0.2.15 sport=80 dport=54564 [ASSURED] mark=0 use=1
+tcp      6 59 TIME_WAIT src=192.168.10.10 dst=192.168.20.20 sport=53686 dport=80 src=192.168.20.20 dst=192.168.10.10 sport=80 dport=53686 [ASSURED] ma
+tcp      6 61 TIME_WAIT src=192.168.10.10 dst=192.168.10.1 sport=55168 dport=53 src=192.168.10.1 dst=192.168.10.10 sport=53 dport=55168 [ASSURED] mark
+tcp      6 68 SYN_SENT src=192.168.10.10 dst=192.168.20.20 sport=55912 dport=8080 [UNREPLIED] src=192.168.20.20 dst=192.168.10.10 sport=8080 dport=559
+tcp      6 68 TIME_WAIT src=192.168.10.10 dst=1.1.1.1 sport=47020 dport=80 src=1.1.1.1 dst=10.0.2.15 sport=80 dport=47020 [ASSURED] mark=0 use=1
+tcp      6 69 TIME_WAIT src=192.168.10.10 dst=192.168.20.20 sport=49422 dport=80 src=192.168.20.20 dst=192.168.10.10 sport=80 dport=49422 [ASSURED] ma
+tcp      6 73 TIME_WAIT src=192.168.56.1 dst=192.168.56.30 sport=54624 dport=22 src=192.168.56.30 dst=192.168.56.1 sport=22 dport=54624 [ASSURED] mark
+tcp      6 82 TIME_WAIT src=192.168.56.1 dst=192.168.56.30 sport=59056 dport=22 src=192.168.56.30 dst=192.168.56.1 sport=22 dport=59056 [ASSURED] mark
+tcp      6 83 TIME_WAIT src=192.168.56.1 dst=192.168.56.30 sport=59070 dport=22 src=192.168.56.30 dst=192.168.56.1 sport=22 dport=59070 [ASSURED] mark
+tcp      6 87 TIME_WAIT src=192.168.56.1 dst=192.168.56.30 sport=59084 dport=22 src=192.168.56.30 dst=192.168.56.1 sport=22 dport=59084 [ASSURED] mark
+tcp      6 96 TIME_WAIT src=192.168.10.10 dst=192.168.10.1 sport=45490 dport=53 src=192.168.10.1 dst=192.168.10.10 sport=53 dport=45490 [ASSURED] mark
+tcp      6 97 TIME_WAIT src=192.168.10.10 dst=1.1.1.1 sport=46160 dport=80 src=1.1.1.1 dst=10.0.2.15 sport=80 dport=46160 [ASSURED] mark=0 use=1
+tcp      6 97 TIME_WAIT src=192.168.10.10 dst=192.168.20.20 sport=55592 dport=80 src=192.168.20.20 dst=192.168.10.10 sport=80 dport=55592 [ASSURED] ma
+tcp      6 99 SYN_SENT src=192.168.10.10 dst=192.168.20.20 sport=58486 dport=8080 [UNREPLIED] src=192.168.20.20 dst=192.168.10.10 sport=8080 dport=584
+udp      17 10 src=192.168.10.10 dst=192.168.10.1 sport=48043 dport=53 src=192.168.10.1 dst=192.168.10.10 sport=53 dport=48043 mark=0 use=1
+udp      17 19 src=192.168.20.20 dst=192.168.20.1 sport=52817 dport=53 src=192.168.20.1 dst=192.168.20.20 sport=53 dport=52817 mark=0 use=1
+udp      17 22 src=192.168.20.20 dst=192.168.20.1 sport=54790 dport=53 src=192.168.20.1 dst=192.168.20.20 sport=53 dport=54790 mark=0 use=1
+udp      17 5 src=192.168.10.10 dst=192.168.10.1 sport=39417 dport=53 src=192.168.10.1 dst=192.168.10.10 sport=53 dport=39417 mark=0 use=1
+
+######## 1. Mac: Sul Mac  [16:01:08]
+mac$ ssh remoto@192.168.56.30 true; echo "codice $?"
+codice 0
+mac$ ssh -p 2230 -o ConnectTimeout=5 remoto@127.0.0.1 true; echo "codice $?"
+codice 0
+mac$ curl -sS -m 5 http://192.168.56.20/; echo "codice $?"
+Sito della filiale
+codice 0

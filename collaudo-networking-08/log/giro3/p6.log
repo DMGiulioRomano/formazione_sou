@@ -1,0 +1,72 @@
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+remoto@192.168.20.20's password:
+remoto@192.168.20.20's password:
+Activate the web console with: systemctl enable --now cockpit.socket
+Last failed login: Wed Dec 30 16:46:59 UTC 2026 from 192.168.10.10 on ssh:notty
+There was 1 failed login attempt since the last successful login.
+Last login: Wed Dec 30 16:41:11 2026 from 192.168.10.10
+[remoto@net-rocky ~]$
+
+######## editor: via la 22 da forward  [16:47:07]
+
+######## 6. Debian: Sulla Debian  [16:47:13]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+conntrack v1.4.8 (conntrack-tools): 1 flow entries have been shown.
+tcp      6 431985 ESTABLISHED src=192.168.10.10 dst=192.168.20.20 sport=46764 dport=22 src=192.168.20.20 dst=192.168.10.10 sport=22 dport=46764 [ASSURED] mark=0 use=1
+
+######## 6. Arch: Sulla Arch: una  [16:47:21]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: TIMEOUT.
+
+######## 6. la sessione aperta: uptime  [16:47:31]
+Last login: Wed Dec 30 16:41:11 2026 from 192.168.10.10
+[remoto@net-rocky ~]$ uptime
+ 16:47:28 up 27 min,  2 users,  load average: 0.58, 0.50, 0.46
+[remoto@net-rocky ~]$
+
+######## 6. Debian: Sulla Debian  [16:47:31]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+conntrack v1.4.8 (conntrack-tools): tcp      6 431988 ESTABLISHED src=192.168.10.10 dst=192.168.20.20 sport=46764 dport=22 src=192.168.20.20 dst=192.168.10.10 sport=22 dport=46764 [ASSURED] mark=0 use=1
+1 flow entries have been deleted.
+
+######## 6. uptime dopo conntrack -D  [16:47:48]
+Last login: Wed Dec 30 16:41:11 2026 from 192.168.10.10
+[remoto@net-rocky ~]$ uptime
+ 16:47:28 up 27 min,  2 users,  load average: 0.58, 0.50, 0.46
+[remoto@net-rocky ~]$
+
+######## 6. Debian: Sulla Debian: dove  [16:47:48]
+table inet filter {
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		ct state established,related counter packets 0 bytes 0 accept
+		ct state invalid counter packets 0 bytes 0 drop
+		iifname { "enp0s9", "enp0s10" } icmp type echo-request counter packets 0 bytes 0 accept
+		iifname { "enp0s9", "enp0s10" } oifname "enp0s3" counter packets 0 bytes 0 accept
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 80 counter packets 0 bytes 0 accept
+		counter packets 16 bytes 3076
+	}
+}
+
+######## 6. Debian: Sulla Debian  [16:47:53]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## 6. Mac: Sul Mac  [16:48:01]
+mac$ ssh -t remoto@192.168.56.30 'sudo regole tieni'; echo "codice $?"
+Salvate in /etc/nftables.conf
+codice 0
+
+######## 6. la sessione si riprende dopo 2 s  [16:48:10]
+There was 1 failed login attempt since the last successful login.
+Last login: Wed Dec 30 16:41:11 2026 from 192.168.10.10
+[remoto@net-rocky ~]$ uptime
+ 16:47:28 up 27 min,  2 users,  load average: 0.58, 0.50, 0.46
+[remoto@net-rocky ~]$ uptime
+ 16:48:10 up 28 min,  2 users,  load average: 0.30, 0.43, 0.44
+logout
+Connection to 192.168.20.20 closed.
+[remoto@net-arch ~]$
+
+######## flussi, fase 5  [16:48:12]
+flussi, fase 5: 49 su 49

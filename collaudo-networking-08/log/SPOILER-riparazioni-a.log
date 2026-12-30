@@ -1,0 +1,384 @@
+
+######## caso s5: guasto  [16:51:52]
+Lezione 08: guasto pronto.
+
+[password chieste: 1] rc=0
+curl: (28) Connection timed out after 5002 milliseconds
+codice 28
+Rocky, 80 sito         scaduta
+Sito della filiale
+codice 0
+sintomo: quello della lezione
+SSH da gestione: entra
+
+######## caso s5: riparazione  [16:54:00]
+flussi, fase finale: 49 su 49
+
+######## caso s5: riavvio delle tre VM  [16:54:56]
+NO  arch    router-8080            rifiutata   (atteso irraggiungibile)
+NO  arch    router-udp-5000        rifiutata   (atteso irraggiungibile)
+NO  rocky   ping-internet          muta   (atteso riuscita)
+NO  rocky   internet-80            scaduta   (atteso riuscita)
+NO  rocky   arch-22                riuscita   (atteso irraggiungibile)
+NO  rocky   router-22              riuscita   (atteso irraggiungibile)
+NO  rocky   router-22-lan          riuscita   (atteso irraggiungibile)
+NO  rocky   arch-8080              rifiutata   (atteso irraggiungibile)
+NO  rocky   router-dhcp            rifiutata   (atteso irraggiungibile)
+NO  mac     internet-ssh-router    riuscita   (atteso chiusa)
+NO  mac     gestione-verso-lan     riuscita   (atteso chiusa)
+flussi, fase finale: 34 su 49
+failed enabled ESITO s5: bocciata, come deve (prima 0, dopo il riavvio 15)
+
+######## caso g1: guasto  [17:00:51]
+Lezione 08: guasto pronto.
+
+[password chieste: 1] rc=0
+curl: (28) Connection timed out after 5001 milliseconds
+codice 28
+Rocky, 80 sito         scaduta
+Sito della filiale
+codice 0
+sintomo: quello della lezione
+SSH da gestione: entra
+
+######## caso g1: riparazione  [17:03:10]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+Salvate in /etc/nftables.conf
+flussi, fase finale: 49 su 49
+
+######## caso g1: riavvio delle tre VM  [17:04:24]
+flussi, fase finale: 49 su 49
+active enabled ESITO g1: accettata
+
+######## caso s2: guasto  [17:09:46]
+Lezione 08: guasto pronto.
+
+[password chieste: 1] rc=0
+curl: (28) Connection timed out after 5001 milliseconds
+codice 28
+Rocky, 80 sito         scaduta
+Sito della filiale
+codice 0
+sintomo: quello della lezione
+SSH da gestione: entra
+
+######## caso s2: riparazione  [17:11:58]
+flussi, fase finale: 49 su 49
+
+######## caso s2: riavvio delle tre VM  [17:13:04]
+NO  arch    sito-per-nome          muta   (atteso riuscita)
+NO  arch    rocky-80               scaduta   (atteso riuscita)
+flussi, fase finale: 47 su 49
+active enabled ESITO s2: bocciata, come deve (prima 0, dopo il riavvio 2)
+
+######## caso g2: guasto  [17:19:03]
+Lezione 08: guasto pronto.
+
+[password chieste: 1] rc=0
+curl: (28) Connection timed out after 5002 milliseconds
+codice 28
+Rocky, 80 sito         scaduta
+Sito della filiale
+codice 0
+sintomo: quello della lezione
+SSH da gestione: entra
+
+######## caso g2: riparazione  [17:21:17]
+flussi, fase finale: 49 su 49
+
+######## caso g2: riavvio delle tre VM  [17:22:15]
+Traceback (most recent call last):
+  File "LAVORO/banco/rete-b/bin/VBoxManage", line 816, in <module>
+    main()
+    ~~~~^^
+  File "LAVORO/banco/rete-b/bin/VBoxManage", line 806, in main
+    v = find_vm(s, a[1]); showvminfo(s, v, "--machinereadable" in a); return
+                          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "LAVORO/banco/rete-b/bin/VBoxManage", line 332, in showvminfo
+    print("\n".join(L))
+    ~~~~~^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+flussi, fase finale: 49 su 49
+active enabled ESITO g2: accettata
+
+######## caso g3: guasto  [17:27:43]
+Lezione 08: guasto pronto.
+
+[password chieste: 1] rc=0
+curl: (28) Connection timed out after 5001 milliseconds
+codice 28
+Rocky, 80 sito         scaduta
+Sito della filiale
+codice 0
+sintomo: quello della lezione
+SSH da gestione: entra
+
+######## caso g3: riparazione  [17:29:43]
+
+######## Stato Debian: Sulla Debian: `/etc  [17:29:43]
+#!/usr/sbin/nft -f
+
+flush ruleset
+
+table inet filter {
+	# Pacchetti per il router
+	chain input {
+		type filter hook input priority filter; policy drop;
+
+		# La gestione, prima di qualunque scarto: qui non si aggiunge niente sopra
+		iifname "enp0s8" tcp dport 22 counter accept
+
+		ct state established,related counter accept
+		ct state invalid counter drop
+		iifname "lo" counter accept
+
+		# Servizi del router
+		icmp type echo-request counter accept
+		iifname { "enp0s9", "enp0s10" } udp dport 53 counter accept
+		iifname { "enp0s9", "enp0s10" } tcp dport 53 counter accept
+		iifname "enp0s9" udp dport 67 counter accept
+
+		# Dentro si risponde di no, verso internet si tace
+		iifname { "enp0s9", "enp0s10" } counter reject with icmpx admin-prohibited
+		counter
+	}
+
+	# Pacchetti che attraversano il router
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+
+		ct state established,related counter accept
+		ct state invalid counter drop
+		iifname { "enp0s9", "enp0s10" } icmp type echo-request counter accept
+		iifname { "enp0s9", "enp0s10" } oifname "enp0s3" counter accept
+
+		# Dalla lan al server: il sito e SSH
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 80 counter accept
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 22 counter accept
+
+		iifname { "enp0s9", "enp0s10" } counter reject with icmpx admin-prohibited
+		counter
+	}
+
+	# Pacchetti del router
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}
+
+# Il NAT della lezione 04
+table ip nat {
+	chain postrouting {
+		type nat hook postrouting priority srcnat; policy accept;
+		oifname "enp0s3" masquerade
+	}
+}
+
+######## Stato Debian: Sulla Debian: in prova  [17:29:47]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## Stato Mac: Sul Mac  [17:29:51]
+mac$ ssh -t remoto@192.168.56.30 'sudo regole tieni'; echo "codice $?"
+Salvate in /etc/nftables.conf
+codice 0
+flussi, fase finale: 49 su 49
+
+######## caso g3: riavvio delle tre VM  [17:30:45]
+flussi, fase finale: 49 su 49
+active enabled ESITO g3: accettata
+
+######## caso g4: guasto  [17:35:32]
+spawn env LEZIONE=08 make -s -C LAVORO/kit08 rete-guasto
+-- g4 e g5: provate sull'altro banco (SPOILER-riparazioni-b.log)
+Terminated
+
+######## caso s1: guasto  [17:35:32]
+Lezione 08: guasto pronto.
+
+[password chieste: 1] rc=0
+curl: (28) Connection timed out after 5002 milliseconds
+codice 28
+Rocky, 80 sito         scaduta
+Sito della filiale
+codice 0
+sintomo: quello della lezione
+SSH da gestione: entra
+
+######## caso s1: riparazione  [17:37:37]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+Salvate in /etc/nftables.conf
+NO  arch    sito-per-nome          muta   (atteso riuscita)
+NO  arch    rocky-80               scaduta   (atteso riuscita)
+flussi, fase finale: 47 su 49
+ESITO s1: bocciata, come deve (prima 2, dopo il riavvio 0)
+
+######## caso s3: guasto  [17:38:42]
+Lezione 08: guasto pronto.
+
+[password chieste: 1] rc=0
+curl: (28) Connection timed out after 5002 milliseconds
+codice 28
+Rocky, 80 sito         scaduta
+Sito della filiale
+codice 0
+sintomo: quello della lezione
+SSH da gestione: entra
+
+######## caso s3: riparazione  [17:40:42]
+Removed '/etc/systemd/system/sysinit.target.wants/nftables.service'.
+NO  arch    router-8080            rifiutata   (atteso irraggiungibile)
+NO  arch    router-udp-5000        rifiutata   (atteso irraggiungibile)
+NO  rocky   ping-internet          muta   (atteso riuscita)
+NO  rocky   internet-80            scaduta   (atteso riuscita)
+NO  rocky   arch-22                riuscita   (atteso irraggiungibile)
+NO  rocky   router-22              riuscita   (atteso irraggiungibile)
+NO  rocky   router-22-lan          riuscita   (atteso irraggiungibile)
+NO  rocky   arch-8080              rifiutata   (atteso irraggiungibile)
+NO  rocky   router-dhcp            rifiutata   (atteso irraggiungibile)
+NO  mac     internet-ssh-router    riuscita   (atteso chiusa)
+NO  mac     gestione-verso-lan     riuscita   (atteso chiusa)
+flussi, fase finale: 34 su 49
+ESITO s3: bocciata, come deve (prima 15, dopo il riavvio 0)
+
+######## caso s4: guasto  [17:41:43]
+Lezione 08: guasto pronto.
+
+[password chieste: 1] rc=0
+curl: (28) Connection timed out after 5002 milliseconds
+codice 28
+Rocky, 80 sito         scaduta
+Sito della filiale
+codice 0
+sintomo: quello della lezione
+SSH da gestione: entra
+
+######## caso s4: riparazione  [17:43:40]
+NO  arch    router-22              riuscita   (atteso irraggiungibile)
+NO  arch    router-22-srv          riuscita   (atteso irraggiungibile)
+NO  arch    router-8080            rifiutata   (atteso irraggiungibile)
+NO  arch    router-udp-5000        rifiutata   (atteso irraggiungibile)
+NO  rocky   arch-22                riuscita   (atteso irraggiungibile)
+NO  rocky   router-22              riuscita   (atteso irraggiungibile)
+NO  rocky   router-22-lan          riuscita   (atteso irraggiungibile)
+NO  rocky   arch-8080              rifiutata   (atteso irraggiungibile)
+NO  rocky   router-dhcp            rifiutata   (atteso irraggiungibile)
+NO  mac     internet-ssh-router    riuscita   (atteso chiusa)
+NO  mac     gestione-verso-lan     riuscita   (atteso chiusa)
+flussi, fase finale: 38 su 49
+ESITO s4: bocciata, come deve (prima 11, dopo il riavvio 0)
+
+######## caso s6: guasto  [17:44:53]
+Lezione 08: guasto pronto.
+
+[password chieste: 1] rc=0
+curl: (28) Connection timed out after 5002 milliseconds
+codice 28
+Rocky, 80 sito         scaduta
+Sito della filiale
+codice 0
+sintomo: quello della lezione
+SSH da gestione: entra
+
+######## caso s6: riparazione  [17:47:05]
+NO  arch    router-22              riuscita   (atteso irraggiungibile)
+NO  arch    router-22-srv          riuscita   (atteso irraggiungibile)
+NO  arch    router-8080            rifiutata   (atteso irraggiungibile)
+NO  arch    router-udp-5000        rifiutata   (atteso irraggiungibile)
+NO  rocky   arch-22                riuscita   (atteso irraggiungibile)
+NO  rocky   router-22              riuscita   (atteso irraggiungibile)
+NO  rocky   router-22-lan          riuscita   (atteso irraggiungibile)
+NO  rocky   arch-8080              rifiutata   (atteso irraggiungibile)
+NO  rocky   router-dhcp            rifiutata   (atteso irraggiungibile)
+NO  mac     internet-ssh-router    riuscita   (atteso chiusa)
+NO  mac     gestione-verso-lan     riuscita   (atteso chiusa)
+flussi, fase finale: 36 su 49
+ESITO s6: bocciata, come deve (prima 13, dopo il riavvio 0)
+
+######## Stato Debian: Sulla Debian: `/etc  [17:48:00]
+#!/usr/sbin/nft -f
+
+flush ruleset
+
+table inet filter {
+	# Pacchetti per il router
+	chain input {
+		type filter hook input priority filter; policy drop;
+
+		# La gestione, prima di qualunque scarto: qui non si aggiunge niente sopra
+		iifname "enp0s8" tcp dport 22 counter accept
+
+		ct state established,related counter accept
+		ct state invalid counter drop
+		iifname "lo" counter accept
+
+		# Servizi del router
+		icmp type echo-request counter accept
+		iifname { "enp0s9", "enp0s10" } udp dport 53 counter accept
+		iifname { "enp0s9", "enp0s10" } tcp dport 53 counter accept
+		iifname "enp0s9" udp dport 67 counter accept
+
+		# Dentro si risponde di no, verso internet si tace
+		iifname { "enp0s9", "enp0s10" } counter reject with icmpx admin-prohibited
+		counter
+	}
+
+	# Pacchetti che attraversano il router
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+
+		ct state established,related counter accept
+		ct state invalid counter drop
+		iifname { "enp0s9", "enp0s10" } icmp type echo-request counter accept
+		iifname { "enp0s9", "enp0s10" } oifname "enp0s3" counter accept
+
+		# Dalla lan al server: il sito e SSH
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 80 counter accept
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 22 counter accept
+
+		iifname { "enp0s9", "enp0s10" } counter reject with icmpx admin-prohibited
+		counter
+	}
+
+	# Pacchetti del router
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}
+
+# Il NAT della lezione 04
+table ip nat {
+	chain postrouting {
+		type nat hook postrouting priority srcnat; policy accept;
+		oifname "enp0s3" masquerade
+	}
+}
+
+######## Stato Debian: Sulla Debian: in prova  [17:48:05]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## Stato Mac: Sul Mac  [17:48:11]
+mac$ ssh -t remoto@192.168.56.30 'sudo regole tieni'; echo "codice $?"
+Salvate in /etc/nftables.conf
+codice 0
+
+######## Tornare Debian: Sulla Debian e sulla  [17:48:15]
+NEXT LEFT LAST PASSED UNIT ACTIVATES
+
+0 timers listed.
+Pass --all to see loaded but inactive timers, too.
+table inet filter
+table ip nat
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+######## Tornare Rocky: Sulla Debian e sulla  [17:48:22]
+NEXT LEFT LAST PASSED UNIT ACTIVATES
+
+0 timers listed.
+Pass --all to see loaded but inactive timers, too.
+table inet firewalld
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+0 loaded units listed.
+flussi, fase 7: 46 su 49
+-- fase 7: attesi della fase sbagliata; rifatto con la fase finale in ritorno-allo-stato-finale.log (49 su 49)

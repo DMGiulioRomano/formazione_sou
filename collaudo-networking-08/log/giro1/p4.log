@@ -1,0 +1,52 @@
+
+######## 4. Debian: Sulla Debian  [14:55:05]
+#!/usr/sbin/nft -f
+
+flush ruleset
+
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy drop;
+
+		iifname "enp0s8" tcp dport 22 counter accept
+
+		counter
+	}
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+	}
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}
+table ip nat {
+	chain postrouting {
+		type nat hook postrouting priority srcnat; policy accept;
+		oifname "enp0s3" masquerade
+	}
+}
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## 4. Mac: Sul Mac  [14:55:12]
+mac$ ssh -o ConnectTimeout=5 remoto@192.168.56.30 true; echo "codice $?"
+codice 0
+
+######## 4. Arch: Sulla Arch  [14:55:15]
+nome, UDP              nessuna risposta
+nome, TCP              nessuna risposta
+ping router            nessuna risposta
+ping Rocky             riuscita
+ping internet          riuscita
+internet, 80           riuscita
+Rocky, 80 sito         riuscita
+Rocky, 22 SSH          riuscita
+Rocky, 8080            irraggiungibile
+router, 22 SSH         scaduta
+
+######## 4. Debian: Sulla Debian  [14:55:39]
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+
+--- 1.1.1.1 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1014ms
+
+codice 2

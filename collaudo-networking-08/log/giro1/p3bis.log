@@ -1,0 +1,13 @@
+
+######## 3. dopo i tre minuti  [14:52:08]
+rientrato dopo 44 giri
+remoto@net-debian:~$ date +%T
+15:51:57
+remoto@net-debian:~$ sudo regole prova
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+remoto@net-debian:~$
+
+######## 3. Mac: Sul Mac, subito  [14:55:02]
+mac$ ssh -o ConnectTimeout=5 remoto@192.168.56.30 'sudo regole tieni'; echo "codice $?"
+Nessuna prova in corso: sono in funzione le regole salvate
+codice 1
