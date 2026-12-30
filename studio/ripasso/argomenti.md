@@ -137,9 +137,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### `grep`: cosa conta come corrispondenza (punto, `-w`, `-F`, ancore di riga)
 - **Fonte:** [[02-decisioni]] P1; P2
-- **Livello:** 1 · **Prossima:** 2026-12-15
-- **Esiti:** 2026-11-26 ❌ lezione · 2026-11-27 ❌ lezione · 2026-11-30 ❌ lezione · 2026-12-01 ✅ quotidiano
-- **Forme usate:** crocette, `grep " ${m}$"` con `m=/v.r` (2026-12-01)
+- **Livello:** 1 · **Prossima:** 2027-01-06
+- **Esiti:** 2026-11-26 ❌ lezione · 2026-11-27 ❌ lezione · 2026-11-30 ❌ lezione · 2026-12-01 ✅ quotidiano · 2026-12-30 ◐ quotidiano (punto letto come «qualsiasi alfanumerico», dimenticata la riga con testo prima; `-w` lasciava `10x0y2z15`; con un indizio arrivato a `^10\.0\.2\.15$`)
+- **Forme usate:** crocette, `grep " ${m}$"` con `m=/v.r` (2026-12-01); previsione, `grep '10.0.2.15'` su quattro righe simili, e come tenerne una (2026-12-30)
 
 ### Pipe e `$( )` girano in subshell: `exit` e variabili si perdono
 - **Fonte:** [[02-decisioni]] P2
@@ -299,9 +299,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### La pipe: un buffer fisso nel kernel, chi è veloce aspetta, `SIGPIPE` se nessuno legge
 - **Fonte:** resoconto W45; [[12-processi-pipe-subshell]]
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-12-04 ◐ mensile · 2026-12-07 ◐ quotidiano
-- **Forme usate:** aperta, `produci | consuma` con 10 GB di dati e 2 GB di RAM (2026-12-04); aperta, `gzip -dc grande.tar.gz | tar -xf vecchio.tar`: cosa succede a `gzip` (2026-12-07)
+- **Livello:** 0 · **Prossima:** 2027-01-06
+- **Esiti:** 2026-12-04 ◐ mensile · 2026-12-07 ◐ quotidiano · 2026-12-30 ◐ quotidiano (creduto che a fermare `yes` fosse il buffer pieno; con due indizi arrivato a `head` che termina e a un segnale, detto «un kill», non il nome `SIGPIPE`)
+- **Forme usate:** aperta, `produci | consuma` con 10 GB di dati e 2 GB di RAM (2026-12-04); aperta, `gzip -dc grande.tar.gz | tar -xf vecchio.tar`: cosa succede a `gzip` (2026-12-07); aperta, `yes | head -n 2`: che cosa ferma `yes` (2026-12-30)
 
 ### Page cache: scritto in RAM non vuol dire scritto su disco
 - **Fonte:** resoconto W48 (repo git nella VM riparato)
@@ -407,9 +407,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### `let` divide gli argomenti ed espande il glob: servono le virgolette
 - **Fonte:** [[14-aritmetica]] P0 D12
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-12-07 ❌ lezione («non so»)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2027-01-06
+- **Esiti:** 2026-12-07 ❌ lezione («non so») · 2026-12-30 ◐ quotidiano (creduto un argomento solo e l'assegnazione non permessa; con `printf '<%s>\n'` arrivato ai tre argomenti e alla correzione `let n="5 + 3"`)
+- **Forme usate:** trovare l'errore, `let n=5 + 3; echo "$n"` (2026-12-30)
 
 ### Incremento sicuro con `set -e` (`((++i))` fallisce a −1, `i=$((i+1))` no)
 - **Fonte:** [[14-aritmetica]] P0 D15
@@ -733,9 +733,33 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Vagrant: box, Vagrantfile, `.vagrant/` fuori da git, inoltro ssh con `id: "ssh"`
 - **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
-- **Livello:** 0 · **Prossima:** 2027-01-05
-- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 5 (`vagrant init --minimal` senza il nome della box: sarebbe uscito `config.vm.box = "base"`; giusti `.vagrant/` nel `.gitignore` per la `private_key`, `halt` contro `destroy`, `reload` per applicare la rete) · 2026-12-22 ❌ quotidiano («non ricordo»; dopo un indizio rimandato su mia richiesta, da rivedere in settimana) · 2026-12-28 ❌ settimanale (rimandato di nuovo su mia richiesta, senza risposta) · 2026-12-29 ❌ lezione (giusti il collega che clona e `.vagrant/` cancellata; previsto che `vagrant up` funzionasse senza `Vagrantfile`)
-- **Forme usate:** aperta, `vagrant up` di un collega dal repo clonato, senza `.vagrant/` (2026-12-22); aperta, repo con `.vagrant/` e senza `Vagrantfile`, non risposta (2026-12-28); previsione, i due casi e dove sta il disco della VM (2026-12-29)
+- **Livello:** 1 · **Prossima:** 2027-01-06
+- **Esiti:** 2026-12-15 ◐ esercizio track 1 step 5 (`vagrant init --minimal` senza il nome della box: sarebbe uscito `config.vm.box = "base"`; giusti `.vagrant/` nel `.gitignore` per la `private_key`, `halt` contro `destroy`, `reload` per applicare la rete) · 2026-12-22 ❌ quotidiano («non ricordo»; dopo un indizio rimandato su mia richiesta, da rivedere in settimana) · 2026-12-28 ❌ settimanale (rimandato di nuovo su mia richiesta, senza risposta) · 2026-12-29 ❌ lezione (giusti il collega che clona e `.vagrant/` cancellata; previsto che `vagrant up` funzionasse senza `Vagrantfile`) · 2026-12-30 ✅ quotidiano · 2026-12-30 ◐ quotidiano (giusto l'`id` inutile altrove; la chiave privata solo con un indizio; detto *provisioner* per *provider*)
+- **Forme usate:** aperta, `vagrant up` di un collega dal repo clonato, senza `.vagrant/` (2026-12-22); aperta, repo con `.vagrant/` e senza `Vagrantfile`, non risposta (2026-12-28); previsione, i due casi e dove sta il disco della VM (2026-12-29); crocette, cartella del progetto cancellata con la VM accesa (2026-12-30); aperta, `.vagrant/` pubblicata nel repo: perché è inutile e perché è un rischio (2026-12-30)
+
+### `MemTotal` è meno della RAM installata: il kernel riserva una parte per sé
+- **Fonte:** [[lezione-vagrant|Lezione Vagrant]] passo 2
+- **Livello:** 0 · **Prossima:** 2027-01-06
+- **Esiti:** 2026-12-30 ◐ lezione (957 su 1024 creduto una differenza fra unità decimali e binarie; con un indizio arrivato al kernel in RAM)
+- **Forme usate:** aperta, perché `free -m` dà 957 con `vb.memory = 1024` (2026-12-30)
+
+### Vagrant: una modifica al `Vagrantfile` si applica con `reload` (`halt` più `up`), non con un riavvio da dentro
+- **Fonte:** [[lezione-vagrant|Lezione Vagrant]] passo 2
+- **Livello:** 0 · **Prossima:** 2027-01-06
+- **Esiti:** 2026-12-30 ◐ lezione («non saprei», proposto `VBoxManage modifyvm`; con l'indizio di *pre-boot* arrivato al riavvio, poi a `reload`; giusti `sudo reboot` che non basta e il file che resta)
+- **Forme usate:** aperta, `vb.memory` a 1536 con la macchina accesa (2026-12-30); aperta, `sudo reboot` dentro la VM (2026-12-30)
+
+### Vagrant: il provisioning (chi lo esegue, in quale cartella, quando riparte)
+- **Fonte:** [[lezione-vagrant|Lezione Vagrant]] passo 3
+- **Livello:** 0 · **Prossima:** 2027-01-06
+- **Esiti:** 2026-12-30 ◐ lezione (giusti VM e `root`; creduto che lo script nuovo dipendesse dalla macchina accesa o da `reload`; con il messaggio *already provisioned* arrivato al passo saltato, chiamato però idempotenza) · 2026-12-30 ◐ lezione (cartella prevista `/` o `/vagrant`, e con `sudo` un utente diverso da root; con la home di ssh arrivato a `/home/vagrant`)
+- **Forme usate:** aperta, dove gira `provision.sh` e con quale utente (2026-12-30); aperta, `vagrant up` con uno script nuovo su una macchina già creata (2026-12-30); previsione, `whoami` e `$PWD` nello script (2026-12-30)
+
+### Script idempotente: controllare lo stato prima di scrivere (`>>`, `>`, `grep` in una condizione)
+- **Fonte:** [[lezione-vagrant|Lezione Vagrant]] passo 4
+- **Livello:** 0 · **Prossima:** 2027-01-06
+- **Esiti:** 2026-12-30 ✅ lezione (due righe con `>>`; `>` cancella il testo della box) · 2026-12-30 ❌ lezione (`[[ $(grep -F …; echo $?) == 0 ]]` mai vera; poi `-c` con `== 1`, al contrario; poi `!= 1`, che con due righe ne aggiunge altre; sospesa)
+- **Forme usate:** previsione, secondo `vagrant provision` con `>>` (2026-12-30); scrittura, aggiungere una riga a `/etc/motd` solo se manca (2026-12-30)
 
 ### Docker sul Mac: i container usano il kernel Linux, Colima crea una VM con `dockerd`
 - **Fonte:** track 1 step 5 (`esercizi/track-1/5`)
@@ -1012,9 +1036,9 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Gli oggetti di Git: blob, tree e commit
 - **Fonte:** [[lezione-git-branch-merge|Lezione git]] passo 1
-- **Livello:** 0 · **Prossima:** 2026-12-30
-- **Esiti:** 2026-12-23 ❌ lezione (previsti il commit e `refs/heads/main` dopo il primo commit, dimenticato il tree; visto con `git cat-file -p HEAD`) · 2026-12-23 ❌ lezione (previsto un blob nuovo anche per il file non cambiato; con l'indizio sull'hash del contenuto arrivato a «coincidono»)
-- **Forme usate:** previsione, quanti file in `.git/objects` dopo il primo commit con due file (2026-12-23); previsione, oggetti nuovi al secondo commit con un solo file cambiato (2026-12-23)
+- **Livello:** 1 · **Prossima:** 2027-01-13
+- **Esiti:** 2026-12-23 ❌ lezione (previsti il commit e `refs/heads/main` dopo il primo commit, dimenticato il tree; visto con `git cat-file -p HEAD`) · 2026-12-23 ❌ lezione (previsto un blob nuovo anche per il file non cambiato; con l'indizio sull'hash del contenuto arrivato a «coincidono») · 2026-12-30 ✅ quotidiano (a distanza)
+- **Forme usate:** previsione, quanti file in `.git/objects` dopo il primo commit con due file (2026-12-23); previsione, oggetti nuovi al secondo commit con un solo file cambiato (2026-12-23); aperta, `git mv a.txt c.txt` e commit: oggetti nuovi e riusati (2026-12-30)
 
 ### Che cos'è un branch per Git
 - **Fonte:** esercizio 1 git track extra (`esercizi/track-extra/git`), test sui prerequisiti
@@ -1132,33 +1156,33 @@ Popolato il 2026-12-01 dagli errori nei diari di scripting 01 e 02. Gli altri ar
 
 ### Ruby: `"a" + 1` dà `TypeError`, le stringhe non si convertono da sole
 - **Fonte:** [[lezione-ruby-vagrantfile|Lezione Ruby]] passo 1
-- **Livello:** 0 · **Prossima:** 2027-01-05
-- **Esiti:** 2026-12-29 ❌ lezione (previsto `a1`)
-- **Forme usate:** previsione, `puts "a" + 1` in fondo a uno script (2026-12-29)
+- **Livello:** 0 · **Prossima:** 2027-01-06
+- **Esiti:** 2026-12-29 ❌ lezione (previsto `a1`) · 2026-12-30 ◐ quotidiano (previsto `attuale: 2200` e codice 0; con l'indizio sui tipi ai due lati del `+` arrivato all'errore)
+- **Forme usate:** previsione, `puts "a" + 1` in fondo a uno script (2026-12-29); previsione, `"#{porta + 1}"` contro `"attuale: " + porta`, con `$?` (2026-12-30)
 
 ### Ruby: un metodo come `upcase` restituisce un valore nuovo e la variabile non cambia
 - **Fonte:** [[lezione-ruby-vagrantfile|Lezione Ruby]] passo 2
-- **Livello:** 0 · **Prossima:** 2027-01-05
-- **Esiti:** 2026-12-29 ❌ lezione (previsto che `nome` non fosse più riconosciuto; visto l'output, spiegato da solo che `upcase` restituisce senza modificare)
-- **Forme usate:** previsione, `puts nome` dopo due `nome.upcase` (2026-12-29)
+- **Livello:** 0 · **Prossima:** 2027-01-06
+- **Esiti:** 2026-12-29 ❌ lezione (previsto che `nome` non fosse più riconosciuto; visto l'output, spiegato da solo che `upcase` restituisce senza modificare) · 2026-12-30 ❌ quotidiano (giusto che `s` resti `rocky`, ma creduto che anche `s.upcase + "9"` usasse il valore originale: `rocky9`; dubbio sul `+` fra stringhe)
+- **Forme usate:** previsione, `puts nome` dopo due `nome.upcase` (2026-12-29); crocette, `t = s.upcase + "9"` e poi `puts s`, `puts t` (2026-12-30)
 
 ### Ruby: `m.memoria = 1024` chiama il metodo `memoria=`, creato da `attr_accessor`
 - **Fonte:** [[lezione-ruby-vagrantfile|Lezione Ruby]] passo 3
-- **Livello:** 0 · **Prossima:** 2027-01-05
-- **Esiti:** 2026-12-29 ◐ lezione («non lo so», poi creduto che la riga usasse `attr_accessor`; con l'indizio della classe vuota arrivato a `memoria=`)
-- **Forme usate:** aperta, che cosa fa Ruby a `m.memoria = 1024` dopo l'errore su `colore=` (2026-12-29)
+- **Livello:** 1 · **Prossima:** 2027-01-13
+- **Esiti:** 2026-12-29 ◐ lezione («non lo so», poi creduto che la riga usasse `attr_accessor`; con l'indizio della classe vuota arrivato a `memoria=`) · 2026-12-30 ✅ quotidiano
+- **Forme usate:** aperta, che cosa fa Ruby a `m.memoria = 1024` dopo l'errore su `colore=` (2026-12-29); crocette, perché `vb.memori = 1024` dà `undefined method` (2026-12-30)
 
 ### Ruby: le coppie `chiave: valore` in fondo a una chiamata sono un solo hash
 - **Fonte:** [[lezione-ruby-vagrantfile|Lezione Ruby]] passo 4
-- **Livello:** 0 · **Prossima:** 2027-01-05
-- **Esiti:** 2026-12-29 ❌ lezione (previsto un errore per tre argomenti su due parametri; poi riconosciuto da solo l'array associativo)
-- **Forme usate:** previsione, `network "forwarded_port", guest: 22, host: 2230` con due parametri (2026-12-29); riscrittura della chiamata con parentesi e graffe (2026-12-29)
+- **Livello:** 1 · **Prossima:** 2027-01-13
+- **Esiti:** 2026-12-29 ❌ lezione (previsto un errore per tre argomenti su due parametri; poi riconosciuto da solo l'array associativo) · 2026-12-30 ✅ quotidiano
+- **Forme usate:** previsione, `network "forwarded_port", guest: 22, host: 2230` con due parametri (2026-12-29); riscrittura della chiamata con parentesi e graffe (2026-12-29); crocette, quanti argomenti riceve `config.vm.network` (2026-12-30)
 
 ### Ruby: i blocchi `do |x| … end` e `yield`
 - **Fonte:** [[lezione-ruby-vagrantfile|Lezione Ruby]] passo 5
-- **Livello:** 0 · **Prossima:** 2027-01-05
-- **Esiti:** 2026-12-29 ❌ lezione (letto `do … end` come un ciclo; non trovata la riga che esegue il blocco, spiegazione chiesta) · 2026-12-29 ✅ lezione (con l'esempio del panino: ordine delle righe e valore del parametro)
-- **Forme usate:** previsione, `configura do |config|` con `yield m` (2026-12-29); previsione, il panino con e senza parametro (2026-12-29)
+- **Livello:** 2 · **Prossima:** 2027-01-29
+- **Esiti:** 2026-12-29 ❌ lezione (letto `do … end` come un ciclo; non trovata la riga che esegue il blocco, spiegazione chiesta) · 2026-12-29 ✅ lezione (con l'esempio del panino: ordine delle righe e valore del parametro) · 2026-12-30 ✅ quotidiano · 2026-12-30 ✅ quotidiano
+- **Forme usate:** previsione, `configura do |config|` con `yield m` (2026-12-29); previsione, il panino con e senza parametro (2026-12-29); crocette, un metodo con due `yield` e una riga in mezzo (2026-12-30); aperta, nel Vagrantfile chi esegue il blocco e da dove arriva `config` (2026-12-30)
 
 ### Ruby: `each` chiama il blocco con uno `yield` per elemento
 - **Fonte:** [[lezione-ruby-vagrantfile|Lezione Ruby]] passo 7

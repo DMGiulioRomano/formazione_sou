@@ -31,6 +31,23 @@ Nel `Vagrantfile` scrivo invece come deve essere la macchina. I comandi e il lor
 
 La differenza che pesa di più è la prima. `make lab-crea` mi dà una macchina vuota con il DVD inserito, e l'installazione resta da fare. `vagrant up` mi dà un sistema in cui si può già entrare.
 
+## Quali comandi lancia `vagrant up`
+
+Con il provider VirtualBox, Vagrant 2.4.9 lancia `VBoxManage` come i miei script. La documentazione lo dice solo per `vb.memory`, `vb.cpus` e `vb.customize`; il resto viene dal codice del provider (`plugins/providers/virtualbox`). `ID` è l'identificativo in `.vagrant/`. Mancano i comandi di sola lettura (`showvminfo`, `list`).
+
+| Fase | Vagrant | `crea-lab.sh` |
+|---|---|---|
+| Creare, solo la prima volta | `import box.ovf --vsys 0 --vmname …` | `createvm`, `createmedium`, `storagectl`, `storageattach` |
+| Nome e MAC, solo la prima volta | `modifyvm ID --name …`, `modifyvm ID --macaddress1 …` | il nome è in `createvm`, il MAC lo sceglie VirtualBox |
+| Cartella condivisa | `sharedfolder add ID --name vagrant --hostpath …` | — |
+| Rete | `modifyvm ID --nic1 nat …` | `modifyvm --nic1` |
+| Porta per ssh | `modifyvm ID --natpf1 ssh,tcp,127.0.0.1,2222,,22` | — |
+| RAM e CPU | `modifyvm ID --memory 1024`, `modifyvm ID --cpus 1` | `modifyvm --memory --cpus` |
+| Accendere | `startvm ID --type headless` | `startvm --type` |
+| Dopo l'avvio | via ssh: chiave nuova (la prima volta), nome host, montaggio di `/vagrant`, provisioning | — |
+
+Rete, porte, RAM e CPU vengono riapplicate a ogni avvio: per questo una modifica al `Vagrantfile` arriva alla VM con `vagrant reload`. Nei miei script `modifyvm` sta solo in `crea-lab.sh`: se cambio `RAM_MB` in `config.sh`, `make start` accende la VM con la RAM di prima.
+
 ## Quando uso quale
 
 I miei script servono quando voglio vedere i passaggi: installare Rocky o Arch da zero, aggiungere dischi per provare LVM, costruire il banco di networking con i cloni collegati. Vagrant serve quando la macchina è solo il posto in cui far girare qualcosa e un'altra persona deve poterla ricreare, come nello step 9.

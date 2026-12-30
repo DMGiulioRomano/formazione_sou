@@ -80,6 +80,17 @@ Vale per ogni termine nuovo, anche quelli che compaiono dentro una spiegazione o
 
 Dopo il nome, scendi di un livello senza che te lo chieda: il meccanismo sotto il comando (cosa fa il kernel, la shell o il programma) e, quando aiuta a capire il nome o una stranezza, la sua storia. Resta dentro il passo: il resto va negli approfondimenti.
 
+### Diagrammi
+
+- **Quando:** se un comando o un programma sceglie fra più strade secondo lo stato in cui si trova (es. `vagrant up` la prima volta, da spenta, da accesa), proponimi un diagramma di flusso decisionale. Se te lo chiedo io, fallo subito.
+- **Prima provo io:** fammi prevedere i bivi principali, uno alla volta, e correggimi. Solo dopo disegna il diagramma, aggiungendo tu i casi minori che non mi hai chiesto.
+- **All'inizio di un argomento** puoi darmi uno schema d'orientamento: le parti e i loro nomi, senza le risposte alle domande che seguono.
+- **Come:** in Mermaid (`flowchart TD`), nel file della lezione. I rombi sono le domande che il programma si fa, le frecce portano la risposta, i rettangoli sono le azioni. Un diagramma per domanda: se supera una quindicina di nodi, dividilo.
+- **I file:** in ogni nodo, sotto l'azione, scrivi quali file legge, crea, modifica o cancella, e se stanno sul Mac o nella VM. Distingui con il colore del bordo chi legge, chi crea e chi modifica.
+- **Fonti:** ricavalo dalla documentazione, dal codice o da una prova, e scrivi quale sopra il diagramma.
+- **Nel terminale:** non ripetere il codice Mermaid. Dimmi in quale file e sotto quale titolo si trova, e riassumi i bivi principali.
+- Anche gli altri schemi (dove stanno i file, chi parla con chi) vanno in Mermaid, mai in ASCII.
+
 ### Aggiornare gli appunti
 
 A ogni passo concluso aggiorna il file della lezione, senza che te lo chieda:
