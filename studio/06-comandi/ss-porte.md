@@ -16,6 +16,9 @@ ss -tln
 - **`t`**: solo TCP.
 - **`l`**: solo in ascolto (*listening*).
 - **`n`**: indirizzi e porte in numeri (*numeric*).
+- **`u`** al posto di `t`: UDP. Lo stato è `UNCONN` (*unconnected*), perché UDP non ha connessioni da aspettare.
+- **`p`**: il programma e il suo PID (*process*); per quelli degli altri utenti serve `sudo`.
+- **`'sport = :80'`** in fondo: solo i socket di quella porta locale.
 
 Se lo schermo taglia l'output:
 
@@ -36,7 +39,11 @@ ss -tln | awk '{print $1, $4}'
 |---|---|
 | `0.0.0.0` | tutti gli indirizzi IPv4 della macchina |
 | `[::]` | tutti gli indirizzi IPv6 della macchina |
+| `*` | tutti, IPv4 e IPv6: un socket IPv6 che riceve anche le chiamate IPv4 (*dual-stack*) |
+| un indirizzo della macchina, come `192.168.20.20` | solo chi chiama quell'indirizzo: dalla macchina stessa, `127.0.0.1` non risponde |
 | `127.0.0.1`, `127.0.0.53` | solo dalla macchina stessa |
+
+Da fuori, un servizio che ascolta solo in locale è uguale a uno spento: tutti e due danno «connessione rifiutata» → [[porte-tcp-udp|Porte, TCP e UDP]].
 
 ## Esempio: Arch con `sshd` e `systemd-resolved`
 
