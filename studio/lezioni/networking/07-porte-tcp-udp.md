@@ -142,6 +142,7 @@ Poi apri cinque terminali: il Mac; la Arch, con `ssh remoto@192.168.56.10`; la R
 > |---|---|
 > | `0.0.0.0` | chiunque arrivi a uno qualsiasi degli indirizzi IPv4 della macchina |
 > | `[::]` | lo stesso, per IPv6: è la seconda riga di `sshd` |
+> | `*` | tutti e due insieme: un socket IPv6 che riceve anche le chiamate IPv4. Molti server web compaiono così, e una riga `0.0.0.0` non c'è |
 > | `192.168.20.20` | solo chi chiama quell'indirizzo |
 > | `127.0.0.1` | solo i programmi della macchina stessa: è il loopback, e dal cavo non ci si arriva |
 >
@@ -265,6 +266,8 @@ Riempi la prima riga della tabella.
 > | Dove si ripara | nel firewall della Rocky | sulla macchina o sul suo cavo |
 >
 > Il kernel della Arch traduce tutti e due gli ICMP nello stesso errore, `EHOSTUNREACH`, che ha una frase sola: «No route to host». **La frase la sceglie il client, il motivo sta nel pacchetto.** Per questo davanti a questo messaggio si guarda il mittente dell'ICMP.
+>
+> **E se l'ICMP non c'è?** Allora l'ha detto il tuo stesso kernel. Succede quando il server è sulla **tua** rete: a cercarlo con ARP non è un router, sei tu, e dopo circa tre secondi senza risposta l'errore te lo dai da solo. La frase è identica, sul cavo ci sono solo le tue domande ARP. La causa è la stessa di `.99`: la macchina non c'è, è spenta o ha il cavo staccato.
 >
 > `curl` dice ancora meno: `curl: (7) Failed to connect to 192.168.20.20:8080 after … ms: Could not connect to server`, codice 7. Al passo 4 vedrai che è la stessa frase anche per un caso molto diverso.
 
@@ -453,7 +456,7 @@ Se `ss` non mostra nessuna riga il programma sta ancora partendo: ripeti l'ultim
 > `nc -l` (*listen*) mette in ascolto `nc` stesso: è il modo più veloce di avere un servizio finto. Serve una connessione sola e poi esce; con `-lk` (*keep open*, «tieni aperto») resta lì.
 
 > [!check]- Verifica
-> Tutte e due le volte `Address already in use`, «indirizzo già in uso», codice 2: `Ncat: bind to 0.0.0.0:8080: Address already in use. QUITTING.` Il kernel dà una porta a un programma solo. Vale anche per `127.0.0.1`, perché `0.0.0.0` lo comprende già. Un servizio che trova la porta occupata di solito si ferma, e lascia questa frase nel suo registro (`journalctl -u <servizio>`).
+> Tutte e due le volte `Address already in use`, «indirizzo già in uso», codice 2: `Ncat: bind to 0.0.0.0:8080: Address already in use. QUITTING.` Il kernel dà a un programma solo la **coppia** indirizzo e porta. Vale anche per `127.0.0.1:8080`, perché `0.0.0.0` lo comprende già. Due indirizzi diversi, come `127.0.0.1` e `192.168.20.20`, sono due coppie: la stessa porta può averla un programma per ciascuno, e `ss` ne mostra due righe. Un servizio che trova la porta occupata di solito si ferma, e lascia questa frase nel suo registro (`journalctl -u <servizio>`).
 
 **Il riavvio.** Adesso la bacheca si apre da tutti. Resta da sapere se domattina sarà ancora così.
 
@@ -472,7 +475,7 @@ Se `ss` non mostra nessuna riga il programma sta ancora partendo: ripeti l'ultim
 > make rete-avvia
 > ```
 >
-> Fra il primo e il terzo comando aspetta che `rete-stato` le dia tutte `poweroff`. Le sessioni SSH si chiudono, e anche `tcpdump`: quando le VM sono tornate rientra nei quattro terminali e riaccendilo.
+> Fra il primo e il terzo comando aspetta che `rete-stato` le dia tutte `poweroff`. Le sessioni SSH si chiudono, e anche `tcpdump`: quando le VM sono tornate rientra nei quattro terminali e riaccendilo. Comincia le prove quando si entra anche nella Rocky, e se il sito non risponde ripeti dopo qualche secondo: SSH è pronto prima di lui, e un servizio che sta partendo dà la stessa «rifiutata» di uno spento.
 
 > [!example]- Sulla Arch, dopo il riavvio
 > ```sh
@@ -632,7 +635,7 @@ Il secondo `ip route show` non stampa niente, e il sito si riapre.
 
 I tre netcat danno codice 0 se si collegano e 1 negli altri casi. Il nome `nc` non dice quale hai davanti: sulla Rocky è `ncat`, su una Debian dipende dal pacchetto installato, sulla Arch di questa lezione non c'è.
 
-**I nomi di chi fa le scansioni.** Chi prova le porte una per una, con un programma come `nmap` o con uno script tuo nel [[laboratorio-port-scanner|laboratorio port scanner]], raggruppa i quattro esiti in tre stati (`man nmap`, sulla Arch):
+**I nomi di chi fa le scansioni.** Chi prova le porte una per una, con un programma come `nmap` o con uno script tuo nel [[laboratorio-port-scanner|laboratorio port scanner]], raggruppa i quattro esiti in tre stati (sono nel manuale, [`nmap(1)`](https://man.archlinux.org/man/nmap.1): sulla Arch il comando `man` c'è solo se hai installato `man-db`):
 
 | Stato | Esito | Cosa vuol dire |
 |---|---|---|
@@ -640,7 +643,7 @@ I tre netcat danno codice 0 se si collegano e 1 negli altri casi. Il nome `nc` n
 | **chiusa** (*closed*) | rifiutata | la macchina risponde, su quella porta non ascolta nessuno |
 | **filtrata** (*filtered*) | scaduta, o irraggiungibile per un ICMP | qualcosa in mezzo impedisce di sapere se è aperta o chiusa |
 
-Una porta chiusa costa un attimo, una filtrata costa tutto il tempo di attesa: è il motivo per cui il tempo massimo lo scegli tu.
+Una porta chiusa costa un attimo; una filtrata da chi scarta in silenzio costa tutto il tempo di attesa: è il motivo per cui il tempo massimo lo scegli tu.
 
 ---
 
@@ -783,16 +786,16 @@ Anche una frase incoraggiante può voler dire «niente». L'`nc` di OpenBSD con 
 | Il client dice | Cosa è già escluso | Comincia da |
 |---|---|---|
 | Rifiutata | strada, macchina spenta, firewall che scarta | 1: chi ascolta, e su quale indirizzo |
-| Irraggiungibile | niente, finché non sai chi l'ha detto | 4: chi manda l'ICMP? Se è il server, il 3; se è un router, la macchina o il suo cavo |
+| Irraggiungibile | niente, finché non sai chi l'ha detto | 4: chi manda l'ICMP? Se è il server, il 3; se è un router, la macchina o il suo cavo. Se l'ICMP non c'è sei sulla stessa rete del server: di nuovo la macchina o il suo cavo |
 | Scaduta, non si è collegato | che sul server vada tutto bene non è escluso | 4: fin dove arriva il `SYN`? |
-| Collegato, ma nessuna risposta | strada, firewall, indirizzo di ascolto | 1: il programma, il suo registro, `Recv-Q` |
+| Collegato, ma nessuna risposta | firewall, indirizzo di ascolto, e la strada per i pacchetti piccoli | 1: il programma, il suo registro, `Recv-Q`. Se il programma sta bene, 4: la risposta parte e si perde? I pacchetti pieni possono fermarsi dove quelli della stretta di mano passano: è la lezione 09 |
 | Nome non trovato | tutto il resto è ancora da provare | 5: la [[06-dns\|lezione 06]] |
 
 > [!check]- La tabella piena, per confronto
 > | Esito | Che cosa vede il client | Che cosa passa sul cavo | Chi ha risposto | Che cosa ne deduci |
 > |---|---|---|---|---|
 > | Riuscita | `Connected`; la pagina, codice 0 | `SYN`, `SYN` e `ACK`, `ACK`, poi i dati | il kernel del server, e poi il programma | strada, firewall e ascolto vanno bene; che il programma sia sano lo dice la pagina |
-> | Irraggiungibile | `No route to host` | `SYN`, e torna un ICMP *unreachable* | il firewall del server, o un router: lo dice il mittente dell'ICMP | qualcuno l'ha fermata e te lo dice |
+> | Irraggiungibile | `No route to host` | `SYN`, e torna un ICMP *unreachable*; sulla rete del server, solo domande ARP | il firewall del server, o un router: lo dice il mittente dell'ICMP. Senza ICMP, il kernel del client | qualcuno l'ha fermata e te lo dice |
 > | Rifiutata | `Connection refused` | `SYN`, e torna un `RST` | il kernel del server | la rete funziona e la macchina è viva: nessuno ascolta su quell'indirizzo e quella porta |
 > | Scaduta | `TIMEOUT`, dopo l'attesa che hai scelto tu | `SYN` ripetuti, e non torna niente | nessuno | i pacchetti si perdono da qualche parte, all'andata o al ritorno, o il server ha la fila piena: va cercato dove |
 
@@ -863,6 +866,8 @@ Sulla Arch il nome si risolve, e la connessione è rifiutata: codice 7 per `curl
 > systemctl is-active sito firewalld
 > systemctl is-enabled sito firewalld
 > ```
+
+Dopo il riavvio aspetta di entrare nella Rocky, e al primo «rifiutata» ripeti dopo qualche secondo: il sito parte dopo SSH.
 
 La Arch stampa `Sito della filiale`, codice 0. `ss` dà una riga sola, `0.0.0.0:80`, e il suo `pid` è lo stesso numero di `MainPID` («il PID del processo principale» del servizio). Poi `active` due volte, `enabled` due volte. Se la pagina si apre ma una di queste cose non torna, o se dopo il riavvio il sito è di nuovo giù, la riparazione non è finita.
 

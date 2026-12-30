@@ -39,6 +39,7 @@ ss -tln | awk '{print $1, $4}'
 |---|---|
 | `0.0.0.0` | tutti gli indirizzi IPv4 della macchina |
 | `[::]` | tutti gli indirizzi IPv6 della macchina |
+| `*` | tutti, IPv4 e IPv6: un socket IPv6 che riceve anche le chiamate IPv4 (*dual-stack*) |
 | un indirizzo della macchina, come `192.168.20.20` | solo chi chiama quell'indirizzo: dalla macchina stessa, `127.0.0.1` non risponde |
 | `127.0.0.1`, `127.0.0.53` | solo dalla macchina stessa |
 

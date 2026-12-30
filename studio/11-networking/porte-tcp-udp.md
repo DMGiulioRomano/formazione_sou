@@ -17,13 +17,14 @@ Davanti a un servizio che non risponde la domanda è: **chi ha risposto, e con c
 |---|---|---|---|---|
 | Riuscita | `Connected to …` | `SYN` e `ACK` | il kernel del server | strada, firewall e ascolto a posto. Che il programma stia bene lo dice solo la sua risposta |
 | Rifiutata | `Connection refused` | `RST` | il kernel del server | rete a posto, macchina viva: su quell'indirizzo e quella porta non ascolta nessuno |
-| Irraggiungibile | `No route to host` | ICMP *Destination Unreachable* | un firewall, o un router: lo dice il mittente dell'ICMP | qualcuno l'ha fermata, e lo dice |
+| Irraggiungibile | `No route to host` | ICMP *Destination Unreachable* | un firewall, o un router: lo dice il mittente dell'ICMP. Se l'ICMP non c'è, il kernel del client | qualcuno l'ha fermata, e lo dice |
 | Scaduta | `TIMEOUT` | niente, e il `SYN` si ripete | nessuno | un firewall che scarta, una rotta sbagliata, una macchina spenta oltre un router che non lo dice, un server con la fila piena |
 
 - «Rifiutata» è l'errore che dice di più: per arrivare a un `RST` il pacchetto ha fatto tutta la strada, e la risposta è tornata.
 - «Scaduta» è l'errore che dice di meno. Si cerca con `tcpdump` in più punti: il guasto sta fra l'ultimo posto in cui il `SYN` si vede e il primo in cui non si vede più.
+- «Irraggiungibile» senza un ICMP sul cavo: il server è sulla stessa rete del client, che lo cerca da solo con ARP e dopo circa tre secondi rinuncia. La macchina non c'è, è spenta o ha il cavo staccato.
 - La frase la sceglie il programma. `curl` usa la stessa, `Could not connect to server` con codice 7, per «rifiutata» e «irraggiungibile»; con `-v` scrive il motivo.
-- Con «scaduta» `curl` dà codice 28, e la frase dice fin dove è arrivato: `Connection timed out` non si è collegato, `Operation timed out … with 0 bytes received` si è collegato e il programma non ha risposto. Nel secondo caso si guarda il programma: `Recv-Q` in `ss` conta le connessioni che non ha ancora preso, `Send-Q` quante ce ne stanno in fila (*backlog*). A fila piena il kernel non risponde più ai `SYN`, e l'esito diventa «scaduta» anche se la rete è a posto.
+- Con «scaduta» `curl` dà codice 28, e la frase dice fin dove è arrivato: `Connection timed out` non si è collegato, `Operation timed out … with 0 bytes received` si è collegato e il programma non ha risposto. Nel secondo caso si guarda prima il programma: `Recv-Q` in `ss` conta le connessioni che non ha ancora preso, `Send-Q` quante ce ne stanno in fila (*backlog*). A fila piena il kernel non risponde più ai `SYN`, e l'esito diventa «scaduta» anche se la rete è a posto. Se il programma sta bene, la risposta può perdersi per strada: i pacchetti pieni si fermano dove quelli piccoli della stretta di mano passano.
 - Un firewall può essere configurato per rispondere con un `RST`, e allora imita una porta chiusa.
 
 Gli scanner li chiamano **aperta** (riuscita), **chiusa** (rifiutata) e **filtrata** (scaduta, o fermata da un ICMP).
@@ -39,9 +40,10 @@ Gli scanner li chiamano **aperta** (riuscita), **chiusa** (rifiutata) e **filtra
 | `127.0.0.1` | `127.0.0.1`, dalla macchina stessa |
 | un indirizzo della macchina | quell'indirizzo, e nessun altro: neanche `127.0.0.1` |
 | `0.0.0.0` | qualunque indirizzo IPv4 della macchina |
+| `*` (in `ss`) | qualunque indirizzo, IPv4 e IPv6: è un socket solo per tutti e due |
 
 - «Sul server funziona» vale solo se la prova è stata fatta con l'indirizzo che usano gli altri.
-- Una porta si dà a un programma solo: il secondo riceve `Address already in use`. `0.0.0.0` comprende tutti gli indirizzi, quindi si scontra anche con `127.0.0.1`.
+- La coppia indirizzo e porta si dà a un programma solo: il secondo riceve `Address already in use`. Su due indirizzi diversi la stessa porta può averla un programma per ciascuno. `0.0.0.0` comprende tutti gli indirizzi, quindi si scontra anche con `127.0.0.1`.
 - Il file di configurazione dice cosa vuoi, [[ss-porte|ss]] dice cosa c'è. Con systemd fra i due ci sono `daemon-reload` e `restart`.
 - «Adesso» e «al prossimo avvio» si decidono a parte: `start` ed `enable` per il servizio, `--reload` e `--permanent` per `firewalld`.
 

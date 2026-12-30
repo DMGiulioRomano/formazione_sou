@@ -322,7 +322,7 @@ aliases:
 
 **Fila delle connessioni (backlog):** le connessioni che il kernel ha già aperto e il programma non ha ancora preso; in `ss`, sulla riga di un socket in ascolto, `Recv-Q` le conta e `Send-Q` è il limite → [[07-porte-tcp-udp|Networking 07]].
 
-**`bind`:** la chiamata con cui un programma sceglie l'indirizzo e la porta su cui ascoltare; `0.0.0.0` vuol dire tutti gli indirizzi IPv4 della macchina. Se la porta è già presa: `Address already in use` → [[07-porte-tcp-udp|Networking 07]].
+**`bind`:** la chiamata con cui un programma sceglie l'indirizzo e la porta su cui ascoltare; `0.0.0.0` vuol dire tutti gli indirizzi IPv4 della macchina. Se quell'indirizzo con quella porta è già preso: `Address already in use` → [[07-porte-tcp-udp|Networking 07]].
 
 **Stretta di mano a tre (three-way handshake):** l'apertura di una connessione TCP: `SYN`, `SYN` con `ACK`, `ACK`. La fanno i due kernel, prima che il programma lo sappia → [[07-porte-tcp-udp|Networking 07]].
 
