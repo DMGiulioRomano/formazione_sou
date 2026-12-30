@@ -458,6 +458,10 @@ aliases:
 
 **Provider (Vagrant):** il programma che crea davvero le macchine, comandato da Vagrant; qui VirtualBox → [[lezione-vagrant|Vagrant]].
 
+**Provisioner (Vagrant):** «chi rifornisce»; ciò che configura la macchina dopo che il provider l'ha creata, per esempio uno script shell → [[lezione-vagrant|Vagrant]].
+
+**Provisioning:** «rifornimento»; la preparazione automatica di una macchina appena creata (pacchetti, file di configurazione, utenti, servizi), fatta da uno script e non a mano → [[lezione-vagrant|Vagrant]].
+
 **Imperativo / dichiarativo:** nel primo caso scrivo i passi da eseguire, nel secondo il risultato voluto, e i passi li decide il programma → [[vagrant-e-makefile|Vagrant e il mio Makefile]].
 
 **Interpolazione (Ruby):** inserimento del valore di un'espressione in una stringa con `#{…}`, solo fra virgolette doppie; in Bash l'equivalente è l'espansione dei parametri → [[lezione-ruby-vagrantfile|Ruby]].
@@ -493,3 +497,13 @@ aliases:
 **Box (Vagrant):** un disco con il sistema già installato, più i metadati, da cui Vagrant crea le macchine; sta in `~/.vagrant.d/boxes` → [[lezione-vagrant|Vagrant]].
 
 **`.vagrant/`:** lo stato di un progetto Vagrant su questo computer: l'`id` della VM e la chiave privata, non il disco. Non va su git → [[lezione-vagrant|Vagrant]].
+
+**Caricare / montare:** si *carica* un programma o il kernel, copiandolo dal disco in RAM per eseguirlo; si *monta* un filesystem, collegandolo a una cartella → [[lezione-vagrant|Vagrant]].
+
+**`MemTotal`:** la RAM che il kernel può distribuire, in `/proc/meminfo`; è il `total` di `free`. È meno di quella installata, perché esclude ciò che il kernel riserva per sé all'avvio → [[lezione-vagrant|Vagrant]].
+
+**VDI / VMDK:** due formati di disco virtuale. VDI (*VirtualBox Disk Image*) è quello di VirtualBox, VMDK (*Virtual Machine Disk*) nasce con VMware ed è usato nelle macchine esportate in OVF, come le box → [[lezione-vagrant|Vagrant]].
+
+**OVF (*Open Virtualization Format*):** formato standard per descrivere una VM esportata, in XML; il disco sta in un file a parte → [[lezione-vagrant|Vagrant]].
+
+**Idempotente:** da *idem* («lo stesso») e *potens*; operazione che, eseguita più volte, lascia lo stesso risultato di una volta sola. Un'operazione saltata perché già fatta è un'altra cosa → [[lezione-vagrant|Vagrant]].

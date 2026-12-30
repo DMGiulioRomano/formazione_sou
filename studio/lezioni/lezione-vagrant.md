@@ -38,9 +38,9 @@ Ambiente: Vagrant 2.4.9, VirtualBox 7.2.20, box `bento/rockylinux-9` 202510.26.0
 | # | Passo | Stato |
 |---|---|---|
 | 1 | `Vagrantfile` e `.vagrant/`: la descrizione e lo stato | ✅ |
-| 2 | Leggere e scrivere un Vagrantfile | ⏳ |
-| 3 | Il provisioner shell: chi esegue, dove, quando | — |
-| 4 | Lo stesso script due volte: l'idempotenza | — |
+| 2 | Leggere e scrivere un Vagrantfile | ✅ |
+| 3 | Il provisioner shell: chi esegue, dove, quando | ✅ |
+| 4 | Lo stesso script due volte: l'idempotenza | ⏳ |
 | 5 | Quando il provisioning fallisce | — |
 | 6 | Un servizio che resta: `/vagrant`, systemd, SELinux | — |
 | 7 | Raggiungere il servizio dal Mac | — |
@@ -154,9 +154,383 @@ end
 > **R.** `id`, e `config.vm.hostname = "uno"`. ✅ Compare anche `private_key`: Vagrant sostituisce la chiave pubblica nota della box con una coppia nuova.
 
 > **D4.** `Fixed port collision for 22 => 2222. Now on port 2200`: chi usa già la 2222 sul Mac?
-> **R.** Ancora aperta.
+> **R.** `lab-rocky`. ✅ Il suo inoltro è `127.0.0.1:2222` → 22, e su un indirizzo una porta può ascoltarla un solo processo. Vagrant usa la 2222 per abitudine; se è occupata ne prende una libera fra 2200 e 2250.
 
-Da riprendere da qui: la D4, `vagrant ssh -c 'hostname; free -m; nproc'`, poi la RAM a 1536 e la domanda 2 del passo.
+> **D5.** `uno` esiste ed è spenta: `vagrant up` importa di nuovo la box o riaccende la stessa macchina?
+> **R.** Riaccende la stessa, perché in `.vagrant/` trova l'`id` di una VM che c'è già. ✅ Conta l'`id`, non la cartella: dopo `vagrant validate` la cartella c'era, ma senza `id`.
+
+> **D6.** Che cosa stampa `vagrant ssh -c 'hostname; free -m; nproc'`?
+> **R.** `uno`, circa 1024, 1. ✅ Il totale è 957. Con `lab-rocky` spenta, la porta è tornata la 2222.
+
+> **D7.** Perché 957 e non 1024?
+> **R.** Avevo pensato a unità diverse, decimali e binarie: no, 1024 MB sarebbero 977 MiB. Con un indizio: il kernel sta anche lui in RAM. ◐ La VM riceve 1048120 kB, cioè 1024 MiB (`dmesg`), ma `free` mostra `MemTotal`, che esclude il codice e le strutture del kernel: 980232 kB. Lessico: il kernel viene *caricato* in RAM, non *montato*.
+
+> **D8.** Con `uno` accesa porto `vb.memory` a 1536: la RAM cambia subito? Con che cosa applico la modifica?
+> **R.** Non lo sapevo, avevo proposto `VBoxManage modifyvm`. ◐ È il comando che lancia Vagrant, ma a VM spenta, nella fase *pre-boot*: arrivato al riavvio con l'output di `vagrant up`, e a `vagrant reload` con `vagrant --help`.
+
+> **D9.** Basterebbe `sudo reboot` dentro la VM?
+> **R.** No: deve essere Vagrant a riavviare, perché è lui che legge il `Vagrantfile`. ✅
+
+> **D10.** Dopo il `reload`, quanto dà `free -m`, e un file nella home c'è ancora?
+> **R.** Il file c'è: `reload` non tocca il disco, e lo spegnimento regolare scrive la page cache. ✅ Per la RAM avevo detto 1024, poi 1469 (1536 − 67). ◐ Il valore è 1459: la parte riservata al kernel cresce con la RAM, 67 MiB prima e 77 adesso.
+
+> **Domanda mia.** Quali comandi lancia `vagrant up`, e in che cosa differisce dal mio Makefile?
+> **R.** `VBoxManage`, come i miei script, ma ripete `modifyvm` a ogni avvio. Tabella in [[vagrant-e-makefile|Vagrant e il mio Makefile]].
+
+> **Domanda mia.** Che cosa è già fatto e resta uguale, e che cosa posso configurare?
+> **R.** Dalla box arrivano il disco con il sistema e i valori predefiniti dell'hardware, scritti in `box.ovf` (3072 MB, 2 CPU). Il `Vagrantfile` cambia ciò che nomina: RAM, CPU, rete, porte, nome host e cartelle a ogni avvio; la box e il provisioning contano alla creazione. I file che creo nella VM restano fino a `destroy`.
+
+### Dove stanno le cose sul Mac
+
+```mermaid
+flowchart TD
+    subgraph BOX["LA BOX, una per tutti i progetti<br/>~/.vagrant.d/boxes/…/virtualbox/"]
+        B1["disk001.vmdk · 732,4 MB<br/>sistema già installato, compresso"]
+        B2["box.ovf · 11,9 KB<br/>hardware predefinito: 3072 MB, 2 CPU"]
+        B3["Vagrantfile della box · 258 byte<br/>MAC predefinito"]
+    end
+    subgraph PRG["IL PROGETTO<br/>~/prove-vagrant/uno/"]
+        P1["Vagrantfile · 187 byte<br/>box, nome host, RAM, CPU"]
+        P2[".vagrant/…/id · 36 byte<br/>quale VM è la mia"]
+        P3[".vagrant/…/private_key · 400 byte<br/>chiave per vagrant ssh"]
+    end
+    subgraph VM["LA VM<br/>~/VirtualBox VMs/uno_default_…/"]
+        V1["disk001.vmdk · 1,8 GB, 64 GiB visti dalla VM<br/>copia della box più ciò che scrivo io (prova.txt)"]
+        V2["uno_default_….vbox · 7,9 KB<br/>hardware di questa VM: 1536 MB, 1 CPU"]
+    end
+    B1 -->|"import, solo alla creazione"| V1
+    B2 -->|"import, solo alla creazione"| V2
+    P1 -->|"modifyvm, a ogni up da spenta e reload"| V2
+    P2 -.->|"stesso identificativo"| V2
+```
+
+`vagrant destroy` cancella il riquadro della VM, disco compreso. La box e il `Vagrantfile` restano. Dimensioni del 2026-12-30.
+
+Che cosa c'è dentro i file (si aprono con un clic; i due lunghi scorrono nel loro riquadro):
+
+> [!example]- `Vagrantfile` del progetto · 187 byte
+> ```ruby
+> Vagrant.configure("2") do |config|
+>   config.vm.box="bento/rockylinux-9"
+>   config.vm.hostname="uno"
+> 
+>   config.vm.provider "virtualbox" do |vb|
+>     vb.memory=1536 
+>     vb.cpus=1
+>   end
+> end
+> ```
+
+> [!example]- `.vagrant/machines/default/virtualbox/id` · 36 byte
+> ```text
+> 558f5c8a-7aa5-4620-bf3d-35060996fb0c
+> ```
+
+> [!example]- `Vagrantfile` della box · 258 byte
+> ```ruby
+> # The contents below were provided by the Packer Vagrant post-processor
+> 
+> Vagrant.configure("2") do |config|
+>   config.vm.base_mac = "0800276F16B4"
+> end
+> 
+> 
+> # The contents below (if any) are custom contents provided by the
+> # Packer template during image build.
+> ```
+
+> [!example]- `uno_default_1798564166403_2735.vbox`, la VM di adesso · 7,9 KB
+> <div style="max-height: 320px; overflow: auto;"><pre>&lt;?xml version="1.0"?&gt;
+> &lt;!--
+> ** DO NOT EDIT THIS FILE.
+> ** If you make changes to this file while any VirtualBox related application
+> ** is running, your changes will be overwritten later, without taking effect.
+> ** Use VBoxManage or the VirtualBox Manager GUI to make changes.
+> **
+> ** Written by VirtualBox 7.2.20 (r175154)
+> --&gt;
+> &lt;VirtualBox xmlns="http://www.virtualbox.org/" version="1.19-macosx"&gt;
+>   &lt;Machine uuid="{558f5c8a-7aa5-4620-bf3d-35060996fb0c}" name="uno_default_1798564166403_2735" OSType="Oracle_64" snapshotFolder="Snapshots" lastStateChange="2026-12-30T15:38:16Z"&gt;
+>     &lt;MediaRegistry&gt;
+>       &lt;HardDisks&gt;
+>         &lt;HardDisk uuid="{c65ea238-7590-445e-aed4-88825d1773c5}" location="rockylinux-9.6-amd64-disk001.vmdk" format="VMDK" type="Normal"/&gt;
+>       &lt;/HardDisks&gt;
+>     &lt;/MediaRegistry&gt;
+>     &lt;ExtraData&gt;
+>       &lt;ExtraDataItem name="VBoxInternal2/SharedFoldersEnableSymlinksCreate/vagrant" value="1"/&gt;
+>     &lt;/ExtraData&gt;
+>     &lt;Hardware&gt;
+>       &lt;Memory RAMSize="1536"/&gt;
+>       &lt;Boot&gt;
+>         &lt;Order position="1" device="HardDisk"/&gt;
+>         &lt;Order position="2" device="DVD"/&gt;
+>         &lt;Order position="3" device="None"/&gt;
+>         &lt;Order position="4" device="None"/&gt;
+>       &lt;/Boot&gt;
+>       &lt;Display controller="VMSVGA" VRAMSize="33"/&gt;
+>       &lt;Firmware/&gt;
+>       &lt;BIOS&gt;
+>         &lt;IOAPIC enabled="true"/&gt;
+>         &lt;SmbiosUuidLittleEndian enabled="true"/&gt;
+>         &lt;AutoSerialNumGen enabled="true"/&gt;
+>       &lt;/BIOS&gt;
+>       &lt;Network&gt;
+>         &lt;Adapter slot="0" enabled="true" MACAddress="0800276F16B4" type="82540EM"&gt;
+>           &lt;NAT localhost-reachable="true"&gt;
+>             &lt;DNS use-proxy="true"/&gt;
+>             &lt;Forwarding name="ssh" proto="1" hostip="127.0.0.1" hostport="2222" guestport="22"/&gt;
+>           &lt;/NAT&gt;
+>         &lt;/Adapter&gt;
+>         &lt;!-- schede 8-35, spente: tolte --&gt;
+>       &lt;/Network&gt;
+>       &lt;AudioAdapter driver="Null"/&gt;
+>       &lt;SharedFolders&gt;
+>         &lt;SharedFolder name="vagrant" hostPath="~/prove-vagrant/uno" writable="true" autoMount="false"/&gt;
+>       &lt;/SharedFolders&gt;
+>       &lt;Clipboard/&gt;
+>       &lt;GuestProperties&gt;
+>         &lt;GuestProperty name="/VirtualBox/HostInfo/GUI/LanguageID" value="en_US" timestamp="1761334711864178000" flags="RDONLYGUEST"/&gt;
+>       &lt;/GuestProperties&gt;
+>       &lt;StorageControllers&gt;
+>         &lt;StorageController name="IDE Controller" type="PIIX4" PortCount="2" useHostIOCache="true" Bootable="true"/&gt;
+>         &lt;StorageController name="SATA Controller" type="AHCI" PortCount="14" useHostIOCache="false" Bootable="true" IDE0MasterEmulationPort="0" IDE0SlaveEmulationPort="1" IDE1MasterEmulationPort="2" IDE1SlaveEmulationPort="3"&gt;
+>           &lt;AttachedDevice type="HardDisk" hotpluggable="false" port="0" device="0"&gt;
+>             &lt;Image uuid="{c65ea238-7590-445e-aed4-88825d1773c5}"/&gt;
+>           &lt;/AttachedDevice&gt;
+>         &lt;/StorageController&gt;
+>       &lt;/StorageControllers&gt;
+>       &lt;RTC localOrUTC="UTC"/&gt;
+>       &lt;Chipset type="ICH9"/&gt;
+>       &lt;CPU&gt;
+>         &lt;HardwareVirtExLargePages enabled="true"/&gt;
+>         &lt;PAE enabled="true"/&gt;
+>         &lt;LongMode enabled="true"/&gt;
+>         &lt;X2APIC enabled="true"/&gt;
+>       &lt;/CPU&gt;
+>     &lt;/Hardware&gt;
+>   &lt;/Machine&gt;
+> &lt;/VirtualBox&gt;</pre></div>
+
+> [!example]- `box.ovf`, l'hardware di partenza · 11,9 KB
+> <div style="max-height: 320px; overflow: auto;"><pre>&lt;?xml version="1.0"?&gt;
+> &lt;Envelope ovf:version="1.0" xml:lang="en-US" xmlns="http://schemas.dmtf.org/ovf/envelope/1" xmlns:ovf="http://schemas.dmtf.org/ovf/envelope/1" xmlns:rasd="http://schemas.dmtf.org/wbem/wscim/1/cim-schema/2/CIM_ResourceAllocationSettingData" xmlns:vssd="http://schemas.dmtf.org/wbem/wscim/1/cim-schema/2/CIM_VirtualSystemSettingData" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:vbox="http://www.virtualbox.org/ovf/machine"&gt;
+>   &lt;References&gt;
+>     &lt;File ovf:id="file1" ovf:href="rockylinux-9.6-amd64-disk001.vmdk"/&gt;
+>   &lt;/References&gt;
+>   &lt;DiskSection&gt;
+>     &lt;Info&gt;List of the virtual disks used in the package&lt;/Info&gt;
+>     &lt;Disk ovf:capacity="68719476736" ovf:diskId="vmdisk1" ovf:fileRef="file1" ovf:format="http://www.vmware.com/interfaces/specifications/vmdk.html#streamOptimized" vbox:uuid="408d22cb-8e63-47c7-83d3-2b64caadd851"/&gt;
+>   &lt;/DiskSection&gt;
+>   &lt;NetworkSection&gt;
+>     &lt;Info&gt;Logical networks used in the package&lt;/Info&gt;
+>     &lt;Network ovf:name="NAT"&gt;
+>       &lt;Description&gt;Logical network used by this appliance.&lt;/Description&gt;
+>     &lt;/Network&gt;
+>   &lt;/NetworkSection&gt;
+>   &lt;VirtualSystem ovf:id="rockylinux-9.6-amd64"&gt;
+>     &lt;Info&gt;A virtual machine&lt;/Info&gt;
+>     &lt;OperatingSystemSection ovf:id="109"&gt;
+>       &lt;Info&gt;The kind of installed guest operating system&lt;/Info&gt;
+>       &lt;Description&gt;Oracle_64&lt;/Description&gt;
+>       &lt;vbox:OSType ovf:required="false"&gt;Oracle_64&lt;/vbox:OSType&gt;
+>     &lt;/OperatingSystemSection&gt;
+>     &lt;VirtualHardwareSection&gt;
+>       &lt;Info&gt;Virtual hardware requirements for a virtual machine&lt;/Info&gt;
+>       &lt;System&gt;
+>         &lt;vssd:ElementName&gt;Virtual Hardware Family&lt;/vssd:ElementName&gt;
+>         &lt;vssd:InstanceID&gt;0&lt;/vssd:InstanceID&gt;
+>         &lt;vssd:VirtualSystemIdentifier&gt;rockylinux-9.6-amd64&lt;/vssd:VirtualSystemIdentifier&gt;
+>         &lt;vssd:VirtualSystemType&gt;virtualbox-2.2&lt;/vssd:VirtualSystemType&gt;
+>       &lt;/System&gt;
+>       &lt;Item&gt;
+>         &lt;rasd:Caption&gt;2 virtual CPUs&lt;/rasd:Caption&gt;
+>         &lt;rasd:Description&gt;Number of virtual CPUs&lt;/rasd:Description&gt;
+>         &lt;rasd:ElementName&gt;2 virtual CPUs&lt;/rasd:ElementName&gt;
+>         &lt;rasd:InstanceID&gt;1&lt;/rasd:InstanceID&gt;
+>         &lt;rasd:ResourceType&gt;3&lt;/rasd:ResourceType&gt;
+>         &lt;rasd:VirtualQuantity&gt;2&lt;/rasd:VirtualQuantity&gt;
+>       &lt;/Item&gt;
+>       &lt;Item&gt;
+>         &lt;rasd:AllocationUnits&gt;MegaBytes&lt;/rasd:AllocationUnits&gt;
+>         &lt;rasd:Caption&gt;3072 MB of memory&lt;/rasd:Caption&gt;
+>         &lt;rasd:Description&gt;Memory Size&lt;/rasd:Description&gt;
+>         &lt;rasd:ElementName&gt;3072 MB of memory&lt;/rasd:ElementName&gt;
+>         &lt;rasd:InstanceID&gt;2&lt;/rasd:InstanceID&gt;
+>         &lt;rasd:ResourceType&gt;4&lt;/rasd:ResourceType&gt;
+>         &lt;rasd:VirtualQuantity&gt;3072&lt;/rasd:VirtualQuantity&gt;
+>       &lt;/Item&gt;
+>       &lt;Item&gt;
+>         &lt;rasd:Address&gt;0&lt;/rasd:Address&gt;
+>         &lt;rasd:Caption&gt;ideController0&lt;/rasd:Caption&gt;
+>         &lt;rasd:Description&gt;IDE Controller&lt;/rasd:Description&gt;
+>         &lt;rasd:ElementName&gt;ideController0&lt;/rasd:ElementName&gt;
+>         &lt;rasd:InstanceID&gt;3&lt;/rasd:InstanceID&gt;
+>         &lt;rasd:ResourceSubType&gt;PIIX4&lt;/rasd:ResourceSubType&gt;
+>         &lt;rasd:ResourceType&gt;5&lt;/rasd:ResourceType&gt;
+>       &lt;/Item&gt;
+>       &lt;Item&gt;
+>         &lt;rasd:Address&gt;1&lt;/rasd:Address&gt;
+>         &lt;rasd:Caption&gt;ideController1&lt;/rasd:Caption&gt;
+>         &lt;rasd:Description&gt;IDE Controller&lt;/rasd:Description&gt;
+>         &lt;rasd:ElementName&gt;ideController1&lt;/rasd:ElementName&gt;
+>         &lt;rasd:InstanceID&gt;4&lt;/rasd:InstanceID&gt;
+>         &lt;rasd:ResourceSubType&gt;PIIX4&lt;/rasd:ResourceSubType&gt;
+>         &lt;rasd:ResourceType&gt;5&lt;/rasd:ResourceType&gt;
+>       &lt;/Item&gt;
+>       &lt;Item&gt;
+>         &lt;rasd:Address&gt;0&lt;/rasd:Address&gt;
+>         &lt;rasd:Caption&gt;sataController0&lt;/rasd:Caption&gt;
+>         &lt;rasd:Description&gt;SATA Controller&lt;/rasd:Description&gt;
+>         &lt;rasd:ElementName&gt;sataController0&lt;/rasd:ElementName&gt;
+>         &lt;rasd:InstanceID&gt;5&lt;/rasd:InstanceID&gt;
+>         &lt;rasd:ResourceSubType&gt;AHCI&lt;/rasd:ResourceSubType&gt;
+>         &lt;rasd:ResourceType&gt;20&lt;/rasd:ResourceType&gt;
+>       &lt;/Item&gt;
+>       &lt;Item&gt;
+>         &lt;rasd:AddressOnParent&gt;0&lt;/rasd:AddressOnParent&gt;
+>         &lt;rasd:Caption&gt;disk1&lt;/rasd:Caption&gt;
+>         &lt;rasd:Description&gt;Disk Image&lt;/rasd:Description&gt;
+>         &lt;rasd:ElementName&gt;disk1&lt;/rasd:ElementName&gt;
+>         &lt;rasd:HostResource&gt;ovf:/disk/vmdisk1&lt;/rasd:HostResource&gt;
+>         &lt;rasd:InstanceID&gt;6&lt;/rasd:InstanceID&gt;
+>         &lt;rasd:Parent&gt;5&lt;/rasd:Parent&gt;
+>         &lt;rasd:ResourceType&gt;17&lt;/rasd:ResourceType&gt;
+>       &lt;/Item&gt;
+>       &lt;Item&gt;
+>         &lt;rasd:AutomaticAllocation&gt;true&lt;/rasd:AutomaticAllocation&gt;
+>         &lt;rasd:Caption&gt;Ethernet adapter on 'NAT'&lt;/rasd:Caption&gt;
+>         &lt;rasd:Connection&gt;NAT&lt;/rasd:Connection&gt;
+>         &lt;rasd:ElementName&gt;Ethernet adapter on 'NAT'&lt;/rasd:ElementName&gt;
+>         &lt;rasd:InstanceID&gt;7&lt;/rasd:InstanceID&gt;
+>         &lt;rasd:ResourceSubType&gt;E1000&lt;/rasd:ResourceSubType&gt;
+>         &lt;rasd:ResourceType&gt;10&lt;/rasd:ResourceType&gt;
+>       &lt;/Item&gt;
+>     &lt;/VirtualHardwareSection&gt;
+>     &lt;vbox:Machine ovf:required="false" version="1.19-macosx" uuid="{16d8f4ac-d331-44cf-a72c-e0124996ed0a}" name="rockylinux-9.6-amd64" OSType="Oracle_64" snapshotFolder="Snapshots" lastStateChange="2025-10-24T19:51:27Z"&gt;
+>       &lt;ovf:Info&gt;Complete VirtualBox machine configuration in VirtualBox format&lt;/ovf:Info&gt;
+>       &lt;Hardware&gt;
+>         &lt;Memory RAMSize="3072"/&gt;
+>         &lt;Boot&gt;
+>           &lt;Order position="1" device="HardDisk"/&gt;
+>           &lt;Order position="2" device="DVD"/&gt;
+>           &lt;Order position="3" device="None"/&gt;
+>           &lt;Order position="4" device="None"/&gt;
+>         &lt;/Boot&gt;
+>         &lt;Display controller="VMSVGA" VRAMSize="33"/&gt;
+>         &lt;Firmware/&gt;
+>         &lt;BIOS&gt;
+>           &lt;IOAPIC enabled="true"/&gt;
+>           &lt;SmbiosUuidLittleEndian enabled="true"/&gt;
+>           &lt;AutoSerialNumGen enabled="true"/&gt;
+>         &lt;/BIOS&gt;
+>         &lt;Network&gt;
+>           &lt;Adapter slot="0" enabled="true" MACAddress="0800276F16B4" type="82540EM"&gt;
+>             &lt;NAT localhost-reachable="true"/&gt;
+>           &lt;/Adapter&gt;
+>           &lt;!-- schede 8-35, spente: tolte --&gt;
+>         &lt;/Network&gt;
+>         &lt;AudioAdapter driver="Null"/&gt;
+>         &lt;Clipboard/&gt;
+>         &lt;GuestProperties&gt;
+>           &lt;GuestProperty name="/VirtualBox/HostInfo/GUI/LanguageID" value="en_US" timestamp="1761334711864178000" flags="RDONLYGUEST"/&gt;
+>         &lt;/GuestProperties&gt;
+>         &lt;StorageControllers&gt;
+>           &lt;StorageController name="IDE Controller" type="PIIX4" PortCount="2" useHostIOCache="true" Bootable="true"/&gt;
+>           &lt;StorageController name="SATA Controller" type="AHCI" PortCount="14" useHostIOCache="false" Bootable="true" IDE0MasterEmulationPort="0" IDE0SlaveEmulationPort="1" IDE1MasterEmulationPort="2" IDE1SlaveEmulationPort="3"&gt;
+>             &lt;AttachedDevice type="HardDisk" hotpluggable="false" port="0" device="0"&gt;
+>               &lt;Image uuid="{408d22cb-8e63-47c7-83d3-2b64caadd851}"/&gt;
+>             &lt;/AttachedDevice&gt;
+>           &lt;/StorageController&gt;
+>         &lt;/StorageControllers&gt;
+>         &lt;RTC localOrUTC="UTC"/&gt;
+>         &lt;Chipset type="ICH9"/&gt;
+>         &lt;CPU count="2"&gt;
+>           &lt;HardwareVirtExLargePages enabled="true"/&gt;
+>           &lt;PAE enabled="true"/&gt;
+>           &lt;LongMode enabled="true"/&gt;
+>           &lt;X2APIC enabled="true"/&gt;
+>         &lt;/CPU&gt;
+>       &lt;/Hardware&gt;
+>     &lt;/vbox:Machine&gt;
+>   &lt;/VirtualSystem&gt;
+> &lt;/Envelope&gt;</pre></div>
+
+Nei due file XML ho tolto le schede di rete spente e il desktop remoto. Di `private_key` non c'è il contenuto: è una chiave privata. I `.vmdk` sono binari.
+
+### Che cosa decide `vagrant up`
+
+Fonti: il codice del provider VirtualBox di Vagrant 2.4.9 (`action.rb`) e le date di modifica dei file di `uno`, lette il 2026-12-30. I rombi sono le domande che Vagrant si fa. In ogni nodo, sotto la riga, i file che **legge**, **crea** o **modifica**; il bordo è blu se legge soltanto, verde se crea, arancione se modifica.
+
+I riquadri grandi sono le fasi, con chi le svolge: il **provider** (VirtualBox) crea la macchina e la accende, Vagrant ci entra via ssh, il **provisioner** la configura.
+
+```mermaid
+flowchart TD
+    A(["vagrant up"]) --> F{"C'è un Vagrantfile qui<br/>o in una cartella superiore?<br/>———<br/>legge: Vagrantfile"}
+    F -->|no| ERR["Errore, codice 1"]
+    F -->|sì| I{"C'è un id, e la VM<br/>esiste in VirtualBox?<br/>———<br/>legge: .vagrant/…/id<br/>chiede a VirtualBox: showvminfo"}
+
+    I -->|"no: prima volta"| BX
+    I -->|sì| ST{"In che stato è la VM?<br/>———<br/>chiede a VirtualBox: showvminfo"}
+    ST -->|spenta| CONF
+    ST -->|sospesa| RES["La risveglia dov'era,<br/>senza applicare RAM e CPU"]
+    ST -->|accesa| NO["Resta com'è<br/>———<br/>.vbox non cambia: RAM, CPU e rete<br/>del Vagrantfile non applicate"]
+
+    subgraph F1["1. CREAZIONE · provider"]
+        BX{"La box è già sul Mac?<br/>———<br/>legge: ~/.vagrant.d/boxes/"}
+        BX -->|no| DL["Scarica la box<br/>———<br/>crea: box.ovf, disk001.vmdk,<br/>metadata.json, Vagrantfile della box"]
+        DL --> IMP
+        BX -->|sì| IMP["Importa la box<br/>———<br/>legge: box.ovf, disk001.vmdk della box<br/>crea: .vbox e disk001.vmdk della VM<br/>crea: .vagrant/…/id"]
+    end
+    IMP --> CONF
+
+    subgraph F2["2. HARDWARE E AVVIO · provider"]
+        CONF["Applica il Vagrantfile:<br/>porte, rete, cartelle, RAM, CPU<br/>———<br/>legge: Vagrantfile<br/>modifica: .vbox"] --> BOOT["Accende la VM e aspetta ssh<br/>———<br/>legge: .vbox, private_key<br/>modifica: disk001.vmdk della VM"]
+    end
+    BOOT --> KEY
+
+    subgraph F3["3. PRIMO ACCESSO E PREPARAZIONE · Vagrant, via ssh"]
+        KEY{"È la prima volta?"}
+        KEY -->|sì| NEW["Sostituisce la chiave ssh<br/>———<br/>crea: .vagrant/…/private_key<br/>modifica nella VM: ~/.ssh/authorized_keys"] --> HOST
+        KEY -->|no| HOST["Nome host e montaggio di /vagrant<br/>———<br/>modifica nella VM: /etc/hostname e /etc/hosts,<br/>solo se il nome è cambiato; /etc/fstab<br/>modifica: .vagrant/…/synced_folders"]
+    end
+    HOST --> PR
+    RES --> PR
+    NO --> PR
+
+    subgraph F4["4. PROVISIONING · provisioner"]
+        PR{"Provisioning già fatto<br/>per questo id?<br/>———<br/>legge: .vagrant/…/action_provision"}
+        PR -->|no| RUN["Per ogni riga config.vm.provision, in ordine:<br/>copia lo script nella VM e lo esegue come root<br/>———<br/>legge: Vagrantfile, provision.sh<br/>crea: .vagrant/…/action_provision<br/>modifica: disk001.vmdk della VM"]
+        PR -->|sì| SKIP["Salta gli script:<br/>Machine already provisioned<br/>(tranne quelli con run: always)"]
+    end
+    RUN --> OK(["Macchina pronta"])
+    SKIP --> OK
+
+    classDef legge stroke:#3b82f6,stroke-width:2px
+    classDef crea stroke:#22c55e,stroke-width:2px
+    classDef modifica stroke:#f59e0b,stroke-width:2px
+    class F,I,BX,ST,PR legge
+    class DL,IMP,NEW,RUN crea
+    class CONF,BOOT,HOST modifica
+```
+
+`vagrant reload` spegne la VM e riparte dal riquadro 2. `vagrant provision` va dritto al riquadro 4 ed esegue gli script senza guardare il segno.
+
+I file «nella VM» stanno sul disco virtuale: per il Mac cambia solo `disk001.vmdk`.
+
+### Ho cambiato qualcosa: quale comando?
+
+```mermaid
+flowchart TD
+    C(["Ho modificato il progetto"]) --> Q{"Che cosa ho cambiato?"}
+    Q -->|"RAM, CPU, rete, porte,<br/>nome host, cartelle"| S{"La VM è accesa?"}
+    S -->|sì| R["vagrant reload<br/>———<br/>legge: Vagrantfile<br/>modifica: .vbox"]
+    S -->|no| U["vagrant up<br/>———<br/>legge: Vagrantfile<br/>modifica: .vbox"]
+    Q -->|"il provisioning"| P["vagrant provision, a VM accesa<br/>———<br/>legge: Vagrantfile<br/>modifica: disk001.vmdk della VM"]
+    Q -->|"la box"| D["vagrant destroy, poi vagrant up<br/>———<br/>cancella: .vbox, disk001.vmdk della VM, id<br/>poi li crea di nuovo"]
+```
+
+> **D11.** Installo `nginx` a mano in `uno`: il collega che usa il mio `Vagrantfile` lo avrà?
+> **R.** No, è fra le cose create da me nella VM. ✅ Sta solo sul mio disco virtuale: manca al collega, e manca anche a me dopo `destroy`.
 
 ## 3. Il provisioner shell: chi esegue, dove, quando
 
@@ -199,6 +573,21 @@ Nel `Vagrantfile`, prima dell'ultimo `end`:
 > - Invece di `path:` si può scrivere lo script nel Vagrantfile con `inline:`. Con un file separato si possono usare `bash -n` e `shellcheck`.
 > - Un parametro si passa con `args: ["valore"]` e si legge con `$1`.
 
+> **D1.** Dove gira `provision.sh`, e con quale utente?
+> **R.** Nella VM, come `root`. ✅ Non perché non ho scelto un utente: Vagrant entra come `vagrant` e usa `sudo`, perché `privileged` vale `true`.
+
+> **Domanda mia.** Che cosa vuol dire *provisioning*, e in che punto di `vagrant up` si trova?
+> **R.** È la preparazione automatica della macchina appena creata. È l'ultima fase, quando ssh risponde, e può avere più provisioner, eseguiti nell'ordine del `Vagrantfile`. È il riquadro 4 del diagramma in «Che cosa decide `vagrant up`».
+
+> **D2.** Con `uno` già creata, `vagrant up` esegue il nuovo `provision.sh`?
+> **R.** No, si chiede se il provisioning è già avvenuto. ◐ Prima avevo pensato che dipendesse dalla macchina accesa o spenta. Vagrant non confronta gli script: guarda solo il segno in `.vagrant/` (`action_provision`), scritto alla creazione anche se allora non c'era nessuno script. Non è idempotenza: è un passo saltato.
+
+> **D3.** Che cosa stampa `echo "utente: $(whoami), cartella: $PWD"` con `vagrant provision`?
+> **R.** `utente: root, cartella: /home/vagrant`. ◐ Avevo previsto `/` o `/vagrant`, poi che l'utente non fosse root. Vagrant entra come `vagrant`, quindi nella sua home; `sudo` cambia l'utente ma non la cartella, che si eredita. `/vagrant` è la cartella del progetto sul Mac, montata nella VM.
+
+> **D4.** Che cosa succede con `dnf install nginx` nello script, visto che `dnf` chiede `Is this ok [y/N]`?
+> **R.** Nessuno può rispondere: serve il sì automatico, `dnf install -y nginx` (`--assumeyes`, trovato nell'help). ✅ La shell è già non interattiva, non va resa tale. Senza `-y` l'operazione viene annullata, non «negata»: lo script gira come root.
+
 ## 4. Lo stesso script due volte: l'idempotenza
 
 **Situazione.** Lo script è cambiato e va rieseguito su una macchina già configurata.
@@ -227,6 +616,20 @@ Nel `Vagrantfile`, prima dell'ultimo `end`:
 > ```
 >
 > `vagrant provision --provision-with saluto` lancia solo quello. Attenzione: `--provision-with shell` vale come **tipo**, quindi li lancia tutti (verificato).
+
+> **D1.** Dopo un secondo `vagrant provision`, che cosa c'è in `/etc/motd`? Lo script è idempotente?
+> **R.** Due righe uguali, per via di `>>`: non è idempotente. ✅
+
+> **D2.** Se cambio `>>` in `>`, che fine fa il resto del file?
+> **R.** Lo perdo: il file esisteva già, con il testo della box (Bento). ✅ `>` è idempotente ma cancella ciò che non ho scritto io. Va bene solo per un file interamente mio.
+
+> **D3.** Come riscrivo lo script perché conservi il testo della box e contenga la mia riga una volta sola?
+> **R.** Prima controllo se la riga c'è, poi aggiungo. Ancora aperta: la condizione da correggere è `[[ $(grep -cF "$string" "$dest") != 1 ]]`. Gli errori finora:
+> - `$(grep -F …; echo $?)` contiene anche la riga trovata, quindi il confronto con `0` non è mai vero;
+> - `== 1` scrive quando la riga c'è già e non quando manca, visto con la tabella dei tre casi;
+> - `!= 1` va bene con nessuna riga e con una, non con due, il caso di `uno`.
+
+Da riprendere da qui: quante righe avrà `uno` dopo due `vagrant provision` con `!= 1`, quale numero vuol dire «non c'è», poi la verifica.
 
 ## 5. Quando il provisioning fallisce
 
