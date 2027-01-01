@@ -6,3 +6,26 @@ Lezione 08: guasto pronto.
 real	0m50.044s
 user	0m0.442s
 sys	0m0.103s
+  Arch: Rocky, 80 sito         scaduta  (atteso riuscita)
+curl: (28) Connection timed out after 5002 milliseconds
+  sito dalla Arch: codice 28
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat table inet quarantena 
+curl: (28) Connection timed out after 5002 milliseconds
+codice 28
+Sito della filiale
+codice 0
+
+== A METÀ: include tolto solo da nftables.conf, e riavvio delle tre VM [23:01:31]
+Sito della filiale
+  sito dalla Arch: codice 0
+  nftables: active enabled
+  nuovo DIVERSO da conf
+table inet filter table ip nat 
+cmp: EOF on /etc/nftables.conf after byte 1631, line 58
+  la riga proposta: codice 1
+
+== poi una prova senza modifiche [23:06:06]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+  Arch: Rocky, 80 sito         scaduta  (atteso riuscita)

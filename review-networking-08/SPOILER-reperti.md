@@ -11,7 +11,7 @@ Una tabella `inet quarantena` con una catena sullo stesso hook di `forward`, let
 
 Chi toglie l'`include` solo da `/etc/nftables.conf` e ricarica, supera tutta la «Verifica», riavvio compreso: il sito si apre, i due `prove.sh` sono giusti, `active`, `enabled`. Il file di lavoro però ha ancora l'`include`. Alla prossima `regole prova`, magari nella lezione 09, il sito scade di nuovo, e con `regole tieni` la riga torna anche nel file buono.
 
-Si riproduce con `SPOILER-miei-casi.sh solo_conf` (log `log/giro1/SPOILER-11-solo-conf.log`). La correzione proposta aggiunge alla «Verifica» il confronto fra i due file, che lo «Stato finale» vuole uguali. Con quella riga la riparazione a metà dà `codice 1`; le riparazioni giuste danno `codice 0`.
+Si riproduce con `SPOILER-miei-casi.sh solo_conf` (log `log/giro1/SPOILER-11-solo-conf.log`) e, con il riavvio delle tre VM, con `solo_conf_riavvio` (log `log/SPOILER-reperto5-riavvio.log`). La correzione proposta aggiunge alla «Verifica» il confronto fra i due file, che lo «Stato finale» vuole uguali. Con quella riga la riparazione a metà dà `codice 1`; le riparazioni giuste danno `codice 0`.
 
 ## Reperto 10: l'ultima regola con un commento
 
@@ -42,5 +42,5 @@ Si riproduce con `SPOILER-miei-casi.sh mascherato` (log `log/giro1/SPOILER-13-ra
 | un `accept` in cima a `forward` | **bocciata** | non provata | sì |
 | `nftables` fermato e disabilitato | **bocciata** | non provata | sì |
 | `nftables` mascherato, file spostati | **bocciata** | non provata | **no**: reperto 6; con lo script corretto sì |
-| via l'`include` solo da `nftables.conf` | **passa**: reperto 5 | non provata da sola: il file buono è pulito | sì |
+| via l'`include` solo da `nftables.conf` | **passa**: reperto 5 | **passa**, e il sito scade alla `regole prova` dopo | sì |
 | riparato, file resi immutabili con `chattr +i` | passa | non provata | sì |
