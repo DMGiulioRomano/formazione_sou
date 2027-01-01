@@ -29,3 +29,8 @@ cmp: EOF on /etc/nftables.conf after byte 1631, line 58
 == poi una prova senza modifiche [23:06:06]
 In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
   Arch: Rocky, 80 sito         scaduta  (atteso riuscita)
+curl: (28) Connection timed out after 5002 milliseconds
+  sito dalla Arch: codice 28
+  nftables: active enabled
+  nuovo DIVERSO da conf
+table inet filter table ip nat table inet quarantena 
