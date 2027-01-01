@@ -1,0 +1,43 @@
+
+== lo script con bash 3.2.57 [22:31:09]
+GNU bash, version 3.2.57(1)-release (x86_64-pc-linux-musl)
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+Ncat: TIMEOUT.
+Ncat: No route to host.
+
+== net-rocky spenta [22:32:54]
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+[password chieste: 0] rc=2
+
+== net-rocky in avvio [22:32:55]
+Il guasto non è pronto: da net-arch non si apre la porta 22 di net-rocky. Se net-rocky si sta avviando aspetta un minuto e rilancia; altrimenti finisci il passo 6 o il passo 9, poi rilancia.
+Il guasto non è pronto: da net-arch non si apre la porta 22 di net-rocky. Se net-rocky si sta avviando aspetta un minuto e rilancia; altrimenti finisci il passo 6 o il passo 9, poi rilancia.
+Il guasto non è pronto: da net-arch non si apre la porta 22 di net-rocky. Se net-rocky si sta avviando aspetta un minuto e rilancia; altrimenti finisci il passo 6 o il passo 9, poi rilancia.
+Il guasto non è pronto: da net-arch il sito non si apre già adesso. Se net-rocky si sta avviando aspetta un minuto e rilancia; altrimenti rifai le prove dei passi 5 e 9, e finisci quello che non torna, poi rilancia.
+Lezione 08: guasto pronto.
+
+== tutte spente [22:38:11]
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+[password chieste: 0] rc=2
+
+== tutte e tre in avvio [22:38:13]
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+Il guasto non è pronto: da net-arch il sito non si apre già adesso. Se net-rocky si sta avviando aspetta un minuto e rilancia; altrimenti rifai le prove dei passi 5 e 9, e finisci quello che non torna, poi rilancia.
+Lezione 08: guasto pronto.
+Ncat: TIMEOUT.

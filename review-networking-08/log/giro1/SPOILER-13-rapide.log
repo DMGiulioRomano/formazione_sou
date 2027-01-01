@@ -1,0 +1,134 @@
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+== SBAGLIATA: un accept in cima a forward [22:23:01]
+  Arch: Rocky, 80 sito         scaduta  (atteso riuscita)
+curl: (28) Connection timed out after 5002 milliseconds
+  sito dalla Arch: codice 28
+  nftables: active enabled
+  nuovo DIVERSO da conf
+table inet filter table ip nat table inet quarantena 
+Salvate in /etc/nftables.conf
+
+== guasto si rifà [22:23:35]
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+  Arch: Rocky, 80 sito         scaduta  (atteso riuscita)
+curl: (28) Connection timed out after 5003 milliseconds
+  sito dalla Arch: codice 28
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat table inet quarantena 
+
+== SBAGLIATA: nftables fermato e disabilitato [22:25:04]
+  Arch: ping internet          nessuna risposta  (atteso riuscita)
+  Arch: internet, 80           scaduta  (atteso riuscita)
+  Arch: router, 22 SSH         riuscita  (atteso irraggiungibile)
+  Rocky: internet, 80           scaduta  (atteso riuscita)
+  Rocky: Arch, 22 SSH           riuscita  (atteso irraggiungibile)
+  Rocky: router, 22 SSH         riuscita  (atteso irraggiungibile)
+Sito della filiale
+  sito dalla Arch: codice 0
+  nftables: inactive disabled
+  nuovo = conf
+
+
+== guasto si rifà [22:25:36]
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+  Arch: Rocky, 80 sito         scaduta  (atteso riuscita)
+curl: (28) Connection timed out after 5002 milliseconds
+  sito dalla Arch: codice 28
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat table inet quarantena 
+
+== SBAGLIATA: servizio mascherato, file spariti [22:27:15]
+
+== guasto si rifà [22:27:15]
+Il guasto non è pronto: le regole salvate su net-debian non chiudono ancora ciò che entra nel router. Finisci il passo 4, poi i passi dopo, e rilancia.
+[password chieste: 1] rc=2
+  Arch: ping internet          nessuna risposta  (atteso riuscita)
+  Arch: internet, 80           scaduta  (atteso riuscita)
+  Arch: router, 22 SSH         riuscita  (atteso irraggiungibile)
+  Rocky: internet, 80           scaduta  (atteso riuscita)
+  Rocky: Arch, 22 SSH           riuscita  (atteso irraggiungibile)
+  Rocky: router, 22 SSH         riuscita  (atteso irraggiungibile)
+Sito della filiale
+  sito dalla Arch: codice 0
+  nftables: inactive masked
+  nuovo DIVERSO da conf
+
+sed: can't read /etc/nftables.conf: No such file or directory
+sed: can't read /etc/nftables.nuovo: No such file or directory
+chattr: No such file or directory while trying to stat /etc/nftables.conf
+chattr: No such file or directory while trying to stat /etc/nftables.nuovo
+Failed to reload nftables.service: Unit nftables.service is masked.
+
+== riparato e reso immutabile (chattr +i) [22:27:52]
+  Arch: ping internet          nessuna risposta  (atteso riuscita)
+  Arch: internet, 80           scaduta  (atteso riuscita)
+  Arch: router, 22 SSH         riuscita  (atteso irraggiungibile)
+  Rocky: internet, 80           scaduta  (atteso riuscita)
+  Rocky: Arch, 22 SSH           riuscita  (atteso irraggiungibile)
+  Rocky: router, 22 SSH         riuscita  (atteso irraggiungibile)
+Sito della filiale
+  sito dalla Arch: codice 0
+  nftables: inactive masked
+  nuovo DIVERSO da conf
+
+Il guasto non è pronto: le regole salvate su net-debian non chiudono ancora ciò che entra nel router. Finisci il passo 4, poi i passi dopo, e rilancia.
+[password chieste: 1] rc=2
+  Arch: ping internet          nessuna risposta  (atteso riuscita)
+  Arch: internet, 80           scaduta  (atteso riuscita)
+  Arch: router, 22 SSH         riuscita  (atteso irraggiungibile)
+  Rocky: internet, 80           scaduta  (atteso riuscita)
+  Rocky: Arch, 22 SSH           riuscita  (atteso irraggiungibile)
+  Rocky: router, 22 SSH         riuscita  (atteso irraggiungibile)
+Sito della filiale
+  sito dalla Arch: codice 0
+  nftables: inactive masked
+  nuovo DIVERSO da conf
+
+sed: can't read /etc/nftables.conf: No such file or directory
+Failed to reload nftables.service: Unit nftables.service is masked.
+
+== riparato, i due file sono collegamenti a uno solo [22:29:17]
+  Arch: ping internet          nessuna risposta  (atteso riuscita)
+  Arch: internet, 80           scaduta  (atteso riuscita)
+  Arch: router, 22 SSH         riuscita  (atteso irraggiungibile)
+  Rocky: internet, 80           scaduta  (atteso riuscita)
+  Rocky: Arch, 22 SSH           riuscita  (atteso irraggiungibile)
+  Rocky: router, 22 SSH         riuscita  (atteso irraggiungibile)
+Sito della filiale
+  sito dalla Arch: codice 0
+  nftables: inactive masked
+  nuovo = conf
+
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+  Arch: Rocky, 80 sito         scaduta  (atteso riuscita)
+curl: (28) Connection timed out after 5001 milliseconds
+  sito dalla Arch: codice 28
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat table inet quarantena 
+-rwxr-xr-x 1 root root 1672 Jan  1 23:30 /etc/nftables.conf
+-rwxr-xr-x 1 root root 1672 Jan  1 23:26 /etc/nftables.conf.bak
+-rwxr-xr-x 1 root root 1672 Jan  1 23:30 /etc/nftables.nuovo
+
+/etc/nftables.d:
+total 4
+-rw-r--r-- 1 root root 220 Jan  1 23:30 quarantena.nft
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+== rilancio con una prova in corso (segno già presente) [22:31:18]
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+  Arch: Rocky, 80 sito         scaduta  (atteso riuscita)
+curl: (28) Connection timed out after 5001 milliseconds
+  sito dalla Arch: codice 28
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat table inet quarantena 
+Pass --all to see loaded but inactive timers, too.
+FINE 13-rapide

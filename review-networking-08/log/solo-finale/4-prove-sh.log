@@ -1,0 +1,25 @@
+riquadro 2: cat > ~/prove.sh << 'FINE'
+== 192.168.56.10, prima
+bash: /home/remoto/prove.sh: No such file or directory
+codice 127
+== 192.168.56.10, creato prove.sh con il riquadro
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+ping Rocky             riuscita
+ping internet          riuscita
+internet, 80           riuscita
+Rocky, 80 sito         scaduta
+Rocky, 22 SSH          riuscita
+Rocky, 8080            irraggiungibile
+router, 22 SSH         irraggiungibile
+== 192.168.56.20, prima
+bash: /home/remoto/prove.sh: No such file or directory
+codice 127
+== 192.168.56.20, creato prove.sh con il riquadro
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+internet, 80           riuscita
+Arch, 22 SSH           irraggiungibile
+router, 22 SSH         irraggiungibile

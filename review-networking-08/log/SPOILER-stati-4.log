@@ -1,0 +1,36 @@
+ritardo 2: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+  com'era
+ritardo 9: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+  com'era
+ritardo 18: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+  com'era
+ritardo 30: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+  com'era
+ritardo 45: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+  com'era
+
+== e poi si rilancia [22:24:52]
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+Ncat: TIMEOUT.
+Ncat: No route to host.
+ritardo 12: rc=2; ultime: Interrotto: il guasto non è pronto, rilancia.
+  com'era
+ritardo 32: rc=2; ultime: Interrotto: il guasto non è pronto, rilancia.
+  com'era
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+Ncat: TIMEOUT.
+Ncat: No route to host.
+
+== net-debian pause [22:29:52]
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+[password chieste: 0] rc=2
+
+== net-arch pause [22:29:53]
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+[password chieste: 0] rc=2
+
+== net-rocky pause [22:29:53]
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+[password chieste: 0] rc=2

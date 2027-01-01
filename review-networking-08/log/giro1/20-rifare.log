@@ -1,0 +1,82 @@
+
+######## Tornare Mac: Sul Mac  [22:50:44]
+mac$ make rete-spegni
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+net-rocky: spegnimento chiesto
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/029221700732/scratchpad/lav/rete/bin/VBoxManage", line 816, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/claude-0/s/029221700732/scratchpad/lav/rete/bin/VBoxManage", line 806, in main
+    v = find_vm(s, a[1]); showvminfo(s, v, "--machinereadable" in a); return
+                          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/029221700732/scratchpad/lav/rete/bin/VBoxManage", line 332, in showvminfo
+    print("\n".join(L))
+    ~~~~~^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-08
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-08
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-08
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: inizio-08
+    scheda 1  nat             -          cavo off  080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            8c92d2b5-454c-4525-a666-3be37e57736b
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    
+
+######## Tornare Mac: Sul Mac, a VM  [22:51:15]
+mac$ NOME=inizio-08 make rete-ripristina
+Restoring snapshot 'inizio-08' (423083fb-1bb1-42da-a2a2-bd031758d0a1)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Restoring snapshot 'inizio-08' (2619060c-1b6c-4fcd-8217-9a3a33139694)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Restoring snapshot 'inizio-08' (8340b836-8f7e-44cf-9eba-53c66a06954e)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Restoring snapshot 'inizio-08' (62c6a438-dbfb-43b8-bbe4-171dee121c0a)
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Ripristinata 'inizio-08' su: net-debian net-arch net-rocky net-arch2
+
+######## Prima Arch: Sulla Arch e sulla Rocky  [22:55:25]
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+ping Rocky             riuscita
+ping internet          riuscita
+internet, 80           riuscita
+Rocky, 80 sito         riuscita
+Rocky, 22 SSH          riuscita
+Rocky, 8080            irraggiungibile
+router, 22 SSH         riuscita
+
+######## Prima Rocky: Sulla Arch e sulla Rocky  [22:55:38]
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+internet, 80           riuscita
+Arch, 22 SSH           riuscita
+router, 22 SSH         riuscita
+
+######## flussi della review, fase 07  [22:56:04]
+flussi della review, fase 07: 64 su 64
+FINE

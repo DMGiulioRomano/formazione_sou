@@ -1,0 +1,26 @@
+
+== forme equivalenti: define, insiemi, iif, reti al posto delle schede, policy accept e drop in fondo [22:15:20]
+reload 0
+Un altro lancio è ancora in corso: aspetta che finisca. Se non ha detto «guasto pronto», rilancia.
+[password chieste: 1] rc=2
+Ncat: TIMEOUT.
+Ncat: No route to host.
+
+== password di sudo sbagliata, poi giusta [22:16:46]
+Sorry, try again.
+Lezione 08: guasto pronto.
+[password chieste: 2] rc=0
+Ncat: TIMEOUT.
+Ncat: No route to host.
+
+== password sbagliata tre volte [22:18:47]
+sudo: 3 incorrect password attempts
+Il guasto non è pronto (codice 1): se la password era sbagliata, rilancia.
+[password chieste: 3] rc=2
+  il router è com'era
+
+== due lanci insieme [22:19:16]
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+Un altro lancio è ancora in corso: aspetta che finisca. Se non ha detto «guasto pronto», rilancia.
+[password chieste: 1] rc=2

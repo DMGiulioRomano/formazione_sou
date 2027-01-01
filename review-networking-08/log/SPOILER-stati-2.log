@@ -58,9 +58,3 @@ table inet filter
 table ip nat
 table inet quarantena
 
-== una prova in corso [22:13:34]
-Il guasto non è pronto: su net-debian un passo è rimasto a metà. O c'è una prova di regole in corso, e allora chiudila con sudo regole tieni o aspetta che scada; oppure /etc/nftables.nuovo non è uguale a /etc/nftables.conf: finisci il passo, poi rilancia.
-[password chieste: 1] rc=2
-  il router è com'era
-
-== il file di lavoro non è quello salvato [22:14:16]

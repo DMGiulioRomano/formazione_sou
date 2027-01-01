@@ -1,0 +1,23 @@
+diff --git a/lab/networking/guasti/08.sh b/lab/networking/guasti/08.sh
+index 60194e4..74e7858 100755
+--- a/lab/networking/guasti/08.sh
++++ b/lab/networking/guasti/08.sh
+@@ -86,7 +86,8 @@ flock -n 9 || exit 8
+ ip -4 -br addr show enp0s9 2> /dev/null | grep -qw '192\.168\.10\.1/24' || exit 7
+ ip -4 -br addr show enp0s10 2> /dev/null | grep -qw '192\.168\.20\.1/24' || exit 7
+ [ "$(cat /proc/sys/net/ipv4/ip_forward)" = 1 ] || exit 7
+-[ -f "$conf" ] || exit 3
++# Chi riparava può averlo tolto: con il segno si riscrive comunque
++[ -f "$conf" ] || [ -e "$segno" ] || exit 3
+ 
+ # in_prova <file>: carica un file di regole in una rete a parte, con
+ # schede finte che hanno i nomi di quelle vere, e stampa ciò che ne viene
+@@ -101,7 +102,7 @@ chiude() {
+   awk -v h="$1" '
+     /^\tchain / { qui = 0; ultima = "" }
+     index($0, " hook " h " ") { qui = 1; if ($0 ~ /policy drop;/) ok = 1; next }
+-    /^\t}/ { if (qui && ultima ~ /^\t\t(counter )?(log .*)?(drop|reject)( with .*)?$/) ok = 1; qui = 0 }
++    /^\t}/ { if (qui && ultima ~ /^\t\t(counter )?(log .*)?(drop|reject)( with [^"]*)?( comment ".*")?$/) ok = 1; qui = 0 }
+     { ultima = $0 }
+     END { exit !ok }'
+ }

@@ -45,3 +45,44 @@ Sito della filiale
 table inet filter table ip nat 
 
 == riscritto lo «Stato finale» del router: dopo il riavvio [22:09:43]
+Sito della filiale
+  sito dalla Arch: codice 0
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat 
+
+== riscritto lo «Stato finale» del router: il guasto si rifà [22:14:43]
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+  Arch: Rocky, 80 sito         scaduta  (atteso riuscita)
+curl: (28) Connection timed out after 5001 milliseconds
+  sito dalla Arch: codice 28
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat table inet quarantena 
+
+== SBAGLIATA: nft delete table: subito [22:16:18]
+Sito della filiale
+  sito dalla Arch: codice 0
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat 
+
+== SBAGLIATA: nft delete table: dopo il riavvio [22:16:43]
+  Arch: Rocky, 80 sito         scaduta  (atteso riuscita)
+curl: (28) Connection timed out after 5002 milliseconds
+  sito dalla Arch: codice 28
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat table inet quarantena 
+
+== SBAGLIATA: nft delete table: il guasto si rifà [22:21:22]
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+  Arch: Rocky, 80 sito         scaduta  (atteso riuscita)
+curl: (28) Connection timed out after 5003 milliseconds
+  sito dalla Arch: codice 28
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat table inet quarantena 
+FINE 12-altre

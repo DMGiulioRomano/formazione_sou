@@ -1,0 +1,24 @@
+
+== si parte dallo Stato finale, senza il guasto [22:54:17]
+table inet filter
+table ip nat
+
+== 19. HTTPS dalla Debian e dalla Arch [22:54:23]
+LISTEN 0      4096               *:443             *:*   
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+ciao
+1
+ciao
+1
+http ssh
+
+== 15. ULA a mano sulla Rocky, regole ICMPv6 e la 22 anche in IPv6 [22:56:18]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+22: Ncat: 0 bytes sent, 0 bytes received in 0.60 seconds.
+80: Ncat: Permission denied.
+443: Ncat: Permission denied.
+
+== ritorno [22:57:12]
+flussi della review, fase 08: 64 su 64

@@ -1,0 +1,18 @@
+
+== passo 3: fra «arma» e «carica» passano 70 secondi [22:44:55]
+codice 0
+Running timer as unit: ritorno.timer
+Will run service as unit: ritorno.service
+NEXT LEFT LAST PASSED UNIT ACTIVATES
+
+0 timers listed.
+Pass --all to see loaded but inactive timers, too.
+ssh: connect to host 192.168.56.30 port 22: Connection timed out
+ssh dal Mac: codice 255
+dopo altri 90 secondi
+ssh: connect to host 192.168.56.30 port 22: Connection timed out
+ssh dal Mac: codice 255
+
+== si rientra con un riavvio [22:47:58]
+VBoxManage: error: Invalid parameter 'reset' (simulatore)
+ssh dal Mac: codice 0

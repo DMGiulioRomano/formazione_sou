@@ -1,0 +1,12 @@
+
+== SBAGLIATA: servizio mascherato, file spariti [22:33:12]
+
+== guasto si rifà [22:33:12]
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+  Arch: Rocky, 80 sito         scaduta  (atteso riuscita)
+curl: (28) Connection timed out after 5003 milliseconds
+  sito dalla Arch: codice 28
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat table inet quarantena 

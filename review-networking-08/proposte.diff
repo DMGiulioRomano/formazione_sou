@@ -1,0 +1,106 @@
+diff --git a/studio/lezioni/networking/08-firewall.md b/studio/lezioni/networking/08-firewall.md
+index a02f422..79a40d8 100644
+--- a/studio/lezioni/networking/08-firewall.md
++++ b/studio/lezioni/networking/08-firewall.md
+@@ -288,7 +288,7 @@ Metti una spia su ogni punto: una tabella a parte, che conta le richieste di `pi
+ > | 3. router → `192.168.20.20` | 0 | 0 | 0 | 3 | 3 |
+ > | 4. Arch → `192.168.20.1` | 3 | 3 | 0 | 0 | 0 |
+ >
+-> Nessun pacchetto passa sia da `input` sia da `forward`: o è per il router, o lo attraversa. La quarta riga è quella che inganna. L'indirizzo sta sulla scheda verso `srv`, ma è un indirizzo **del router**: il pacchetto è arrivato, e non attraversa niente. Vuol dire anche che chi sta nella `lan` raggiunge i servizi del router da tutti i suoi indirizzi: una regola scritta solo su `192.168.10.1` ne lascerebbe scoperti due.
++> Nessun pacchetto passa sia da `input` sia da `forward`: o è per il router, o lo attraversa. La quarta riga è quella che inganna. L'indirizzo sta sulla scheda verso `srv`, ma è un indirizzo **del router**: il pacchetto è arrivato, e non attraversa niente. Vuol dire anche che chi sta nella `lan` raggiunge i servizi del router da tutti i suoi indirizzi: una regola scritta solo su `192.168.10.1` ne lascerebbe scoperti tre, perché il router ha un indirizzo per scheda.
+ 
+ **Togli la spia.**
+ 
+@@ -350,7 +350,7 @@ Restano `table inet filter` e `table ip nat`.
+ > sudo nft -f /etc/nftables.nuovo
+ > ```
+ >
+-> `--on-active=60`: fra sessanta secondi. `AccuracySec=1s`: di suo systemd può far scattare un timer fino a un minuto più tardi, per raggrupparlo con altri; qui il ritardo lo vuoi piccolo. Prima di lanciare la terza riga controlla che la seconda mostri `ritorno.timer`, con il tempo che scende.
++> `--on-active=60`: fra sessanta secondi. `AccuracySec=1s`: di suo systemd può far scattare un timer fino a un minuto più tardi, per raggrupparlo con altri; qui il ritardo lo vuoi piccolo. Prima di lanciare la terza riga controlla che la seconda mostri `ritorno.timer`, con il tempo che scende. Se dice `0 timers listed`, il minuto è già passato e non c'è più nessun ritorno: rilancia la prima riga.
+ 
+ > [!example]- Subito, sul Mac e sulla Arch
+ > ```sh
+@@ -605,7 +605,7 @@ Le graffe sono un insieme: «una di queste». Il DNS vuole due regole, perché l
+ 
+ **Previsione.** Riguarda l'inventario: quale riga di `input` non hai ancora permesso? `prove.sh` non se n'è accorto. Chi se ne accorgerebbe, e quando?
+ 
+-La riga 3, il DHCP. La Arch ha già il suo indirizzo, e lo tiene fino alla scadenza. Non aspettare sei ore: chiedi tu il rinnovo.
++La riga 3, il DHCP. La Arch ha già il suo indirizzo, e lo tiene fino alla scadenza. Non aspettare sei ore: chiedi tu il rinnovo. Se dall'ultima `prova` sono passati tre minuti, in funzione c'è di nuovo il file salvato, che per ora lascia passare tutto: il rinnovo riuscirebbe e non vedresti niente. Nel dubbio, prima `sudo regole prova`.
+ 
+ > [!example]- Sulla Arch, da root (`su -`): chiedi il rinnovo adesso
+ > ```sh
+@@ -708,6 +708,8 @@ Riscrivi la catena `forward` di `/etc/nftables.nuovo` così, con le sole righe d
+ 
+ Le quattro prove riescono, e il contatore in fondo segna quattro pacchetti: i **primi** di ogni conversazione. Tutto il resto l'ha preso la riga `established,related`. Se la policy fosse già `drop`, quei quattro sarebbero quattro guasti.
+ 
++Se sono più di quattro, qualcuno parla senza che tu glielo chieda. Di solito è l'ora: la Rocky, con `chronyd`, e la Arch, se ha un servizio dell'ora acceso, interrogano a intervalli dei server su internet, porta UDP 123. È la riga 7 dell'inventario: smettono di arrivare in fondo appena aggiungi la sua regola. Per vederli, sulla Debian: `sudo tcpdump -n -i any udp port 123`.
++
+ Ora aggiungi le regole **una alla volta**, sopra il `counter` da solo. Dopo ognuna carica, ripeti la sua prova dalla Arch e conta. A ogni caricamento i contatori ripartono da zero.
+ 
+ ```nft
+@@ -739,7 +741,7 @@ Quando ci sono tutte e quattro, rifai il giro completo da fuori.
+ > ```
+ 
+ > [!check]- Verifica
+-> Dopo ogni regola, la sua prova fa salire **lei** e lascia a zero il contatore in fondo. Una regola che resta a zero dopo la sua prova è scritta male.
++> Dopo ogni regola, la sua prova fa salire **lei** e lascia fermo il contatore in fondo (fino alla seconda regola ci può finire l'ora). Una regola che resta a zero dopo la sua prova è scritta male.
+ >
+ > Dopo il giro completo gli esiti sono quelli di prima: non stai ancora chiudendo niente. I contatori:
+ >
+@@ -985,7 +987,7 @@ Poi la stessa riga, identica, in fondo alla catena `input`: per chi bussa al rou
+ > ```
+ 
+ > [!check]- Verifica
+-> Una regola sola è salita di un pacchetto: quella con `reject`, l'ultima prima del contatore in fondo. In coda alla riga c'è la sua maniglia, `# handle` e un numero. È l'effetto della regola «tutto ciò che non è permesso»: nessuno ha vietato la 443, nessuno l'ha permessa.
++> Fra le regole che scartano, una sola è salita di un pacchetto: quella con `reject`, l'ultima prima del contatore in fondo. (Se nel frattempo una macchina ha chiesto l'ora, si muove anche la regola per internet.) In coda alla riga c'è la sua maniglia, `# handle` e un numero. È l'effetto della regola «tutto ciò che non è permesso»: nessuno ha vietato la 443, nessuno l'ha permessa.
+ 
+ **Con la traccia.** Serve una tabella che segni i pacchetti che ti interessano appena entrano. Restringi il più possibile: su un router vero, tracciare tutto riempie lo schermo e rallenta la macchina.
+ 
+@@ -1061,7 +1063,7 @@ Poi la stessa riga, identica, in fondo alla catena `input`: per chi bussa al rou
+ > ```
+ 
+ > [!check]- Verifica
+-> Le schede `enp0s8` ed `enp0s9` sono tutte e due in `public`, la zona di partenza. I servizi sono quattro: `cockpit`, la pagina di amministrazione di Red Hat, sulla porta 9090, che qui nessuno usa; `dhcpv6-client`; `http`; `ssh`. I due che non hai messo tu c'erano dall'installazione.
++> Le schede `enp0s8` ed `enp0s9` sono tutte e due in `public`, la zona di partenza. I servizi sono quattro: `cockpit`, la pagina di amministrazione di Red Hat, sulla porta 9090, che qui nessuno usa; `dhcpv6-client`; `http`; `ssh`. Solo `http` l'hai messo tu, nella lezione 06: gli altri tre c'erano dall'installazione.
+ >
+ > `firewalld` è `enabled`, `nftables` è `disabled`. L'ultimo comando mostra la catena che riceve i pacchetti: ci ritrovi `established,related`, `lo`, `invalid`, e in fondo `reject with icmpx admin-prohibited`. È lo stesso firewall che hai scritto sul router. Qui le regole le scrive `firewalld`, e le tiene per sé: `flags owner` vuol dire che la tabella è sua, e nessun altro la può cambiare.
+ 
+@@ -1106,7 +1108,7 @@ C'è di peggio dove `flags owner` manca (è un'impostazione di `firewalld`, `Nft
+ > [!check]- Verifica
+ > SSH dal Mac entra, codice 0. Il sito no: codice 7, `No route to host` o `Could not connect to server`, perché `firewalld` di suo rifiuta con un ICMP, come il tuo `reject`. Sulla Arch non è cambiato niente: il sito, che passa dal router, si apre.
+ 
+-**Tieni.** Le prove sono andate bene: ferma il ritorno e scrivi su disco ciò che è in funzione.
++**Tieni.** Le prove sono andate bene: ferma il ritorno e scrivi su disco ciò che è in funzione. Se `systemctl stop` risponde che `ritorno.timer` non è caricato (`not loaded`), i tre minuti sono passati e in funzione c'è di nuovo la configurazione di prima: riparti da «arma il ritorno», o salveresti quella.
+ 
+ > [!example]- Sulla Rocky
+ > ```sh
+@@ -1349,7 +1351,7 @@ Le lezioni dopo partono da qui. Questa sezione basta da sola: su un banco fermo
+ >
+ > Se una riga dice `ALREADY_ENABLED`, `NOT_ENABLED` o `NAME_CONFLICT`, quel pezzo c'era già: va bene così. `--change-interface` risponde che la scheda è `under control of NetworkManager`: ha scritto la zona nel profilo della connessione, ed è ciò che vuoi.
+ 
+-**Sulla Arch** non cambia niente.
++**Le prove.** Sulla Arch non cambia niente nella rete. `~/prove.sh` serve ancora, su Arch e Rocky: gli esiti giusti sono quelli del passo 10. Se il file non c'è, perché sei arrivato qui senza fare i passi, crealo con il riquadro «Sulla Arch e sulla Rocky» di «Prima di cominciare».
+ 
+ | Da | Verso | Passa |
+ |---|---|---|
+@@ -1381,7 +1383,7 @@ Le lezioni dopo partono da qui. Questa sezione basta da sola: su un banco fermo
+ > LEZIONE=08 make rete-guasto
+ > ```
+ >
+-> Servono accese le tre VM, con la lezione finita fino al passo 10. Il kit entra in due VM dalla rete di gestione: ti chiede la password di `remoto` per ognuna, e poi quella per `sudo`. Ci mette circa un minuto: prima di dire «guasto pronto» rifà dalla Arch le prove della lezione. Se un passo è rimasto a metà si ferma, e ti dice quale. Non aprire `lab/networking/guasti/08.sh`: è la soluzione.
++> Servono accese le tre VM, con la lezione finita fino al passo 10. Il kit entra in due VM dalla rete di gestione: ti chiede la password di `remoto` per ognuna, e poi quella per `sudo`. Ci mette circa un minuto: prima di dire «guasto pronto» rifà dalla Arch le prove della lezione. Se un passo è rimasto a metà si ferma, e ti dice quale. Se lo rilanci dopo averlo riparato, il router torna prima allo «Stato finale»: le regole che hai aggiunto nelle lezioni dopo vanno rimesse. Non aprire `lab/networking/guasti/08.sh`: è la soluzione.
+ 
+ **Il sintomo.**
+ 
+@@ -1417,9 +1419,10 @@ Sulla Arch `curl` dà `Connection timed out`, codice 28, e in `prove.sh` è camb
+ > ```sh
+ > systemctl is-active nftables
+ > systemctl is-enabled nftables
++> sudo cmp /etc/nftables.nuovo /etc/nftables.conf; echo "codice $?"
+ > ```
+ 
+-La Arch stampa `Sito della filiale`, codice 0. Gli esiti dei due `prove.sh` sono quelli del passo 10, uno per uno. Poi `active` ed `enabled`. Se il sito si apre ma una porta che era chiusa adesso è `riuscita`, hai aperto più del necessario; se dopo il riavvio il sito scade di nuovo, la riparazione non è finita.
++La Arch stampa `Sito della filiale`, codice 0. Gli esiti dei due `prove.sh` sono quelli del passo 10, uno per uno. Poi `active`, `enabled` e `codice 0`: il file di lavoro è uguale a quello salvato, come nello «Stato finale», e la prossima `regole prova` non cambia niente. Se il sito si apre ma una porta che era chiusa adesso è `riuscita`, hai aperto più del necessario; se dopo il riavvio il sito scade di nuovo, la riparazione non è finita.
+ 
+ > [!question]- Indizio 1
+ > Le tue regole, quando dicono di no a chi sta nella `lan`, come lo dicono? Il messaggio che leggi adesso è quello?

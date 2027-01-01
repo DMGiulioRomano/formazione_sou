@@ -4,7 +4,7 @@ I miei (`banco/miei-flussi.sh`, 64 righe) li ho ricavati dall'inventario della l
 
 | Fase | Esito dei miei flussi sul banco |
 |---|---|
-| 07, prima della lezione | 64 su 64, dopo tre mie correzioni (sotto) |
+| 07, prima della lezione | 61 su 64: le tre righe diverse erano errori miei (sotto) |
 | fine del passo 4 | 64 su 64 |
 | fine del passo 5 | 64 su 64 |
 | fine del passo 7 | 64 su 64 |
@@ -12,6 +12,8 @@ I miei (`banco/miei-flussi.sh`, 64 righe) li ho ricavati dall'inventario della l
 | dopo il riavvio (passo 10) | 64 su 64 |
 | «Stato finale» da solo, su un banco fermo alla 07 | 64 su 64 |
 | «Stato finale» da solo, dopo il riavvio delle tre VM | 64 su 64 |
+| «Stato finale» dopo le prove per le altre issue | 64 su 64 |
+| 07, dopo `NOME=inizio-08 make rete-ripristina` | 64 su 64, con le tre righe corrette |
 
 **Le mie tre correzioni.** Alla 07 avevo previsto male tre righe, e il banco mi ha smentito:
 

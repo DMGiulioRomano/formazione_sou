@@ -1,0 +1,40 @@
+
+== riparato e reso immutabile (chattr +i) [22:34:53]
+Sito della filiale
+  sito dalla Arch: codice 0
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat 
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+  Arch: Rocky, 80 sito         scaduta  (atteso riuscita)
+curl: (28) Connection timed out after 5006 milliseconds
+  sito dalla Arch: codice 28
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat table inet quarantena 
+Job for nftables.service failed.
+See "systemctl status nftables.service" and "journalctl -xeu nftables.service" for details.
+
+== riparato, i due file sono collegamenti a uno solo [22:37:10]
+  Arch: Rocky, 80 sito         scaduta  (atteso riuscita)
+curl: (28) Connection timed out after 5002 milliseconds
+  sito dalla Arch: codice 28
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat table inet quarantena 
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+  Arch: Rocky, 80 sito         scaduta  (atteso riuscita)
+curl: (28) Connection timed out after 5002 milliseconds
+  sito dalla Arch: codice 28
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat table inet quarantena 
+-rwxr-xr-x 1 root root 1672 Jan  1 23:38 /etc/nftables.conf
+-rwxr-xr-x 1 root root 1672 Jan  1 23:31 /etc/nftables.conf.bak
+-rwxr-xr-x 1 root root 1672 Jan  1 23:38 /etc/nftables.nuovo
+
+/etc/nftables.d:
+total 4
+-rw-r--r-- 1 root root 220 Jan  1 23:38 quarantena.nft

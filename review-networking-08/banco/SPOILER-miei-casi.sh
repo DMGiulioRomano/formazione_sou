@@ -23,6 +23,7 @@ stato_finale() { ./miei-passi.sh p_finale_router | tail -4; giro 'riscritto lo �
 # ── riparazioni sbagliate o a metà
 solo_kernel() { D 'sudo nft delete table inet quarantena'; giro 'SBAGLIATA: nft delete table'; }
 solo_conf() { D 'sudo sed -i "/quarantena/d" /etc/nftables.conf; sudo systemctl reload nftables'; d 'A METÀ: include tolto solo da nftables.conf'; verifica; d 'poi il lavoro normale: una prova senza modifiche'; D 'sudo regole prova'; verifica; D 'sudo systemctl stop ritorno.timer; sudo systemctl reload nftables'; }
+solo_conf_riavvio() { D 'sudo sed -i "/quarantena/d" /etc/nftables.conf; sudo systemctl reload nftables'; d 'A METÀ: include tolto solo da nftables.conf, e riavvio delle tre VM'; riavvia; verifica; D 'sudo cmp /etc/nftables.nuovo /etc/nftables.conf; echo "  la riga proposta: codice $?"'; d 'poi una prova senza modifiche'; D 'sudo regole prova'; verifica; }
 solo_rm() { D 'sudo rm /etc/nftables.d/quarantena.nft; sudo systemctl reload nftables; echo "reload: codice $?"'; giro 'SBAGLIATA: cancellato il pezzo, include rimasto'; }
 accept_in_cima() { D 'sudo sed -i "/hook forward/a\\\\t\\tip daddr 192.168.20.20 tcp dport 80 accept" /etc/nftables.nuovo; sudo regole prova'; d 'SBAGLIATA: un accept in cima a forward'; verifica; tieni; d 'guasto si rifà'; G; verifica; }
 fermato() { D 'sudo systemctl disable --now nftables 2>/dev/null'; d 'SBAGLIATA: nftables fermato e disabilitato'; verifica; d 'guasto si rifà'; G; verifica; }

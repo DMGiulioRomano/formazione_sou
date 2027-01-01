@@ -1,0 +1,18 @@
+
+== passo 9 a metà: zone giuste in funzione, non su disco [22:41:14]
+gestione
+  interfaces: enp0s8
+public
+  interfaces: enp0s9
+Lezione 08: guasto pronto.
+
+[password chieste: 1] rc=0
+
+== che cosa resterebbe dopo un riavvio [22:43:42]
+public
+  interfaces: enp0s8 enp0s9
+cockpit dhcpv6-client http ssh
+gestione
+  interfaces: enp0s8
+public
+  interfaces: enp0s9
