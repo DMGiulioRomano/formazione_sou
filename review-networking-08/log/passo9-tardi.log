@@ -1,0 +1,34 @@
+public
+  interfaces: enp0s8 enp0s9
+cockpit dhcpv6-client http ssh
+public
+
+## Sulla Rocky: una zona [21:46:41]
+success
+success
+success
+
+## Sulla Rocky: arma [21:47:30]
+Running timer as unit: ritorno.timer
+Will run service as unit: ritorno.service
+success
+success
+success
+gestione
+  interfaces: enp0s8
+public
+  interfaces: enp0s9
+21:48:19
+
+## Sulla Rocky [21:51:29]
+Failed to stop ritorno.timer: Unit ritorno.timer not loaded.
+success
+success
+public
+  interfaces: enp0s9 enp0s8
+cockpit dhcpv6-client http ssh
+ssh
+public
+-- dalla gestione il sito:
+Sito della filiale
+codice 0

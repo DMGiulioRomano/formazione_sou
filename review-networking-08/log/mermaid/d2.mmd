@@ -1,0 +1,7 @@
+flowchart TD
+    E(["un pacchetto entra<br/>da una scheda"]) --> PRE["prerouting"]
+    PRE --> R{"Scelta della strada:<br/>per chi è?"}
+    R -->|"per il router"| INP["input"] --> PRG["programmi del router"]
+    R -->|"per un'altra macchina"| FWD["forward"] --> POST["postrouting"]
+    PRG -->|"ciò che scrivono loro"| OUT["output"] --> POST
+    POST --> U(["esce da una scheda"])

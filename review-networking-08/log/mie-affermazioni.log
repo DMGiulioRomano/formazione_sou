@@ -1,0 +1,119 @@
+
+== nftables.service: ExecStop, ExecReload, Before [21:39:50]
+Wants=network-pre.target
+Before=network-pre.target shutdown.target
+DefaultDependencies=no
+ExecStart=/usr/sbin/nft -f /etc/nftables.conf
+ExecReload=/usr/sbin/nft -f /etc/nftables.conf
+ExecStop=/usr/sbin/nft flush ruleset
+45
+
+== un file sbagliato con reload: restano le regole di prima [21:39:52]
+Job for nftables.service failed.
+See "systemctl status nftables.service" and "journalctl -xeu nftables.service" for details.
+reload: 1
+14
+reload: 0
+
+== systemctl stop nftables: il sito, internet, la 22 da internet (domanda 1 del «Dopo») [21:40:01]
+0
+Sito della filiale
+sito: 0
+Ncat: TIMEOUT.
+2230: 0
+14
+
+== il rinnovo su enp0s3, dove il router è il client (fine del passo 4) [21:40:30]
+dhcpcd: enp0s3 [ip4] [ip6]
+dhcpcd: [privileged proxy] enp0s3 [ip4] [ip6]
+dhcpcd: [network proxy] enp0s3 [ip4] [ip6]
+-- dhcpcd -n (rinnova)
+sending signal HUP to pid 610
+22:40:39.621354 IP 10.0.2.15.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:00:1e:01, length 301
+22:40:39.622317 IP 10.0.2.2.67 > 255.255.255.255.68: BOOTP/DHCP, Reply, length 548
+		iifname "enp0s8" tcp dport 22 counter packets 4 bytes 208 accept
+		ct state established,related counter packets 0 bytes 0 accept
+		ct state invalid counter packets 0 bytes 0 drop
+		iifname "lo" counter packets 0 bytes 0 accept
+		icmp type echo-request counter packets 0 bytes 0 accept
+		iifname { "enp0s9", "enp0s10" } udp dport 53 counter packets 0 bytes 0 accept
+		iifname { "enp0s9", "enp0s10" } tcp dport 53 counter packets 0 bytes 0 accept
+		iifname "enp0s9" udp dport 67 counter packets 0 bytes 0 accept
+		iifname { "enp0s9", "enp0s10" } counter packets 0 bytes 0 reject with icmpx admin-prohibited
+		counter packets 4 bytes 864
+enp0s3           UP             10.0.2.15/24 
+
+
+== iif con una scheda che non c è, iifname no [21:40:49]
+/dev/stdin:1:85-85: Error: syntax error, unexpected '}', expecting newline or semicolon
+table inet t { chain c { type filter hook input priority 0; iif "enp0s77" accept; } }
+                                                                                    ^
+/dev/stdin:2:1-1: Error: syntax error, unexpected end of file
+table inet t { chain c { type filter hook input priority 0; iif "enp0s77" accept; } }
+^
+iif: 1
+/dev/stdin:1:89-89: Error: syntax error, unexpected '}', expecting newline or semicolon
+table inet t { chain c { type filter hook input priority 0; iifname "enp0s77" accept; } }
+                                                                                        ^
+/dev/stdin:2:1-1: Error: syntax error, unexpected end of file
+table inet t { chain c { type filter hook input priority 0; iifname "enp0s77" accept; } }
+^
+iifname: 1
+
+== traceroute, passo 7 [21:40:55]
+traceroute to 192.168.20.20 (192.168.20.20), 30 hops max, 60 byte packets
+ 1  192.168.10.1  8.979 ms  7.567 ms  7.045 ms
+ 2  192.168.10.1  7.521 ms !X  7.172 ms !X  6.673 ms !X
+--- -I
+traceroute to 192.168.20.20 (192.168.20.20), 30 hops max, 60 byte packets
+ 1  * * *
+ 2  192.168.20.20  3.534 ms * *
+
+== la maniglia resta finché la regola vive [21:41:00]
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 22 counter packets 0 bytes 0 accept # handle 24
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 22 counter packets 0 bytes 0 accept # handle 24
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 22 counter packets 0 bytes 0 accept # handle 24
+
+== nmap dalla gestione e da internet: drop [21:41:10]
+Connection timed out during banner exchange
+2230: 255
+
+== passo 9: una tabella mia accanto a firewalld [21:41:18]
+table inet firewalld { # progname firewalld
+	flags owner,persist
+
+table inet firewalld {
+	chain filter_INPUT {
+		type filter hook input priority filter + 10; policy accept;
+		ct state { established, related } accept
+		ct status dnat accept
+		iifname "lo" accept
+		ct state invalid drop
+		jump filter_INPUT_ZONES
+		reject with icmpx admin-prohibited
+	}
+}
+/dev/stdin:1:124-124: Error: syntax error, unexpected '}', expecting newline or semicolon
+table inet mia { chain i { type filter hook input priority 0; tcp dport 8443 accept; tcp dport 80 iifname "enp0s9" drop; } }
+                                                                                                                           ^
+/dev/stdin:2:1-1: Error: syntax error, unexpected end of file
+table inet mia { chain i { type filter hook input priority 0; tcp dport 8443 accept; tcp dport 80 iifname "enp0s9" drop; } }
+^
+http ssh
+Ncat: 0 bytes sent, 0 bytes received in 0.47 seconds.
+Ncat: No route to host.
+Ncat: No route to host.
+Error: Could not process rule: No such file or directory
+delete table inet mia
+                  ^^^
+-- flush ruleset con flags owner
+table inet firewalld
+grep: /etc/firewalld/firewalld.conf: Permission denied
+-- flush ruleset con NftablesTableOwner=no
+tabelle: []
+running
+table inet firewalld
+gestione
+  interfaces: enp0s8
+public
+  interfaces: enp0s9

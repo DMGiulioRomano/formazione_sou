@@ -1,0 +1,26 @@
+
+== 19. la 443 sul router e sulla Rocky, un sito HTTPS di prova [21:21:47]
+success
+success
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+Salvate in /etc/nftables.conf
+Sito della filiale
+codice 0
+bash: line 2: curl: command not found
+codice 127
+Sito della filiale
+codice 0
+curl: (7) Failed to connect to 192.168.56.20 port 443 after 3 ms: Couldn't connect to server
+dalla gestione: codice 7
+
+== 19. certbot, lego e pebble dalla Debian [21:23:58]
+certbot:
+  Candidate: 4.0.0-2+deb13u1
+lego:
+  Candidate: 4.9.1-2
+pebble:
+  Candidate: 2.6.0+ds1-1+b7
+
+== 19. ritorno [21:24:04]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+Salvate in /etc/nftables.conf

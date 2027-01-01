@@ -1,0 +1,19 @@
+Hit:3 http://deb.debian.org/debian trixie-updates InRelease
+Reading package lists...
+Setting up conntrack (1:1.4.8-2) ...
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
+
+auto enp0s8
+iface enp0s8 inet static
+    address 192.168.56.30/24
+enp0s8           UP             192.168.56.30/24 fe80::a00:27ff:fe00:1e02/64 
+
+auto enp0s9
+iface enp0s9 inet static
+    address 192.168.10.1/24
+
+auto enp0s10
+iface enp0s10 inet static
+    address 192.168.20.1/24
+net.ipv4.ip_forward = 1

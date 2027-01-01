@@ -1,0 +1,66 @@
+
+== una prova in corso [22:03:39]
+Il guasto non è pronto: su net-debian un passo è rimasto a metà. O c'è una prova di regole in corso, e allora chiudila con sudo regole tieni o aspetta che scada; oppure /etc/nftables.nuovo non è uguale a /etc/nftables.conf: finisci il passo, poi rilancia.
+[password chieste: 1] rc=2
+  il router è com'era
+
+== il file di lavoro non è quello salvato [22:04:26]
+Il guasto non è pronto: su net-debian un passo è rimasto a metà. O c'è una prova di regole in corso, e allora chiudila con sudo regole tieni o aspetta che scada; oppure /etc/nftables.nuovo non è uguale a /etc/nftables.conf: finisci il passo, poi rilancia.
+[password chieste: 1] rc=2
+  il router è com'era
+
+== senza file di lavoro [22:05:09]
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+Ncat: TIMEOUT.
+Ncat: No route to host.
+
+== le regole hanno già un include di tutta la cartella [22:06:53]
+reload 0
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+Ncat: TIMEOUT.
+Ncat: No route to host.
+table inet quarantena {
+	chain forward {
+		type filter hook forward priority filter + 10; policy accept;
+		ip daddr 192.168.20.20 tcp dport 80 drop
+		ip daddr 192.168.20.20 tcp dport 80 drop
+	}
+}
+
+== forme equivalenti: define, insiemi, iif, reti al posto delle schede, policy accept e drop in fondo [22:08:46]
+Job for nftables.service failed.
+See "systemctl status nftables.service" and "journalctl -xeu nftables.service" for details.
+reload 1
+Il guasto non è pronto: le regole salvate su net-debian non chiudono ancora ciò che entra nel router. Finisci il passo 4, poi i passi dopo, e rilancia.
+[password chieste: 1] rc=2
+  il router è com'era
+
+== policy accept e in fondo «counter drop comment» [22:09:20]
+Il guasto non è pronto: le regole salvate su net-debian non chiudono ancora ciò che entra nel router. Finisci il passo 4, poi i passi dopo, e rilancia.
+[password chieste: 1] rc=2
+  il router è com'era
+
+== nftables disabilitato, regole in funzione [22:09:58]
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+Ncat: TIMEOUT.
+Ncat: No route to host.
+enabled
+
+== le tabelle spia e traccia dimenticate [22:11:54]
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+Ncat: TIMEOUT.
+Ncat: No route to host.
+table inet filter
+table ip nat
+table inet quarantena
+
+== una prova in corso [22:13:34]
+Il guasto non è pronto: su net-debian un passo è rimasto a metà. O c'è una prova di regole in corso, e allora chiudila con sudo regole tieni o aspetta che scada; oppure /etc/nftables.nuovo non è uguale a /etc/nftables.conf: finisci il passo, poi rilancia.
+[password chieste: 1] rc=2
+  il router è com'era
+
+== il file di lavoro non è quello salvato [22:14:16]

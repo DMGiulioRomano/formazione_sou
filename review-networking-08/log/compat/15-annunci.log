@@ -1,0 +1,70 @@
+http https ssh
+http https ssh
+/tmp/db
+/tmp/tls
+README
+lan.conf
+nomi.conf
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+net.ipv6.conf.all.forwarding = 1
+enable-ra
+dhcp-range=fd5a:1b2c:3d4e:10::,ra-only
+dhcp-range=fd5a:1b2c:3d4e:20::,ra-only
+22:29:44.338628 enp0s9 Out IP6 fe80::a00:27ff:fe00:1e03 > ff02::1: ICMP6, router advertisement, length 88
+22:29:51.345940 enp0s9 Out IP6 fe80::a00:27ff:fe00:1e03 > ff02::1: ICMP6, router advertisement, length 88
+
+started, version 2.91 cachesize 150
+compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+DHCP, IP range 192.168.10.100 -- 192.168.10.199, lease time 12h
+router advertisement on fd5a:1b2c:3d4e:20::
+router advertisement on fd5a:1b2c:3d4e:10::
+IPv6 router advertisement enabled
+DHCP, sockets bound exclusively to interface enp0s9
+using nameserver 1.1.1.1#53
+using only locally-known addresses for filiale.internal
+cleared cache
+Started dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server.
+RTR-ADVERT(enp0s9) fd5a:1b2c:3d4e:10::
+RTR-ADVERT(enp0s9) fd5a:1b2c:3d4e:10::
+RTR-ADVERT(enp0s9) fd5a:1b2c:3d4e:10::
+lo               UNKNOWN        ::1/128 
+enp0s8           UP             fe80::a00:27ff:fe00:a02/64 
+enp0s9           UP             fe80::a00:27ff:fe00:a03/64 
+fe80::/64 dev enp0s8 proto kernel metric 256 pref medium
+fe80::/64 dev enp0s9 proto kernel metric 256 pref medium
+0
+[Match]
+Name=enp0s8
+
+[Network]
+Address=192.168.56.10/24
+[Match]
+Name=enp0s9
+
+[Network]
+DHCP=ipv4
+[Match]
+Name=en*
+
+[Network]
+DHCP=yes
+         Required For Online: yes
+         DHCPv4 Client State: bound
+            DHCPv4 Client ID: IAID:0xed4ef8d7/DUID
+      DHCPv4 Lease Timestamp: Fri 2027-01-01 21:25:55 UTC
+         DHCPv6 Client State: stopped
+          DHCPv6 Client DUID: DUID-EN/Vendor:0000ab117ed73a3dc78f57f2
+
+Jan 01 21:04:51 net-arch systemd-networkd[229]: enp0s9: Configuring with /etc/systemd/network/10-lan.network.
+Jan 01 21:04:51 net-arch systemd-networkd[229]: enp0s9: Link UP
+Jan 01 21:04:51 net-arch systemd-networkd[229]: enp0s9: Gained carrier
+Jan 01 21:04:52 net-arch systemd-networkd[229]: enp0s9: DHCPv4 address 192.168.10.10/24, gateway 192.168.10.1 acquired from 192.168.10.1
+Jan 01 21:04:53 net-arch systemd-networkd[229]: enp0s9: Gained IPv6LL
+lo               UNKNOWN        ::1/128 
+enp0s8           UP             fe80::82d5:815a:1dea:a9f8/64 
+enp0s9           UP             fe80::4f61:3d1d:c8e2:9a57/64 
+::1 dev lo proto kernel metric 256 pref medium
+fe80::/64 dev enp0s8 proto kernel metric 1024 pref medium
+fe80::/64 dev enp0s9 proto kernel metric 1024 pref medium
+auto
+default

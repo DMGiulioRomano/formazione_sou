@@ -1,0 +1,9 @@
+# dalla lan, tutti gli indirizzi del router [21:01:10]
+192.168.10.1 dev enp0s9 src 192.168.10.10 uid 0 
+Ncat: 0 bytes sent, 0 bytes received in 0.37 seconds.
+192.168.20.1 via 192.168.10.1 dev enp0s9 src 192.168.10.10 uid 0 
+Ncat: 0 bytes sent, 0 bytes received in 0.36 seconds.
+192.168.56.30 via 192.168.10.1 dev enp0s9 src 192.168.10.10 uid 0 
+Ncat: 0 bytes sent, 0 bytes received in 0.35 seconds.
+10.0.2.15 via 192.168.10.1 dev enp0s9 src 192.168.10.10 uid 0 
+Ncat: 0 bytes sent, 0 bytes received in 0.35 seconds.

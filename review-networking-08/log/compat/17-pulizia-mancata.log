@@ -1,0 +1,16 @@
+
+== 17. un namespace con bridge e veth: senza regole [21:21:03]
+1 packets transmitted, 1 received, 0% packet loss, time 1ms
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+;; no servers could be reached
+-- con le regole del container nel file di lavoro
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+;; communications error to 10.88.0.1#53: connection refused
+;; no servers could be reached
+exec of "curl" failed: No such file or directory
+ciao dal container
+codice 0
+Ncat: No route to host.
+
+== 17. ritorno [21:21:43]

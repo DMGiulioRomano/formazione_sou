@@ -1,0 +1,67 @@
+
+== A METÀ: include tolto solo da nftables.conf [21:47:13]
+Sito della filiale
+  sito dalla Arch: codice 0
+  nftables: active enabled
+  nuovo DIVERSO da conf
+table inet filter table ip nat 
+
+== poi il lavoro normale: una prova senza modifiche [21:47:37]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+  Arch: Rocky, 80 sito         scaduta  (atteso riuscita)
+curl: (28) Connection timed out after 5001 milliseconds
+  sito dalla Arch: codice 28
+  nftables: active enabled
+  nuovo DIVERSO da conf
+table inet filter table ip nat table inet quarantena 
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+Salvate in /etc/nftables.conf
+
+== via la riga include dal file di lavoro, prova e tieni: subito [21:48:27]
+Sito della filiale
+  sito dalla Arch: codice 0
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat 
+
+== via la riga include dal file di lavoro, prova e tieni: dopo il riavvio [21:48:52]
+Sito della filiale
+  sito dalla Arch: codice 0
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat 
+
+== via la riga include dal file di lavoro, prova e tieni: il guasto si rifà [21:53:13]
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+  Arch: Rocky, 80 sito         scaduta  (atteso riuscita)
+curl: (28) Connection timed out after 5002 milliseconds
+  sito dalla Arch: codice 28
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat table inet quarantena 
+
+== tolta solo la regola dal pezzo incluso: subito [21:54:41]
+Sito della filiale
+  sito dalla Arch: codice 0
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat table inet quarantena 
+
+== tolta solo la regola dal pezzo incluso: dopo il riavvio [21:55:06]
+Sito della filiale
+  sito dalla Arch: codice 0
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat table inet quarantena 
+
+== tolta solo la regola dal pezzo incluso: il guasto si rifà [21:59:33]
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+  Arch: Rocky, 80 sito         scaduta  (atteso riuscita)
+curl: (28) Connection timed out after 5002 milliseconds
+  sito dalla Arch: codice 28
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat table inet quarantena 
+FINE 11-solo-conf

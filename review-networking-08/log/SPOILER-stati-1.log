@@ -1,0 +1,36 @@
+
+== stato finale pulito [21:55:56]
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+Ncat: TIMEOUT.
+Ncat: No route to host.
+
+== passo 4 mai fatto: catene vuote [21:57:19]
+Il guasto non è pronto: le regole salvate su net-debian non chiudono ancora ciò che entra nel router. Finisci il passo 4, poi i passi dopo, e rilancia.
+[password chieste: 1] rc=2
+  il router è com'era
+
+== fermo alla fine del passo 4 [21:57:52]
+Il guasto non è pronto: le regole salvate su net-debian non chiudono ancora ciò che attraversa il router. Finisci il passo 5, poi i passi dopo, e rilancia.
+[password chieste: 1] rc=2
+  il router è com'era
+
+== fermo alla fine del passo 5 (drop, niente reject) [21:58:21]
+Il guasto non è pronto: da net-arch un esito non è ancora quello della fine della lezione. Se una macchina si sta avviando aspetta un minuto e rilancia; altrimenti rifai le prove del passo 7, finiscilo, poi rilancia.
+[password chieste: 1] rc=2
+  il router è com'era
+
+== manca la riga del DHCP [21:59:20]
+Il guasto non è pronto: da net-arch un esito non è ancora quello della fine della lezione. Se una macchina si sta avviando aspetta un minuto e rilancia; altrimenti rifai le prove del passo 4, finiscilo, poi rilancia.
+[password chieste: 1] rc=2
+  il router è com'era
+
+== manca SSH dalla lan (passo 6 a metà) [22:00:18]
+Il guasto non è pronto: da net-arch non si apre la porta 22 di net-rocky. Se net-rocky si sta avviando aspetta un minuto e rilancia; altrimenti finisci il passo 6 o il passo 9, poi rilancia.
+[password chieste: 1] rc=2
+  il router è com'era
+
+== passo 9 non fatto: la Rocky ha una zona sola [22:01:24]
+Il guasto non è pronto: da net-arch un esito non è ancora quello della fine della lezione. Se una macchina si sta avviando aspetta un minuto e rilancia; altrimenti rifai le prove del passo 9, finiscilo, poi rilancia.
+[password chieste: 1] rc=2
+  il router è com'era

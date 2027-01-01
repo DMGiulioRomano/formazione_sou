@@ -1,0 +1,14 @@
+
+######## 8. Debian: Sulla Debian  [21:33:35]
+trace id f7a4cf01 inet traccia prerouting packet: iif "enp0s9" ether saddr 08:00:27:00:0a:03 ether daddr 08:00:27:00:1e:03 ip saddr 192.168.10.10 ip daddr 192.168.20.20 ip dscp cs0 ip ecn not-ect ip ttl 64 ip id 24500 ip protocol tcp ip length 60 tcp sport 48402 tcp dport 443 tcp flags == syn tcp window 64240 
+trace id f7a4cf01 inet traccia prerouting rule ip saddr 192.168.10.10 ip daddr 192.168.20.20 tcp dport { 80, 443 } tcp flags syn meta nftrace set 1 (verdict continue)
+trace id f7a4cf01 inet traccia prerouting policy accept 
+trace id f7a4cf01 inet filter forward packet: iif "enp0s9" oif "enp0s10" ether saddr 08:00:27:00:0a:03 ether daddr 08:00:27:00:1e:03 ip saddr 192.168.10.10 ip daddr 192.168.20.20 ip dscp cs0 ip ecn not-ect ip ttl 63 ip id 24500 ip protocol tcp ip length 60 tcp sport 48402 tcp dport 443 tcp flags == syn tcp window 64240 
+trace id f7a4cf01 inet filter forward rule iifname { "enp0s9", "enp0s10" } counter packets 1 bytes 60 reject with icmpx admin-prohibited (verdict drop)
+trace id a112e223 inet traccia prerouting packet: iif "enp0s9" ether saddr 08:00:27:00:0a:03 ether daddr 08:00:27:00:1e:03 ip saddr 192.168.10.10 ip daddr 192.168.20.20 ip dscp cs0 ip ecn not-ect ip ttl 64 ip id 1923 ip protocol tcp ip length 60 tcp sport 56764 tcp dport 80 tcp flags == syn tcp window 64240 
+trace id a112e223 inet traccia prerouting rule ip saddr 192.168.10.10 ip daddr 192.168.20.20 tcp dport { 80, 443 } tcp flags syn meta nftrace set 1 (verdict continue)
+trace id a112e223 inet traccia prerouting policy accept 
+trace id a112e223 inet filter forward packet: iif "enp0s9" oif "enp0s10" ether saddr 08:00:27:00:0a:03 ether daddr 08:00:27:00:1e:03 ip saddr 192.168.10.10 ip daddr 192.168.20.20 ip dscp cs0 ip ecn not-ect ip ttl 63 ip id 1923 ip protocol tcp ip length 60 tcp sport 56764 tcp dport 80 tcp flags == syn tcp window 64240 
+trace id a112e223 inet filter forward rule iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 80 counter packets 0 bytes 0 accept (verdict accept)
+trace id a112e223 ip nat postrouting packet: iif "enp0s9" oif "enp0s10" ether saddr 08:00:27:00:0a:03 ether daddr 08:00:27:00:1e:03 ip saddr 192.168.10.10 ip daddr 192.168.20.20 ip dscp cs0 ip ecn not-ect ip ttl 63 ip id 1923 ip length 60 tcp sport 56764 tcp dport 80 tcp flags == syn tcp window 64240 
+trace id a112e223 ip nat postrouting policy accept 

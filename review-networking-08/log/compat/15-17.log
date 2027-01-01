@@ -1,0 +1,68 @@
+
+== 15. link-local: router fe80::a00:27ff:fe00:1e03 e fe80::a00:27ff:fe00:1e04, Rocky fe80::4f61:3d1d:c8e2:9a57 [21:34:11]
+2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1002ms
+
+fe80::a00:27ff:fe00:1e03 lladdr 08:00:27:00:1e:03 router DELAY 
+2 packets transmitted, 0 received, 100% packet loss, time 1037ms
+
+2 packets transmitted, 0 received, 100% packet loss, time 1016ms
+
+
+== 15. le regole ICMPv6, l inoltro, gli indirizzi ULA e gli annunci (dnsmasq) [21:34:58]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+net.ipv6.conf.all.forwarding = 1
+enable-ra
+dhcp-range=fd5a:1b2c:3d4e:10::,ra-only
+dhcp-range=fd5a:1b2c:3d4e:20::,ra-only
+active
+1
+		iifname { "enp0s9", "enp0s10" } icmpv6 type { echo-request, nd-router-solicit, nd-neighbor-solicit, nd-neighbor-advert } counter packets 0 bytes 0 accept
+enp0s9           UP             fd5a:1b2c:3d4e:10:a00:27ff:fe00:a03/64 fe80::a00:27ff:fe00:a03/64 
+default nhid 2144409620 via fe80::a00:27ff:fe00:1e03 dev enp0s9 proto ra metric 1024 expires 1795sec pref medium
+enp0s9           UP             fe80::4f61:3d1d:c8e2:9a57/64 
+
+== 15. la Arch verso il router e verso la Rocky () in IPv6 [21:36:34]
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 1.472/5.636/9.801/4.164 ms
+Ncat: Could not resolve hostname "80": Address family for hostname not supported. QUITTING.
+Ncat: Could not resolve hostname "22": Address family for hostname not supported. QUITTING.
+
+== 15. la porta 80 e la 22 anche in IPv6 sul router [21:36:40]
+Ncat: Could not resolve hostname "22": Address family for hostname not supported. QUITTING.
+Ncat: Could not resolve hostname "80": Address family for hostname not supported. QUITTING.
+public (active)
+  target: default
+  icmp-block-inversion: no
+  interfaces: enp0s9
+  sources: 
+  services: http ssh
+  ports: 
+  protocols: 
+  forward: yes
+LISTEN 0      5            0.0.0.0:80        0.0.0.0:*    users:(("python3",pid=908,fd=3))                        
+
+== 15. ritorno [21:37:23]
+net.ipv6.conf.all.forwarding = 0
+regole come prima
+
+== 17. un namespace con bridge e veth: senza regole [21:37:34]
+1 packets transmitted, 1 received, 0% packet loss, time 1ms
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+;; no servers could be reached
+-- con le regole del container nel file di lavoro
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+;; communications error to 10.88.0.1#53: connection refused
+;; no servers could be reached
+exec of "curl" failed: No such file or directory
+ciao dal container
+codice 0
+Ncat: No route to host.
+
+== 17. ritorno [21:38:10]
+table inet filter
+table ip nat
+regole come prima
+podman:
+  Installed: (none)
+  Candidate: 5.4.2+ds1-2+b2

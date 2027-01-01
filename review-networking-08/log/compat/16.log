@@ -1,0 +1,25 @@
+
+== 16. il salto: Mac, router, Rocky per 192.168.20.20 [21:17:36]
+net-rocky
+192.168.20.1 54488 192.168.20.20 22
+LISTEN 0      5          127.0.0.1:5432      0.0.0.0:*   
+
+== 16. tunnel locale [21:18:43]
+riga del database
+codice 0
+
+== 16. tunnel dinamico [21:19:15]
+riga del database
+codice 0
+
+== 16. tunnel remoto, dalla Rocky [21:19:15]
+HTTP 301
+LISTEN 0      128        127.0.0.1:18080      0.0.0.0:*   
+
+== 16. senza tunnel la 5432 è chiusa [21:19:43]
+Ncat: No route to host.
+
+== 16. i pacchetti del database, dalla Rocky per la strada del router [21:19:52]
+Error: Failed to download metadata for repo 'baseos': Cannot download repomd.xml: Cannot download repodata/repomd.xml: All mirrors were tried
+makecache 0
+Error: Failed to download metadata for repo 'baseos': Cannot download repomd.xml: Cannot download repodata/repomd.xml: All mirrors were tried

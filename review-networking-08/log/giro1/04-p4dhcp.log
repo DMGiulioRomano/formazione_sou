@@ -1,0 +1,44 @@
+
+######## 4. Arch, root: Sulla Arch, da root (`su -`)  [21:15:37]
+/tmp/riq-0.sh: line 1: /tmp/ap: Permission denied
+codice 0
+         DHCPv4 Client State: renewing
+
+######## 4. Debian: Sulla Debian: che cosa ha visto  [21:15:48]
+0
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iifname "enp0s8" tcp dport 22 counter packets 51 bytes 10206 accept
+		ct state established,related counter packets 0 bytes 0 accept
+		ct state invalid counter packets 0 bytes 0 drop
+		iifname "lo" counter packets 0 bytes 0 accept
+		icmp type echo-request counter packets 0 bytes 0 accept
+		iifname { "enp0s9", "enp0s10" } udp dport 53 counter packets 0 bytes 0 accept
+		iifname { "enp0s9", "enp0s10" } tcp dport 53 counter packets 0 bytes 0 accept
+		counter packets 1 bytes 328
+	}
+}
+(editor: riquadro nft 6 sotto tcp dport 53 input)
+
+######## 4. Debian: Sulla Debian  [21:16:08]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## 4. Arch, root: Sulla Arch, da root  [21:16:14]
+/tmp/riq-0.sh: line 1: /tmp/ap: Permission denied
+         DHCPv4 Client State: bound
+
+######## 4. Debian: Sulla Debian: e adesso  [21:16:28]
+Jan 01 22:16:23 net-debian dnsmasq-dhcp[764]: DHCPACK(enp0s9) 192.168.10.10 08:00:27:00:0a:03 net-arch
+
+######## flussi della review, fase 4  [21:16:43]
+flussi della review, fase 4: 64 su 64
+
+######## 4. Mac: Sul Mac  [21:18:15]
+mac$ ssh -t remoto@192.168.56.30 'sudo regole tieni'; echo "codice $?"
+Salvate in /etc/nftables.conf
+codice 0
+mac$ ssh -p 2230 -o ConnectTimeout=5 remoto@127.0.0.1 true; echo "codice $?"
+Connection timed out during banner exchange
+codice 255
+FINE 04-p4dhcp

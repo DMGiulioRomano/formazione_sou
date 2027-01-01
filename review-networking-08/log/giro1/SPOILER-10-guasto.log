@@ -1,0 +1,71 @@
+
+== guasto [21:43:47]
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+
+real	0m55.918s
+user	0m0.515s
+sys	0m0.065s
+  Arch: Rocky, 80 sito         scaduta  (atteso riuscita)
+curl: (28) Connection timed out after 5002 milliseconds
+  sito dalla Arch: codice 28
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat table inet quarantena 
+curl: (28) Connection timed out after 5001 milliseconds
+codice 28
+Sito della filiale
+codice 0
+
+== gli indizi: messaggio, tcpdump sulle due schede, contatori, traccia [21:45:24]
+Ncat: No route to host.
+Ncat: TIMEOUT.
+Ncat: TIMEOUT.
+enp0s10 
+enp0s9  22:45:38.068472 IP 192.168.10.10.55036 > 192.168.20.20.80: Flags [S], seq 2603194038, win 64240, options [mss 1460,sackOK,TS val 3958486048 ecr 0,nop,wscale 7], length 0
+enp0s9  22:45:38.173438 IP 192.168.10.10.55036 > 192.168.20.20.80: Flags [S], seq 2603194038, win 64240, options [mss 1460,sackOK,TS val 3958487072 ecr 0,nop,wscale 7], length 0
+enp0s9  
+Ncat: TIMEOUT.
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 80 counter packets 3 bytes 180 accept # handle 23
+trace id 41e8e57b inet traccia prerouting rule ip saddr 192.168.10.10 ip daddr 192.168.20.20 tcp dport { 80, 443 } tcp flags syn meta nftrace set 1 (verdict continue)
+trace id 41e8e57b inet traccia prerouting policy accept 
+trace id 41e8e57b inet filter forward rule iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 80 counter packets 3 bytes 180 accept (verdict accept)
+trace id 41e8e57b inet quarantena forward rule ip daddr 192.168.20.20 tcp dport 80 drop (verdict drop)
+trace id 2a1881b4 inet traccia prerouting rule ip saddr 192.168.10.10 ip daddr 192.168.20.20 tcp dport { 80, 443 } tcp flags syn meta nftrace set 1 (verdict continue)
+trace id 2a1881b4 inet traccia prerouting policy accept 
+trace id 2a1881b4 inet filter forward rule iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 80 counter packets 3 bytes 180 accept (verdict accept)
+trace id 2a1881b4 inet quarantena forward rule ip daddr 192.168.20.20 tcp dport 80 drop (verdict drop)
+trace id 80443822 inet traccia prerouting rule ip saddr 192.168.10.10 ip daddr 192.168.20.20 tcp dport { 80, 443 } tcp flags syn meta nftrace set 1 (verdict continue)
+trace id 80443822 inet traccia prerouting policy accept 
+trace id 80443822 inet filter forward rule iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 80 counter packets 3 bytes 180 accept (verdict accept)
+trace id 80443822 inet quarantena forward rule ip daddr 192.168.20.20 tcp dport 80 drop (verdict drop)
+Ncat: TIMEOUT.
+
+== che cosa resta e che cosa si legge sul router [21:46:30]
+-rw-r--r--  1 root root     208 Jan  1 19:55 .updated
+drwxr-xr-x  2 root root    4096 Jan  1 20:08 console-setup
+-rw-r--r--  1 root    root       0 Jan  1 22:44 guasto08.lock
+/etc/nftables.d:
+total 12
+drwxr-xr-x  2 root root 4096 Jan  1 22:44 .
+drwxr-xr-x 74 root root 4096 Jan  1 22:44 ..
+-rw-r--r--  1 root root  220 Jan  1 22:44 quarantena.nft
+
+/var/lib/misc:
+total 12
+drwxr-xr-x  2 root root 4096 Jan  1 22:44 .
+drwxr-xr-x 23 root root 4096 Jan  1 20:29 ..
+-rw-r--r--  1 root root  109 Jan  1 22:43 dnsmasq.leases
+-rw-r--r--  1 root root    0 Jan  1 22:44 rete08
+Jan 01 22:46:06 net-debian sudo[1332]:   remoto : PWD=/home/remoto ; USER=root ; COMMAND=/usr/sbin/nft -f -
+Jan 01 22:46:06 net-debian sudo[1338]:   remoto : PWD=/home/remoto ; USER=root ; COMMAND=/usr/bin/timeout 20 nft monitor trace
+Jan 01 22:46:29 net-debian sudo[1353]:   remoto : PWD=/home/remoto ; USER=root ; COMMAND=/usr/sbin/nft delete table inet traccia
+Jan 01 22:46:33 net-debian sudo[1372]:   remoto : PWD=/home/remoto ; USER=root ; COMMAND=/usr/bin/ls -la /run/ /etc /tmp
+Jan 01 22:46:35 net-debian sudo[1378]:   remoto : PWD=/home/remoto ; USER=root ; COMMAND=/usr/bin/ls -la /etc/nftables.d /var/lib/misc
+Jan 01 22:46:37 net-debian sudo[1388]:   remoto : PWD=/home/remoto ; USER=root ; COMMAND=/usr/bin/journalctl --since -10min --no-pager
+sudo systemd-run --unit=ritorno --on-active=60 --timer-property=AccuracySec=1s /usr/sbin/nft -f /etc/nftables.conf
+systemctl list-timers --no-pager ritorno.timer
+sudo nft -f /etc/nftables.nuovo
+date +%T
+sudo regole prova
+FINE 10-guasto

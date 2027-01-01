@@ -1,0 +1,83 @@
+
+######## 9. Rocky: Sulla Rocky: guarda  [21:34:14]
+public
+  interfaces: enp0s8 enp0s9
+public (active)
+  target: default
+  icmp-block-inversion: no
+  interfaces: enp0s8 enp0s9
+  sources: 
+  services: cockpit dhcpv6-client http ssh
+  ports: 
+  protocols: 
+  forward: yes
+  masquerade: no
+  forward-ports: 
+  source-ports: 
+  icmp-blocks: 
+  rich rules: 
+enabled
+disabled
+table inet firewalld { # progname firewalld
+	flags owner,persist
+table inet firewalld {
+	chain filter_INPUT {
+		type filter hook input priority filter + 10; policy accept;
+		ct state { established, related } accept
+		ct status dnat accept
+		iifname "lo" accept
+		ct state invalid drop
+		jump filter_INPUT_ZONES
+		reject with icmpx admin-prohibited
+	}
+}
+
+######## 9. Rocky: Sulla Rocky: una zona  [21:34:32]
+success
+success
+success
+
+######## 9. Rocky: Sulla Rocky: arma  [21:34:56]
+Running timer as unit: ritorno.timer
+Will run service as unit: ritorno.service
+success
+success
+success
+gestione
+  interfaces: enp0s8
+public
+  interfaces: enp0s9
+
+######## 9. Mac: Sul Mac  [21:35:21]
+mac$ ssh -o ConnectTimeout=5 remoto@192.168.56.20 true; echo "codice $?"
+codice 0
+mac$ curl -sS -m 5 http://192.168.56.20/; echo "codice $?"
+curl: (7) Failed to connect to 192.168.56.20 port 80 after 4 ms: Couldn't connect to server
+codice 7
+
+######## 9. Arch: Sulla Arch  [21:35:24]
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+ping Rocky             riuscita
+ping internet          riuscita
+internet, 80           riuscita
+Rocky, 80 sito         riuscita
+Rocky, 22 SSH          riuscita
+Rocky, 8080            irraggiungibile
+router, 22 SSH         irraggiungibile
+
+######## 9. Rocky: Sulla Rocky  [21:35:37]
+success
+success
+gestione
+  interfaces: enp0s8
+public
+  interfaces: enp0s9
+http ssh
+ssh
+gestione
+
+######## flussi della review, fase finale  [21:36:20]
+flussi della review, fase 08: 64 su 64
+FINE 08-p9

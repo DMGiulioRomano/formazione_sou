@@ -1,0 +1,130 @@
+
+######## Stato Debian: Sulla Debian: `/etc  [20:58:28]
+#!/usr/sbin/nft -f
+
+flush ruleset
+
+table inet filter {
+	# Pacchetti per il router
+	chain input {
+		type filter hook input priority filter; policy drop;
+
+		# La gestione, prima di qualunque scarto: qui non si aggiunge niente sopra
+		iifname "enp0s8" tcp dport 22 counter accept
+
+		ct state established,related counter accept
+		ct state invalid counter drop
+		iifname "lo" counter accept
+
+		# Servizi del router
+		icmp type echo-request counter accept
+		iifname { "enp0s9", "enp0s10" } udp dport 53 counter accept
+		iifname { "enp0s9", "enp0s10" } tcp dport 53 counter accept
+		iifname "enp0s9" udp dport 67 counter accept
+
+		# Dentro si risponde di no, verso internet si tace
+		iifname { "enp0s9", "enp0s10" } counter reject with icmpx admin-prohibited
+		counter
+	}
+
+	# Pacchetti che attraversano il router
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+
+		ct state established,related counter accept
+		ct state invalid counter drop
+		iifname { "enp0s9", "enp0s10" } icmp type echo-request counter accept
+		iifname { "enp0s9", "enp0s10" } oifname "enp0s3" counter accept
+
+		# Dalla lan al server: il sito e SSH
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 80 counter accept
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 22 counter accept
+
+		iifname { "enp0s9", "enp0s10" } counter reject with icmpx admin-prohibited
+		counter
+	}
+
+	# Pacchetti del router
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}
+
+# Il NAT della lezione 04
+table ip nat {
+	chain postrouting {
+		type nat hook postrouting priority srcnat; policy accept;
+		oifname "enp0s3" masquerade
+	}
+}
+
+######## Stato Debian: Sulla Debian: `/usr  [20:58:33]
+#!/bin/sh
+# regole prova   mette in funzione /etc/nftables.nuovo; dopo 3 minuti torna /etc/nftables.conf
+# regole tieni   ferma il ritorno e salva in /etc/nftables.conf le regole in prova
+set -eu
+export LC_ALL=C
+nuovo=/etc/nftables.nuovo
+buono=/etc/nftables.conf
+prova=/run/regole.prova
+prima=/run/regole.prima
+
+# Le connessioni SSH aperte in questo momento, una per riga
+sessioni() { ss -Htn state established 'sport = :22' | awk '{ print $4 }' | sort; }
+
+case "${1:-}" in
+prova)
+  cp "$nuovo" "$prova"
+  nft -c -f "$prova"
+  nft -c -f "$buono"
+  sessioni > "$prima"
+  systemctl stop ritorno.timer 2> /dev/null || true
+  systemd-run --quiet --collect --unit=ritorno --on-active=180 \
+    --timer-property=AccuracySec=1s /usr/sbin/nft -f "$buono"
+  nft -f "$prova"
+  echo "In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni"
+  ;;
+tieni)
+  if ! systemctl is-active --quiet ritorno.timer; then
+    echo "Nessuna prova in corso: sono in funzione le regole salvate" >&2
+    exit 1
+  fi
+  if [ -z "$(sessioni | comm -13 "$prima" -)" ]; then
+    echo "Da quando provi non è entrato nessuno: apri un terminale nuovo, e lancia da lì" >&2
+    exit 1
+  fi
+  systemctl stop ritorno.timer
+  cp "$prova" "$buono"
+  echo "Salvate in $buono"
+  ;;
+*)
+  echo "uso: regole prova|tieni" >&2
+  exit 2
+  ;;
+esac
+
+######## Stato Debian: Sulla Debian: in prova  [20:58:38]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## Stato Mac: Sul Mac  [20:58:45]
+mac$ ssh -t remoto@192.168.56.30 'sudo regole tieni'; echo "codice $?"
+Salvate in /etc/nftables.conf
+codice 0
+
+######## Stato Rocky: Sulla Rocky  [20:58:50]
+success
+success
+Warning: ALREADY_ENABLED: http
+success
+success
+success
+The interface is under control of NetworkManager, setting zone to 'gestione'.
+success
+success
+gestione
+  interfaces: enp0s8
+public
+  interfaces: enp0s9
+
+######## flussi della review, fase finale  [21:00:35]
+flussi della review, fase 08: 64 su 64

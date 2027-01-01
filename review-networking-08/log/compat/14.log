@@ -1,0 +1,46 @@
+
+== 14. prima: il percorso a 1500 [21:08:41]
+ 1:  192.168.10.1                                          2.712ms 
+ 1:  192.168.10.1                                          1.383ms 
+ 2:  192.168.10.1                                          1.129ms !H
+     Resume: pmtu 1500 
+1 packets transmitted, 1 received, 0% packet loss, time 1ms
+rtt min/avg/max/mdev = 6.199/6.199/6.199/0.000 ms
+
+== 14. srv a 1400 sul router e sulla Rocky [21:08:43]
+ping: sendmsg: Message too long
+From 192.168.10.1 icmp_seq=1 Frag needed and DF set (mtu = 1400)
+1 packets transmitted, 1 received, 0% packet loss, time 1ms
+rtt min/avg/max/mdev = 14.102/14.102/14.102/0.000 ms
+-- tracepath
+ 1?: [LOCALHOST]                      pmtu 1500
+ 1:  192.168.10.1                                          4.641ms 
+ 1:  192.168.10.1                                          2.409ms 
+ 2:  192.168.10.1                                          2.077ms pmtu 1400
+ 2:  192.168.10.1                                          1.586ms !H
+     Resume: pmtu 1400 
+-- dalla Rocky alla Arch
+ 1:  192.168.20.1                                          3.102ms 
+ 1:  192.168.20.1                                          1.466ms 
+ 2:  192.168.20.1                                          1.590ms !H
+     Resume: pmtu 1400 
+ping: local error: message too long, mtu=1400
+ping: local error: message too long, mtu=1400
+
+== 14. la Rocky a 1500, solo il router stretto: la copia passa grazie a «frag needed» [21:10:08]
+8000000
+codice 0
+    cache expires 589sec mtu 1400 
+
+== 14. fermato quell ICMP (router, output): la copia si blocca, e si ripete [21:11:05]
+codice 124
+codice 124
+
+== 14. rimedio: MSS limitato sul router [21:12:41]
+8000000
+codice 0
+
+== 14. ritorno [21:13:00]
+0
+ 2:  192.168.10.1                                          1.640ms !H
+     Resume: pmtu 1500 

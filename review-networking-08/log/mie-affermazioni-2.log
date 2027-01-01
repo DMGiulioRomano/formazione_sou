@@ -1,0 +1,38 @@
+
+== passo 9: una tabella mia accanto a firewalld [21:43:19]
+table inet firewalld { # progname firewalld
+	flags owner,persist
+
+table inet firewalld {
+	chain filter_INPUT {
+		type filter hook input priority filter + 10; policy accept;
+		ct state { established, related } accept
+		ct status dnat accept
+		iifname "lo" accept
+		ct state invalid drop
+		jump filter_INPUT_ZONES
+		reject with icmpx admin-prohibited
+	}
+}
+http ssh
+Ncat: TIMEOUT.
+Ncat: No route to host.
+Ncat: No route to host.
+-- flush ruleset con flags owner
+table inet firewalld
+grep: /etc/firewalld/firewalld.conf: Permission denied
+-- flush ruleset con NftablesTableOwner=no
+tabelle: []
+running
+table inet firewalld
+gestione
+  interfaces: enp0s8
+public
+  interfaces: enp0s9
+
+== iif con una scheda che non c è, iifname no [21:45:14]
+/dev/stdin:1:65-73: Error: Interface does not exist
+table inet t { chain c { type filter hook input priority 0; iif "enp0s77" accept; }; }
+                                                                ^^^^^^^^^
+iif: 1
+iifname: 0

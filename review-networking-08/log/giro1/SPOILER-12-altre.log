@@ -1,0 +1,47 @@
+Job for nftables.service failed.
+See "systemctl status nftables.service" and "journalctl -xeu nftables.service" for details.
+reload: codice 1
+
+== SBAGLIATA: cancellato il pezzo, include rimasto: subito [22:02:03]
+  Arch: Rocky, 80 sito         scaduta  (atteso riuscita)
+curl: (28) Connection timed out after 5002 milliseconds
+  sito dalla Arch: codice 28
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat table inet quarantena 
+
+== SBAGLIATA: cancellato il pezzo, include rimasto: dopo il riavvio [22:02:35]
+  Arch: ping internet          nessuna risposta  (atteso riuscita)
+  Arch: internet, 80           scaduta  (atteso riuscita)
+  Arch: router, 22 SSH         riuscita  (atteso irraggiungibile)
+  Rocky: internet, 80           scaduta  (atteso riuscita)
+  Rocky: Arch, 22 SSH           riuscita  (atteso irraggiungibile)
+  Rocky: router, 22 SSH         riuscita  (atteso irraggiungibile)
+Sito della filiale
+  sito dalla Arch: codice 0
+  nftables: failed enabled
+  nuovo = conf
+
+
+== SBAGLIATA: cancellato il pezzo, include rimasto: il guasto si rifà [22:07:31]
+Lezione 08: guasto pronto.
+[password chieste: 1] rc=0
+  Arch: Rocky, 80 sito         scaduta  (atteso riuscita)
+curl: (28) Connection timed out after 5002 milliseconds
+  sito dalla Arch: codice 28
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat table inet quarantena 
+######## Stato Mac: Sul Mac  [22:09:14]
+mac$ ssh -t remoto@192.168.56.30 'sudo regole tieni'; echo "codice $?"
+Salvate in /etc/nftables.conf
+codice 0
+
+== riscritto lo «Stato finale» del router: subito [22:09:17]
+Sito della filiale
+  sito dalla Arch: codice 0
+  nftables: active enabled
+  nuovo = conf
+table inet filter table ip nat 
+
+== riscritto lo «Stato finale» del router: dopo il riavvio [22:09:43]

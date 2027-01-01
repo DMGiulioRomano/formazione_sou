@@ -1,0 +1,75 @@
+gestione
+http ssh
+./miei-passi.sh: line 68: syntax error near unexpected token `}'
+./miei-passi.sh: line 68: `re "Sul Mac"; }'
+ok      Mac     ssh verso .30                              atteso riuscita         trovato riuscita
+ok      Mac     ping .30                                   atteso riuscita         trovato riuscita
+ok      Mac     ssh verso .10                              atteso riuscita         trovato riuscita
+ok      Mac     ping .10                                   atteso riuscita         trovato riuscita
+ok      Mac     ssh verso .20                              atteso riuscita         trovato riuscita
+ok      Mac     ping .20                                   atteso riuscita         trovato riuscita
+ok      Mac     router, 53 TCP                             atteso scaduta          trovato scaduta
+ok      Mac     router, 80                                 atteso scaduta          trovato scaduta
+ok      Mac     Rocky, 80 dalla gestione                   atteso irraggiungibile  trovato irraggiungibile
+ok      Mac     Rocky, 9090 cockpit                        atteso irraggiungibile  trovato irraggiungibile
+ok      Mac     Rocky, 8080                                atteso irraggiungibile  trovato irraggiungibile
+ok      Mac     porta 2230, internet verso la 22           atteso chiusa           trovato chiusa
+ok      Mac     gestione attraverso il router, Rocky 80    atteso scaduta          trovato scaduta
+ok      Mac     gestione attraverso il router, Rocky 22    atteso scaduta          trovato scaduta
+ok      Arch    DNS UDP                                    atteso riuscita         trovato riuscita
+ok      Arch    DNS TCP                                    atteso riuscita         trovato riuscita
+ok      Arch    DNS UDP, altro indirizzo del router        atteso riuscita         trovato riuscita
+ok      Arch    ping router                                atteso riuscita         trovato riuscita
+ok      Arch    ping router, altro indirizzo               atteso riuscita         trovato riuscita
+ok      Arch    ping Rocky                                 atteso riuscita         trovato riuscita
+ok      Arch    ping internet                              atteso riuscita         trovato riuscita
+ok      Arch    router 22                                  atteso irraggiungibile  trovato irraggiungibile
+ok      Arch    router 22, altro indirizzo                 atteso irraggiungibile  trovato irraggiungibile
+ok      Arch    router 22, indirizzo NAT                   atteso irraggiungibile  trovato irraggiungibile
+ok      Arch    router 80                                  atteso irraggiungibile  trovato irraggiungibile
+ok      Arch    router UDP 5000                            atteso irraggiungibile  trovato irraggiungibile
+ok      Arch    router UDP 67                              atteso silenzio         trovato silenzio
+ok      Arch    Rocky 80                                   atteso riuscita         trovato riuscita
+ok      Arch    Rocky 22                                   atteso riuscita         trovato riuscita
+ok      Arch    Rocky 443                                  atteso irraggiungibile  trovato irraggiungibile
+ok      Arch    Rocky 8080                                 atteso irraggiungibile  trovato irraggiungibile
+ok      Arch    Rocky 9090                                 atteso irraggiungibile  trovato irraggiungibile
+ok      Arch    Rocky UDP 5000                             atteso irraggiungibile  trovato irraggiungibile
+ok      Arch    internet 80                                atteso riuscita         trovato riuscita
+ok      Arch    internet 443 (il banco non ascolta)        atteso rifiutata        trovato rifiutata
+ok      Arch    internet UDP 53                            atteso silenzio         trovato silenzio
+ok      Arch    Rocky 80 dalla gestione                    atteso irraggiungibile  trovato irraggiungibile
+ok      Arch    il sito per nome                           atteso riuscita         trovato riuscita
+ok      Arch    indirizzo dal DHCP                         atteso riuscita         trovato riuscita
+ok      Arch    rinnovo del DHCP                           atteso riuscita         trovato riuscita
+ok      Rocky   DNS UDP                                    atteso riuscita         trovato riuscita
+ok      Rocky   DNS TCP                                    atteso riuscita         trovato riuscita
+ok      Rocky   ping router                                atteso riuscita         trovato riuscita
+ok      Rocky   ping Arch                                  atteso riuscita         trovato riuscita
+ok      Rocky   ping internet                              atteso riuscita         trovato riuscita
+ok      Rocky   Arch 22                                    atteso irraggiungibile  trovato irraggiungibile
+ok      Rocky   Arch 80                                    atteso irraggiungibile  trovato irraggiungibile
+ok      Rocky   Arch UDP 5000                              atteso irraggiungibile  trovato irraggiungibile
+ok      Rocky   router 22                                  atteso irraggiungibile  trovato irraggiungibile
+ok      Rocky   router 22, altro indirizzo                 atteso irraggiungibile  trovato irraggiungibile
+ok      Rocky   router UDP 67, da srv                      atteso irraggiungibile  trovato irraggiungibile
+ok      Rocky   router UDP 5000                            atteso irraggiungibile  trovato irraggiungibile
+ok      Rocky   internet 80                                atteso riuscita         trovato riuscita
+ok      Rocky   internet UDP 53                            atteso silenzio         trovato silenzio
+ok      Debian  ping internet                              atteso riuscita         trovato riuscita
+ok      Debian  ping Arch                                  atteso riuscita         trovato riuscita
+ok      Debian  ping Rocky                                 atteso riuscita         trovato riuscita
+ok      Debian  internet 80                                atteso riuscita         trovato riuscita
+ok      Debian  Rocky 80                                   atteso riuscita         trovato riuscita
+ok      Debian  Rocky 22                                   atteso riuscita         trovato riuscita
+ok      Debian  Arch 22                                    atteso riuscita         trovato riuscita
+ok      Debian  DNS verso 1.1.1.1                          atteso riuscita         trovato riuscita
+ok      Debian  i propri nomi, da lo                       atteso riuscita         trovato riuscita
+ok      Debian  indirizzo di enp0s3                        atteso riuscita         trovato riuscita
+flussi della review, fase 08: 64 su 64
+active
+active
+gestione
+  interfaces: enp0s8
+public
+  interfaces: enp0s9

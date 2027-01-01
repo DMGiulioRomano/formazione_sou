@@ -1,0 +1,175 @@
+ED25519 key fingerprint is: SHA256:+cPDksmoEI/5ou8pe/T+0+CadTIBEAhpblAAlKmT534
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])?
+Warning: Permanently added '192.168.20.20' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+remoto@192.168.20.20's password:
+Activate the web console with: systemctl enable --now cockpit.socket
+
+######## editor: via la 22 da forward  [21:24:37]
+
+######## 6. Debian: Sulla Debian  [21:24:44]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+conntrack v1.4.8 (conntrack-tools): tcp      6 431988 ESTABLISHED src=192.168.10.10 dst=192.168.20.20 sport=45116 dport=22 src=192.168.20.20 dst=192.168.10.10 sport=22 dport=45116 [ASSURED] mark=0 use=1
+1 flow entries have been shown.
+
+######## 6. Arch: Sulla Arch: una  [21:24:52]
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: TIMEOUT.
+
+######## 6. la sessione aperta: uptime  [21:25:03]
+Activate the web console with: systemctl enable --now cockpit.socket
+[remoto@net-rocky ~]$ uptime
+ 21:25:00 up 33 min,  1 user,  load average: 0.26, 0.19, 0.34
+[remoto@net-rocky ~]$
+
+######## 6. Debian: Sulla Debian  [21:25:03]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+conntrack v1.4.8 (conntrack-tools): tcp      6 431986 ESTABLISHED src=192.168.10.10 dst=192.168.20.20 sport=45116 dport=22 src=192.168.20.20 dst=192.168.10.10 sport=22 dport=45116 [ASSURED] mark=0 use=1
+1 flow entries have been deleted.
+
+######## 6. uptime dopo conntrack -D  [21:25:21]
+Activate the web console with: systemctl enable --now cockpit.socket
+[remoto@net-rocky ~]$ uptime
+ 21:25:00 up 33 min,  1 user,  load average: 0.26, 0.19, 0.34
+[remoto@net-rocky ~]$
+
+######## 6. Debian: Sulla Debian: dove  [21:25:21]
+table inet filter {
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		ct state established,related counter packets 2 bytes 152 accept
+		ct state invalid counter packets 0 bytes 0 drop
+		iifname { "enp0s9", "enp0s10" } icmp type echo-request counter packets 0 bytes 0 accept
+		iifname { "enp0s9", "enp0s10" } oifname "enp0s3" counter packets 2 bytes 152 accept
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 80 counter packets 0 bytes 0 accept
+		counter packets 16 bytes 3076
+	}
+}
+
+######## 6. Debian: Sulla Debian  [21:25:26]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## 6. Mac: Sul Mac  [21:25:34]
+mac$ ssh -t remoto@192.168.56.30 'sudo regole tieni'; echo "codice $?"
+Salvate in /etc/nftables.conf
+codice 0
+
+######## 6. la sessione si riprende dopo 2 s  [21:25:43]
+[remoto@net-rocky ~]$ uptime
+ 21:25:00 up 33 min,  1 user,  load average: 0.26, 0.19, 0.34
+[remoto@net-rocky ~]$ uptime
+ 21:25:42 up 34 min,  1 user,  load average: 0.13, 0.17, 0.32
+[remoto@net-rocky ~]$
+[remoto@net-rocky ~]$
+logout
+Connection to 192.168.20.20 closed.
+[remoto@net-arch ~]$
+
+######## flussi della review, fase 5  [21:25:45]
+flussi della review, fase 5: 64 su 64
+
+######## 7. Arch, root: Sulla Arch, da root  [21:27:21]
+/tmp/riq-0.sh: line 1: /tmp/ap: Permission denied
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: TIMEOUT.
+
+real	0m5.878s
+user	0m0.518s
+sys	0m0.110s
+Starting Nmap 7.993 ( https://nmap.org ) at 2027-01-01 21:27 +0000
+Nmap scan report for 192.168.20.20
+Host is up, received user-set (0.0047s latency).
+
+PORT     STATE    SERVICE    REASON
+22/tcp   open     ssh        syn-ack ttl 63
+80/tcp   open     http       syn-ack ttl 63
+8080/tcp filtered http-proxy no-response
+
+Nmap done: 1 IP address (1 host up) scanned in 1.64 seconds
+(editor: riquadro nft 12 sopra ^\t\tcounter$ forward)
+
+######## 7. Debian: Sulla Debian  [21:27:45]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## 7. Arch, root: Sulla Arch, da root  [21:27:53]
+/tmp/riq-0.sh: line 1: /tmp/ap: Permission denied
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: No route to host.
+
+real	0m0.569s
+user	0m0.424s
+sys	0m0.083s
+Starting Nmap 7.993 ( https://nmap.org ) at 2027-01-01 21:28 +0000
+Nmap scan report for 192.168.20.20
+Host is up, received user-set (0.0042s latency).
+
+PORT     STATE    SERVICE    REASON
+22/tcp   open     ssh        syn-ack ttl 63
+80/tcp   open     http       syn-ack ttl 63
+8080/tcp filtered http-proxy admin-prohibited from 192.168.10.1 ttl 64
+
+Nmap done: 1 IP address (1 host up) scanned in 0.48 seconds
+(editor: riquadro nft 12 sopra ^\t\tcounter$ input)
+
+######## 7. Debian: Sulla Debian: anche  [21:28:14]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## 7. Arch: Sulla Arch e sulla Rocky  [21:28:21]
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+ping Rocky             riuscita
+ping internet          riuscita
+internet, 80           riuscita
+Rocky, 80 sito         riuscita
+Rocky, 22 SSH          riuscita
+Rocky, 8080            irraggiungibile
+router, 22 SSH         irraggiungibile
+
+######## 7. Rocky: Sulla Arch e sulla Rocky  [21:28:34]
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+internet, 80           riuscita
+Arch, 22 SSH           irraggiungibile
+router, 22 SSH         irraggiungibile
+
+######## 7. Mac: Sul Mac  [21:28:48]
+mac$ ssh -t remoto@192.168.56.30 'sudo regole tieni'; echo "codice $?"
+Salvate in /etc/nftables.conf
+codice 0
+
+######## flussi della review, fase 7  [21:28:55]
+flussi della review, fase 7: 64 su 64
+(editor: riquadro nft 13 sopra icmpx admin-prohibited forward)
+
+######## 7. Debian: Sulla Debian  [21:29:57]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## 7. Arch, root: Sulla Arch, da root  [21:30:03]
+/tmp/riq-0.sh: line 1: /tmp/ap: Permission denied
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connection refused.
+
+real	0m0.534s
+user	0m0.407s
+sys	0m0.069s
+Starting Nmap 7.993 ( https://nmap.org ) at 2027-01-01 21:30 +0000
+Nmap scan report for 192.168.20.20
+Host is up, received user-set (0.0044s latency).
+
+PORT     STATE  SERVICE    REASON
+22/tcp   open   ssh        syn-ack ttl 63
+80/tcp   open   http       syn-ack ttl 63
+8080/tcp closed http-proxy reset ttl 64
+
+Nmap done: 1 IP address (1 host up) scanned in 0.42 seconds
+
+######## 7. Debian: Sulla Debian: butta  [21:30:13]
+
+######## flussi della review, fase 7  [21:30:24]
+flussi della review, fase 7: 64 su 64
+FINE 06-p6p7

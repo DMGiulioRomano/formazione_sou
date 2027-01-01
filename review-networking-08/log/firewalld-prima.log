@@ -1,0 +1,9 @@
+# firewalld sulla Rocky alla fine della 07, prima di cominciare [20:56:00]
+active
+enabled
+disabled
+running
+public
+  interfaces: enp0s8 enp0s9
+cockpit dhcpv6-client http ssh
+table inet firewalld

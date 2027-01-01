@@ -1,0 +1,233 @@
+
+######## Mac  [20:33:52]
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-06
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-06
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-06
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: inizio-06
+    scheda 1  nat             -          cavo off  080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            8c92d2b5-454c-4525-a666-3be37e57736b
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    
+mac$ NOME=inizio-07 make rete-istantanea
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: ef7bad81-fe61-4abf-9b41-6c8d878776ae
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 91571af8-2fdf-4723-9ccd-97b4b5431518
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: d05c476f-29ae-44f0-89f9-4afee207e3e8
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: b4c198a7-b2db-436c-80de-eba0945f9012
+Istantanea 'inizio-07' su: net-debian net-arch net-rocky net-arch2
+mac$ make rete-avvia
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+
+######## Rocky: la bacheca  [20:37:10]
+Bacheca della filiale
+[Unit]
+Description=Bacheca della filiale
+
+[Service]
+ExecStart=/usr/bin/python3 -m http.server 8080 --bind 127.0.0.1 --directory /srv/bacheca
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target
+Bacheca della filiale
+codice 0
+
+######## 5: le tre prove  [20:37:54]
+Bacheca della filiale
+127.0.0.1: codice 0
+192.168.20.20: codice 7
+192.168.20.20: codice 7
+192.168.56.20: codice 7
+
+######## 5: Rocky, 192.168.20.20  [20:38:21]
+ExecStart=/usr/bin/python3 -m http.server 8080 --bind 192.168.20.20 --directory /srv/bacheca
+Warning: The unit file, source configuration file or drop-ins of bacheca.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*    users:(("python3",pid=2008,fd=3))
+
+######## 5: Rocky, davvero  [20:38:45]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      5      192.168.20.20:8080      0.0.0.0:*    users:(("python3",pid=2292,fd=3))
+
+######## 5: le tre prove  [20:39:19]
+127.0.0.1: codice 7
+Bacheca della filiale
+192.168.20.20: codice 0
+192.168.20.20: codice 7
+192.168.56.20: codice 7
+
+######## 5: Rocky, 0.0.0.0  [20:39:32]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      5            0.0.0.0:8080      0.0.0.0:*    users:(("python3",pid=2467,fd=3))
+
+######## 5: le tre prove  [20:39:55]
+Bacheca della filiale
+127.0.0.1: codice 0
+Bacheca della filiale
+192.168.20.20: codice 0
+192.168.20.20: codice 7
+192.168.56.20: codice 7
+
+######## 5: una porta, un socket  [20:40:10]
+Ncat: bind to 0.0.0.0:8080: Address already in use. QUITTING.
+codice 2
+Ncat: bind to 127.0.0.1:8080: Address already in use. QUITTING.
+codice 2
+
+######## 5: prima del riavvio  [20:40:16]
+active
+active
+enabled
+disabled
+
+######## Mac  [20:40:23]
+mac$ make rete-spegni
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+net-rocky: spegnimento chiesto
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            8c92d2b5-454c-4525-a666-3be37e57736b
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    
+mac$ make rete-avvia
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+20:44:04
+
+######## Arch, dopo il riavvio  [20:44:04]
+Sito della filiale
+codice 0
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: No route to host.
+codice 1
+
+######## Rocky: enable e riavvio  [20:44:12]
+Created symlink /etc/systemd/system/multi-user.target.wants/bacheca.service → /etc/systemd/system/bacheca.service.
+20:48:08
+
+######## Rocky, dopo il secondo riavvio  [20:48:08]
+enabled
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                          
+LISTEN 0      5            0.0.0.0:8080      0.0.0.0:*    users:(("python3",pid=702,fd=3))
+
+######## 5: le tre prove  [20:48:29]
+Bacheca della filiale
+127.0.0.1: codice 0
+Bacheca della filiale
+192.168.20.20: codice 0
+192.168.20.20: codice 7
+192.168.56.20: codice 7
+
+######## 8: togli la bacheca, Rocky  [20:48:53]
+Removed "/etc/systemd/system/multi-user.target.wants/bacheca.service".
+Warning: NOT_ENABLED: 8080:tcp
+success
+success
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+
+
+######## È rimasto qualcosa? Debian  [20:50:30]
+inactive
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+######## Rocky  [20:50:37]
+inactive
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+0 loaded units listed.
+
+######## Fine: Mac  [20:50:44]
+mac$ make rete-spegni
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+net-rocky: spegnimento chiesto
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            8c92d2b5-454c-4525-a666-3be37e57736b
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    

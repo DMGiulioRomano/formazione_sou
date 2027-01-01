@@ -1,0 +1,13 @@
+80-dhcp.network
+lrwxrwxrwx 1 root root 37 Jan  1 12:04 /etc/resolv.conf -> /run/systemd/resolve/stub-resolv.conf
+getty@.service sshd.service systemd-network-generator.service systemd-networkd-wait-online.service systemd-networkd.service systemd-resolved.service systemd-timesyncd.service systemd-factory-reset.socket systemd-networkd-resolve-hook.socket systemd-networkd-varlink-metrics.socket systemd-networkd-varlink.socket systemd-networkd.socket systemd-pcrextend.socket systemd-resolved-monitor.socket systemd-resolved-varlink.socket systemd-storage-block.socket systemd-storage-fs.socket systemd-sysext.socket systemd-sysupdate.socket systemd-userdbd.socket remote-fs.target 
+iproute2 7.4.0-1
+linux 7.3.11.arch1-2
+openssh 10.6p2-1
+sudo 1.9.17.p2-7
+systemd 263-2
+/etc/ssh/sshd_config.d/20-systemd-userdb.conf:AuthorizedKeysCommandUser root
+sudo tolto
+Initializing machine ID from random generator.
+ssh-keygen: generating new host keys: RSA ECDSA ED25519 MLDSA44-ED25519 
+71e0c74f76604949a7141bddeabe8413

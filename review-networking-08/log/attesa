@@ -1,0 +1,26 @@
+Sito della filiale
+codice 0
+sito.filiale.internal.	80	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	80	IN	A	192.168.20.21
+sito.filiale.internal.	70	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	70	IN	A	192.168.20.21
+sito.filiale.internal.	59	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	59	IN	A	192.168.20.21
+sito.filiale.internal.	49	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	49	IN	A	192.168.20.21
+sito.filiale.internal.	38	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	38	IN	A	192.168.20.21
+sito.filiale.internal.	27	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	27	IN	A	192.168.20.21
+sito.filiale.internal.	16	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	16	IN	A	192.168.20.21
+sito.filiale.internal.	4	IN	CNAME	nuovo.filiale.internal.
+nuovo.filiale.internal.	4	IN	A	192.168.20.21
+sito.filiale.internal.	5	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 120	IN	A	192.168.20.20
+sito.filiale.internal.	1	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 1	IN	A	192.168.20.20
+sito.filiale.internal.	2	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 2	IN	A	192.168.20.20
+sito.filiale.internal.	299	IN	CNAME	net-rocky.filiale.internal.
+net-rocky.filiale.internal. 112	IN	A	192.168.20.20

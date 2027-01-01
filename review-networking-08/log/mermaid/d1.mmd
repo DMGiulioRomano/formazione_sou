@@ -1,0 +1,10 @@
+flowchart TD
+    MAC["Mac<br/>192.168.56.1"] --- GES(["rete gestione<br/>192.168.56.0/24"])
+    GES ---|"enp0s8 .10"| ARCH["net-arch<br/>client"]
+    GES ---|"enp0s8 .30"| DEB["net-debian<br/>router<br/>firewall: nftables"]
+    GES ---|"enp0s8 .20"| ROCKY["net-rocky<br/>server, sito :80<br/>firewall: firewalld"]
+    ARCH ---|"enp0s9 .10"| LAN(["rete lan<br/>192.168.10.0/24"])
+    DEB ---|"enp0s9 .1"| LAN
+    DEB ---|"enp0s10 .1"| SRV(["rete srv<br/>192.168.20.0/24"])
+    ROCKY ---|"enp0s9 .20"| SRV
+    DEB -->|"enp0s3"| NET(["NAT di VirtualBox,<br/>internet"])

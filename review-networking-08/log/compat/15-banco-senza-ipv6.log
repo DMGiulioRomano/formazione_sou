@@ -1,0 +1,45 @@
+
+== 15. link-local: router fe80::a00:27ff:fe00:1e03 e fe80::a00:27ff:fe00:1e04, Rocky fe80::4f61:3d1d:c8e2:9a57 [21:13:56]
+2 packets transmitted, 0 received, 100% packet loss, time 1067ms
+
+fe80::a00:27ff:fe00:1e03 FAILED 
+2 packets transmitted, 0 received, 100% packet loss, time 1051ms
+
+2 packets transmitted, 0 received, 100% packet loss, time 1020ms
+
+
+== 15. le regole ICMPv6, l inoltro, gli indirizzi ULA e gli annunci (dnsmasq) [21:14:47]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+net.ipv6.conf.all.forwarding = 1
+enable-ra
+dhcp-range=fd5a:1b2c:3d4e:10::,ra-only
+dhcp-range=fd5a:1b2c:3d4e:20::,ra-only
+active
+1
+		iifname { "enp0s9", "enp0s10" } icmpv6 type { echo-request, nd-router-solicit, nd-neighbor-solicit, nd-neighbor-advert } counter packets 0 bytes 0 accept
+enp0s9           UP             fe80::a00:27ff:fe00:a03/64 
+enp0s9           UP             fe80::4f61:3d1d:c8e2:9a57/64 
+
+== 15. la Arch verso il router e verso la Rocky () in IPv6 [21:16:25]
+ping: connect: Network is unreachable
+ping: usage error: Destination address required
+Ncat: Could not resolve hostname "80": Address family for hostname not supported. QUITTING.
+Ncat: Could not resolve hostname "22": Address family for hostname not supported. QUITTING.
+
+== 15. la porta 80 e la 22 anche in IPv6 sul router [21:16:31]
+Ncat: Could not resolve hostname "22": Address family for hostname not supported. QUITTING.
+Ncat: Could not resolve hostname "80": Address family for hostname not supported. QUITTING.
+public (active)
+  target: default
+  icmp-block-inversion: no
+  interfaces: enp0s9
+  sources: 
+  services: http ssh
+  ports: 
+  protocols: 
+  forward: yes
+LISTEN 0      5            0.0.0.0:80        0.0.0.0:*    users:(("python3",pid=908,fd=3))                        
+
+== 15. ritorno [21:17:20]
+net.ipv6.conf.all.forwarding = 0
+regole come prima

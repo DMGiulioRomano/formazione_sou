@@ -1,0 +1,137 @@
+
+######## 1. Debian: Sulla Debian: che cosa offre  [20:59:16]
+Netid State  Recv-Q Send-Q                      Local Address:Port Peer Address:PortProcess                           
+udp   UNCONN 0      0                               127.0.0.1:53        0.0.0.0:*    users:(("dnsmasq",pid=764,fd=10))
+udp   UNCONN 0      0                            192.168.10.1:53        0.0.0.0:*    users:(("dnsmasq",pid=764,fd=8)) 
+udp   UNCONN 0      0                            192.168.20.1:53        0.0.0.0:*    users:(("dnsmasq",pid=764,fd=6)) 
+udp   UNCONN 0      0                          0.0.0.0%enp0s9:67        0.0.0.0:*    users:(("dnsmasq",pid=764,fd=4)) 
+udp   UNCONN 0      0                               10.0.2.15:68        0.0.0.0:*    users:(("dhcpcd",pid=732,fd=3))  
+udp   UNCONN 0      0             [fec0::b6b3:f650:f775:7a73]:546          [::]:*    users:(("dhcpcd",pid=686,fd=3))  
+udp   UNCONN 0      0      [fe80::31b1:e38d:198c:30ab]%enp0s3:546          [::]:*    users:(("dhcpcd",pid=659,fd=3))  
+udp   UNCONN 0      0                                   [::1]:53           [::]:*    users:(("dnsmasq",pid=764,fd=16))
+udp   UNCONN 0      0       [fe80::a00:27ff:fe00:1e03]%enp0s9:53           [::]:*    users:(("dnsmasq",pid=764,fd=14))
+udp   UNCONN 0      0      [fe80::a00:27ff:fe00:1e04]%enp0s10:53           [::]:*    users:(("dnsmasq",pid=764,fd=12))
+tcp   LISTEN 0      128                               0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=755,fd=6))    
+tcp   LISTEN 0      32                           192.168.20.1:53        0.0.0.0:*    users:(("dnsmasq",pid=764,fd=7)) 
+tcp   LISTEN 0      32                              127.0.0.1:53        0.0.0.0:*    users:(("dnsmasq",pid=764,fd=11))
+tcp   LISTEN 0      32                           192.168.10.1:53        0.0.0.0:*    users:(("dnsmasq",pid=764,fd=9)) 
+tcp   LISTEN 0      32                                  [::1]:53           [::]:*    users:(("dnsmasq",pid=764,fd=17))
+tcp   LISTEN 0      128                                  [::]:22           [::]:*    users:(("sshd",pid=755,fd=7))    
+tcp   LISTEN 0      32     [fe80::a00:27ff:fe00:1e04]%enp0s10:53           [::]:*    users:(("dnsmasq",pid=764,fd=13))
+tcp   LISTEN 0      32      [fe80::a00:27ff:fe00:1e03]%enp0s9:53           [::]:*    users:(("dnsmasq",pid=764,fd=15))
+
+######## 1. Arch: Sulla Arch e sulla Rocky  [20:59:21]
+Sito della filiale
+
+######## 1. Rocky: Sulla Arch e sulla Rocky  [20:59:33]
+Sito della filiale
+
+######## 1. Debian: Sulla Debian: che cosa è  [20:59:43]
+icmp     1 20 src=192.168.20.20 dst=192.168.20.1 type=8 code=0 id=5 src=192.168.20.1 dst=192.168.20.20 type=0 code=0 id=5 mark=0 use=1
+icmp     1 8 src=192.168.10.10 dst=1.1.1.1 type=8 code=0 id=14255 src=1.1.1.1 dst=10.0.2.15 type=0 code=0 id=14255 mark=0 use=1
+icmp     1 8 src=192.168.10.10 dst=192.168.10.1 type=8 code=0 id=14253 src=192.168.10.1 dst=192.168.10.10 type=0 code=0 id=14253 mark=0 use=1
+icmp     1 8 src=192.168.10.10 dst=192.168.20.20 type=8 code=0 id=14254 src=192.168.20.20 dst=192.168.10.10 type=0 code=0 id=14254 mark=0 use=1
+tcp      6 1 CLOSE src=192.168.20.20 dst=192.168.10.10 sport=35026 dport=22 src=192.168.10.10 dst=192.168.20.20 sport=22 dport=35026 [ASSURED] mark=0 
+tcp      6 1 CLOSE src=192.168.20.20 dst=192.168.20.1 sport=57062 dport=22 src=192.168.20.1 dst=192.168.20.20 sport=22 dport=57062 [ASSURED] mark=0 us
+tcp      6 100 SYN_SENT src=192.168.10.10 dst=192.168.20.20 sport=39424 dport=8080 [UNREPLIED] src=192.168.20.20 dst=192.168.10.10 sport=8080 dport=39
+tcp      6 101 TIME_WAIT src=192.168.10.10 dst=192.168.20.20 sport=41428 dport=80 src=192.168.20.20 dst=192.168.10.10 sport=80 dport=41428 [ASSURED] m
+tcp      6 110 TIME_WAIT src=192.168.20.20 dst=1.1.1.1 sport=55418 dport=80 src=1.1.1.1 dst=10.0.2.15 sport=80 dport=55418 [ASSURED] mark=0 use=1
+tcp      6 110 TIME_WAIT src=192.168.20.20 dst=192.168.20.1 sport=59031 dport=53 src=192.168.20.1 dst=192.168.20.20 sport=53 dport=59031 [ASSURED] mar
+tcp      6 116 TIME_WAIT src=192.168.56.1 dst=192.168.56.30 sport=57024 dport=22 src=192.168.56.30 dst=192.168.56.1 sport=22 dport=57024 [ASSURED] mar
+tcp      6 431998 ESTABLISHED src=192.168.56.1 dst=192.168.56.30 sport=57038 dport=22 src=192.168.56.30 dst=192.168.56.1 sport=22 dport=57038 [ASSURED
+tcp      6 61 TIME_WAIT src=192.168.56.1 dst=192.168.56.30 sport=44906 dport=22 src=192.168.56.30 dst=192.168.56.1 sport=22 dport=44906 [ASSURED] mark
+tcp      6 78 TIME_WAIT src=192.168.56.1 dst=192.168.56.30 sport=49694 dport=22 src=192.168.56.30 dst=192.168.56.1 sport=22 dport=49694 [ASSURED] mark
+tcp      6 8 TIME_WAIT src=192.168.56.1 dst=192.168.56.30 sport=56732 dport=22 src=192.168.56.30 dst=192.168.56.1 sport=22 dport=56732 [ASSURED] mark=
+tcp      6 86 TIME_WAIT src=192.168.56.1 dst=192.168.56.30 sport=33072 dport=22 src=192.168.56.30 dst=192.168.56.1 sport=22 dport=33072 [ASSURED] mark
+tcp      6 89 TIME_WAIT src=192.168.56.1 dst=192.168.56.30 sport=33076 dport=22 src=192.168.56.30 dst=192.168.56.1 sport=22 dport=33076 [ASSURED] mark
+tcp      6 98 TIME_WAIT src=192.168.10.10 dst=1.1.1.1 sport=50756 dport=80 src=1.1.1.1 dst=10.0.2.15 sport=80 dport=50756 [ASSURED] mark=0 use=1
+tcp      6 98 TIME_WAIT src=192.168.10.10 dst=192.168.10.1 sport=55000 dport=53 src=192.168.10.1 dst=192.168.10.10 sport=53 dport=55000 [ASSURED] mark
+tcp      6 99 TIME_WAIT src=192.168.10.10 dst=192.168.20.20 sport=33098 dport=80 src=192.168.20.20 dst=192.168.10.10 sport=80 dport=33098 [ASSURED] ma
+udp      17 11 src=192.168.10.10 dst=192.168.10.1 sport=40282 dport=53 src=192.168.10.1 dst=192.168.10.10 sport=53 dport=40282 mark=0 use=1
+udp      17 12 src=192.168.20.20 dst=129.6.15.29 sport=35728 dport=123 src=129.6.15.29 dst=10.0.2.15 sport=123 dport=35728 mark=0 use=1
+udp      17 13 src=192.168.20.20 dst=162.159.200.1 sport=54598 dport=123 src=162.159.200.1 dst=10.0.2.15 sport=123 dport=54598 mark=0 use=1
+udp      17 14 src=192.168.20.20 dst=162.159.200.123 sport=57925 dport=123 src=162.159.200.123 dst=10.0.2.15 sport=123 dport=57925 mark=0 use=1
+udp      17 15 src=192.168.20.20 dst=129.6.15.28 sport=33260 dport=123 src=129.6.15.28 dst=10.0.2.15 sport=123 dport=33260 mark=0 use=1
+udp      17 19 src=192.168.20.20 dst=192.168.20.1 sport=52731 dport=53 src=192.168.20.1 dst=192.168.20.20 sport=53 dport=52731 mark=0 use=1
+udp      17 21 src=192.168.20.20 dst=192.168.20.1 sport=38361 dport=53 src=192.168.20.1 dst=192.168.20.20 sport=53 dport=38361 mark=0 use=1
+udp      17 7 src=192.168.10.10 dst=192.168.10.1 sport=51161 dport=53 src=192.168.10.1 dst=192.168.10.10 sport=53 dport=51161 mark=0 use=1
+
+######## 1. Mac: Sul Mac  [20:59:52]
+mac$ ssh remoto@192.168.56.30 true; echo "codice $?"
+codice 0
+mac$ ssh -p 2230 -o ConnectTimeout=5 remoto@127.0.0.1 true; echo "codice $?"
+codice 0
+mac$ curl -sS -m 5 http://192.168.56.20/; echo "codice $?"
+Sito della filiale
+codice 0
+
+######## 2. Debian: Sulla Debian  [20:59:55]
+
+--- 192.168.10.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2006ms
+rtt min/avg/max/mdev = 1.910/2.382/2.790/0.362 ms
+
+######## 2. Debian: Dopo ogni  [21:00:10]
+	chain prerouting {
+		icmp type echo-request counter packets 3 bytes 252
+	chain input {
+		icmp type echo-request counter packets 3 bytes 252
+	chain forward {
+		icmp type echo-request counter packets 0 bytes 0
+	chain output {
+		icmp type echo-request counter packets 0 bytes 0
+	chain postrouting {
+		icmp type echo-request counter packets 0 bytes 0
+
+--- 192.168.20.20 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 3.318/5.095/8.157/2.174 ms
+
+######## 2. Debian: Dopo ogni  [21:00:31]
+	chain prerouting {
+		icmp type echo-request counter packets 3 bytes 252
+	chain input {
+		icmp type echo-request counter packets 0 bytes 0
+	chain forward {
+		icmp type echo-request counter packets 3 bytes 252
+	chain output {
+		icmp type echo-request counter packets 0 bytes 0
+	chain postrouting {
+		icmp type echo-request counter packets 3 bytes 252
+
+--- 192.168.20.20 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2005ms
+rtt min/avg/max/mdev = 2.343/2.984/3.938/0.687 ms
+
+######## 2. Debian: Dopo ogni  [21:00:45]
+	chain prerouting {
+		icmp type echo-request counter packets 0 bytes 0
+	chain input {
+		icmp type echo-request counter packets 0 bytes 0
+	chain forward {
+		icmp type echo-request counter packets 0 bytes 0
+	chain output {
+		icmp type echo-request counter packets 3 bytes 252
+	chain postrouting {
+		icmp type echo-request counter packets 3 bytes 252
+
+--- 192.168.20.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2005ms
+rtt min/avg/max/mdev = 2.056/2.537/3.002/0.386 ms
+
+######## 2. Debian: Dopo ogni  [21:00:59]
+	chain prerouting {
+		icmp type echo-request counter packets 3 bytes 252
+	chain input {
+		icmp type echo-request counter packets 3 bytes 252
+	chain forward {
+		icmp type echo-request counter packets 0 bytes 0
+	chain output {
+		icmp type echo-request counter packets 0 bytes 0
+	chain postrouting {
+		icmp type echo-request counter packets 0 bytes 0
+
+######## 2. Debian: Sulla Debian  [21:01:04]
+table inet filter
+table ip nat
+FINE 01-p1p2
