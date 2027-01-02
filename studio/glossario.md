@@ -418,6 +418,8 @@ aliases:
 
 **Regressione (regression):** qualcosa che funzionava e che una modifica ha rotto di nuovo → [[09-mtu|Networking 09]].
 
+**Per-source penalties (castighi per mittente):** da OpenSSH 9.8 `sshd` rifiuta per un po' le connessioni da un indirizzo che ha lasciato accessi a metà o sbagliato password; il client legge `Not allowed at this time` → [[09-mtu|Networking 09]].
+
 **RTC (Real-Time Clock):** l'orologio della scheda madre, a batteria; se la batteria è scarica la data torna a quella del firmware → [[orologio-firme-certificati|Orologio, firme e certificati]].
 
 **NTP (Network Time Protocol):** protocollo per prendere l'ora esatta da un server in rete; sulla live di Arch lo accende `timedatectl set-ntp true` → [[orologio-firme-certificati|Orologio, firme e certificati]].

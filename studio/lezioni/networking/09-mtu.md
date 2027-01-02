@@ -81,8 +81,20 @@ Apri quattro terminali: il Mac; la Arch, con `ssh remoto@192.168.56.10` e poi `s
 > sudo cp ~/grande /srv/sito/grande
 > ```
 
+**Un permesso per la Arch.** Al passo 5 lascerai a metà parecchi accessi SSH. Un `sshd` recente, dopo qualche accesso mai finito, chiude la porta per un po' all'indirizzo da cui arrivano: sono i *per-source penalties*, «castighi per mittente». Le tue prove direbbero «errore» per un motivo che non è l'MTU. Per la durata della lezione la Arch è esentata.
+
+> [!example]- Sulla Rocky: niente castighi per `192.168.10.10`
+> ```sh
+> echo 'PerSourcePenaltyExemptList 192.168.10.10' | sudo tee /etc/ssh/sshd_config.d/10-lezione09.conf
+> sudo sshd -t && sudo systemctl reload sshd; echo "codice $?"
+> ```
+>
+> Se `sshd -t` risponde `Bad configuration option`, il tuo `sshd` è più vecchio della 9.8 e di castighi non ne dà: cancella il file e vai avanti.
+
 > [!check]- Verifica
 > Le due copie finiscono, `codice 0`. È lo stato di venerdì: **prima del trasloco i file grandi passavano**, in tutte e due le direzioni.
+>
+> Dalla Arch ogni `ssh` e ogni `scp` può cominciare con tre righe, `WARNING: connection is not using a post-quantum key exchange algorithm`. Le scrive OpenSSH dalla versione 10.1 quando il server non conosce lo scambio di chiavi più nuovo. Qui non c'entra: saltale.
 
 **Il trasloco.** I cavi di VirtualBox non hanno una misura: portano pacchetti di qualunque grandezza. Il tunnel quindi lo imiti sul router, con un servizio che fa due cose. Dice alla scheda verso `srv` quanto è grande il pacchetto più grande che può mandare: è ciò che il fornitore avrebbe configurato su quel router. E scarta in silenzio, in entrata da `srv`, tutto ciò che supera la misura: è ciò che farebbe il tunnel, prima ancora che il pacchetto arrivi al router.
 
@@ -231,8 +243,10 @@ flowchart LR
 
 > [!example]- Sulla Debian: guarda gli ICMP dalla parte della `lan`
 > ```sh
-> sudo timeout 20 tcpdump -n -v -i enp0s9 icmp
+> sudo timeout 30 tcpdump -n -v -i enp0s9 icmp
 > ```
+>
+> Ogni cattura di questa lezione si ferma da sola dopo trenta secondi: lanciala e passa subito all'altro terminale. Se alla fine dice `0 packets captured`, hai fatto tardi: ripeti tutti e due i riquadri.
 
 > [!example]- Sulla Arch, intanto
 > ```sh
@@ -249,9 +263,12 @@ flowchart LR
 > From 192.168.10.1 icmp_seq=1 Frag needed and DF set (mtu = 1400)
 > ping: sendmsg: Message too long
 > ping: sendmsg: Message too long
+> …
+> 192.168.20.20 via 192.168.10.1 dev enp0s9 src 192.168.10.10 uid 0
+>     cache expires 596sec mtu 1400
 > ```
 >
-> Al primo risponde **il router**, `192.168.10.1`: «servivano dei pezzi e DF era acceso; la misura è 1400». È il numero che hai trovato a mano. Il secondo e il terzo non sono nemmeno partiti: `tcpdump` sul router non li vede. Li ferma il kernel della Arch, che ha preso nota. La nota è nell'ultimo comando, `cache expires … mtu 1400`: la misura, e i secondi per cui vale ancora.
+> Al primo risponde **il router**, `192.168.10.1`: «servivano dei pezzi e DF era acceso; la misura è 1400». È il numero che hai trovato a mano. Il secondo e il terzo non sono nemmeno partiti: `tcpdump` sul router non li vede. Li ferma il kernel della Arch, che ha preso nota. La nota è nelle ultime due righe: la misura, `mtu 1400`, e i secondi per cui vale ancora.
 >
 > Sulla Debian i pacchetti sono due. Nel primo leggi `flags [DF]` e `length 1500`. Nel secondo `192.168.20.20 unreachable - need to frag (mtu 1400)`: dentro ci sono anche i primi byte del pacchetto scartato, così chi lo riceve sa di quale conversazione si parla.
 
@@ -273,7 +290,7 @@ flowchart TD
 
 > [!example]- Sulla Debian: adesso dalla parte di `srv`
 > ```sh
-> sudo timeout 15 tcpdump -n -v -i enp0s10 icmp
+> sudo timeout 30 tcpdump -n -v -i enp0s10 icmp
 > ```
 
 > [!example]- Sulla Arch, intanto
@@ -302,10 +319,10 @@ Frammentare funziona, e si evita: se si perde un pezzo va rimandato tutto, e mol
 > [!check]- Verifica
 > ```text
 >  1?: [LOCALHOST]                      pmtu 1500
->  1:  192.168.10.1                                          0.412ms
->  1:  192.168.10.1                                          0.398ms
->  2:  192.168.10.1                                          0.401ms pmtu 1400
->  2:  192.168.10.1                                          0.913ms !H
+>  1:  192.168.10.1                                          3.154ms
+>  1:  192.168.10.1                                          0.842ms
+>  2:  192.168.10.1                                          1.515ms pmtu 1400
+>  2:  192.168.10.1                                          1.312ms !H
 >      Resume: pmtu 1400
 > ```
 >
@@ -331,7 +348,7 @@ Frammentare funziona, e si evita: se si perde un pezzo va rimandato tutto, e mol
 
 > [!example]- Sulla Debian: solo i pacchetti di apertura
 > ```sh
-> sudo timeout 20 tcpdump -n -i enp0s9 'tcp port 80 and tcp[tcpflags] & tcp-syn != 0'
+> sudo timeout 30 tcpdump -n -i enp0s9 'tcp port 80 and tcp[tcpflags] & tcp-syn != 0'
 > ```
 
 > [!example]- Sulla Arch, intanto
@@ -355,14 +372,14 @@ Frammentare funziona, e si evita: se si perde un pezzo va rimandato tutto, e mol
 > `&` lascia `ssh` a lavorare dietro le quinte, e `sleep 5` sulla Rocky tiene aperta la connessione il tempo di guardarla. `ss -i` (*info*) mostra ciò che il kernel sa di ogni connessione.
 
 > [!check]- Verifica
-> Nella riga lunga cerca tre parole: `mss:1348`, `pmtu:1400`, `advmss:1448`. La connessione si è aperta contando su 1460, ha mandato un pacchetto da 1500, ha ricevuto il *frag needed* dal router e si è corretta da sola. `retrans` conta i segmenti rimandati: pochi.
+> Nella riga lunga cerca tre parole: `mss:1348`, `pmtu:1400`, `advmss:1448`. Gli altri numeri cambiano ogni volta. La connessione si è aperta contando su 1460, ha mandato un pacchetto da 1500, ha ricevuto il *frag needed* dal router e si è corretta da sola. `retrans` conta i segmenti rimandati: pochi.
 >
 > 1348 e non 1360: 1400 − 20 − 20 − **12**. Quei dodici sono l'opzione *timestamps* (l'ora scritta in ogni segmento, per misurare i tempi), che Linux usa di serie. L'MSS **annunciato** non la conta mai, chi spedisce la deve togliere (RFC 6691). Lo stesso vale per `advmss:1448`, l'annuncio della Arch visto da dentro: 1460 meno 12.
 
 **Chi spedisce impara, chi riceve no.** Il *frag needed* torna a chi ha mandato il pacchetto troppo grande. In questa copia i pacchetti grandi li mandava la Arch, e fra lei e il tratto stretto c'è un router che la avvisa. Tieni ferma questa frase, perché nel prossimo passo i pacchetti grandi vanno dall'altra parte.
 
 > [!warning] `tcpdump` che mostra pacchetti più grandi dell'MTU
-> Se durante l'invio lanci sulla Arch `tcpdump -n -i enp0s9 'tcp port 22 and greater 1501'`, vedi segmenti da `length 2696`, `length 13480` e oltre. Non sono sul cavo. Per fare meno lavoro il kernel prepara un segmento gigante e lo fa tagliare alla scheda, a misura di MSS, un attimo prima di spedire: si chiama ***segmentation offload***, «scaricare la divisione» sulla scheda. Chi riceve fa il contrario e li ricuce. `tcpdump` legge **prima** del taglio, o **dopo** la cucitura. I `SYN` e i `ping` non passano da lì: quelli li vedi come sono. Per misurare una dimensione usa loro.
+> Se durante l'invio lanci sulla Arch `tcpdump -n -i enp0s9 'tcp port 22 and greater 1501'`, vedi segmenti da `length 4496`, `length 32804` e oltre. Non sono sul cavo. Per fare meno lavoro il kernel prepara un segmento gigante e lo fa tagliare alla scheda, a misura di MSS, un attimo prima di spedire: si chiama ***segmentation offload***, «scaricare la divisione» sulla scheda. Chi riceve fa il contrario e li ricuce. `tcpdump` legge **prima** del taglio, o **dopo** la cucitura. I `SYN` e i `ping` non passano da lì: quelli li vedi come sono. Per misurare una dimensione usa loro.
 
 ---
 
@@ -418,7 +435,7 @@ La RFC 2923 questo lo chiama un problema: l'annuncio dovrebbe dipendere dalla sc
 > ```
 
 > [!check]- Verifica
-> La pagina si apre. Il file si ferma tutte e due le volte: `Operation timed out after 5001 milliseconds with 0 out of 5000000 bytes received`, `codice 28`. Nota che cosa ha ricevuto `curl`: le intestazioni della risposta sì, perché sa che il file è di 5000000 byte. Del file, niente.
+> La pagina si apre. Il file si ferma tutte e due le volte: `Operation timed out after 5002 milliseconds with 0 out of 5000000 bytes received`, `codice 28`. Nota che cosa ha ricevuto `curl`: le intestazioni della risposta sì, perché sa che il file è di 5000000 byte. Del file, niente.
 
 **Quanto dev'essere grande un file «grande»?** Lo puoi calcolare: il tunnel porta 1400, e in un segmento della Rocky ci sono 20 byte di IP, 20 di TCP, 12 di *timestamps*. Scrivi il numero prima di andare avanti, poi crea due file: uno che ci sta giusto, e uno con un byte in più.
 
@@ -434,7 +451,7 @@ Poi guarda dalla Rocky che fine fa il secondo.
 
 > [!example]- Sulla Rocky: che cosa manda
 > ```sh
-> sudo timeout 20 tcpdump -n -i enp0s9 'tcp port 80 and src host 192.168.20.20 and greater 1300'
+> sudo timeout 30 tcpdump -n -i enp0s9 'tcp port 80 and src host 192.168.20.20 and greater 1300'
 > ```
 
 > [!example]- Sulla Arch, intanto
@@ -446,7 +463,9 @@ Poi guarda dalla Rocky che fine fa il secondo.
 > [!check]- Verifica
 > `1348 byte`, `codice 0`. `0 byte`, `codice 28`. **Un byte fa la differenza**, ed è la terza volta che trovi 1400: 1348 + 12 + 20 + 20.
 >
-> Sulla Rocky il segmento da 1348 parte una volta. Quello da 1349 parte, riparte dopo due decimi di secondo, poi dopo quattro, otto, sedici: sempre uguale, sempre `length 1349`. È una conversazione in cui uno solo dei due sa che c'è un problema, e non sa quale.
+> Sulla Rocky il segmento da 1348 parte una volta. Quello da 1349 parte, riparte quasi subito, poi dopo due decimi di secondo, quattro, otto, sedici: ogni volta aspetta il doppio, e ogni volta è uguale, `length 1349`. È una conversazione in cui uno solo dei due sa che c'è un problema, e non sa quale.
+>
+> Puoi trovare anche qualche riga `length 1448`, verso un'altra porta della Arch. Sono le copie del file grande di poco fa: `curl` se n'è andato da un pezzo, e la Rocky sta ancora rimandando il primo segmento.
 
 **Perché nessuno protesta.** Nel verso Arch → Rocky, prima del tratto stretto c'è il router: conosce la misura, scarta e scrive. Nel verso Rocky → Arch, prima del tratto stretto non c'è nessuno. La Rocky manda 1500 byte su una rete che crede da 1500, e a scartarli è il tunnel stesso, che trasporta e basta: non ha un indirizzo nella tua rete e non manda ICMP. Il conto lo tiene la strettoia che hai messo tu:
 
@@ -581,6 +600,8 @@ Poi guarda dalla Rocky che fine fa il secondo.
 > [!check]- Verifica
 > L'ultima riga di `ssh -v` è `debug1: expecting SSH2_MSG_KEX_ECDH_REPLY`: «aspetto la risposta allo scambio delle chiavi» (*key exchange*). È una riga da ricordare: quando `ssh` si ferma lì, la prima ipotesi è l'MTU. La Arch ha mandato la sua lista di algoritmi in un pacchetto da 1500, il router l'ha scartato, e la spiegazione l'ha buttata la regola del collega.
 >
+> In produzione nessuno ti ha esentato dai castighi. Dopo due minuti di tentativi appesi lo stesso comando può dire `Not allowed at this time` e `Connection reset by peer`: è una conseguenza, e chi arriva in quel momento la scambia per la causa.
+>
 > `tracepath` è diventato cieco anche da questa parte: `no reply` a ogni salto, e `pmtu 1500`. Anche il messaggio del TTL scaduto, di cui vive, è un ICMP. Il contatore della regola sale.
 
 **Un danno che non c'entra con le dimensioni.** Prova `bash ~remoto/prove.sh`: le due righe che nella lezione 08 dicevano `irraggiungibile` adesso dicono `scaduta`. Anche il `reject` del tuo firewall è un ICMP. Chi bussava a una porta chiusa leggeva subito un no, e adesso aspetta.
@@ -634,6 +655,8 @@ La regola resta in funzione: serve al prossimo passo.
 > sudo ip link set enp0s9 mtu 1400
 > ip link show enp0s9
 > ```
+>
+> Se leggi `NO-CARRIER`, la scheda sta ripartendo con la misura nuova: dura un paio di secondi.
 
 > [!example]- Sulla Arch: le prove
 > ```sh
@@ -658,10 +681,10 @@ La regola resta in funzione: serve al prossimo passo.
 > 	}
 > }
 > FINE
-> sudo timeout 20 tcpdump -n -i any 'tcp port 80 and tcp[tcpflags] & tcp-syn != 0'
+> sudo timeout 30 tcpdump -n -i any 'tcp port 80 and tcp[tcpflags] & tcp-syn != 0'
 > ```
 >
-> Si legge: ai pacchetti TCP con il `SYN` acceso, l'opzione *maxseg* diventa la misura della strada (`rt`, *route*), meno le intestazioni. `mangle` («storpiare», nel senso di modificare) è il nome della priorità per le catene che cambiano i pacchetti: viene prima di `filter`.
+> Si legge: ai pacchetti TCP con il `SYN` acceso, l'opzione *maxseg* diventa la misura della strada (`rt`, *route*), meno le intestazioni. `mangle` («storpiare», nel senso di modificare) è il nome della priorità per le catene che cambiano i pacchetti: viene prima di `filter`. L'avviso di `tcpdump` sul *promiscuous mode* c'è sempre con `-i any`, e non conta.
 
 > [!example]- Sulla Arch: un'apertura, poi le prove
 > ```sh
@@ -709,7 +732,7 @@ La regola resta in funzione: serve al prossimo passo.
 > ```
 
 > [!check]- Verifica
-> I file arrivano, e ognuno ci mette circa tre secondi in più del dovuto: la Rocky manda grande, aspetta, rimanda, e solo dopo qualche giro a vuoto prova più piccolo. **Ricomincia da capo a ogni connessione.** È una rete di sicurezza per un server che parla con mezzo mondo, non una riparazione: nasconde il guasto e lo trasforma in lentezza.
+> I file arrivano, e ognuno ci mette più di sei secondi; con la misura giusta lo stesso file impiega meno di mezzo secondo. La Rocky manda grande, aspetta, rimanda, e solo dopo qualche giro a vuoto prova più piccolo. **Ricomincia da capo a ogni connessione.** È una rete di sicurezza per un server che parla con mezzo mondo, non una riparazione: nasconde il guasto e lo trasforma in lentezza.
 
 Sulla Debian devono restare solo `inet filter` e `ip nat`, e `quattro.sh` deve dare di nuovo gli esiti del passo 5 prima della regola del collega.
 
@@ -858,7 +881,9 @@ La pagina esce, `codice 0`. Il file si ferma: `Operation timed out`, `0 out of 5
 > sudo cmp /etc/nftables.nuovo /etc/nftables.conf; echo "codice $?"
 > ```
 
-`active` e `mtu 1400` sul router, `mtu 1500` sulla Arch: il tunnel e i PC sono come li hai trovati. Il file arriva tutte e due le volte, `5000000 byte`, `codice 0`. In `quattro.sh` le prime tre righe sono `riuscita`, e il `ping` da 1500 riceve un avviso. `prove.sh` è quello di prima. **Il numero dopo `dropped` non è salito:** nessuno manda più nel tunnel qualcosa che non ci sta. Se il file arriva ma il numero sale, qualcuno sta ancora sbattendo contro il limite, e te ne accorgi solo perché riprova. L'ultima riga dice `codice 0`: il file di lavoro delle regole è uguale a quello salvato.
+`active` e `mtu 1400` sul router, `mtu 1500` sulla Arch: il tunnel e i PC sono come li hai trovati. Il file arriva tutte e due le volte, `5000000 byte`, `codice 0`. In `quattro.sh` le prime tre righe sono `riuscita`, e il `ping` da 1500 riceve un avviso. `prove.sh` è quello di prima. L'ultima riga dice `codice 0`: il file di lavoro delle regole è uguale a quello salvato.
+
+**Il numero dopo `dropped`** dopo il riavvio è lo stesso nelle due letture: nessuno manda più nel tunnel qualcosa che non ci sta. Se il file arriva ma il numero sale, qualcuno sta ancora sbattendo contro il limite, e il file arriva solo perché riprova. Prima del riavvio invece può salire di qualche unità anche a riparazione giusta: sono le copie ferme di prima, che la Rocky continua a rimandare finché non si arrende.
 
 > [!question]- Indizio 1
 > La quarta persona ha detto una cosa utile. Che cosa impara una macchina della `lan` quando entra nel server con SSH, e per quanto tempo lo ricorda? Chi scarica soltanto lo può imparare?
@@ -906,6 +931,8 @@ Il tunnel si smonta, la Rocky torna a 1500, e spariscono i file e la chiave. Le 
 > sudo rm /srv/sito/grande /srv/sito/giusto /srv/sito/uno-di-troppo
 > rm -f ~/grande ~/copia
 > sed -i '/ lezione09$/d' ~/.ssh/authorized_keys
+> sudo rm -f /etc/ssh/sshd_config.d/10-lezione09.conf
+> sudo systemctl reload sshd
 > ```
 >
 > `mtu 0` per NetworkManager vuol dire «automatica»: quella di serie della scheda. Devi leggere `mtu 1500`.
@@ -941,7 +968,16 @@ Il tunnel si smonta, la Rocky torna a 1500, e spariscono i file e la chiave. Le 
 
 ## Da verificare al primo giro
 
-DA SCRIVERE DOPO IL COLLAUDO
+Ho rifatto i passi dalla partenza al ritorno, con i comandi copiati dal testo e con un riavvio delle tre VM, su tre VM con i sistemi veri: Arch (kernel 7.3, OpenSSH 10.6, `curl` 8.24.0), Debian 13.8 (kernel 6.12, nftables 1.1.3, iproute2 6.15), Rocky 9.8 (kernel 5.14, OpenSSH 9.9, NetworkManager 1.54.3). Le accendeva QEMU al posto di VirtualBox, con schede `e1000`, le stesse di VirtualBox, e gli stessi MAC. Il Mac era un Linux con un `VBoxManage` simulato. Ogni misura l'ho fatta a memoria del kernel vuota e di nuovo subito dopo: gli esiti scritti sopra sono quelli di tutte e due le volte.
+
+Con VirtualBox e macOS veri restano da vedere:
+
+- **I cavi di VirtualBox e i pacchetti da 1500** («Prima di cominciare»): le reti interne devono portare 1500 byte interi, o il passo 1 misura un altro limite. `passa 1472 192.168.10.1` deve dire `1472 passa`.
+- **La strettoia** («Prima di cominciare»): `sudo tc -s filter show dev enp0s10 ingress` sulla Debian deve mostrare `mtu 1414b action drop`, e al passo 4 un `dropped` maggiore di zero.
+- **I pacchetti più grandi dell'MTU** (passo 3): dipendono da che cosa la scheda virtuale sa fare da sola. `ethtool -k enp0s9` sulla Arch, se c'è, deve dire `tcp-segmentation-offload: on`. Se è `off`, `tcpdump` mostra solo segmenti da 1348: la misura non cambia, manca solo lo spettacolo.
+- **Il cambio di MTU a caldo** (passi 6 e 7): sul banco la scheda si fermava un paio di secondi, e SSH da `gestione` no. Se `quattro.sh`, lanciato subito dopo, dà una riga diversa dalla tabella, ripetilo.
+- **I tempi** (passi 5 e 6): le VM del banco erano lente. Se sulle tue un accesso SSH sano impiega più di quindici secondi, `quattro.sh` lo direbbe `bloccata`: controlla con `time ssh rocky true`.
+- **Il guasto:** `LEZIONE=09 make rete-guasto` deve finire con `guasto pronto`, e subito dopo il sintomo dev'essere quello scritto sopra.
 
 ## Fonti
 
@@ -956,7 +992,7 @@ DA SCRIVERE DOPO IL COLLAUDO
   - Docker: nel codice del driver *overlay*, `vxlanEncap = 50`; in quello della configurazione, `DefaultNetworkMtu = 1500`. Flannel: nel backend VXLAN, `encapOverhead = 50`;
   - WireGuard: la tabella «Determine MTU size» della documentazione di Calico, 60 byte con IPv4 e 80 con IPv6; `wg-quick`, che toglie sempre 80 alla misura della strada verso l'altro capo.
 - **Pagine di manuale:**
-  - `ping(8)`: `-M`, `-s`; `tracepath(8)`; `ip-link(8)`, `ip-route(8)`: `mtu`, `flush cache`; `ss(8)`: `-i`; `scp(1)`, `ssh_config(5)`: `BatchMode`; `timeout(1)`: il codice 124; `curl(1)`: il codice 28;
+  - `ping(8)`: `-M`, `-s`; `tracepath(8)`; `ip-link(8)`, `ip-route(8)`: `mtu`, `flush cache`; `ss(8)`: `-i`; `scp(1)`, `ssh_config(5)`: `BatchMode`; `sshd_config(5)`: `PerSourcePenalties`, `PerSourcePenaltyExemptList`, `LoginGraceTime`; `timeout(1)`: il codice 124; `curl(1)`: il codice 28;
   - `nft(8)`: `tcp option maxseg size set rt mtu`, con l'esempio (EXTENSION HEADER STATEMENT); `tc-police(8)`: `mtu`, `conform-exceed`;
   - `nm-settings-nmcli(5)`, dal pacchetto di Rocky 9: `802-3-ethernet.mtu`.
 - **Kernel:** `Documentation/networking/ip-sysctl.rst`: `tcp_mtu_probing`, `ip_no_pmtu_disc`, `mtu_expires`, `tcp_retries2`; `segmentation-offloads.rst`: perché `tcpdump` vede segmenti più grandi dell'MTU.
