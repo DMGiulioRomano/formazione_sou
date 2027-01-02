@@ -732,7 +732,7 @@ La regola resta in funzione: serve al prossimo passo.
 > ```
 
 > [!check]- Verifica
-> I file arrivano, e ognuno ci mette più di sei secondi; con la misura giusta lo stesso file impiega meno di mezzo secondo. La Rocky manda grande, aspetta, rimanda, e solo dopo qualche giro a vuoto prova più piccolo. **Ricomincia da capo a ogni connessione.** È una rete di sicurezza per un server che parla con mezzo mondo, non una riparazione: nasconde il guasto e lo trasforma in lentezza.
+> I file arrivano, e ognuno ci mette fra i tre e i sette secondi; con la misura giusta lo stesso file impiega meno di mezzo secondo. La Rocky manda grande, aspetta, rimanda, e solo dopo qualche giro a vuoto prova più piccolo. **Ricomincia da capo a ogni connessione.** È una rete di sicurezza per un server che parla con mezzo mondo, non una riparazione: nasconde il guasto e lo trasforma in lentezza.
 
 Sulla Debian devono restare solo `inet filter` e `ip nat`, e `quattro.sh` deve dare di nuovo gli esiti del passo 5 prima della regola del collega.
 
