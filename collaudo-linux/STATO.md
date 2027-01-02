@@ -6,6 +6,6 @@ Solo il problema 01 1. Kit provato: `b18e3a70888070edfc6b47c93c75c488865dd457`, 
 
 ## Punti
 
-- [ ] 1. `banco/crea.sh` (scritto, in prova)
+- [x] 1. `banco/crea.sh`: riuscito in 648 s; rilanciato, salta tutto (0 s)
 - [ ] 2. `prova.sh 01 1`
 - [ ] 3. Tempi
