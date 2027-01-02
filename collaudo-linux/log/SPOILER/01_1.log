@@ -61,7 +61,7 @@ Changes will remain in memory only, until you decide to write them.
 Be careful before using the write command.
 
 Device does not contain a recognized partition table.
-Created a new DOS disklabel with disk identifier 0x60e1304a.
+Created a new DOS disklabel with disk identifier 0x9986567b.
 
 Command (m for help): Partition type
    p   primary (0 primary, 0 extended, 4 free)
@@ -126,9 +126,6 @@ Passate: 10   Non passate: 2
 Creating new GPT entries in memory.
 Setting name!
 partNum is 0
-Warning: The kernel is still using the old partition table.
-The new table will be used at the next reboot or after you
-run partprobe(8) or kpartx(8)
 The operation has completed successfully.
 @soluzione=0
 
@@ -151,14 +148,14 @@ Passate: 12   Non passate: 0
 @verifica=0
 ######## g_2
 label: gpt
-label-id: AFBC4C32-4E71-4678-8812-F9AB52326158
+label-id: C093E420-DA28-4DA0-BE0B-F6C0271E4C92
 device: /dev/sdc
 unit: sectors
 first-lba: 34
 last-lba: 4194270
 sector-size: 512
 
-/dev/sdc1 : start=        2048, size=     2097152, type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, uuid=A00C9D63-CE25-4C17-AC23-08984F023AC2, name="dati-db"
+/dev/sdc1 : start=        2048, size=     2097152, type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, uuid=1933AA7A-56F9-426B-8048-47BFE7477A1F, name="dati-db"
 @soluzione=0
 
 == Lezione 01, problema 1 ==
@@ -184,7 +181,6 @@ Passate: 12   Non passate: 0
 Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
 @azzera=0
 == differenze prima/dopo
--systemd-hostnamed.service loaded active running
 == registri del kit, prima/dopo
 -/run/lab-linux.pid f 644 root:root 22
 -/var/lib/lab-linux d 700 root:root 50
@@ -198,5 +194,5 @@ Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
 +/var/lib/lab-linux/atteso f 644 root:root 20
 +/var/lib/lab-linux/esiti f 644 root:root 57
 +/var/lib/lab-linux/inizio-prepara f 644 root:root 0
-@dopo=1
+@dopo=0
 @registri=12
