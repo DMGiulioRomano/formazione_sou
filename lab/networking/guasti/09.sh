@@ -162,11 +162,15 @@ while [ ! -e "$d/tieni" ]; do
 done
 FINE
 
-# Chi lo fa partire, con sudo; $1 è il programma, in base64
+# Chi lo fa partire, con sudo; $1 è il programma, in base64, $2 il numero
+# di questo lancio. Il lucchetto è sulla cartella stessa: di due lanci
+# insieme ne passa uno, e l'altro non tocca i suoi file
 # shellcheck disable=SC2016
 avvia_server='d=/run/rete09
+mkdir -p -m 755 "$d" && exec 9< "$d" || exit 4
+flock -n 9 || exit 8
 systemctl is-active --quiet rete09 && exit 8
-rm -rf "$d"; mkdir -m 755 "$d" && : > "$d/vivo" && chown -R "$SUDO_UID" "$d" || exit 4
+rm -f "$d"/*; echo "$2" > "$d/numero" && : > "$d/vivo" && chown -R "$SUDO_UID" "$d" || exit 4
 systemd-run --quiet --collect --unit=rete09 --description="Kit di rete" /bin/bash -c "eval \"\$(base64 -d <<< \"\$0\")\"" "$1" || exit 8
 i=0
 until [ -s "$d/fatto" ]; do i=$((i + 1)); [ "$i" -lt 90 ] || exit 4; sleep 1; done
@@ -393,11 +397,14 @@ server=("${comuni[@]}" -o "ControlPath=$tmp/s" "$UTENTE@$GESTIONE_RETE.$SERVER_I
 router=("${comuni[@]}" -o "ControlPath=$tmp/r" "$UTENTE@$GESTIONE_RETE.$ROUTER_ID")
 spie=()
 cambiato=0
-# sentenza <tieni|indietro>: la dice al programma del server, e aspetta che
-# abbia finito
+# Il numero di questo lancio: un altro terminale può averne uno suo
+numero="$$$RANDOM"
+# sentenza <tieni|indietro>: la dice al programma del server, se è quello di
+# questo lancio, e aspetta che abbia finito
 # shellcheck disable=SC2029  # si espande qui: è già il testo per il server
 sentenza() {
-  ssh "${server[@]}" "touch /run/rete09/$1 && i=0; while systemctl is-active --quiet rete09; do
+  ssh "${server[@]}" "grep -qx $numero /run/rete09/numero || exit 2; touch /run/rete09/$1 || exit 1
+    i=0; while systemctl is-active --quiet rete09; do
     i=\$((i + 1)); [ \$i -lt 60 ] || exit 1; sleep 1; done" < /dev/null > /dev/null 2>&1
 }
 pulisci() {
@@ -494,7 +501,7 @@ apri='eval "$(base64 -d <<< "$0")"'
 cambiato=1
 rc=0
 ssh -t "${server[@]}" \
-  "sudo -p 'Password di %p per sudo, in $SERVER: ' bash -c '$apri' $(in64 "$avvia_server") $(in64 "$programma_server")" || rc=$?
+  "sudo -p 'Password di %p per sudo, in $SERVER: ' bash -c '$apri' $(in64 "$avvia_server") $(in64 "$programma_server") $numero" || rc=$?
 case "$rc" in
   0) ;;
   8)
@@ -524,7 +531,6 @@ vivo() {
 vivo "$$" < /dev/null > /dev/null 2>&1 &
 spie+=("$!")
 # Chi risponde alla domanda del router, mentre il programma gira
-numero="$$$RANDOM"
 # shellcheck disable=SC2029
 rispondi() {
   ssh "${router[@]}" "i=0; until [ -e /run/guasto09.$numero/domanda ]; do
