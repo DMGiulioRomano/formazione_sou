@@ -222,7 +222,7 @@ Quando il banco non serve più, nell'ordine:
 | 7 | 07 | [[07-porte-tcp-udp\|Porte, TCP e UDP]] | Il servizio è acceso, ma da fuori non risponde | base | 06; [[ss-porte\|Leggere ss]] | — |
 | 8 | — | [[laboratorio-port-scanner\|Port scanner con nc]] | L'esercizio del tutor: cosa è raggiungibile? | la sua: `rock_clone` e `deb_clone` su `labnet` | 07 | — |
 | 9 | 08 | [[08-firewall\|Il firewall]] | Chiudere tutto tranne web e SSH, senza chiudersi fuori | base | 07, port scanner | — |
-| 10 | 09 | MTU | SSH entra, ma la copia di un file grande si blocca | base, `srv` con MTU più piccola | 08 | — |
+| 10 | 09 | [[09-mtu\|MTU]] | SSH entra, ma la copia di un file grande si blocca | base, `srv` con MTU più piccola | 08 | — |
 | 11 | 10 | IPv6 | Il server ha un indirizzo che nessuno ha configurato | base, anche in IPv6 | 08 | — |
 | 12 | 11 | SSH: salti e tunnel | Il database ascolta solo in locale e il firewall non si tocca | Mac ─ `debian` ─ `rocky` | 08; [[ssh\|Come funziona SSH]] | — |
 | 13 | 12 | La rete dei container | Il container parte, ma non esce su internet | solo `debian`, con namespace | 04; [[namespaces-cgroups\|Namespaces e cgroups]] | — |
@@ -257,7 +257,7 @@ Quando il banco non serve più, nell'ordine:
 **08 — Il firewall.** Netfilter e nftables: tabelle, catene, *hook*, policy e stato delle connessioni. Provare una regola da lontano con il ritorno automatico. `firewalld` e le zone su Rocky. `DROP` contro `REJECT`.
 *Perché qui:* dal port scanner sai riconoscere una porta filtrata. Ora il filtro lo scrivi tu, sul router e sul server.
 
-**09 — MTU.** La dimensione massima di un pacchetto, la frammentazione, il bit DF, la *Path MTU Discovery* e l'MSS. Perché bloccare tutto l'ICMP rompe le connessioni.
+**09 — MTU.** La dimensione massima di un pacchetto, trovata a mano e con `tracepath`, la frammentazione, il bit DF, la *Path MTU Discovery* e l'MSS. Perché bloccare tutto l'ICMP rompe le connessioni. Tre rimedi, e come si sceglie.
 *Perché qui:* il guasto nasce dall'incontro di un collegamento più stretto con un firewall (08) troppo zelante.
 
 **10 — IPv6.** Gli indirizzi IPv6, il *link-local*, SLAAC, NDP al posto di ARP, gli annunci del router. Un firewall scritto solo per IPv4.

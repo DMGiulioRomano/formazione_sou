@@ -1515,4 +1515,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[07-porte-tcp-udp|Lezione 07 — Porte, TCP e UDP]] · → Lezione 09 — MTU (in preparazione) · ↑ [[networking/00-percorso|Il percorso]] · [[mappa-networking|Networking]]
+← [[07-porte-tcp-udp|Lezione 07 — Porte, TCP e UDP]] · → [[09-mtu|Lezione 09 — MTU]] · ↑ [[networking/00-percorso|Il percorso]] · [[mappa-networking|Networking]]

@@ -382,6 +382,42 @@ aliases:
 
 **Runtime e permanent (firewalld):** la configurazione in funzione e quella su disco. Senza `--permanent` una modifica vale subito e sparisce con `--reload` o al riavvio; con `--permanent` vale solo dopo `--reload` → [[08-firewall|Networking 08]].
 
+**MTU (Maximum Transmission Unit):** quanti byte può avere un pacchetto IP, intestazioni comprese, per uscire da una scheda in un pezzo solo; su Ethernet 1500 (RFC 894) → [[mtu|MTU, MSS e Path MTU Discovery]].
+
+**Path MTU (MTU del percorso):** la più piccola fra le MTU che un pacchetto incontra fino alla destinazione; non è scritta da nessuna parte, si misura → [[mtu|MTU, MSS e Path MTU Discovery]].
+
+**Path MTU Discovery, PMTUD (scoperta dell'MTU del percorso):** mandare tutto con il bit DF acceso e rimpicciolire quando un router risponde *frag needed* (RFC 1191) → [[mtu|MTU, MSS e Path MTU Discovery]].
+
+**MSS (Maximum Segment Size):** quanti byte di soli dati chi la annuncia accetta in un segmento TCP: la sua MTU meno 40 in IPv4. Viaggia nel `SYN` e nel `SYN-ACK`; non si negozia, ognuno annuncia la sua (RFC 9293) → [[mtu|MTU, MSS e Path MTU Discovery]].
+
+**Segmento (segment):** il pezzo di dati che TCP mette in un pacchetto, con la sua intestazione → [[09-mtu|Networking 09]].
+
+**Intestazione (header):** ciò che un protocollo scrive davanti ai dati che trasporta: 14 byte Ethernet, 20 IPv4, 20 TCP senza opzioni, 8 UDP e ICMP → [[09-mtu|Networking 09]].
+
+**Frammentare (fragmentation):** dividere un pacchetto IP in pacchetti più piccoli, che il destinatario ricompone; in IPv4 lo può fare anche un router lungo la strada → [[09-mtu|Networking 09]].
+
+**Bit DF (Don't Fragment):** il bit dell'intestazione IP che vieta di frammentare: chi non può far passare il pacchetto lo scarta. È un divieto, non una misura → [[09-mtu|Networking 09]].
+
+***Frag needed* (fragmentation needed and DF set):** l'ICMP di tipo 3 e codice 4 con cui un router dice al mittente che il pacchetto era troppo grande, e qual è la misura giusta → [[09-mtu|Networking 09]].
+
+**Buco nero di Path MTU (PMTU black hole):** un percorso in cui i pacchetti troppo grandi spariscono e l'avviso non arriva: il piccolo passa, il grande si ferma in silenzio (RFC 2923) → [[mtu|MTU, MSS e Path MTU Discovery]].
+
+**Bisezione (bisection):** cercare un numero dimezzando ogni volta l'intervallo in cui può stare → [[09-mtu|Networking 09]].
+
+**Tunnel:** un collegamento che trasporta i tuoi pacchetti chiusi dentro altri pacchetti → [[09-mtu|Networking 09]].
+
+**Overhead («ciò che sta sopra»):** i byte che un tunnel aggiunge a ogni pacchetto; l'MTU di dentro è quella di fuori meno questi → [[mtu|MTU, MSS e Path MTU Discovery]].
+
+**MSS clamping (morsetto sull'MSS):** un router che abbassa l'MSS scritta nei `SYN` che lo attraversano, perché i due capi mandino segmenti che ci stanno; vale solo per TCP → [[mtu|MTU, MSS e Path MTU Discovery]].
+
+**Segmentation offload:** il kernel prepara un segmento gigante e lascia alla scheda il taglio a misura di MSS; per questo `tcpdump` su chi spedisce mostra pacchetti più grandi dell'MTU → [[09-mtu|Networking 09]].
+
+**Timestamps (opzione TCP):** l'ora scritta in ogni segmento per misurare i tempi, 12 byte; l'MSS annunciata non la conta, chi spedisce la toglie dai dati → [[09-mtu|Networking 09]].
+
+**`tcp_mtu_probing`:** il parametro del kernel che accende la scoperta della misura senza ICMP (RFC 4821): dopo qualche segmento perso TCP prova a rimpicciolire. Di serie è 0, spento → [[mtu|MTU, MSS e Path MTU Discovery]].
+
+**Regressione (regression):** qualcosa che funzionava e che una modifica ha rotto di nuovo → [[09-mtu|Networking 09]].
+
 **RTC (Real-Time Clock):** l'orologio della scheda madre, a batteria; se la batteria è scarica la data torna a quella del firmware → [[orologio-firme-certificati|Orologio, firme e certificati]].
 
 **NTP (Network Time Protocol):** protocollo per prendere l'ora esatta da un server in rete; sulla live di Arch lo accende `timedatectl set-ntp true` → [[orologio-firme-certificati|Orologio, firme e certificati]].
