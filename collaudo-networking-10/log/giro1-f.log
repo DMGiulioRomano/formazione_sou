@@ -1,0 +1,84 @@
+
+######## 7. Arch: Sulla Arch  [15:15:05]
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100     19 100     19   0      0     63      0                              0100     19 100     19   0      0     63      0                              0100     19 100     19   0      0     63      0                              0
+Sito della filiale
+curl: (7) Failed to connect to sito.filiale.internal:80 after 76 ms: Could not connect to server
+*   Trying 192.168.20.20:80...
+* Host sito.filiale.internal:80 was resolved.
+* IPv6: fd24:7ae3:b111:20::20
+* IPv4: 192.168.20.20
+* Established connection to sito.filiale.internal (192.168.20.20 port 80) from 192.168.10.10 port 47448 
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0> GET / HTTP/1.1
+> Host: sito.filiale.internal
+> User-Agent: curl/8.24.0
+> Accept: */*
+> 
+* Request completely sent off
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+< Server: SimpleHTTP/0.6 Python/3.9.25
+< Date: Sat, 02 Jan 2027 15:15:10 GMT
+< Content-type: text/html
+< Content-Length: 19
+< Last-Modified: Sat, 02 Jan 2027 14:25:22 GMT
+< 
+{ [19 bytes data]
+100     19 100     19   0      0     79      0                              0100     19 100     19   0      0     78      0                              0100     19 100     19   0      0     78      0                              0
+* shutting down connection #0
+Sito della filiale
+
+######## 7. Rocky: Sulla Rocky  [15:15:10]
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 0      4096         0.0.0.0:111       0.0.0.0:*   
+LISTEN 0      5            0.0.0.0:80        0.0.0.0:*   
+LISTEN 0      128          0.0.0.0:22        0.0.0.0:*   
+LISTEN 0      4096            [::]:111          [::]:*   
+LISTEN 0      128             [::]:22           [::]:*   
+
+######## 7. Rocky: Sulla Rocky: il sito  [15:15:19]
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 0      4096         0.0.0.0:111       0.0.0.0:*   
+LISTEN 0      128          0.0.0.0:22        0.0.0.0:*   
+LISTEN 0      4096            [::]:111          [::]:*   
+LISTEN 0      128             [::]:22           [::]:*   
+
+######## 7. Arch: Sulla Arch  [15:15:38]
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100     19 100     19   0      0    145      0                              0100     19 100     19   0      0    142      0                              0100     19 100     19   0      0    142      0                              0
+Sito della filiale
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100     19 100     19   0      0    107      0                              0100     19 100     19   0      0    105      0                              0100     19 100     19   0      0    105      0                              0
+Sito della filiale
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100     19 100     19   0      0    483      0                              0100     19 100     19   0      0    476      0                              0100     19 100     19   0      0    458      0                              0
+Sito della filiale
+
+######## 7. Arch: Sulla Arch  [15:15:46]
+                 IPv4              IPv6
+ping router      riuscita          riuscita
+ping Rocky       riuscita          riuscita
+Rocky, 80 sito   riuscita          riuscita
+Rocky, 22 SSH    riuscita          riuscita
+Rocky, 8080      irraggiungibile   irraggiungibile
+router, 22 SSH   irraggiungibile   irraggiungibile
+
+######## 7. Debian: Sulla Debian  [15:15:56]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## 7. Arch: Sulla Arch  [15:16:08]
+                 IPv4              IPv6
+ping router      riuscita          riuscita
+ping Rocky       riuscita          riuscita
+Rocky, 80 sito   riuscita          riuscita
+Rocky, 22 SSH    riuscita          riuscita
+Rocky, 8080      irraggiungibile   irraggiungibile
+router, 22 SSH   irraggiungibile   riuscita
+
+######## 7. Debian: Sulla Debian: butta  [15:16:24]

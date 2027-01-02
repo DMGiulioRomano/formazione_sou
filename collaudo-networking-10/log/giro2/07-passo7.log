@@ -1,0 +1,68 @@
+
+######## 7. Arch: Sulla Arch  [16:27:01]
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100     19 100     19   0      0    100      0                              0100     19 100     19   0      0     99      0                              0100     19 100     19   0      0     99      0                              0
+Sito della filiale
+curl: (7) Failed to connect to sito.filiale.internal:80 after 69 ms: Could not connect to server
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100     19 100     19   0      0    163      0                              0100     19 100     19   0      0    161      0                              0100     19 100     19   0      0    161      0                              0
+Sito della filiale
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connection to fd5d:2c9:f916:20::20 failed: Connection refused.
+Ncat: Trying next address...
+Ncat: Connected to 192.168.20.20:80.
+Ncat: 0 bytes sent, 0 bytes received in 0.57 seconds.
+
+######## 7. Rocky: Sulla Rocky  [16:27:06]
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 0      128          0.0.0.0:22        0.0.0.0:*   
+LISTEN 0      5            0.0.0.0:80        0.0.0.0:*   
+LISTEN 0      4096         0.0.0.0:111       0.0.0.0:*   
+LISTEN 0      128             [::]:22           [::]:*   
+LISTEN 0      4096            [::]:111          [::]:*   
+
+######## 7. Rocky: Sulla Rocky: il sito  [16:27:13]
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 0      128          0.0.0.0:22        0.0.0.0:*   
+LISTEN 0      4096         0.0.0.0:111       0.0.0.0:*   
+LISTEN 0      128             [::]:22           [::]:*   
+LISTEN 0      4096            [::]:111          [::]:*   
+
+######## 7. Arch: Sulla Arch  [16:27:29]
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100     19 100     19   0      0    155      0                              0100     19 100     19   0      0    154      0                              0100     19 100     19   0      0    154      0                              0
+Sito della filiale
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100     19 100     19   0      0    181      0                              0100     19 100     19   0      0    177      0                              0100     19 100     19   0      0    177      0                              0
+Sito della filiale
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100     19 100     19   0      0    372      0                              0100     19 100     19   0      0    358      0                              0100     19 100     19   0      0    358      0                              0
+Sito della filiale
+
+######## 7. Arch: Sulla Arch  [16:27:35]
+                 IPv4              IPv6
+ping router      riuscita          riuscita
+ping Rocky       riuscita          riuscita
+Rocky, 80 sito   riuscita          riuscita
+Rocky, 22 SSH    riuscita          riuscita
+Rocky, 8080      irraggiungibile   irraggiungibile
+router, 22 SSH   irraggiungibile   irraggiungibile
+
+######## 7. Debian: Sulla Debian  [16:27:42]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## 7. Arch: Sulla Arch  [16:27:52]
+                 IPv4              IPv6
+ping router      riuscita          riuscita
+ping Rocky       riuscita          riuscita
+Rocky, 80 sito   riuscita          riuscita
+Rocky, 22 SSH    riuscita          riuscita
+Rocky, 8080      irraggiungibile   irraggiungibile
+router, 22 SSH   irraggiungibile   riuscita
+
+######## 7. Debian: Sulla Debian: butta  [16:28:05]

@@ -1,0 +1,46 @@
+== rilancio dopo s5 [16:14:46]
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 1] rc=2
+4
+2
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+Da quando provi non è entrato nessuno: apri un terminale nuovo, e lancia da lì
+rm: cannot remove '/tmp/n': Operation not permitted
+== bash 3.2 e senza chiave [16:15:28]
+bash del kit: 3.2.57(1)-release
+spawn env LEZIONE=10 make -s -C /home/user/formazione_sou rete-guasto
+remoto@192.168.56.10's password: 
+remoto@192.168.56.30's password: 
+Password di remoto per sudo: 
+Il guasto non è pronto: su net-debian c'è una prova di regole in corso. Chiudila con sudo regole tieni, o aspetta che scada, poi rilancia.
+make: *** [Makefile:170: rete-guasto] Error 1
+[password chieste: 3] rc=2
+curl: (7) Failed to connect to sito.filiale.internal:80 after 64 ms: Could not connect to server
+1
+16:15:44
+Il guasto non è pronto: su net-debian c'è una prova di regole in corso. Chiudila con sudo regole tieni, o aspetta che scada, poi rilancia.
+[password chieste: 1] rc=2
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+Salvate in /etc/nftables.conf
+== e si rilancia [16:16:13]
+Lezione 10: guasto pronto.
+[password chieste: 1] rc=0
+== bash 3.2 e senza chiave [16:16:51]
+bash del kit: 3.2.57(1)-release
+spawn env LEZIONE=10 make -s -C /home/user/formazione_sou rete-guasto
+remoto@192.168.56.10's password: 
+remoto@192.168.56.30's password: 
+Password di remoto per sudo: 
+Lezione 10: guasto pronto.
+[password chieste: 3] rc=0
+curl: (7) Failed to connect to sito.filiale.internal:80 after 131 ms: Could not connect to server
+0
+16:17:37
+== rilancio con il firewall del router aperto [16:17:49]
+Il guasto non è pronto: le regole di net-debian non sono quelle della fine della lezione. Rimetti in /etc/nftables.nuovo lo «Stato finale» della 08 con le righe dei passi 4 e 6, salvale con regole prova e regole tieni, poi rilancia.
+[password chieste: 1] rc=2
+README
+ipv6.conf
+lan.conf
+linea.conf
+nomi.conf

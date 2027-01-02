@@ -1,0 +1,25 @@
+Ripristinata 'inizio-10' su: net-debian net-arch net-rocky net-arch2
+16:22:05 00-inizio: codice 0 (192 s)
+16:22:34 00-impronta: codice 0 (29 s)
+16:22:55 01-passo1: codice 0 (21 s)
+16:23:14 02-passo2: codice 0 (19 s)
+16:23:53 03-passo3: codice 0 (39 s)
+16:24:34 04-passo4: codice 0 (41 s)
+16:25:52 05-passo5: codice 0 (78 s)
+16:27:01 06-passo6: codice 0 (69 s)
+16:28:14 07-passo7: codice 0 (73 s)
+16:32:10 08-passo8: codice 0 (236 s)
+16:32:46 09-guasto: codice 0 (36 s)
+16:32:51 SPOILER-10-riparazione: codice 0 (5 s)
+16:35:11 11-verifica: codice 0 (140 s)
+16:39:27 12-ritorno: codice 0 (256 s)
+16:39:57 13-impronta: codice 0 (30 s)
+16:40:11 14-spegni: codice 0 (14 s)
+differenze fra prima e dopo:
+930,931d929
+< debian adc4f96b11acb2166aa8125e3e639298bdb97c22de06d5dc226685f5347c85c5  /root/prima-di-ipv6/lan.conf
+< debian 823a9076a28d3ef9d1d969b8a4f1ad505c50f0a2367a722a2b4379a4f79d419a  /root/prima-di-ipv6/nftables.conf
+992c990
+< rocky  958d2890f8361737e806b78985e9b2f5cf7853d617a9804a0de3d458ca6d8063  /etc/NetworkManager/system-connections/lan.nmconnection
+---
+> rocky  c678785990b99cb755ebea36eb398e7583ae01cc7952e771586eb9646caa6d30  /etc/NetworkManager/system-connections/lan.nmconnection

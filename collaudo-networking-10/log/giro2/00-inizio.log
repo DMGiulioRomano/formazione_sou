@@ -1,0 +1,72 @@
+
+######## Prima Mac: Sul Mac  [16:18:53]
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-10
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-10
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-10
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: inizio-10
+    scheda 1  nat             -          cavo off  080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            ba609feb-b59a-4241-868c-7622bee1fc03
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    
+mac$ NOME=inizio-10 make rete-istantanea
+Un'istantanea 'inizio-10' c'è già su: net-debian net-arch net-rocky net-arch2.
+Se è di un tentativo fallito, toglila e rilancia:
+  VBoxManage snapshot net-debian delete inizio-10
+  VBoxManage snapshot net-arch delete inizio-10
+  VBoxManage snapshot net-rocky delete inizio-10
+  VBoxManage snapshot net-arch2 delete inizio-10
+make: *** [Makefile:164: rete-istantanea] Error 1
+mac$ make rete-avvia
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+
+######## Prima Arch: Sulla Arch e sulla Rocky  [16:21:37]
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+ping Rocky             riuscita
+ping internet          riuscita
+internet, 80           riuscita
+Rocky, 80 sito         riuscita
+Rocky, 22 SSH          riuscita
+Rocky, 8080            irraggiungibile
+router, 22 SSH         irraggiungibile
+
+######## Prima Rocky: Sulla Arch e sulla Rocky  [16:21:37]
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+internet, 80           riuscita
+Arch, 22 SSH           irraggiungibile
+router, 22 SSH         irraggiungibile
+
+######## Prima Debian: Sulla Debian  [16:21:57]
+total 8
+-rw-r--r-- 1 root root  337 Jan  2 15:27 lan.conf
+-rwxr-xr-x 1 root root 1630 Jan  2 15:55 nftables.conf

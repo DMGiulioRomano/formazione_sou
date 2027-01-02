@@ -1,0 +1,38 @@
+
+######## 8. Arch: Sulla Arch, sulla Debian e sulla Rocky: prima  [16:28:14]
+
+######## 8. Debian: Sulla Arch, sulla Debian e sulla Rocky: prima  [16:28:14]
+
+######## 8. Rocky: Sulla Arch, sulla Debian e sulla Rocky: prima  [16:28:14]
+
+######## 8. Mac: Sul Mac  [16:28:24]
+mac$ make rete-spegni
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+net-rocky: spegnimento chiesto
+mac$ make rete-avvia
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+
+######## 8. Arch: Sulla Arch, sulla Debian e sulla Rocky: dopo  [16:31:52]
+uguali
+
+######## 8. Debian: Sulla Arch, sulla Debian e sulla Rocky: dopo  [16:31:52]
+uguali
+
+######## 8. Rocky: Sulla Arch, sulla Debian e sulla Rocky: dopo  [16:31:52]
+uguali
+
+######## 8. Arch: Sulla Arch  [16:32:03]
+                 IPv4              IPv6
+ping router      riuscita          riuscita
+ping Rocky       riuscita          riuscita
+Rocky, 80 sito   riuscita          riuscita
+Rocky, 22 SSH    riuscita          riuscita
+Rocky, 8080      irraggiungibile   irraggiungibile
+router, 22 SSH   irraggiungibile   irraggiungibile

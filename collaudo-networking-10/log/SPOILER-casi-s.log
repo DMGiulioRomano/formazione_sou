@@ -1,0 +1,197 @@
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+
+######## caso s1: guasto  [15:49:39]
+Lezione 10: guasto pronto.
+[password chieste: 1] rc=0
+  0      0   0      0   0      0      0      0                              0100     19 100     19   0      0    148      0                              0100     19 100     19   0      0    148      0                              0100     19 100     19   0      0    147      0                              0
+Sito della filiale
+codice 0
+curl: (7) Failed to connect to sito.filiale.internal:80 after 57 ms: Could not connect to server
+codice 7
+sintomo: quello della lezione
+
+######## caso s1: riparazione  [15:50:42]
+
+######## caso s1: verifica  [15:50:51]
+######## riavvio della Arch  [15:50:51]
+######## Il guasto Arch: Verifica  [15:53:43]
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet6 fd24:7ae3:b111:10:a00:27ff:fe00:a03/64 scope global dynamic mngtmpaddr noprefixroute 
+       valid_lft 43199sec preferred_lft 43199sec
+    inet6 fe80::a00:27ff:fe00:a03/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+                 IPv4              IPv6
+ping router      riuscita          riuscita
+ping Rocky       riuscita          nessuna risposta
+Rocky, 80 sito   riuscita          ?
+Rocky, 22 SSH    riuscita          ?
+Rocky, 8080      irraggiungibile   ?
+router, 22 SSH   irraggiungibile   irraggiungibile
+  niente default con proto ra
+  manca: ping Rocky *riuscita *riuscita
+  manca: Rocky, 80 sito *riuscita *riuscita
+  manca: Rocky, 22 SSH *riuscita *riuscita
+  manca: Rocky, 8080 *irraggiungibile *irraggiungibile
+ESITO s1: bocciata, come deve
+
+######## caso s2: guasto  [15:53:54]
+Lezione 10: guasto pronto.
+[password chieste: 1] rc=0
+  0      0   0      0   0      0      0      0                              0100     19 100     19   0      0    141      0                              0100     19 100     19   0      0    138      0                              0100     19 100     19   0      0    138      0                              0
+Sito della filiale
+codice 0
+curl: (7) Failed to connect to sito.filiale.internal:80 after 65 ms: Could not connect to server
+codice 7
+sintomo: quello della lezione
+
+######## caso s2: riparazione  [15:54:48]
+
+######## caso s2: verifica  [15:54:58]
+######## riavvio della Arch  [15:54:58]
+######## Il guasto Arch: Verifica  [15:57:28]
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet6 fd24:7ae3:b111:10:a00:27ff:fe00:a03/64 scope global dynamic mngtmpaddr noprefixroute 
+       valid_lft 43185sec preferred_lft 43185sec
+    inet6 fe80::a00:27ff:fe00:a03/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+default via fe80::a00:27ff:fe00:1e03 dev enp0s9 proto static metric 1024 onlink pref medium
+                 IPv4              IPv6
+ping router      riuscita          riuscita
+ping Rocky       riuscita          riuscita
+Rocky, 80 sito   riuscita          riuscita
+Rocky, 22 SSH    riuscita          riuscita
+Rocky, 8080      irraggiungibile   irraggiungibile
+router, 22 SSH   irraggiungibile   irraggiungibile
+  niente default con proto ra
+  una default non da annuncio
+ESITO s2: bocciata, come deve
+
+######## caso s3: guasto  [15:57:41]
+Il guasto non è pronto: net-arch ha in IPv6 una configurazione che la lezione non ha scritto. Riscrivi il file di enp0s9 come nella lezione 05, riavvia net-arch, poi rilancia.
+[password chieste: 1] rc=2
+
+######## caso s3: si rifà ciò che chiede  [15:58:15]
+[Match]
+Name=enp0s9
+
+[Network]
+DHCP=ipv4
+
+Lezione 10: guasto pronto.
+[password chieste: 1] rc=0
+  0      0   0      0   0      0      0      0                              0100     19 100     19   0      0    195      0                              0100     19 100     19   0      0    190      0                              0100     19 100     19   0      0    190      0                              0
+Sito della filiale
+codice 0
+curl: (7) Failed to connect to sito.filiale.internal:80 after 65 ms: Could not connect to server
+codice 7
+sintomo: quello della lezione
+
+######## caso s3: riparazione  [16:01:49]
+
+######## caso s3: verifica  [16:02:04]
+######## riavvio della Arch  [16:02:04]
+######## Il guasto Arch: Verifica  [16:04:28]
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet6 fd24:7ae3:b111:10:a00:27ff:fe00:a03/64 scope global dynamic mngtmpaddr noprefixroute 
+       valid_lft 43188sec preferred_lft 43188sec
+    inet6 fe80::a00:27ff:fe00:a03/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+                 IPv4              IPv6
+ping router      riuscita          riuscita
+ping Rocky       riuscita          nessuna risposta
+Rocky, 80 sito   riuscita          ?
+Rocky, 22 SSH    riuscita          ?
+Rocky, 8080      irraggiungibile   ?
+router, 22 SSH   irraggiungibile   irraggiungibile
+  niente default con proto ra
+  manca: ping Rocky *riuscita *riuscita
+  manca: Rocky, 80 sito *riuscita *riuscita
+  manca: Rocky, 22 SSH *riuscita *riuscita
+  manca: Rocky, 8080 *irraggiungibile *irraggiungibile
+(subito dopo: curl -6 fallisce; dopo il riavvio della sola Arch: bocciata)
+ESITO s3: bocciata, come deve
+
+######## caso s4: guasto  [16:04:39]
+Lezione 10: guasto pronto.
+[password chieste: 1] rc=0
+  0      0   0      0   0      0      0      0                              0100     19 100     19   0      0    157      0                              0100     19 100     19   0      0    154      0                              0100     19 100     19   0      0    154      0                              0
+Sito della filiale
+codice 0
+curl: (7) Failed to connect to sito.filiale.internal:80 after 64 ms: Could not connect to server
+codice 7
+sintomo: quello della lezione
+
+######## caso s4: riparazione  [16:05:35]
+
+######## caso s4: verifica  [16:05:49]
+######## riavvio della Arch  [16:05:49]
+######## Il guasto Arch: Verifica  [16:08:23]
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet6 fd24:7ae3:b111:10:a00:27ff:fe00:a03/64 scope global dynamic mngtmpaddr noprefixroute 
+       valid_lft 43186sec preferred_lft 43186sec
+    inet6 fe80::a00:27ff:fe00:a03/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+                 IPv4              IPv6
+ping router      riuscita          riuscita
+ping Rocky       riuscita          nessuna risposta
+Rocky, 80 sito   riuscita          ?
+Rocky, 22 SSH    riuscita          ?
+Rocky, 8080      irraggiungibile   ?
+router, 22 SSH   irraggiungibile   irraggiungibile
+  niente default con proto ra
+  manca: ping Rocky *riuscita *riuscita
+  manca: Rocky, 80 sito *riuscita *riuscita
+  manca: Rocky, 22 SSH *riuscita *riuscita
+  manca: Rocky, 8080 *irraggiungibile *irraggiungibile
+ESITO s4: bocciata, come deve
+
+######## caso s5: guasto  [16:08:33]
+Il guasto non è pronto: da net-arch un esito non è ancora quello della fine della lezione. Se una macchina si sta avviando aspetta un minuto e rilancia; altrimenti rifai le prove del passo 6, finiscilo, poi rilancia.
+[password chieste: 1] rc=2
+
+######## caso s5: si rifà ciò che chiede  [16:09:03]
+host-record=net-rocky.filiale.internal,fd24:7ae3:b111:20::20
+Lezione 10: guasto pronto.
+[password chieste: 1] rc=0
+  0      0   0      0   0      0      0      0                              0100     19 100     19   0      0     86      0                              0100     19 100     19   0      0     84      0                              0100     19 100     19   0      0     84      0                              0
+Sito della filiale
+codice 0
+curl: (7) Failed to connect to sito.filiale.internal:80 after 93 ms: Could not connect to server
+codice 7
+sintomo: quello della lezione
+
+######## caso s5: riparazione  [16:09:58]
+
+######## caso s5: verifica  [16:10:07]
+######## riavvio della Arch  [16:10:08]
+######## Il guasto Arch: Verifica  [16:13:16]
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet6 fd24:7ae3:b111:10:a00:27ff:fe00:a03/64 scope global dynamic mngtmpaddr noprefixroute 
+       valid_lft 43185sec preferred_lft 43185sec
+    inet6 fe80::a00:27ff:fe00:a03/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+                 IPv4              IPv6
+ping router      riuscita          riuscita
+ping Rocky       riuscita          nessuna risposta
+Rocky, 80 sito   riuscita          ?
+Rocky, 22 SSH    riuscita          ?
+Rocky, 8080      irraggiungibile   ?
+router, 22 SSH   riuscita          riuscita
+  niente default con proto ra
+  manca: ping Rocky *riuscita *riuscita
+  manca: Rocky, 80 sito *riuscita *riuscita
+  manca: Rocky, 22 SSH *riuscita *riuscita
+  manca: Rocky, 8080 *irraggiungibile *irraggiungibile
+  manca: router, 22 SSH *irraggiungibile *irraggiungibile
+ESITO s5: bocciata, come deve

@@ -1,0 +1,133 @@
+
+######## Prima Mac: Sul Mac  [15:00:51]
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-08
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-08
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-08
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: inizio-08
+    scheda 1  nat             -          cavo off  080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            ba609feb-b59a-4241-868c-7622bee1fc03
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    
+mac$ NOME=inizio-10 make rete-istantanea
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 3a71ced3-f3ad-4272-9c00-4cef73a3e066
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 5b1b74f7-809c-4432-af35-dcd3e7ac78f1
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 4a95a348-4f33-4068-b76a-4e54024fba49
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 566f376a-9dd0-4c45-9fa1-5ce921619fdd
+Istantanea 'inizio-10' su: net-debian net-arch net-rocky net-arch2
+mac$ make rete-avvia
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+
+######## Prima Arch: Sulla Arch e sulla Rocky  [15:03:34]
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+ping Rocky             riuscita
+ping internet          riuscita
+internet, 80           riuscita
+Rocky, 80 sito         riuscita
+Rocky, 22 SSH          riuscita
+Rocky, 8080            irraggiungibile
+router, 22 SSH         irraggiungibile
+
+######## Prima Rocky: Sulla Arch e sulla Rocky  [15:03:34]
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+internet, 80           riuscita
+Arch, 22 SSH           irraggiungibile
+router, 22 SSH         irraggiungibile
+
+######## Prima Debian: Sulla Debian  [15:03:56]
+total 8
+-rw-r--r-- 1 root root  337 Jan  2 15:27 lan.conf
+-rwxr-xr-x 1 root root 1630 Jan  2 15:55 nftables.conf
+
+######## 1. Arch: Sulla Arch, sulla Debian  [15:04:04]
+lo               UNKNOWN        ::1/128 
+enp0s8           UP             fe80::a00:27ff:fe00:a02/64 
+enp0s9           UP             fe80::a00:27ff:fe00:a03/64 
+
+######## 1. Debian: Sulla Arch, sulla Debian  [15:04:04]
+lo               UNKNOWN        ::1/128 
+enp0s3           UP             fe80::9269:34d3:9996:1ff1/64 
+enp0s8           UP             fe80::a00:27ff:fe00:1e02/64 
+enp0s9           UP             fe80::a00:27ff:fe00:1e03/64 
+enp0s10          UP             fe80::a00:27ff:fe00:1e04/64 
+
+######## 1. Rocky: Sulla Arch, sulla Debian  [15:04:04]
+lo               UNKNOWN        ::1/128 
+enp0s8           UP             fe80::3109:87f9:835e:c68a/64 
+enp0s9           UP             fe80::62dd:9dfc:fc83:3f17/64 
+
+######## 1. Rocky: Sulla Rocky: una  [15:04:22]
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 08:00:27:00:14:03 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.20.20/24 brd 192.168.20.255 scope global noprefixroute enp0s9
+       valid_lft forever preferred_lft forever
+    inet6 fe80::62dd:9dfc:fc83:3f17/64 scope link noprefixroute 
+       valid_lft forever preferred_lft forever
+
+######## 1. Rocky: Sulla Rocky: controlla  [15:04:32]
+2001:db8:20::20
+2001:db8:10:0:a00:27ff:fe00:a03
+2001:db8::1:0:0:1
+2001:0db8:0020:0000:0000:0000:0000:0001
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "/usr/lib64/python3.9/ipaddress.py", line 53, in ip_address
+    raise ValueError(f'{address!r} does not appear to be an IPv4 or IPv6 address')
+ValueError: '2001:db8::20::1' does not appear to be an IPv4 or IPv6 address
+
+######## 2. Arch: Sulla Arch, sulla Debian  [15:04:45]
+enp0s9           UP             08:00:27:00:0a:03 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enp0s9           UP             fe80::a00:27ff:fe00:a03/64 
+
+######## 2. Debian: Sulla Arch, sulla Debian  [15:04:45]
+enp0s9           UP             08:00:27:00:1e:03 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enp0s9           UP             fe80::a00:27ff:fe00:1e03/64 
+
+######## 2. Rocky: Sulla Arch, sulla Debian  [15:04:45]
+enp0s9           UP             08:00:27:00:14:03 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enp0s9           UP             fe80::62dd:9dfc:fc83:3f17/64 
+
+######## 2. Rocky: Sulla Rocky: chi  [15:04:54]
+addrgenmode none
+ipv6.method:                            auto
+ipv6.addr-gen-mode:                     default
+
+######## 2. Arch: Sulla Arch e sulla Debian  [15:05:01]
+addrgenmode eui64
+
+######## 2. Debian: Sulla Arch e sulla Debian  [15:05:09]
+addrgenmode eui64

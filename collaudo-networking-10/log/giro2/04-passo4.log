@@ -1,0 +1,47 @@
+
+######## 4. Arch: Sulla Arch  [16:23:58]
+PING fe80::a00:27ff:fe00:1e03%enp0s9 (fe80::a00:27ff:fe00:1e03%enp0s9) 56 data bytes
+From fe80::a00:27ff:fe00:a03%enp0s9 icmp_seq=1 Destination unreachable: Address unreachable
+From fe80::a00:27ff:fe00:a03%enp0s9 icmp_seq=2 Destination unreachable: Address unreachable
+
+--- fe80::a00:27ff:fe00:1e03%enp0s9 ping statistics ---
+2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1007ms
+
+fe80::a00:27ff:fe00:1e03 FAILED 
+PING 192.168.10.1 (192.168.10.1) 56(84) bytes of data.
+64 bytes from 192.168.10.1: icmp_seq=1 ttl=64 time=5.35 ms
+64 bytes from 192.168.10.1: icmp_seq=2 ttl=64 time=1.70 ms
+
+--- 192.168.10.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 1.696/3.525/5.354/1.829 ms
+
+######## 4. (D) sudo tcpdump -n -e -i enp0s9 icmp6  [16:23:54]
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s9, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+17:24:01.097415 08:00:27:00:0a:03 > 33:33:ff:00:1e:03, ethertype IPv6 (0x86dd), length 86: fe80::a00:27ff:fe00:a03 > ff02::1:ff00:1e03: ICMP6, neighbor solicitation, who has fe80::a00:27ff:fe00:1e03, length 32
+17:24:02.102263 08:00:27:00:0a:03 > 33:33:ff:00:1e:03, ethertype IPv6 (0x86dd), length 86: fe80::a00:27ff:fe00:a03 > ff02::1:ff00:1e03: ICMP6, neighbor solicitation, who has fe80::a00:27ff:fe00:1e03, length 32
+17:24:03.126207 08:00:27:00:0a:03 > 33:33:ff:00:1e:03, ethertype IPv6 (0x86dd), length 86: fe80::a00:27ff:fe00:a03 > ff02::1:ff00:1e03: ICMP6, neighbor solicitation, who has fe80::a00:27ff:fe00:1e03, length 32
+
+3 packets captured
+3 packets received by filter
+0 packets dropped by kernel
+(editor: riquadro nft 1 sotto icmp type echo-request input)
+
+######## 4. Debian: Sulla Debian (dopo l'editor)  [16:24:19]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## 4. Arch: Sulla Arch  [16:24:24]
+PING fe80::a00:27ff:fe00:1e03%enp0s9 (fe80::a00:27ff:fe00:1e03%enp0s9) 56 data bytes
+64 bytes from fe80::a00:27ff:fe00:1e03%enp0s9: icmp_seq=1 ttl=64 time=11.3 ms
+64 bytes from fe80::a00:27ff:fe00:1e03%enp0s9: icmp_seq=2 ttl=64 time=2.39 ms
+
+--- fe80::a00:27ff:fe00:1e03%enp0s9 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 2.392/6.844/11.296/4.452 ms
+fe80::a00:27ff:fe00:1e03 lladdr 08:00:27:00:1e:03 REACHABLE 
+
+######## 4. Mac: Sul Mac  [16:24:31]
+mac$ ssh -t remoto@192.168.56.30 'sudo regole tieni'; echo "codice $?"
+Salvate in /etc/nftables.conf
+codice 0

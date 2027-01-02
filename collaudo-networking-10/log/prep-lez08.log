@@ -1,0 +1,204 @@
+
+######## Prima Mac: Sul Mac  [14:51:16]
+mac$ make rete-stato
+net-debian   poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo on   080027001E01
+    scheda 2  hostonlynetwork gestione   cavo on   080027001E02
+    scheda 3  intnet          lan        cavo on   080027001E03
+    scheda 4  intnet          srv        cavo on   080027001E04
+net-arch     poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027000A01
+    scheda 2  hostonlynetwork gestione   cavo on   080027000A02
+    scheda 3  intnet          lan        cavo on   080027000A03
+net-rocky    poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027001401
+    scheda 2  hostonlynetwork gestione   cavo on   080027001402
+    scheda 3  intnet          srv        cavo on   080027001403
+net-arch2    poweroff   istantanea: inizio-07
+    scheda 1  nat             -          cavo off  080027002801
+    scheda 2  hostonlynetwork gestione   cavo on   080027002802
+    scheda 3  intnet          lan        cavo on   080027002803
+
+Reti host-only:
+    Name:            gestione
+    GUID:            ba609feb-b59a-4241-868c-7622bee1fc03
+    
+    State:           Enabled
+    NetworkMask:     255.255.255.0
+    LowerIP:         192.168.56.1
+    UpperIP:         192.168.56.9
+    VBoxNetworkName: hostonly-gestione
+    
+mac$ NOME=inizio-08 make rete-istantanea
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 0b1f4373-23c9-4275-9b7b-172fccd9024e
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 7b80eb7c-b98e-40ae-9265-a117f12db22a
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: 9787ef8d-bdc3-452f-99fb-43f5fe6838ab
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: e6527e50-aaaa-4d13-87d7-a7a84af6cd35
+Istantanea 'inizio-08' su: net-debian net-arch net-rocky net-arch2
+mac$ make rete-avvia
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+
+######## Prima Arch: Sulla Arch e sulla Rocky  [14:53:56]
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+ping Rocky             riuscita
+ping internet          riuscita
+internet, 80           riuscita
+Rocky, 80 sito         riuscita
+Rocky, 22 SSH          riuscita
+Rocky, 8080            irraggiungibile
+router, 22 SSH         riuscita
+
+######## Prima Rocky: Sulla Arch e sulla Rocky  [14:54:05]
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+internet, 80           riuscita
+Arch, 22 SSH           riuscita
+router, 22 SSH         riuscita
+
+######## flussi, fase 07  [14:54:25]
+NO  mac     ping-router            chiusa   (atteso riuscita)
+flussi, fase 07: 48 su 49
+
+######## Stato Debian: Sulla Debian: `/etc  [14:55:07]
+#!/usr/sbin/nft -f
+
+flush ruleset
+
+table inet filter {
+	# Pacchetti per il router
+	chain input {
+		type filter hook input priority filter; policy drop;
+
+		# La gestione, prima di qualunque scarto: qui non si aggiunge niente sopra
+		iifname "enp0s8" tcp dport 22 counter accept
+
+		ct state established,related counter accept
+		ct state invalid counter drop
+		iifname "lo" counter accept
+
+		# Servizi del router
+		icmp type echo-request counter accept
+		iifname { "enp0s9", "enp0s10" } udp dport 53 counter accept
+		iifname { "enp0s9", "enp0s10" } tcp dport 53 counter accept
+		iifname "enp0s9" udp dport 67 counter accept
+
+		# Dentro si risponde di no, verso internet si tace
+		iifname { "enp0s9", "enp0s10" } counter reject with icmpx admin-prohibited
+		counter
+	}
+
+	# Pacchetti che attraversano il router
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+
+		ct state established,related counter accept
+		ct state invalid counter drop
+		iifname { "enp0s9", "enp0s10" } icmp type echo-request counter accept
+		iifname { "enp0s9", "enp0s10" } oifname "enp0s3" counter accept
+
+		# Dalla lan al server: il sito e SSH
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 80 counter accept
+		iifname "enp0s9" ip daddr 192.168.20.20 tcp dport 22 counter accept
+
+		iifname { "enp0s9", "enp0s10" } counter reject with icmpx admin-prohibited
+		counter
+	}
+
+	# Pacchetti del router
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}
+
+# Il NAT della lezione 04
+table ip nat {
+	chain postrouting {
+		type nat hook postrouting priority srcnat; policy accept;
+		oifname "enp0s3" masquerade
+	}
+}
+
+######## Stato Debian: Sulla Debian: `/usr  [14:55:11]
+#!/bin/sh
+# regole prova   mette in funzione /etc/nftables.nuovo; dopo 3 minuti torna /etc/nftables.conf
+# regole tieni   ferma il ritorno e salva in /etc/nftables.conf le regole in prova
+set -eu
+export LC_ALL=C
+nuovo=/etc/nftables.nuovo
+buono=/etc/nftables.conf
+prova=/run/regole.prova
+prima=/run/regole.prima
+
+# Le connessioni SSH aperte in questo momento, una per riga
+sessioni() { ss -Htn state established 'sport = :22' | awk '{ print $4 }' | sort; }
+
+case "${1:-}" in
+prova)
+  cp "$nuovo" "$prova"
+  nft -c -f "$prova"
+  nft -c -f "$buono"
+  sessioni > "$prima"
+  systemctl stop ritorno.timer 2> /dev/null || true
+  systemd-run --quiet --collect --unit=ritorno --on-active=180 \
+    --timer-property=AccuracySec=1s /usr/sbin/nft -f "$buono"
+  nft -f "$prova"
+  echo "In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni"
+  ;;
+tieni)
+  if ! systemctl is-active --quiet ritorno.timer; then
+    echo "Nessuna prova in corso: sono in funzione le regole salvate" >&2
+    exit 1
+  fi
+  if [ -z "$(sessioni | comm -13 "$prima" -)" ]; then
+    echo "Da quando provi non è entrato nessuno: apri un terminale nuovo, e lancia da lì" >&2
+    exit 1
+  fi
+  systemctl stop ritorno.timer
+  cp "$prova" "$buono"
+  echo "Salvate in $buono"
+  ;;
+*)
+  echo "uso: regole prova|tieni" >&2
+  exit 2
+  ;;
+esac
+
+######## Stato Debian: Sulla Debian: in prova  [14:55:16]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## Stato Mac: Sul Mac  [14:55:21]
+mac$ ssh -t remoto@192.168.56.30 'sudo regole tieni'; echo "codice $?"
+Salvate in /etc/nftables.conf
+codice 0
+
+######## Stato Rocky: Sulla Rocky  [14:55:24]
+success
+success
+Warning: ALREADY_ENABLED: http
+success
+success
+success
+The interface is under control of NetworkManager, setting zone to 'gestione'.
+success
+success
+gestione
+  interfaces: enp0s8
+public
+  interfaces: enp0s9
+
+######## flussi, fase finale  [14:56:04]
+NO  mac     ping-router            chiusa   (atteso riuscita)
+flussi, fase finale: 48 su 49

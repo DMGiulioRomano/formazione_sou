@@ -1,0 +1,62 @@
+
+######## 6. Rocky: Sulla Rocky  [16:25:53]
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/4)
+enp0s9           UP             fd5d:2c9:f916:20::20/64 fe80::62dd:9dfc:fc83:3f17/64 
+
+######## 6. Arch: Sulla Arch  [16:26:07]
+PING fd5d:2c9:f916:10::1 (fd5d:2c9:f916:10::1) 56 data bytes
+64 bytes from fd5d:2c9:f916:10::1: icmp_seq=1 ttl=64 time=4.66 ms
+64 bytes from fd5d:2c9:f916:10::1: icmp_seq=2 ttl=64 time=2.71 ms
+
+--- fd5d:2c9:f916:10::1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 2.707/3.684/4.661/0.977 ms
+PING fd5d:2c9:f916:20::20 (fd5d:2c9:f916:20::20) 56 data bytes
+From fd5d:2c9:f916:10::1 icmp_seq=1 Destination unreachable: Administratively prohibited
+From fd5d:2c9:f916:10::1 icmp_seq=2 Destination unreachable: Administratively prohibited
+
+--- fd5d:2c9:f916:20::20 ping statistics ---
+2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1004ms
+
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Permission denied.
+(editor: riquadro nft 2 sotto icmp type echo-request forward)
+(editor: riquadro nft 3 sotto daddr.*dport 22 forward)
+
+######## 6. Debian: Sulla Debian (dopo l'editor)  [16:26:26]
+In prova per 3 minuti. Entra da un terminale nuovo: se tutto va, sudo regole tieni
+
+######## 6. Arch: Sulla Arch  [16:26:31]
+PING fd5d:2c9:f916:20::20 (fd5d:2c9:f916:20::20) 56 data bytes
+64 bytes from fd5d:2c9:f916:20::20: icmp_seq=1 ttl=63 time=11.8 ms
+64 bytes from fd5d:2c9:f916:20::20: icmp_seq=2 ttl=63 time=3.86 ms
+
+--- fd5d:2c9:f916:20::20 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 3.861/7.844/11.827/3.983 ms
+Ncat: Version 7.993 ( https://nmap.org/ncat )
+Ncat: Connected to [fd5d:2c9:f916:20::20]:22.
+Ncat: 0 bytes sent, 0 bytes received in 0.38 seconds.
+
+######## 6. Mac: Sul Mac  [16:26:41]
+mac$ ssh -t remoto@192.168.56.30 'sudo regole tieni'; echo "codice $?"
+Salvate in /etc/nftables.conf
+codice 0
+
+######## 6. Debian: Sulla Debian  [16:26:48]
+# I nomi, anche in IPv6
+host-record=net-debian.filiale.internal,fd5d:2c9:f916:10::1
+host-record=net-rocky.filiale.internal,fd5d:2c9:f916:20::20
+dnsmasq: syntax check OK.
+
+######## 6. Arch: Sulla Arch  [16:26:55]
+net-rocky.filiale.internal.
+192.168.20.20
+net-rocky.filiale.internal.
+fd5d:2c9:f916:20::20
+fd5d:2c9:f916:20::20 STREAM net-rocky.filiale.internal
+fd5d:2c9:f916:20::20 DGRAM  
+fd5d:2c9:f916:20::20 RAW    
+192.168.20.20   STREAM 
+192.168.20.20   DGRAM  
+192.168.20.20   RAW    

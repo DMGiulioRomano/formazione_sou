@@ -1,0 +1,132 @@
+[2027-01-02 15:45:26.170] nsd[50]: notice: nsd starting (NSD 4.8.0)
+[2027-01-02 15:45:26.187] nsd[54]: notice: nsd starting (NSD 4.8.0)
+[2027-01-02 15:45:26.202] nsd[58]: notice: nsd starting (NSD 4.8.0)
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+
+== lezione finita [15:50:12]
+Lezione 10: guasto pronto.
+[password chieste: 1] rc=0
+curl: (7) Failed to connect to sito.filiale.internal:80 after 75 ms: Could not connect to server
+
+== guasto già in piedi: si rilancia [15:51:14]
+Lezione 10: guasto pronto.
+[password chieste: 1] rc=0
+curl: (7) Failed to connect to sito.filiale.internal:80 after 92 ms: Could not connect to server
+
+== passo 5 a metà: niente annunci [15:52:05]
+Il guasto non è pronto: da net-arch un esito non è ancora quello della fine della lezione. Se una macchina si sta avviando aspetta un minuto e rilancia; altrimenti rifai le prove del passo 6, finiscilo, poi rilancia.
+[password chieste: 1] rc=2
+  il router è com'era
+
+== passo 5 a metà: niente inoltro [15:53:05]
+Il guasto non è pronto: il passo 5 non è finito. Se una macchina si sta avviando aspetta un minuto e rilancia; altrimenti rifai il passo 5, poi rilancia.
+[password chieste: 1] rc=2
+  il router è com'era
+
+== passo 6 a metà: niente nomi [15:53:42]
+Il guasto non è pronto: da net-arch un esito non è ancora quello della fine della lezione. Se una macchina si sta avviando aspetta un minuto e rilancia; altrimenti rifai le prove del passo 6, finiscilo, poi rilancia.
+[password chieste: 1] rc=2
+  il router è com'era
+
+== passo 7 a metà: il sito solo in IPv4 [15:54:49]
+Il guasto non è pronto: da net-arch un esito non è ancora quello della fine della lezione. Se una macchina si sta avviando aspetta un minuto e rilancia; altrimenti rifai le prove del passo 7, finiscilo, poi rilancia.
+[password chieste: 1] rc=2
+  il router è com'era
+
+== una prova di regole in corso [15:57:10]
+Il guasto non è pronto: su net-debian c'è una prova di regole in corso. Chiudila con sudo regole tieni, o aspetta che scada, poi rilancia.
+[password chieste: 1] rc=2
+  il router è com'era
+
+== forme equivalenti: tutto in un file, slaac al posto di ra-only, durata scritta [15:57:54]
+ra-param = enp0s9, 300
+dnsmasq: syntax check OK.
+Lezione 10: guasto pronto.
+[password chieste: 1] rc=0
+curl: (7) Failed to connect to sito.filiale.internal:80 after 67 ms: Could not connect to server
+
+== password di sudo sbagliata, poi giusta [15:59:26]
+Sorry, try again.
+Lezione 10: guasto pronto.
+[password chieste: 2] rc=0
+curl: (7) Failed to connect to sito.filiale.internal:80 after 79 ms: Could not connect to server
+
+== password sbagliata tre volte [16:00:52]
+sudo: 3 incorrect password attempts
+Il guasto non è pronto (codice 1): se la password era sbagliata, rilancia.
+[password chieste: 3] rc=2
+  il router è com'era
+ritardo 2: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+  com'era
+ritardo 7: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+  com'era
+ritardo 14: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+  com'era
+ritardo 22: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+  com'era
+ritardo 30: rc=2; ultime: ^CInterrotto: il guasto non è pronto, rilancia.
+  com'era
+
+== e poi si rilancia [16:05:30]
+Lezione 10: guasto pronto.
+[password chieste: 1] rc=0
+curl: (7) Failed to connect to sito.filiale.internal:80 after 77 ms: Could not connect to server
+ritardo 10: rc=2; ultime: Interrotto: il guasto non è pronto, rilancia.
+  com'era
+ritardo 25: rc=2; ultime: Interrotto: il guasto non è pronto, rilancia.
+  com'era
+Lezione 10: guasto pronto.
+[password chieste: 1] rc=0
+curl: (7) Failed to connect to sito.filiale.internal:80 after 91 ms: Could not connect to server
+
+== due lanci insieme [16:09:50]
+Un altro lancio è ancora in corso: aspetta che finisca. Se non ha detto «guasto pronto», rilancia.
+[password chieste: 1] rc=2
+Lezione 10: guasto pronto.
+[password chieste: 1] rc=0
+
+== net-debian pause [16:10:58]
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+[password chieste: 0] rc=2
+
+== net-arch pause [16:10:58]
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+[password chieste: 0] rc=2
+
+== net-rocky pause [16:10:58]
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+[password chieste: 0] rc=2
+
+== net-debian salvata [16:11:09]
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+[password chieste: 0] rc=2
+ssh: connect to host 192.168.56.30 port 22: Connection timed out
+
+== tutte spente [16:11:52]
+Il banco deve essere acceso: make rete-avvia, poi rilancia.
+[password chieste: 0] rc=2
+
+== tutte e tre in avvio [16:11:53]
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+SSH non entra in net-arch dalla rete di gestione: controlla con make rete-stato e con ssh remoto@192.168.56.10, poi rilancia.
+Il guasto non è pronto: da net-arch il sito non si apre nemmeno in IPv4. Se una macchina si sta avviando aspetta un minuto e rilancia; altrimenti riparti dall'inizio della lezione 10, con NOME=inizio-10 make rete-ripristina a VM spente.
+Lezione 10: guasto pronto.
+curl: (7) Failed to connect to sito.filiale.internal:80 after 58 ms: Could not connect to server

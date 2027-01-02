@@ -1,0 +1,16 @@
+
+######## Il guasto: Mac  [16:32:10]
+spawn env LEZIONE=10 make -s -C /home/user/formazione_sou rete-guasto
+Password di remoto per sudo: 
+Lezione 10: guasto pronto.
+
+[password chieste: 1] rc=0
+
+######## Il guasto Arch: Sulla Arch  [16:32:43]
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100     19 100     19   0      0    180      0                              0100     19 100     19   0      0    177      0                              0100     19 100     19   0      0    177      0                              0
+Sito della filiale
+codice 0
+curl: (7) Failed to connect to sito.filiale.internal:80 after 64 ms: Could not connect to server
+codice 7

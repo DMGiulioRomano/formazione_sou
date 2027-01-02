@@ -1,0 +1,61 @@
+
+######## 3. Rocky: Sulla Rocky: il suo  [15:05:09]
+enp0s8           UP             fe80::3109:87f9:835e:c68a/64 
+
+######## 3. Arch: Sulla Arch: copiato  [15:05:15]
+ping: Warning: IPv6 link-local address on ICMP datagram socket may require ifname or scope-id => use: address%<ifname|scope-id>
+PING fe80::3109:87f9:835e:c68a (fe80::3109:87f9:835e:c68a) 56 data bytes
+
+--- fe80::3109:87f9:835e:c68a ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1063ms
+
+ssh: connect to host fe80::3109:87f9:835e:c68a port 22: Invalid argument
+fe80::/64 dev enp0s8 proto kernel metric 256 pref medium
+fe80::/64 dev enp0s9 proto kernel metric 256 pref medium
+
+######## 3. Arch: Sulla Arch  [15:05:34]
+PING fe80::3109:87f9:835e:c68a%enp0s8 (fe80::3109:87f9:835e:c68a%enp0s8) 56 data bytes
+64 bytes from fe80::3109:87f9:835e:c68a%enp0s8: icmp_seq=1 ttl=64 time=24.2 ms
+64 bytes from fe80::3109:87f9:835e:c68a%enp0s8: icmp_seq=2 ttl=64 time=3.07 ms
+
+--- fe80::3109:87f9:835e:c68a%enp0s8 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 3.068/13.643/24.219/10.575 ms
+fe80::3109:87f9:835e:c68a lladdr 08:00:27:00:14:02 REACHABLE 
+
+######## 3. (R) sudo tcpdump -n -e -i enp0s8 icmp6  [15:05:30]
+dropped privs to tcpdump
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s8, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+15:05:38.933388 08:00:27:00:0a:02 > 33:33:ff:5e:c6:8a, ethertype IPv6 (0x86dd), length 86: fe80::a00:27ff:fe00:a02 > ff02::1:ff5e:c68a: ICMP6, neighbor solicitation, who has fe80::3109:87f9:835e:c68a, length 32
+15:05:38.939961 08:00:27:00:14:02 > 08:00:27:00:0a:02, ethertype IPv6 (0x86dd), length 86: fe80::3109:87f9:835e:c68a > fe80::a00:27ff:fe00:a02: ICMP6, neighbor advertisement, tgt is fe80::3109:87f9:835e:c68a, length 32
+15:05:38.944903 08:00:27:00:0a:02 > 08:00:27:00:14:02, ethertype IPv6 (0x86dd), length 118: fe80::a00:27ff:fe00:a02 > fe80::3109:87f9:835e:c68a: ICMP6, echo request, id 3333, seq 1, length 64
+15:05:38.948996 08:00:27:00:14:02 > 08:00:27:00:0a:02, ethertype IPv6 (0x86dd), length 118: fe80::3109:87f9:835e:c68a > fe80::a00:27ff:fe00:a02: ICMP6, echo reply, id 3333, seq 1, length 64
+15:05:39.928716 08:00:27:00:0a:02 > 08:00:27:00:14:02, ethertype IPv6 (0x86dd), length 118: fe80::a00:27ff:fe00:a02 > fe80::3109:87f9:835e:c68a: ICMP6, echo request, id 3333, seq 2, length 64
+15:05:39.929758 08:00:27:00:14:02 > 08:00:27:00:0a:02, ethertype IPv6 (0x86dd), length 118: fe80::3109:87f9:835e:c68a > fe80::a00:27ff:fe00:a02: ICMP6, echo reply, id 3333, seq 2, length 64
+15:05:44.398906 08:00:27:00:14:02 > 08:00:27:00:0a:02, ethertype IPv6 (0x86dd), length 86: fe80::3109:87f9:835e:c68a > fe80::a00:27ff:fe00:a02: ICMP6, neighbor solicitation, who has fe80::a00:27ff:fe00:a02, length 32
+15:05:44.400997 08:00:27:00:0a:02 > 08:00:27:00:14:02, ethertype IPv6 (0x86dd), length 78: fe80::a00:27ff:fe00:a02 > fe80::3109:87f9:835e:c68a: ICMP6, neighbor advertisement, tgt is fe80::a00:27ff:fe00:a02, length 24
+
+8 packets captured
+9 packets received by filter
+0 packets dropped by kernel
+
+######## 3. Arch: Sulla Arch  [15:05:46]
+PING ff02::1%enp0s8 (ff02::1%enp0s8) 56 data bytes
+64 bytes from fe80::a00:27ff:fe00:a02%enp0s8: icmp_seq=1 ttl=64 time=4.35 ms
+64 bytes from fe80::3109:87f9:835e:c68a%enp0s8: icmp_seq=1 ttl=64 time=6.97 ms
+64 bytes from fe80::a00:27ff:fe00:a02%enp0s8: icmp_seq=2 ttl=64 time=0.513 ms
+
+--- ff02::1%enp0s8 ping statistics ---
+2 packets transmitted, 2 received, +1 duplicates, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 0.513/3.942/6.965/2.649 ms
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Permission denied, please try again.
+Permission denied, please try again.
+remoto@fe80::3109:87f9:835e:c68a%enp0s8: Permission denied (publickey,gssapi-keyex,gssapi-with-mic,password).
+
+real	0m42.565s
+user	0m0.810s
+sys	0m0.090s

@@ -1,0 +1,23 @@
+
+######## 2. Arch: Sulla Arch, sulla Debian  [16:22:55]
+enp0s9           UP             08:00:27:00:0a:03 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enp0s9           UP             fe80::a00:27ff:fe00:a03/64 
+
+######## 2. Debian: Sulla Arch, sulla Debian  [16:22:55]
+enp0s9           UP             08:00:27:00:1e:03 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enp0s9           UP             fe80::a00:27ff:fe00:1e03/64 
+
+######## 2. Rocky: Sulla Arch, sulla Debian  [16:22:55]
+enp0s9           UP             08:00:27:00:14:03 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enp0s9           UP             fe80::62dd:9dfc:fc83:3f17/64 
+
+######## 2. Rocky: Sulla Rocky: chi  [16:23:02]
+addrgenmode none
+ipv6.method:                            auto
+ipv6.addr-gen-mode:                     default
+
+######## 2. Arch: Sulla Arch e sulla Debian  [16:23:07]
+addrgenmode eui64
+
+######## 2. Debian: Sulla Arch e sulla Debian  [16:23:10]
+addrgenmode eui64

@@ -1,0 +1,97 @@
+fd24:7ae3:b111
+
+######## 5. Debian: Sulla Debian  [15:12:35]
+source /etc/network/interfaces.d/*
+iface enp0s9 inet6 static
+    address fd24:7ae3:b111:10::1/64
+
+iface enp0s10 inet6 static
+    address fd24:7ae3:b111:20::1/64
+Waiting for DAD... Done
+Waiting for DAD... Done
+lo               UNKNOWN        ::1/128 
+enp0s3           UP             fe80::9269:34d3:9996:1ff1/64 
+enp0s8           UP             fe80::a00:27ff:fe00:1e02/64 
+enp0s9           UP             fd24:7ae3:b111:10::1/64 fe80::a00:27ff:fe00:1e03/64 
+enp0s10          UP             fd24:7ae3:b111:20::1/64 fe80::a00:27ff:fe00:1e04/64 
+
+######## 5. Debian: Sulla Debian  [15:12:49]
+net.ipv6.conf.all.forwarding = 1
+net.ipv6.conf.all.forwarding = 1
+
+######## 5. Debian: Sulla Debian  [15:12:55]
+# Gli annunci IPv6: solo il prefisso, niente DHCPv6
+enable-ra
+dhcp-range=fd24:7ae3:b111:10::,ra-only,12h
+dhcp-range=fd24:7ae3:b111:20::,ra-only,12h
+dnsmasq: syntax check OK.
+
+######## 5. Debian: Sulla Debian  [15:13:05]
+Jan 02 16:13:10 net-debian systemd[1]: dnsmasq.service: Consumed 1.891s CPU time, 2.4M memory peak.
+Jan 02 16:13:10 net-debian systemd[1]: Starting dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server...
+Jan 02 16:13:11 net-debian dnsmasq[2590]: started, version 2.91 cachesize 150
+Jan 02 16:13:11 net-debian dnsmasq[2590]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+Jan 02 16:13:11 net-debian dnsmasq-dhcp[2590]: DHCP, IP range 192.168.10.100 -- 192.168.10.199, lease time 12h
+Jan 02 16:13:11 net-debian dnsmasq-dhcp[2590]: router advertisement on fd24:7ae3:b111:20::
+Jan 02 16:13:11 net-debian dnsmasq-dhcp[2590]: router advertisement on fd24:7ae3:b111:10::
+Jan 02 16:13:11 net-debian dnsmasq-dhcp[2590]: IPv6 router advertisement enabled
+Jan 02 16:13:11 net-debian dnsmasq[2590]: using nameserver 1.1.1.1#53
+Jan 02 16:13:11 net-debian dnsmasq[2590]: using only locally-known addresses for filiale.internal
+Jan 02 16:13:11 net-debian dnsmasq[2590]: cleared cache
+Jan 02 16:13:11 net-debian systemd[1]: Started dnsmasq.service - dnsmasq - A lightweight DHCP and caching DNS server.
+
+######## 5. (D) sudo tcpdump -n -v -i enp0s9 icmp6  [15:13:02]
+tcpdump: listening on enp0s9, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+16:13:12.318248 IP6 (class 0xc0, flowlabel 0x3f555, hlim 255, next-header ICMPv6 (58) payload length: 88) fe80::a00:27ff:fe00:1e03 > ff02::1: [icmp6 sum ok] ICMP6, router advertisement, length 88
+	hop limit 64, Flags [none], pref medium, router lifetime 1800s, reachable time 0ms, retrans timer 0ms
+	  prefix info option (3), length 32 (4): fd24:7ae3:b111:10::/64, Flags [onlink, auto], valid time 43200s, pref. time 43200s
+	  mtu option (5), length 8 (1):  1500
+	  source link-address option (1), length 8 (1): 08:00:27:00:1e:03
+	  rdnss option (25), length 24 (3):  lifetime 43200s, addr: fe80::a00:27ff:fe00:1e03
+16:13:12.446619 IP6 (hlim 255, next-header ICMPv6 (58) payload length: 32) :: > ff02::1:ff00:a03: [icmp6 sum ok] ICMP6, neighbor solicitation, length 32, who has fd24:7ae3:b111:10:a00:27ff:fe00:a03
+	  unknown option (14), length 8 (1): 
+	  0x0000:  70e0 043a 7dd4
+16:13:21.333396 IP6 (class 0xc0, flowlabel 0x3f555, hlim 255, next-header ICMPv6 (58) payload length: 88) fe80::a00:27ff:fe00:1e03 > ff02::1: [icmp6 sum ok] ICMP6, router advertisement, length 88
+	hop limit 64, Flags [none], pref medium, router lifetime 1800s, reachable time 0ms, retrans timer 0ms
+	  prefix info option (3), length 32 (4): fd24:7ae3:b111:10::/64, Flags [onlink, auto], valid time 43200s, pref. time 43200s
+	  mtu option (5), length 8 (1):  1500
+	  source link-address option (1), length 8 (1): 08:00:27:00:1e:03
+	  rdnss option (25), length 24 (3):  lifetime 43200s, addr: fe80::a00:27ff:fe00:1e03
+16:13:33.345653 IP6 (class 0xc0, flowlabel 0x3f555, hlim 255, next-header ICMPv6 (58) payload length: 88) fe80::a00:27ff:fe00:1e03 > ff02::1: [icmp6 sum ok] ICMP6, router advertisement, length 88
+	hop limit 64, Flags [none], pref medium, router lifetime 1800s, reachable time 0ms, retrans timer 0ms
+	  prefix info option (3), length 32 (4): fd24:7ae3:b111:10::/64, Flags [onlink, auto], valid time 43200s, pref. time 43200s
+	  mtu option (5), length 8 (1):  1500
+	  source link-address option (1), length 8 (1): 08:00:27:00:1e:03
+	  rdnss option (25), length 24 (3):  lifetime 43200s, addr: fe80::a00:27ff:fe00:1e03
+
+4 packets captured
+4 packets received by filter
+0 packets dropped by kernel
+
+######## 5. Arch: Sulla Arch e sulla Rocky, dopo  [15:13:35]
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet6 fd24:7ae3:b111:10:a00:27ff:fe00:a03/64 scope global dynamic mngtmpaddr noprefixroute 
+       valid_lft 43192sec preferred_lft 43192sec
+    inet6 fe80::a00:27ff:fe00:a03/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+fd24:7ae3:b111:10::/64 dev enp0s9 proto ra metric 1024 expires 43191sec pref medium
+fe80::/64 dev enp0s8 proto kernel metric 256 pref medium
+fe80::/64 dev enp0s9 proto kernel metric 256 pref medium
+default nhid 3325971760 via fe80::a00:27ff:fe00:1e03 dev enp0s9 proto ra metric 1024 expires 1791sec pref medium
+
+######## 5. Rocky: Sulla Arch e sulla Rocky, dopo  [15:13:35]
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    inet6 fd24:7ae3:b111:20:74cc:5756:d57a:56ba/64 scope global dynamic noprefixroute 
+       valid_lft 43200sec preferred_lft 43200sec
+    inet6 fe80::62dd:9dfc:fc83:3f17/64 scope link noprefixroute 
+       valid_lft forever preferred_lft forever
+::1 dev lo proto kernel metric 256 pref medium
+fd24:7ae3:b111:20::/64 dev enp0s9 proto ra metric 101 pref medium
+fe80::/64 dev enp0s8 proto kernel metric 1024 pref medium
+fe80::/64 dev enp0s9 proto kernel metric 1024 pref medium
+default via fe80::a00:27ff:fe00:1e04 dev enp0s9 proto ra metric 101 pref medium
+
+######## 5. Arch: Sulla Arch e sulla Rocky  [15:13:44]
+
+######## 5. Rocky: Sulla Arch e sulla Rocky  [15:13:44]

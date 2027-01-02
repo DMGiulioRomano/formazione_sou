@@ -1,0 +1,125 @@
+
+######## caso g1: guasto  [15:28:28]
+Lezione 10: guasto pronto.
+[password chieste: 1] rc=0
+  0      0   0      0   0      0      0      0                              0100     19 100     19   0      0    185      0                              0100     19 100     19   0      0    184      0                              0100     19 100     19   0      0    184      0                              0
+Sito della filiale
+codice 0
+curl: (7) Failed to connect to sito.filiale.internal:80 after 63 ms: Could not connect to server
+codice 7
+sintomo: quello della lezione
+
+######## caso g1: riparazione  [15:29:21]
+
+######## caso g1: verifica  [15:29:33]
+######## riavvio della Arch  [15:29:33]
+######## Il guasto Arch: Verifica  [15:32:41]
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet6 fd24:7ae3:b111:10:a00:27ff:fe00:a03/64 scope global dynamic mngtmpaddr noprefixroute 
+       valid_lft 43169sec preferred_lft 43169sec
+    inet6 fe80::a00:27ff:fe00:a03/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+default nhid 3325971760 via fe80::a00:27ff:fe00:1e03 dev enp0s9 proto ra metric 1024 expires 1768sec pref medium
+                 IPv4              IPv6
+ping router      riuscita          riuscita
+ping Rocky       riuscita          riuscita
+Rocky, 80 sito   riuscita          riuscita
+Rocky, 22 SSH    riuscita          riuscita
+Rocky, 8080      irraggiungibile   irraggiungibile
+router, 22 SSH   irraggiungibile   irraggiungibile
+ESITO g1: accettata, come deve
+
+######## caso g2: guasto  [15:32:57]
+Lezione 10: guasto pronto.
+[password chieste: 1] rc=0
+  0      0   0      0   0      0      0      0                              0100     19 100     19   0      0    165      0                              0100     19 100     19   0      0    161      0                              0100     19 100     19   0      0    161      0                              0
+Sito della filiale
+codice 0
+curl: (7) Failed to connect to sito.filiale.internal:80 after 85 ms: Could not connect to server
+codice 7
+sintomo: quello della lezione
+
+######## caso g2: riparazione  [15:33:54]
+
+######## caso g2: verifica  [15:34:09]
+######## riavvio della Arch  [15:34:09]
+######## Il guasto Arch: Verifica  [15:36:40]
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet6 fd24:7ae3:b111:10:a00:27ff:fe00:a03/64 scope global dynamic mngtmpaddr noprefixroute 
+       valid_lft 43162sec preferred_lft 43162sec
+    inet6 fe80::a00:27ff:fe00:a03/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+default nhid 3325971760 via fe80::a00:27ff:fe00:1e03 dev enp0s9 proto ra metric 1024 expires 1761sec pref medium
+                 IPv4              IPv6
+ping router      riuscita          riuscita
+ping Rocky       riuscita          riuscita
+Rocky, 80 sito   riuscita          riuscita
+Rocky, 22 SSH    riuscita          riuscita
+Rocky, 8080      irraggiungibile   irraggiungibile
+router, 22 SSH   irraggiungibile   irraggiungibile
+ESITO g2: accettata, come deve
+
+######## caso g3: guasto  [15:37:05]
+Lezione 10: guasto pronto.
+[password chieste: 1] rc=0
+  0      0   0      0   0      0      0      0                              0100     19 100     19   0      0    147      0                              0100     19 100     19   0      0    144      0                              0100     19 100     19   0      0    144      0                              0
+Sito della filiale
+codice 0
+curl: (7) Failed to connect to sito.filiale.internal:80 after 90 ms: Could not connect to server
+codice 7
+sintomo: quello della lezione
+
+######## caso g3: riparazione  [15:37:59]
+
+######## caso g3: verifica  [15:38:13]
+######## riavvio della Arch  [15:38:13]
+######## Il guasto Arch: Verifica  [15:40:44]
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet6 fd24:7ae3:b111:10:a00:27ff:fe00:a03/64 scope global dynamic mngtmpaddr noprefixroute 
+       valid_lft 43174sec preferred_lft 43174sec
+    inet6 fe80::a00:27ff:fe00:a03/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+default nhid 3325971760 via fe80::a00:27ff:fe00:1e03 dev enp0s9 proto ra metric 1024 expires 1773sec pref medium
+                 IPv4              IPv6
+ping router      riuscita          riuscita
+ping Rocky       riuscita          riuscita
+Rocky, 80 sito   riuscita          riuscita
+Rocky, 22 SSH    riuscita          riuscita
+Rocky, 8080      irraggiungibile   irraggiungibile
+router, 22 SSH   irraggiungibile   irraggiungibile
+ESITO g3: accettata, come deve
+
+######## caso g4: guasto  [15:40:57]
+Lezione 10: guasto pronto.
+[password chieste: 1] rc=0
+  0      0   0      0   0      0      0      0                              0100     19 100     19   0      0    167      0                              0100     19 100     19   0      0    162      0                              0100     19 100     19   0      0    157      0                              0
+Sito della filiale
+codice 0
+curl: (7) Failed to connect to sito.filiale.internal:80 after 102 ms: Could not connect to server
+codice 7
+sintomo: quello della lezione
+
+######## caso g4: riparazione  [15:41:52]
+ra-param=enp0s9,high,60,600
+
+######## caso g4: verifica  [15:42:08]
+######## riavvio della Arch  [15:42:08]
+######## Il guasto Arch: Verifica  [15:44:33]
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet6 fd24:7ae3:b111:10:a00:27ff:fe00:a03/64 scope global dynamic mngtmpaddr noprefixroute 
+       valid_lft 43175sec preferred_lft 43175sec
+    inet6 fe80::a00:27ff:fe00:a03/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+default nhid 3325971760 via fe80::a00:27ff:fe00:1e03 dev enp0s9 proto ra metric 512 expires 575sec pref high
+                 IPv4              IPv6
+ping router      riuscita          riuscita
+ping Rocky       riuscita          riuscita
+Rocky, 80 sito   riuscita          riuscita
+Rocky, 22 SSH    riuscita          riuscita
+Rocky, 8080      irraggiungibile   irraggiungibile
+router, 22 SSH   irraggiungibile   irraggiungibile
+ESITO g4: accettata, come deve

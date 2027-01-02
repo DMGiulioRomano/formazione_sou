@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# B <secondi> <comando>: mette il comando in coda sul secondo banco e aspetta al massimo tanti secondi, poi mostra il log
+cd "$(dirname "$0")"; q=${LAV:?}/coda; t=$1; shift; n=$(printf '%03d' $(( $(ls "$q" | grep -c '\.sh$') + 1 ))); echo "cd $PWD; . ./amb.sh; export KIT; $*" > "$q/$n.tmp"; mv "$q/$n.tmp" "$q/$n.sh"
+for i in $(seq "$t"); do [ -e "$q/$n.rc" ] && break; sleep 1; done; echo "[$n] $([ -e "$q/$n.rc" ] && echo "codice $(cat "$q/$n.rc")" || echo "ancora in corso")"; cat "$q/$n.log" 2>/dev/null

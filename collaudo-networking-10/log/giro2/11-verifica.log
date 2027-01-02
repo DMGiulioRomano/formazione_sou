@@ -1,0 +1,18 @@
+
+######## riavvio della Arch  [16:32:51]
+
+######## Il guasto Arch: Verifica  [16:35:00]
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx080027000a03
+    inet6 fd5d:2c9:f916:10:a00:27ff:fe00:a03/64 scope global dynamic mngtmpaddr noprefixroute 
+       valid_lft 43178sec preferred_lft 43178sec
+    inet6 fe80::a00:27ff:fe00:a03/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+default nhid 3325971760 via fe80::a00:27ff:fe00:1e03 dev enp0s9 proto ra metric 1024 expires 1777sec pref medium
+                 IPv4              IPv6
+ping router      riuscita          riuscita
+ping Rocky       riuscita          riuscita
+Rocky, 80 sito   riuscita          riuscita
+Rocky, 22 SSH    riuscita          riuscita
+Rocky, 8080      irraggiungibile   irraggiungibile
+router, 22 SSH   irraggiungibile   irraggiungibile

@@ -1,0 +1,36 @@
+
+######## 1. Arch: Sulla Arch, sulla Debian  [16:22:34]
+lo               UNKNOWN        ::1/128 
+enp0s8           UP             fe80::a00:27ff:fe00:a02/64 
+enp0s9           UP             fe80::a00:27ff:fe00:a03/64 
+
+######## 1. Debian: Sulla Arch, sulla Debian  [16:22:34]
+lo               UNKNOWN        ::1/128 
+enp0s3           UP             fe80::9269:34d3:9996:1ff1/64 
+enp0s8           UP             fe80::a00:27ff:fe00:1e02/64 
+enp0s9           UP             fe80::a00:27ff:fe00:1e03/64 
+enp0s10          UP             fe80::a00:27ff:fe00:1e04/64 
+
+######## 1. Rocky: Sulla Arch, sulla Debian  [16:22:34]
+lo               UNKNOWN        ::1/128 
+enp0s8           UP             fe80::3109:87f9:835e:c68a/64 
+enp0s9           UP             fe80::62dd:9dfc:fc83:3f17/64 
+
+######## 1. Rocky: Sulla Rocky: una  [16:22:42]
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 08:00:27:00:14:03 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.20.20/24 brd 192.168.20.255 scope global noprefixroute enp0s9
+       valid_lft forever preferred_lft forever
+    inet6 fe80::62dd:9dfc:fc83:3f17/64 scope link noprefixroute 
+       valid_lft forever preferred_lft forever
+
+######## 1. Rocky: Sulla Rocky: controlla  [16:22:48]
+2001:db8:20::20
+2001:db8:10:0:a00:27ff:fe00:a03
+2001:db8::1:0:0:1
+2001:0db8:0020:0000:0000:0000:0000:0001
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "/usr/lib64/python3.9/ipaddress.py", line 53, in ip_address
+    raise ValueError(f'{address!r} does not appear to be an IPv4 or IPv6 address')
+ValueError: '2001:db8::20::1' does not appear to be an IPv4 or IPv6 address

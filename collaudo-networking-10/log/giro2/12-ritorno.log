@@ -1,0 +1,58 @@
+
+######## Tornare Debian: Sulla Debian  [16:35:11]
+net.ipv6.conf.all.forwarding = 0
+
+######## Tornare Rocky: Sulla Rocky  [16:35:27]
+
+######## Tornare Arch: Sulla Arch  [16:35:42]
+
+######## Tornare Mac: Sul Mac  [16:35:48]
+mac$ make rete-spegni
+net-debian: spegnimento chiesto
+net-arch: spegnimento chiesto
+net-rocky: spegnimento chiesto
+mac$ make rete-avvia
+Waiting for VM "net-debian" to power on...
+VM "net-debian" has been successfully started.
+Waiting for VM "net-arch" to power on...
+VM "net-arch" has been successfully started.
+Waiting for VM "net-rocky" to power on...
+VM "net-rocky" has been successfully started.
+startvm torna prima della fine del boot: SSH risponde qualche secondo dopo.
+
+######## Tornare Arch: Sulla Arch, sulla Debian  [16:38:57]
+lo               UNKNOWN        ::1/128 
+enp0s8           UP             fe80::a00:27ff:fe00:a02/64 
+enp0s9           UP             fe80::a00:27ff:fe00:a03/64 
+
+######## Tornare Debian: Sulla Arch, sulla Debian  [16:38:57]
+lo               UNKNOWN        ::1/128 
+enp0s3           UP             fe80::9269:34d3:9996:1ff1/64 
+enp0s8           UP             fe80::a00:27ff:fe00:1e02/64 
+enp0s9           UP             fe80::a00:27ff:fe00:1e03/64 
+enp0s10          UP             fe80::a00:27ff:fe00:1e04/64 
+
+######## Tornare Rocky: Sulla Arch, sulla Debian  [16:38:57]
+lo               UNKNOWN        ::1/128 
+enp0s8           UP             fe80::3109:87f9:835e:c68a/64 
+enp0s9           UP             fe80::62dd:9dfc:fc83:3f17/64 
+
+######## Tornare Arch: Sulla Arch e sulla Rocky  [16:39:12]
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+ping Rocky             riuscita
+ping internet          riuscita
+internet, 80           riuscita
+Rocky, 80 sito         riuscita
+Rocky, 22 SSH          riuscita
+Rocky, 8080            irraggiungibile
+router, 22 SSH         irraggiungibile
+
+######## Tornare Rocky: Sulla Arch e sulla Rocky  [16:39:12]
+nome, UDP              riuscita
+nome, TCP              riuscita
+ping router            riuscita
+internet, 80           riuscita
+Arch, 22 SSH           irraggiungibile
+router, 22 SSH         irraggiungibile

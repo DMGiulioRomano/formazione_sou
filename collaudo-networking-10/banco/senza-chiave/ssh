@@ -1,0 +1,3 @@
+#!/bin/sh
+# ssh come su un Mac senza chiave sulle VM: chiede la password ogni volta che apre una connessione nuova
+exec /usr/bin/ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no "$@"
