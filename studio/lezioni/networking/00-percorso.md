@@ -223,7 +223,7 @@ Quando il banco non serve più, nell'ordine:
 | 8 | — | [[laboratorio-port-scanner\|Port scanner con nc]] | L'esercizio del tutor: cosa è raggiungibile? | la sua: `rock_clone` e `deb_clone` su `labnet` | 07 | — |
 | 9 | 08 | [[08-firewall\|Il firewall]] | Chiudere tutto tranne web e SSH, senza chiudersi fuori | base | 07, port scanner | — |
 | 10 | 09 | MTU | SSH entra, ma la copia di un file grande si blocca | base, `srv` con MTU più piccola | 08 | — |
-| 11 | 10 | IPv6 | Il server ha un indirizzo che nessuno ha configurato | base, anche in IPv6 | 08 | — |
+| 11 | 10 | [[10-ipv6\|IPv6]] | Il server ha un indirizzo che nessuno ha configurato | base, anche in IPv6 | 08 | — |
 | 12 | 11 | SSH: salti e tunnel | Il database ascolta solo in locale e il firewall non si tocca | Mac ─ `debian` ─ `rocky` | 08; [[ssh\|Come funziona SSH]] | — |
 | 13 | 12 | La rete dei container | Il container parte, ma non esce su internet | solo `debian`, con namespace | 04; [[namespaces-cgroups\|Namespaces e cgroups]] | — |
 | 14 | 13 | Lunedì mattina: non va niente | Più guasti insieme, e nessuno sa quali | base | tutte; [[27-rotte-ping\|Scripting 27]], problema 3 | — |

@@ -382,6 +382,48 @@ aliases:
 
 **Runtime e permanent (firewalld):** la configurazione in funzione e quella su disco. Senza `--permanent` una modifica vale subito e sparisce con `--reload` o al riavvio; con `--permanent` vale solo dopo `--reload` → [[08-firewall|Networking 08]].
 
+**IPv6 (Internet Protocol, versione 6):** la versione di IP con indirizzi di 128 bit, pensata quando si è visto che i 32 di IPv4 non bastavano (1995; oggi RFC 8200). Gira sulle stesse schede accanto a IPv4, e su Linux è acceso di serie → [[ipv6|IPv6]].
+
+**Doppia pila (dual stack):** una macchina che parla IPv4 e IPv6 insieme, con indirizzi, rotte e regole separate per i due → [[10-ipv6|Networking 10]].
+
+**Forma abbreviata di un indirizzo IPv6:** otto gruppi di quattro cifre esadecimali; in ogni gruppo si tolgono gli zeri davanti, e la fila più lunga di gruppi a zero diventa `::`, una volta sola (RFC 5952) → [[10-ipv6|Networking 10]].
+
+**Indirizzo link-local (IPv6):** un indirizzo di `fe80::/10` che ogni scheda si dà da sola, sempre, appena si accende; vale solo su quel cavo e nessun router lo inoltra. In IPv4 il link-local è un ripiego, qui è la regola → [[10-ipv6|Networking 10]].
+
+**Zona di un indirizzo (zone index, *scope id*):** la scheda scritta dopo `%` in un link-local, `fe80::1%enp0s9`; serve perché `fe80::/64` c'è su ogni scheda e da solo non dice da quale uscire (RFC 4007). Non ha a che fare con le zone di `firewalld` → [[10-ipv6|Networking 10]].
+
+**Identificativo di interfaccia (interface identifier):** la seconda metà di un indirizzo IPv6, 64 bit, che distingue una scheda dalle altre dello stesso cavo; la prima metà è il prefisso → [[10-ipv6|Networking 10]].
+
+**EUI-64 (Extended Unique Identifier, 64 bit):** il modo di ricavare l'identificativo di interfaccia dal MAC: `ff:fe` in mezzo e il settimo bit rovesciato, quindi `08:00:27:00:0a:03` diventa `a00:27ff:fe00:a03` (RFC 4291) → [[10-ipv6|Networking 10]].
+
+**Identificativo stabile e opaco (stable privacy):** un identificativo di interfaccia calcolato da un segreto della macchina, dalla scheda e dal prefisso: sempre uguale sulla stessa rete, diverso su un'altra, e non mostra il MAC (RFC 7217). È ciò che fa NetworkManager → [[10-ipv6|Networking 10]].
+
+**Indirizzo temporaneo (temporary address):** un indirizzo IPv6 a caso, in più, che cambia ogni giorno e si usa per le connessioni in uscita, così un sito non riconosce lo stesso portatile nel tempo (RFC 8981); in `ip addr` è `temporary` → [[10-ipv6|Networking 10]].
+
+**Indirizzo ULA (Unique Local Address):** un indirizzo di `fd00::/8` per le reti interne, che su internet nessuno instrada; i 40 bit dopo `fd` si tirano a sorte, così due reti che un giorno si uniscono non hanno lo stesso prefisso (RFC 4193) → [[10-ipv6|Networking 10]].
+
+**Indirizzo globale (global unicast):** un indirizzo IPv6 unico al mondo e raggiungibile da internet; oggi sono quelli di `2000::/3`. Negli esempi si usa `2001:db8::/32`, riservato alla documentazione (RFC 3849) → [[10-ipv6|Networking 10]].
+
+**Multicast («a molti»):** un pacchetto per chi si è iscritto a un gruppo, invece che per tutti. In IPv6 prende il posto del broadcast, che non esiste più: `ff02::1` sono tutti quelli sul cavo, `ff02::2` i router → [[10-ipv6|Networking 10]].
+
+**ICMPv6:** i messaggi di servizio di IPv6 (RFC 4443). Oltre a ping ed errori porta la scoperta dei vicini e gli annunci dei router: un firewall che lo scarta tutto spegne IPv6 → [[10-ipv6|Networking 10]].
+
+**NDP (Neighbor Discovery Protocol), scoperta dei vicini:** i messaggi ICMPv6 con cui una macchina trova i vicini e i router del suo cavo; prende il posto di ARP (RFC 4861) → [[10-ipv6|Networking 10]].
+
+**Neighbor Solicitation e Neighbor Advertisement:** «chi ha questo indirizzo?» e «ce l'ho io, il mio MAC è questo»: la richiesta e la risposta di NDP, tipi 135 e 136. La richiesta va al gruppo multicast di quell'indirizzo, non a tutti → [[10-ipv6|Networking 10]].
+
+**Annuncio del router (Router Advertisement, RA):** il messaggio con cui un router dice ai vicini «sono qui, questo è il prefisso, questa la durata»; tipo 134. Lo manda ogni tanto a tutti, e subito a chi lo chiede con una Router Solicitation, tipo 133 → [[10-ipv6|Networking 10]].
+
+**SLAAC (Stateless Address Autoconfiguration):** «configurazione automatica senza stato»: la macchina si costruisce l'indirizzo da sola, con il prefisso dell'annuncio e il suo identificativo di interfaccia. «Senza stato» perché nessun server tiene l'elenco di chi ha preso che cosa (RFC 4862) → [[10-ipv6|Networking 10]].
+
+**Durata valida e durata preferita (valid, preferred lifetime):** per quanto un indirizzo ricevuto da un annuncio esiste, e per quanto si usa per le connessioni nuove; fra le due scadenze è `deprecated`. Ogni annuncio le fa ripartire → [[10-ipv6|Networking 10]].
+
+**DAD (Duplicate Address Detection):** il controllo che una macchina fa prima di usare un indirizzo IPv6: chiede chi ce l'ha e aspetta che non risponda nessuno. Nel frattempo l'indirizzo è `tentative`; se è doppio, `dadfailed` → [[10-ipv6|Networking 10]].
+
+**DHCPv6:** il DHCP di IPv6: dà indirizzi da un elenco, con il registro di chi li ha, o solo il DNS. Non dà il gateway: quello viene sempre dall'annuncio del router (RFC 9915) → [[10-ipv6|Networking 10]].
+
+**Annuncio abusivo (rogue RA), RA Guard:** un router, o un portatile che condivide la connessione, che si annuncia sulla rete sbagliata: è il gemello del server DHCP abusivo. RA Guard è la funzione degli switch che lascia passare gli annunci solo dalla porta del router (RFC 6105) → [[10-ipv6|Networking 10]].
+
 **RTC (Real-Time Clock):** l'orologio della scheda madre, a batteria; se la batteria è scarica la data torna a quella del firmware → [[orologio-firme-certificati|Orologio, firme e certificati]].
 
 **NTP (Network Time Protocol):** protocollo per prendere l'ora esatta da un server in rete; sulla live di Arch lo accende `timedatectl set-ntp true` → [[orologio-firme-certificati|Orologio, firme e certificati]].
