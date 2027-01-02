@@ -223,7 +223,7 @@ trap pulisci EXIT
 trap interrotto INT TERM HUP
 
 if ! ssh "${client[@]}" true; then
-  echo "SSH non entra in $CLIENT dalla rete di gestione: controlla con make rete-stato e con ssh $UTENTE@$GESTIONE_RETE.$CLIENT_ID, poi rilancia." >&2
+  echo "SSH non entra in $CLIENT dalla rete di gestione. Se si sta avviando aspetta un minuto e rilancia; altrimenti controlla con make rete-stato e con ssh $UTENTE@$GESTIONE_RETE.$CLIENT_ID, poi rilancia." >&2
   exit 1
 fi
 
@@ -286,7 +286,7 @@ case "$rc" in
     echo "Il guasto non è pronto: le regole di $ROUTER non sono quelle della fine della lezione. Rimetti in /etc/nftables.nuovo lo «Stato finale» della 08 con le righe dei passi 4 e 6, salvale con regole prova e regole tieni, poi rilancia." >&2
     exit 1 ;;
   255)
-    echo "SSH non entra in $ROUTER dalla rete di gestione: controlla con make rete-stato e con ssh $UTENTE@$GESTIONE_RETE.$ROUTER_ID, poi rilancia." >&2
+    echo "SSH non entra in $ROUTER dalla rete di gestione. Se si sta avviando aspetta un minuto e rilancia; altrimenti controlla con make rete-stato e con ssh $UTENTE@$GESTIONE_RETE.$ROUTER_ID, poi rilancia." >&2
     exit 1 ;;
   *)
     echo "Il guasto non è pronto (codice $rc): se la password era sbagliata, rilancia." >&2
