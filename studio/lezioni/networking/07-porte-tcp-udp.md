@@ -959,4 +959,4 @@ Da scrivere a lezione finita, con le tue parole.
 
 ---
 
-← [[06-dns|Lezione 06 — DNS]] · → Lezione 08 — Il firewall (in preparazione) · ↑ [[networking/00-percorso|Il percorso]] · [[mappa-networking|Networking]]
+← [[06-dns|Lezione 06 — DNS]] · → [[08-firewall|Lezione 08 — Il firewall]] · ↑ [[networking/00-percorso|Il percorso]] · [[mappa-networking|Networking]]

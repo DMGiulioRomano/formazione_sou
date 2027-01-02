@@ -352,6 +352,36 @@ aliases:
 
 **Regressione (regression):** una cosa che funzionava e ha smesso dopo una modifica → [[07-porte-tcp-udp|Networking 07]].
 
+**Flusso (flow):** i pacchetti di una stessa conversazione, riconosciuti da protocollo, indirizzi e porte dei due lati; per una regola la porta di partenza di solito non conta, perché la sceglie il client → [[08-firewall|Networking 08]].
+
+**Hook («gancio»):** uno dei punti di netfilter a cui si appende una catena: `prerouting`, `input`, `forward`, `output`, `postrouting` → [[08-firewall|Networking 08]].
+
+**`input`, `forward`, `output`:** le catene per i pacchetti destinati alla macchina, per quelli che la attraversano e per quelli che genera lei. Un pacchetto non passa mai sia da `input` sia da `forward` → [[08-firewall|Networking 08]].
+
+**Priorità (nftables):** il numero che ordina le catene sullo stesso hook: si legge prima quella con il numero più basso; `filter` vale 0 → [[08-firewall|Networking 08]].
+
+**Verdetto (verdict):** la decisione di una regola: `accept` chiude solo la catena in cui sta, `drop` e `reject` chiudono tutto. `counter` e `log` non sono verdetti → [[08-firewall|Networking 08]].
+
+**Policy:** il verdetto di chi arriva in fondo a una catena senza averne incontrato un altro; se non si scrive è `accept` → [[08-firewall|Networking 08]].
+
+**Default deny («di partenza, no»):** scartare tutto e scrivere solo ciò che è permesso; il contrario lascia aperto ogni servizio che nascerà domani → [[08-firewall|Networking 08]].
+
+**Firewall con stato (stateful):** un firewall che ricorda le conversazioni, con conntrack: giudica chi le comincia e lascia passare il resto → [[08-firewall|Networking 08]].
+
+**`ct state`:** lo stato di un pacchetto secondo conntrack: `new` il primo di una conversazione, `established` uno di una che ha già avuto risposta, `related` uno legato a una che c'è (un errore ICMP), `invalid` uno che non appartiene a niente → [[08-firewall|Networking 08]].
+
+**`drop` e `reject`:** i due modi di scartare: in silenzio, e il client scade; con un errore a chi ha mandato, e il client lo legge subito → [[08-firewall|Networking 08]].
+
+**Ritorno automatico (rollback a tempo):** prima di cambiare le regole di una macchina lontana, un timer che rimette quelle di prima; si ferma solo dopo aver provato che si entra ancora → [[08-firewall|Networking 08]].
+
+**`systemd-run`:** crea al volo un servizio o un timer di systemd senza scriverne il file; al riavvio non c'è più → [[08-firewall|Networking 08]].
+
+**Handle («maniglia»):** il numero con cui nftables chiama una regola; lo mostra `nft -a` e serve per toglierla → [[08-firewall|Networking 08]].
+
+**Traccia (trace):** il racconto del kernel sulla strada di un pacchetto segnato con `meta nftrace set 1`: ogni catena, ogni regola, il verdetto; si legge con `nft monitor trace` → [[08-firewall|Networking 08]].
+
+**Runtime e permanent (firewalld):** la configurazione in funzione e quella su disco. Senza `--permanent` una modifica vale subito e sparisce con `--reload` o al riavvio; con `--permanent` vale solo dopo `--reload` → [[08-firewall|Networking 08]].
+
 **RTC (Real-Time Clock):** l'orologio della scheda madre, a batteria; se la batteria è scarica la data torna a quella del firmware → [[orologio-firme-certificati|Orologio, firme e certificati]].
 
 **NTP (Network Time Protocol):** protocollo per prendere l'ora esatta da un server in rete; sulla live di Arch lo accende `timedatectl set-ntp true` → [[orologio-firme-certificati|Orologio, firme e certificati]].
