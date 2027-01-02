@@ -1,0 +1,202 @@
+######## prepara 01 1
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+
+  │ TICKET 4711 — Disco per il database
+  │ Da: Sara (gruppo database)
+  │ 
+  │ Ciao, sulla macchina sono arrivati dei dischi nuovi da 2 GiB. Quello per il database
+  │ è quello con seriale VB22222222-bbbb2222. Quello con seriale VB11111111-aaaa1111
+  │ è mio, per il monitoraggio: ci ho già messo dei dati, non toccarlo. Gli altri non
+  │ servono.
+  │ 
+  │ Sul disco del database mi serve:
+  │ - una tabella delle partizioni GPT;
+  │ - una sola partizione da 1 GiB esatto, che inizi a 1 MiB dall'inizio del disco;
+  │ - nome della partizione (GPT) «dati-db», tipo «Linux filesystem»;
+  │ - il resto del disco libero: lo useremo più avanti.
+  │ Niente filesystem: lo creo io.
+  │ 
+  │ Prima di chiudere il ticket: sudo ./verifica.sh 01 1 deve uscire con 0.
+
+Il ticket è anche in /home/pino/formazione_sou/lab/linux/palestra/l01/ticket-1.txt
+Pronto: lezione 01, problema 1.
+@prepara=0
+######## correzione sullo stato iniziale
+
+== Lezione 01, problema 1 ==
+  disco del database: /dev/sdc (VB22222222-bbbb2222), disco del collega: /dev/sdb
+  NO    il disco del database ha una tabella GPT
+        atteso:   gpt
+        ottenuto: (niente)
+  NO    con una sola partizione
+        atteso:   1
+        ottenuto: (niente)
+  NO    che inizia a 1 MiB (settore 2048)
+        atteso:   2048
+        ottenuto: (niente)
+  NO    ed è da 1 GiB esatto (2097152 settori)
+        atteso:   2097152
+        ottenuto: (niente)
+  NO    con il nome dati-db
+        atteso:   dati-db
+        ottenuto: (niente)
+  NO    e il tipo Linux filesystem
+        atteso:   0FC63DAF-8483-4772-8E79-3D69D8477DE4
+        ottenuto: (niente)
+  NO    il kernel la vede con gli stessi settori
+        atteso:   2048 2097152
+        ottenuto: (niente)
+  ok    e sopra non c'è un filesystem (lo crea Sara)
+  ok    il disco del collega ha ancora il suo ext4
+  ok    e nessuna tabella delle partizioni
+  ok    il suo filesystem è integro (e2fsck -fn)
+  ok    il suo LEGGIMI.txt è intatto
+
+Passate: 5   Non passate: 7
+@verifica=1
+######## i_1
+
+Welcome to fdisk (util-linux 2.37.4).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+Device does not contain a recognized partition table.
+Created a new DOS disklabel with disk identifier 0x60e1304a.
+
+Command (m for help): Partition type
+   p   primary (0 primary, 0 extended, 4 free)
+   e   extended (container for logical partitions)
+Select (default p): Partition number (1-4, default 1): First sector (2048-4194303, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-4194303, default 4194303): 
+Created a new partition 1 of type 'Linux' and of size 1 GiB.
+
+Command (m for help): The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+
+@soluzione=0
+
+== Lezione 01, problema 1 ==
+  disco del database: /dev/sdc (VB22222222-bbbb2222), disco del collega: /dev/sdb
+  NO    il disco del database ha una tabella GPT
+        atteso:   gpt
+        ottenuto: dos
+  ok    con una sola partizione
+  ok    che inizia a 1 MiB (settore 2048)
+  ok    ed è da 1 GiB esatto (2097152 settori)
+  NO    con il nome dati-db
+        atteso:   dati-db
+        ottenuto: (niente)
+  NO    e il tipo Linux filesystem
+        atteso:   0FC63DAF-8483-4772-8E79-3D69D8477DE4
+        ottenuto: 83
+  ok    il kernel la vede con gli stessi settori
+  ok    e sopra non c'è un filesystem (lo crea Sara)
+  ok    il disco del collega ha ancora il suo ext4
+  ok    e nessuna tabella delle partizioni
+  ok    il suo filesystem è integro (e2fsck -fn)
+  ok    il suo LEGGIMI.txt è intatto
+
+Passate: 9   Non passate: 3
+@verifica=1
+######## i_2
+@soluzione=0
+
+== Lezione 01, problema 1 ==
+  disco del database: /dev/sdc (VB22222222-bbbb2222), disco del collega: /dev/sdb
+  ok    il disco del database ha una tabella GPT
+  ok    con una sola partizione
+  ok    che inizia a 1 MiB (settore 2048)
+  NO    ed è da 1 GiB esatto (2097152 settori)
+        atteso:   2097152
+        ottenuto: 1951744
+  ok    con il nome dati-db
+  ok    e il tipo Linux filesystem
+  NO    il kernel la vede con gli stessi settori
+        atteso:   2048 2097152
+        ottenuto: 2048 1951744
+  ok    e sopra non c'è un filesystem (lo crea Sara)
+  ok    il disco del collega ha ancora il suo ext4
+  ok    e nessuna tabella delle partizioni
+  ok    il suo filesystem è integro (e2fsck -fn)
+  ok    il suo LEGGIMI.txt è intatto
+
+Passate: 10   Non passate: 2
+@verifica=1
+######## g_1
+Creating new GPT entries in memory.
+Setting name!
+partNum is 0
+Warning: The kernel is still using the old partition table.
+The new table will be used at the next reboot or after you
+run partprobe(8) or kpartx(8)
+The operation has completed successfully.
+@soluzione=0
+
+== Lezione 01, problema 1 ==
+  disco del database: /dev/sdc (VB22222222-bbbb2222), disco del collega: /dev/sdb
+  ok    il disco del database ha una tabella GPT
+  ok    con una sola partizione
+  ok    che inizia a 1 MiB (settore 2048)
+  ok    ed è da 1 GiB esatto (2097152 settori)
+  ok    con il nome dati-db
+  ok    e il tipo Linux filesystem
+  ok    il kernel la vede con gli stessi settori
+  ok    e sopra non c'è un filesystem (lo crea Sara)
+  ok    il disco del collega ha ancora il suo ext4
+  ok    e nessuna tabella delle partizioni
+  ok    il suo filesystem è integro (e2fsck -fn)
+  ok    il suo LEGGIMI.txt è intatto
+
+Passate: 12   Non passate: 0
+@verifica=0
+######## g_2
+label: gpt
+label-id: AFBC4C32-4E71-4678-8812-F9AB52326158
+device: /dev/sdc
+unit: sectors
+first-lba: 34
+last-lba: 4194270
+sector-size: 512
+
+/dev/sdc1 : start=        2048, size=     2097152, type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, uuid=A00C9D63-CE25-4C17-AC23-08984F023AC2, name="dati-db"
+@soluzione=0
+
+== Lezione 01, problema 1 ==
+  disco del database: /dev/sdc (VB22222222-bbbb2222), disco del collega: /dev/sdb
+  ok    il disco del database ha una tabella GPT
+  ok    con una sola partizione
+  ok    che inizia a 1 MiB (settore 2048)
+  ok    ed è da 1 GiB esatto (2097152 settori)
+  ok    con il nome dati-db
+  ok    e il tipo Linux filesystem
+  ok    il kernel la vede con gli stessi settori
+  ok    e sopra non c'è un filesystem (lo crea Sara)
+  ok    il disco del collega ha ancora il suo ext4
+  ok    e nessuna tabella delle partizioni
+  ok    il suo filesystem è integro (e2fsck -fn)
+  ok    il suo LEGGIMI.txt è intatto
+
+Passate: 12   Non passate: 0
+@verifica=0
+######## azzera e confronto
+@durante=18
+/dev/sdc: calling ioctl to re-read partition table: Success
+Bersagli azzerati: /dev/sdb /dev/sdc /dev/sdd
+@azzera=0
+== differenze prima/dopo
+-systemd-hostnamed.service loaded active running
+== registri del kit, prima/dopo
+-/run/lab-linux.pid f 644 root:root 22
+-/var/lib/lab-linux d 700 root:root 50
++/home/pino/formazione_sou/lab/linux/palestra d 755 pino:root 17
++/home/pino/formazione_sou/lab/linux/palestra/l01 d 755 pino:root 26
++/home/pino/formazione_sou/lab/linux/palestra/l01/ticket-1.txt f 644 pino:root 703
++/run/lab-linux d 755 root:root 60
++/run/lab-linux.pid f 644 root:root 23
++/run/lab-linux/collega d 755 root:root 40
++/var/lib/lab-linux d 700 root:root 99
++/var/lib/lab-linux/atteso f 644 root:root 20
++/var/lib/lab-linux/esiti f 644 root:root 57
++/var/lib/lab-linux/inizio-prepara f 644 root:root 0
+@dopo=1
+@registri=12
